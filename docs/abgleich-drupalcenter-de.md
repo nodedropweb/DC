@@ -1,0 +1,50 @@
+# Abgleich: drupalcenter.de (Bestand) ↔ DC (Relaunch)
+
+Stand: 2026-12-17 · Quelle: Sichtung der Live-Seite (öffentlich und eingeloggt, nur lesend) und des laufenden Dev-Stacks (`drush pm:list`, `config:get`).
+Zahlen der Live-Seite sind aus der Forenübersicht summiert (Themen/Beiträge je Forum).
+
+## Was der Bestand hat
+
+| Bereich | drupalcenter.de |
+|---|---|
+| Navigation | Home (News), Handbuch & FAQ, Forum, Übersetzungsserver (extern), Suche |
+| Forum | 15 Foren in 5 Gruppen, teils verschachtelt (Module → Views, Modul-Entwicklung, Modulsuche); ≈ 51.300 Themen, ≈ 242.300 Beiträge |
+| Themen-Formular | Titel, Forum, **Drupal-Version**, Text (Filtered HTML/Textile), **Beitrag merken**, **Dateianhang** |
+| Inhaltstypen | Forenthema, News, Handbuch/Book page, Kochbuch, FAQ, Showroom, Bild, Drupalchannel-Podcast, Webform |
+| Nutzer | Registrierung, Passwort-Reset, Signatur, Benutzerbild, **Userpoints** („Meine Punkte“, „User nach Punkten“), Lesezeichen, „Meine Beiträge“, persönliches Kontaktformular, Benutzerliste |
+| Startseiten-Blöcke | Aktive Forenthemen, Neueste Kommentare, nächste Events, Drupal Jobs, neu im Handbuch, Statistik, „Benutzer online“ |
+| Statische Seiten | Infos, Showcase, Team, Verhaltensregeln, Impressum & Datenschutz, Kontakt |
+| Sonstiges | RSS (News, Planet), Drupal Planet (Aggregator), Cookie-Hinweis, Titel-Präfixe `[gelöst]`/`[erledigt]` |
+
+## Was DC schon hat (und der Bestand nicht)
+Up-/Downvotes, akzeptierte Antwort, berechnete Reputation und Badges, Dunkelmodus, Matrix-Benachrichtigungen (Opt-in), SSO Drupal → Matrix, Datenschutzdokumentation, WYSIWYG (CKEditor 5), Docker-Stack mit Netzsegmentierung.
+
+## Was in DC fehlt
+
+Geprüft im laufenden Stack: aktive Module `block, ckeditor5, comment, dblog, editor, field, file, filter, image, language, link, locale, node, options, path, serialization, taxonomy, text, user` + `votingapi, simple_oauth, danse, push_framework, advancedqueue` + `dc_*`. Kein `search`, `book`, `contact`, `aggregator`, `flag`, `webform`. `user.settings:register = admin_only`, Mail-Interface `php_mail`.
+
+### Hoch (ohne das ist kein Betrieb möglich)
+1. **Registrierung und Passwort-Reset:** Registrierung steht auf `admin_only`; E-Mail-Versand (`php_mail`) funktioniert im Container nicht. SMTP und Mail-AVV sind in der README schon als offen vermerkt.
+2. **Suche:** kein Such-Modul aktiv (Bestand: `/search`).
+3. **Foren/Kategorien:** DC hat 6 Kategorien, der Bestand 15. Es fehlen Anfängerfragen, Views, Drupal Jobs, Off Topic, Events & lokale Usergroups, Community, Diskussion zum Benutzerhandbuch, Marketing, Diskussionen rund ums Drupalcenter. Verschachtelung (Module → Views usw.) gibt es in DC nicht.
+4. **Migration:** ADR-0008 legt „keine Migration“ fest. Das bedeutet den Verlust von ≈ 51.300 Themen und ≈ 242.300 Beiträgen, der Nutzerkonten, der Punkte und aller Links (`/node/NNNNN`, SEO). Die Entscheidung gehört bewusst neu getroffen (Teil- oder Archiv-Migration, 301-Weiterleitungen).
+5. **Moderation und Spam-Schutz:** Meldefunktion, Moderator-Rolle, Captcha/Honeypot für die Registrierung.
+
+### Mittel
+6. **Drupal-Version** als Feld am Forenthema (und der Block „Forenthemen mit Version“).
+7. **Dateianhänge** an Themen und Antworten (Upload-Regeln, Virenscan, Datenschutz).
+8. **Handbuch/Kochbuch/Book**, News (Startseite, RSS), Showroom, Podcast, Planet-Aggregator.
+9. **Statische Seiten:** Team, Verhaltensregeln, Kontakt, Infos; Impressum und Datenschutzerklärung (Entwurf liegt in `docs/datenschutz/`, noch nicht als Seite).
+10. **Nutzerfunktionen:** Lesezeichen („Beitrag merken“), „Meine Beiträge“, Benutzerliste, Rangliste, Signatur, Benutzerbild, persönliches Kontaktformular. Userpoints → Reputation: Abbildung oder Übernahme der Punkte klären.
+11. **Startseiten-Blöcke:** Aktive Themen, Neueste Kommentare, Events, Jobs, Statistik.
+
+### Niedrig / später
+12. Cookie-Hinweis (DC setzt nur technisch notwendige Cookies, ggf. nicht nötig; rechtlich prüfen).
+13. Backup/Restore, Monitoring, Produktionshärtung (Schritt 5), Element-Client und Push prüfen, eigenes Basistheme statt Stable 9.
+
+## Befunde beim Aufsetzen unter WSL (Docker, Dev)
+- Das Projekt muss `dc` heißen (`docker compose -p dc …`), weil `cron` das Image `dc-php` nutzt; vorher `docker compose -p dc build php`, sonst schlägt der Pull fehl.
+- Für Matrix im Dev-Stack immer `-f compose.yaml -f compose.dev.yaml --profile matrix` verwenden, sonst vertraut Synapse der Caddy-CA nicht (Fehlerbild: „Timeout“ beim OIDC-Start).
+- Synapse hängt nach `stop`/`start` in einer Neustartschleife (`rm: cannot remove '/run/synapse/templates/_base.html'`), weil `cap_drop: ALL` das Löschen fremder Dateien verbietet. Abhilfe: `up -d --force-recreate synapse`. Eigentliche Korrektur steht noch aus (z. B. Templates ins tmpfs oder Dateien nicht löschen).
+- `drupal/` muss UID 82 (`www-data`) gehören, sonst kann `composer install` `vendor/` nicht anlegen.
+- Unter Windows/WSL (Mirrored Mode) blockt die Hyper-V-Firewall eingehende Verbindungen aus dem Host, bis eine Regel für die Ports 80/443 angelegt ist. Die Distro läuft nur, solange ein WSL-Prozess offen ist.
