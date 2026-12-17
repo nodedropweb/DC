@@ -188,6 +188,41 @@ final class CommunityHooks {
   /**
    * Privacy: kein IP-Hash bei Votes dieser Community (Defense in Depth).
    */
+  /**
+   * Privacy: Drupal speichert pro Kommentar die IP-Adresse (hostname). Wir brauchen sie nicht.
+   */
+  #[Hook('comment_presave')]
+  public function commentPresave(EntityInterface $comment): void {
+    if ($comment->hasField('hostname')) {
+      $comment->set('hostname', '');
+    }
+  }
+
+  /**
+   * Löschkonzept: Beim Löschen eines Kontos werden abgegebene Stimmen anonymisiert (user_id 0).
+   *
+   * Die Summen bleiben erhalten, der Personenbezug nicht. Danse löscht die
+   * Benachrichtigungen selbst; user.data (Opt-in, Raum-ID, Abos) räumt das
+   * User-Modul ab.
+   */
+  #[Hook('user_delete')]
+  public function userDeleted(EntityInterface $account): void {
+    $storage = \Drupal::entityTypeManager()->getStorage('vote');
+    $ids = $storage->getQuery()->accessCheck(FALSE)->condition('user_id', $account->id())->execute();
+    if (!$ids) {
+      return;
+    }
+    $tags = [];
+    foreach ($storage->loadMultiple($ids) as $vote) {
+      if ($vote->getVotedEntityType() === 'comment') {
+        $tags[] = self::cacheTag((int) $vote->getVotedEntityId());
+      }
+      $vote->setOwnerId(0);
+      $vote->save();
+    }
+    Cache::invalidateTags($tags);
+  }
+
   #[Hook('entity_presave')]
   public function votePresave($entity): void {
     if ($entity instanceof VoteInterface && $entity->bundle() === VoteManager::VOTE_TYPE) {

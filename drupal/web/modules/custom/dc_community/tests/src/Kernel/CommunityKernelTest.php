@@ -40,6 +40,7 @@ final class CommunityKernelTest extends KernelTestBase {
     $this->installEntitySchema('vote');
     $this->installEntitySchema('vote_result');
     $this->installSchema('comment', ['comment_entity_statistics']);
+    $this->installSchema('user', ['users_data']);
     $this->installSchema('node', ['node_access']);
     $this->installConfig(['system', 'node', 'comment', 'votingapi', 'dc_community']);
 
@@ -157,6 +158,49 @@ final class CommunityKernelTest extends KernelTestBase {
     $accepted->accept($this->question, $own, $this->asker);
     $this->assertSame(0, $rep->forUser((int) $this->asker->id()));
     $this->assertSame(10 - 2, $rep->forUser((int) $this->author->id()));
+  }
+
+  /**
+   * Datenschutz: keine IP-Adresse am Kommentar.
+   */
+  public function testCommentStoresNoHostname(): void {
+    $c = Comment::create([
+      'entity_type' => 'node', 'entity_id' => $this->question->id(), 'field_name' => 'comments',
+      'comment_type' => 'answer', 'uid' => $this->author->id(), 'status' => 1, 'subject' => 'B',
+      'hostname' => '203.0.113.7',
+    ]);
+    $c->save();
+    $this->assertSame('', (string) Comment::load($c->id())->getHostname());
+  }
+
+  /**
+   * Löschkonzept: Stimmen eines gelöschten Kontos bleiben als anonyme Stimme (Summe unverändert).
+   */
+  public function testDeletingAccountAnonymizesItsVotes(): void {
+    $voting = $this->container->get('dc_community.voting');
+    $voting->cast($this->answer, $this->voter, 1);
+    $this->assertSame(1, $voting->total($this->answer));
+    $this->voter->delete();
+    $votes = $this->container->get('entity_type.manager')->getStorage('vote')->loadByProperties(['entity_id' => $this->answer->id()]);
+    $this->assertCount(1, $votes, 'Die Stimme bleibt.');
+    $this->assertSame(0, (int) reset($votes)->getOwnerId(), 'Ohne Personenbezug.');
+    $this->assertSame(1, $voting->total($this->answer), 'Summe unverändert.');
+  }
+
+  /**
+   * Auskunft: Der Export enthält Konto, Beiträge, abgegebene Stimmen und Einstellungen.
+   */
+  public function testExportContainsAllPersonalDataOfAnAccount(): void {
+    $this->container->get('dc_community.voting')->cast($this->answer, $this->voter, 1);
+    $this->container->get('user.data')->set('dc_pf_matrix', (int) $this->voter->id(), 'enabled', 1);
+    $voter = $this->container->get(\Drupal\dc_community\UserDataExporter::class)->export((int) $this->voter->id());
+    $this->assertSame('voter', $voter['konto']['benutzername']);
+    $this->assertCount(1, $voter['stimmen']);
+    $this->assertSame(1, $voter['stimmen'][0]['wert']);
+    $this->assertSame(1, (int) $voter['einstellungen_und_abos']['dc_pf_matrix']['enabled']);
+    $author = $this->container->get(\Drupal\dc_community\UserDataExporter::class)->export((int) $this->author->id());
+    $this->assertSame('Antwort', $author['beitraege'][0]['art']);
+    $this->assertNull($this->container->get(\Drupal\dc_community\UserDataExporter::class)->export(9999));
   }
 
 }

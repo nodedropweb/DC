@@ -50,7 +50,8 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [x] Antworten sortiert (akzeptiert, Bewertung, Alter), Reiter im Theme; 74 Tests grün
   - [x] Docker-Lauf mit MariaDB/nginx/Caddy/Synapse: Browser-Durchlauf grün; Update-Feeds abgeschaltet, obsolete Kernteile entfernt (ADR-0021); Redis-Cache und Matrix-SSO-Login noch ungeprüft
   - [x] Matrix-Ende-zu-Ende (SSO-Login, Opt-in, Frage → Antwort → Cron → Matrix-Nachricht) im Stack bestanden; 3 Fehler gefunden und behoben (ADR-0022); 75 Tests grün
-  - [ ] Offen: WYSIWYG, Barrierefreiheitstest, Redis (phpredis) prüfen, Element-Client/Push prüfen, eigenes Basistheme statt Stable 9
+  - [x] Datenschutzdokumentation (`docs/datenschutz/`: Verarbeitungsverzeichnis, Löschkonzept, Betroffenenrechte, TOMs, Datenschutzerklärung-Entwurf, DSFA-Schwellwert; ADR-0023); dabei 4 Lücken im Code geschlossen (Kommentar-IP, nginx-Zugriffslog, Stimmen gelöschter Konten, Datenexport `drush dc:user-export`); 78 Tests grün; juristische Prüfung steht aus
+  - [ ] Offen: Hoster/Mail-AVV, Backup-Frist, Matrix-Kontolöschung proben, WYSIWYG, Barrierefreiheitstest, Redis (phpredis) prüfen, Element-Client/Push prüfen, eigenes Basistheme statt Stable 9
   - [ ] Fragenliste (Views), Frageformular, Sortierung (akzeptierte zuerst), WYSIWYG für FAQ, Browser-/Barrierefreiheitstest
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
@@ -62,6 +63,6 @@ Im Lauf geprüft (Sandbox-Docker): alle Dienste `healthy`, Drupal-Installation (
 Alle Fragen aus Schritt 1 sind beantwortet und in [ADR-0008](docs/adr/0008-projektentscheidungen-schritt-1.md) festgehalten: MariaDB, Drupal-Theme (SDC), Föderation dauerhaft aus, SSO mit Drupal als IdP, Single-Host Compose, Drupal 11 vanilla + Recipes, keine Migration, Ziel ≈ 1.000 Nutzer.
 
 ## Offen
-- **Update-Modul:** Das Minimalprofil fragt updates.drupal.org ab; für Produktion prüfen/abschalten (Privacy), stattdessen `composer audit`.
+- **Update-Modul:** abgeschaltet (ADR-0021); Sicherheitsupdates per `composer audit`.
 - **Browser-Test für SSO** fehlt als Repo-Test (aktuell nur manuell geprüft).
 - **Domain:** derzeit Platzhalter `*.localhost`; vor Produktivstart festlegen (Matrix-`server_name` ist unveränderlich).

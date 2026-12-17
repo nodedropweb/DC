@@ -18,6 +18,8 @@ function dc_de_install(): void {
   }
   \Drupal::configFactory()->getEditable('system.site')
     ->set('default_langcode', 'de')->save();
+  // Name für gelöschte/anonyme Autoren (erscheint an anonymisierten Beiträgen).
+  \Drupal::configFactory()->getEditable('user.settings')->set('anonymous', 'Anonym')->save();
   // Deutsch ist Standard und braucht kein URL-Präfix (/fragen statt /de/fragen).
   \Drupal::configFactory()->getEditable('language.negotiation')
     ->set('url.prefixes.de', '')->save();

@@ -15,3 +15,6 @@ services:
   Drupal\dc_community\Hook\CommunityHooks:
     class: Drupal\dc_community\Hook\CommunityHooks
     arguments: ['@dc_community.voting', '@dc_community.accepted_answer', '@dc_community.reputation', '@dc_community.badges']
+  Drupal\dc_community\UserDataExporter:
+    class: Drupal\dc_community\UserDataExporter
+    arguments: ['@entity_type.manager', '@database', '@dc_community.reputation']

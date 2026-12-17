@@ -26,6 +26,7 @@ class GermanUiKernelTest extends KernelTestBase {
   public function testGermanIsDefaultWithoutUrlPrefix(): void {
     $this->assertSame('de', $this->config('system.site')->get('default_langcode'));
     $this->assertSame('', $this->config('language.negotiation')->get('url.prefixes.de'));
+    $this->assertSame('Anonym', $this->config('user.settings')->get('anonymous'));
     $this->assertSame('Europe/Berlin', $this->config('system.date')->get('timezone.default'));
   }
 
