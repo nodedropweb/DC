@@ -1,16 +1,19 @@
 services:
   drupal-db:
-    image: ${POSTGRES_IMAGE:-postgres:16-alpine}
+    image: ${MARIADB_IMAGE:-mariadb:11.4}
     restart: unless-stopped
+    command: ["--character-set-server=utf8mb4", "--collation-server=utf8mb4_general_ci", "--transaction-isolation=READ-COMMITTED", "--skip-name-resolve"]
     environment:
-      POSTGRES_DB: drupal
-      POSTGRES_USER: drupal
-      POSTGRES_PASSWORD_FILE: /run/secrets/drupal_db_password
+      MARIADB_DATABASE: drupal
+      MARIADB_USER: drupal
+      MARIADB_PASSWORD_FILE: /run/secrets/drupal_db_password
+      MARIADB_RANDOM_ROOT_PASSWORD: "1"   # kein bekanntes Root-Passwort
+      MARIADB_AUTO_UPGRADE: "1"
     secrets: [drupal_db_password]
-    volumes: [drupal_db:/var/lib/postgresql/data]
+    volumes: [drupal_db:/var/lib/mysql]
     networks: [data-drupal]
     security_opt: ["no-new-privileges:true"]
     healthcheck:
-      test: ["CMD-SHELL", "pg_isready -U drupal -d drupal"]
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
       interval: 10s
       retries: 5

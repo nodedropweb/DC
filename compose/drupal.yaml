@@ -25,8 +25,10 @@ services:
       redis:     { condition: service_healthy }
     environment:
       DRUPAL_DB_HOST: drupal-db
+      DRUPAL_DB_DRIVER: mysql
       DRUPAL_DB_NAME: drupal
       DRUPAL_DB_USER: drupal
+      DRUPAL_DB_PORT: "3306"
       REDIS_HOST: redis
       MATRIX_API_URL: http://synapse:8008
       TRUSTED_HOST_PATTERN: '^${DRUPAL_HOST}$$'

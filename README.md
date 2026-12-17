@@ -14,7 +14,7 @@ Die Drupal-Codebase (`./web`, via Composer) ist noch nicht angelegt – siehe Fa
 
 ## Architektur im Überblick
 ```
-Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► drupal-db (PostgreSQL)
+Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► drupal-db (MariaDB)
                 │                                      ├─► redis (nur Cache)
                 └────────────► synapse ◄───────────────┘ (Brücke: bridge-matrix)
                                   └─► synapse-db (PostgreSQL)
@@ -24,21 +24,18 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 | `compose.yaml` | Wurzel: `include`, Netze, Secrets, Volumes |
 | `compose/proxy.yaml` · `drupal.yaml` · `database.yaml` · `cache.yaml` · `matrix.yaml` | je ein Verantwortungsbereich |
 | `docker/` | Dockerfile, nginx-, Caddy- und Synapse-Konfiguration |
-| `docs/adr/` | Architekturentscheidungen (ADR-0001 bis -0007) |
+| `docs/adr/` | Architekturentscheidungen (ADR-0001 bis -0008) |
 
 ## Fortschritt
 - [x] 2026-12-17 · Schritt 1: Modulare Compose-Struktur, Netzsegmentierung, Secrets, Privacy-Defaults, ADR-0001–0007 (`docker compose config` validiert; Container noch **nicht** gestartet/getestet)
+- [x] 2026-12-17 · Klärungsrunde abgeschlossen (ADR-0008); Drupal-DB auf MariaDB umgestellt (ADR-0004)
 - [ ] Schritt 2: Drupal-Codebase (Composer, Redis-Modul, Settings über Secrets), Healthchecks im Lauf testen
 - [ ] Schritt 3: Drupal↔Matrix-Anbindung (Benachrichtigungen, Konten-Provisionierung)
 - [ ] Schritt 4: Frontend-Konzept (Discourse-/Stack-Overflow-Dynamiken: Votes, Reputation, Akzeptierte Antworten)
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
-## Offene Fragen (Stand Schritt 1)
-1. **Datenbank:** PostgreSQL für Drupal (aktueller Entwurf) oder MariaDB/MySQL (bessere Contrib-Erfahrung im Team)?
-2. **Frontend:** Decoupled (Next.js/Nuxt gegen JSON:API) oder Drupal-Theme (SDC) mit progressiver Verbesserung? Beeinflusst Compose um einen `frontend`-Dienst.
-3. **Matrix-Föderation:** Dauerhaft aus (maximale Privacy) oder später Anbindung an öffentliche Matrix-Welt?
-4. **Matrix-Konten:** Provisionierung durch Drupal (SSO/OIDC mit Drupal als IdP) oder getrennte Konten?
-5. **Hosting/Proxy:** Zielumgebung (Single-Host, Swarm, Kubernetes)? Existiert bereits ein Reverse-Proxy/Zertifikatsmanagement?
-6. **Domains:** Endgültige Hostnamen; der Matrix-`server_name` ist später nicht mehr änderbar.
-7. **Drupal-Version/Distribution:** Drupal 11 vanilla, Recipe oder Starterkit? Migration von Bestandsdaten aus dem alten Drupal Center?
-8. **Betrieb:** Erwartetes Nutzer-/Lastvolumen und Aufbewahrungsfristen (beeinflusst Retention und Ressourcen-Limits).
+## Entscheidungen
+Alle Fragen aus Schritt 1 sind beantwortet und in [ADR-0008](docs/adr/0008-projektentscheidungen-schritt-1.md) festgehalten: MariaDB, Drupal-Theme (SDC), Föderation dauerhaft aus, SSO mit Drupal als IdP, Single-Host Compose, Drupal 11 vanilla + Recipes, keine Migration, Ziel ≈ 1.000 Nutzer.
+
+## Offen
+- **Domain:** derzeit Platzhalter `*.localhost`; vor Produktivstart festlegen (Matrix-`server_name` ist unveränderlich).
