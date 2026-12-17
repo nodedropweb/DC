@@ -1,0 +1,29 @@
+<?php
+
+/**
+ * @file
+ * Install-Hooks für dc_community.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Field\BaseFieldDefinition;
+use Drupal\dc_community\AcceptedAnswer;
+
+/**
+ * Implements hook_install().
+ */
+function dc_community_install(): void {
+  // Das Basisfeld per Hook zu definieren genügt für neue Installationen;
+  // bei bereits vorhandenem Node-Schema muss es explizit installiert werden.
+  $manager = \Drupal::entityDefinitionUpdateManager();
+  if (!$manager->getFieldStorageDefinition(AcceptedAnswer::FIELD, 'node')) {
+    $manager->installFieldStorageDefinition(
+      AcceptedAnswer::FIELD, 'node', 'dc_community',
+      BaseFieldDefinition::create('entity_reference')
+        ->setLabel(t('Akzeptierte Antwort'))
+        ->setSetting('target_type', 'comment')
+        ->setCardinality(1)
+    );
+  }
+}

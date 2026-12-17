@@ -1,0 +1,14 @@
+services:
+  dc_community.reputation_calculator:
+    class: Drupal\dc_community\ReputationCalculator
+  dc_community.voting:
+    class: Drupal\dc_community\VoteManager
+    arguments: ['@entity_type.manager']
+  dc_community.accepted_answer:
+    class: Drupal\dc_community\AcceptedAnswer
+    arguments: ['@entity_type.manager']
+  dc_community.reputation:
+    class: Drupal\dc_community\Reputation
+    arguments: ['@database', '@dc_community.reputation_calculator']
+  Drupal\dc_community\Hook\CommunityHooks:
+    class: Drupal\dc_community\Hook\CommunityHooks

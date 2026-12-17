@@ -18,3 +18,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0011](0011-nonce-modul-dc-oidc.md) | Eigenes Modul `dc_oidc` ergänzt den OIDC-nonce | akzeptiert |
 | [0012](0012-matrix-benachrichtigungen.md) | Matrix-Benachrichtigungen (Danse, Push Framework, eigener Kanal) | akzeptiert |
 | [0013](0013-teststrategie.md) | Teststrategie (Unit + Kernel, SQLite) | akzeptiert |
+| 0014 | [Community: Votes, akzeptierte Antworten, Reputation (Voting API)](0014-community-votes-reputation.md) | angenommen |

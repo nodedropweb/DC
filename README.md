@@ -28,7 +28,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 | `compose.yaml` | Wurzel: `include`, Netze, Secrets, Volumes |
 | `compose/proxy.yaml` · `drupal.yaml` · `database.yaml` · `cache.yaml` · `matrix.yaml` | je ein Verantwortungsbereich |
 | `docker/` | Dockerfile, nginx-, Caddy- und Synapse-Konfiguration |
-| `docs/adr/` | Architekturentscheidungen (ADR-0001 bis -0013) |
+| `docs/adr/` | Architekturentscheidungen (ADR-0001 bis -0014) |
 
 ## Fortschritt
 - [x] 2026-12-17 · Schritt 1: Modulare Compose-Struktur, Netzsegmentierung, Secrets, Privacy-Defaults, ADR-0001–0007 (`docker compose config` validiert; Container noch **nicht** gestartet/getestet)
@@ -40,7 +40,9 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [x] Nachrichtentext datensparsam („Neue Antwort auf „<Frage>“: <URL>“), Cron-Dienst, Fall „kein Matrix-Konto“ getestet
   - [x] Unit- und Kernel-Tests für `dc_oidc` und `dc_pf_matrix` (27 Tests grün, ADR-0013): `./scripts/test.sh`
   - [x] Eigene Aufgabe: `mglaman/drupalorg-cli` ausgewertet → [docs/drupalorg-cli.md](docs/drupalorg-cli.md), Skript `scripts/check-module.sh` (Modulbewertung über die Drupal.org-API)
-- [ ] Schritt 4: Frontend-Konzept (Discourse-/Stack-Overflow-Dynamiken: Votes, Reputation, Akzeptierte Antworten)
+- [ ] Schritt 4: Frontend-Konzept (Discourse-/Stack-Overflow-Dynamiken)
+  - [x] Backend-Logik `dc_community` auf Voting API: Up-/Downvotes, akzeptierte Antwort, Reputation (berechnet, nicht gespeichert), kein IP-Hash (ADR-0014); 34 Tests grün
+  - [ ] SDC-Theme, Vote-Buttons, Fragen-/Antwortansichten, Berechtigungen, Profilanzeige
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2
