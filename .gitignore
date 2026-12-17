@@ -1,0 +1,7 @@
+# Secrets und lokale Konfiguration niemals committen
+.env
+secrets/*
+!secrets/README.md
+!secrets/.gitkeep
+# Drupal-Laufzeitdaten
+/web/sites/*/files

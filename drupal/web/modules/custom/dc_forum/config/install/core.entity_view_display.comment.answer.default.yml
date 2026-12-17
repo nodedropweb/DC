@@ -1,0 +1,12 @@
+langcode: de
+status: true
+dependencies:
+  config: [comment.type.answer, field.field.comment.answer.comment_body]
+  module: [text]
+id: comment.answer.default
+targetEntityType: comment
+bundle: answer
+mode: default
+content:
+  comment_body: {type: text_default, label: hidden, weight: 0, region: content, settings: {  }, third_party_settings: {  }}
+hidden: {  }

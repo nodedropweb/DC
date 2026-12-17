@@ -1,0 +1,40 @@
+<?php
+
+/**
+ * @file
+ * Installation: Aufbewahrungsfristen für Benachrichtigungsdaten (Löschkonzept, ADR-0024).
+ */
+
+/**
+ * Setzt kurze Aufbewahrung für Danse-Ereignisse/-Benachrichtigungen und Push-Queue.
+ *
+ * Ohne diese Werte bleiben beide unbegrenzt erhalten (Standard der Module):
+ * Danse speichert Nutzer-ID und Ereignis je Benachrichtigung, die Push-Queue
+ * behält erledigte Jobs samt Nutzer-ID. Beides ist für die Zustellung nur
+ * kurz nötig.
+ */
+function dc_pf_matrix_apply_retention(): void {
+  \Drupal::configFactory()->getEditable('danse.settings')
+    ->set('prune.content.type', 'days')
+    ->set('prune.content.value', 30)
+    ->save();
+  $queue = \Drupal::entityTypeManager()->getStorage('advancedqueue_queue')->load('push_framework');
+  if ($queue !== NULL) {
+    // Typ 2 = nach Tagen, Limit 7 Tage, erledigte und fehlgeschlagene Jobs.
+    $queue->set('threshold', ['type' => 2, 'limit' => 7, 'state' => 'all'])->save();
+  }
+}
+
+/**
+ * Implements hook_install().
+ */
+function dc_pf_matrix_install(): void {
+  dc_pf_matrix_apply_retention();
+}
+
+/**
+ * Aufbewahrungsfristen für bestehende Installationen setzen.
+ */
+function dc_pf_matrix_update_10001(): void {
+  dc_pf_matrix_apply_retention();
+}

@@ -1,0 +1,18 @@
+<nav class="category-nav" aria-label="{{ 'Kategorien'|t }}">
+  <h2 class="category-nav__title">{{ 'Kategorien'|t }}</h2>
+  <ul class="category-nav__list">
+    {% for c in categories %}
+      <li><a class="category-nav__item{{ c.active ? ' is-active' : '' }}" href="{{ c.url }}"{% if c.active %} aria-current="page"{% endif %}>
+        <span class="category-nav__dot category-nav__dot--{{ c.color }}" aria-hidden="true"></span>
+        <span class="category-nav__label">{{ c.label }}</span>
+        {% if c.count %}<span class="category-nav__count">{{ c.count }}</span>{% endif %}
+      </a></li>
+    {% endfor %}
+  </ul>
+  {% if sections %}
+    <h2 class="category-nav__title category-nav__title--secondary">{{ 'Mehr'|t }}</h2>
+    <ul class="category-nav__list">
+      {% for s in sections %}<li><a class="category-nav__item" href="{{ s.url }}"><span class="category-nav__label">{{ s.label }}</span></a></li>{% endfor %}
+    </ul>
+  {% endif %}
+</nav>

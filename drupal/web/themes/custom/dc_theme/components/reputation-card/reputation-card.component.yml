@@ -1,0 +1,24 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Reputationskarte
+status: stable
+description: 'Reputation, Antwort-Kennzahlen und Badges im Profil.'
+props:
+  type: object
+  required: [reputation, badges]
+  properties:
+    reputation: {type: integer, title: Reputation}
+    answers: {type: integer, default: 0}
+    accepted: {type: integer, default: 0}
+    badges:
+      type: array
+      items:
+        type: object
+        required: [id, label, description]
+        properties:
+          id: {type: string}
+          label: {type: string}
+          description: {type: string}
+libraryOverrides:
+  css:
+    component:
+      reputation-card.css: {}

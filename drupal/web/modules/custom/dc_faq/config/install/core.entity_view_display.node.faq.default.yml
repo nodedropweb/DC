@@ -1,0 +1,12 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.field.node.faq.field_faq_answer, node.type.faq]
+  module: [text]
+id: node.faq.default
+targetEntityType: node
+bundle: faq
+mode: default
+content:
+  field_faq_answer: {type: text_default, label: hidden, weight: 0, region: content, settings: {  }, third_party_settings: {  }}
+hidden: {  }

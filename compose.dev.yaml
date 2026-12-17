@@ -1,0 +1,8 @@
+# Nur Entwicklung: `docker compose -f compose.yaml -f compose.dev.yaml --profile matrix up -d`
+# Synapse vertraut der lokalen Caddy-CA (Caddy stellt für *.localhost interne Zertifikate aus).
+services:
+  synapse:
+    environment:
+      DEV_CA_FILE: /caddy-data/caddy/pki/authorities/local/root.crt
+    volumes:
+      - caddy_data:/caddy-data:ro

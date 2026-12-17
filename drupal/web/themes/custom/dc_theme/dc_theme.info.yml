@@ -1,0 +1,14 @@
+name: 'Drupal Center'
+type: theme
+description: 'Frontend-Theme des Drupal-Center-Relaunchs: Single Directory Components, keine externen Ressourcen (Schriften, CDNs, Tracker). Siehe ADR-0015.'
+package: Drupal Center
+base theme: stable9
+core_version_requirement: ^11.3
+libraries:
+  - dc_theme/global
+regions:
+  highlighted: Hinweise
+  header: 'Kopf des Inhalts'
+  content: Inhalt
+  sidebar: Kategorien
+  footer: Fußbereich

@@ -1,0 +1,20 @@
+services:
+  redis:
+    image: ${REDIS_IMAGE:-redis:7.4-alpine}
+    restart: unless-stopped
+    # Reiner Cache: keine Persistenz (Privacy: keine Sessiondaten auf Platte), LRU-Eviction.
+    command:
+      - sh
+      - -c
+      - >
+        exec redis-server --requirepass "$$(cat /run/secrets/redis_password)"
+        --save "" --appendonly no
+        --maxmemory 256mb --maxmemory-policy allkeys-lru
+    secrets: [redis_password]
+    networks: [data-drupal]
+    read_only: true
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD-SHELL", "redis-cli -a \"$$(cat /run/secrets/redis_password)\" --no-auth-warning ping | grep -q PONG"]
+      interval: 10s

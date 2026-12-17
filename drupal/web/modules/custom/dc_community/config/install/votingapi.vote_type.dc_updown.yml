@@ -1,0 +1,7 @@
+langcode: de
+status: true
+dependencies: {  }
+id: dc_updown
+label: 'Up-/Downvote'
+value_type: points
+description: 'Bewertung einer Antwort: +1 oder -1, ein Votum je Nutzer.'

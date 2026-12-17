@@ -1,0 +1,68 @@
+<?php
+
+/**
+ * @file
+ * Theme-Hooks für dc_theme.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Url;
+
+/**
+ * Implements hook_preprocess_page().
+ *
+ * Reicht nur das Nötigste an die Kopfzeile weiter: Benutzername (kein
+ * Gravatar, kein externes Bild) und Links.
+ */
+function dc_theme_preprocess_page(array &$variables): void {
+  $account = \Drupal::currentUser();
+  $header = [
+    'home_url' => Url::fromRoute('<front>')->toString(),
+    'search_url' => \Drupal::moduleHandler()->moduleExists('search') ? Url::fromRoute('search.view')->toString() : '',
+    'user_name' => '',
+    'user_hue' => 0,
+    'profile_url' => '',
+    'login_url' => '',
+    'register_url' => '',
+  ];
+  if ($account->isAuthenticated()) {
+    $header['user_name'] = (string) $account->getDisplayName();
+    $header['user_hue'] = (int) $account->id() % 12;
+    $header['profile_url'] = Url::fromRoute('entity.user.canonical', ['user' => $account->id()])->toString();
+  }
+  else {
+    $header['login_url'] = Url::fromRoute('user.login')->toString();
+    if (\Drupal::config('user.settings')->get('register') !== 'admin_only') {
+      $header['register_url'] = Url::fromRoute('user.register')->toString();
+    }
+  }
+  $variables['dc_header'] = $header;
+
+  // Kategorien-Leiste aus dem Forum-Modul (falls aktiv).
+  $variables['dc_categories'] = NULL;
+  if (\Drupal::hasService('dc_forum.categories')) {
+    $term = \Drupal::routeMatch()->getParameter('taxonomy_term');
+    $active = is_object($term) ? (int) $term->id() : 0;
+    $items = [];
+    foreach (\Drupal::service('dc_forum.categories')->all() as $c) {
+      $items[] = [
+        'label' => $c['label'],
+        'url' => Url::fromRoute('dc_forum.category', ['taxonomy_term' => $c['tid']])->toString(),
+        'color' => $c['color'],
+        'count' => $c['count'],
+        'active' => $c['tid'] === $active,
+      ];
+    }
+    $sections = [['label' => 'Alle Fragen', 'url' => Url::fromRoute('dc_forum.list')->toString()]];
+    if (\Drupal::moduleHandler()->moduleExists('dc_faq')) {
+      $sections[] = ['label' => 'FAQ', 'url' => Url::fromRoute('dc_faq.page')->toString()];
+    }
+    $variables['dc_categories'] = ['categories' => $items, 'sections' => $sections];
+    $variables['#cache']['tags'][] = 'taxonomy_term_list:categories';
+    $variables['#cache']['tags'][] = 'node_list:question';
+    $variables['#cache']['contexts'][] = 'route';
+  }
+  $variables['#cache']['contexts'][] = 'user';
+  $variables['#cache']['tags'][] = 'config:user.settings';
+}

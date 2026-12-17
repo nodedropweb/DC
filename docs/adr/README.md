@@ -1,0 +1,33 @@
+# Architecture Decision Records
+
+Kurze Entscheidungsprotokolle (Format: Kontext · Entscheidung · Folgen). Status: `vorgeschlagen`, `akzeptiert`, `ersetzt`.
+Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
+
+| Nr. | Titel | Status |
+|---|---|---|
+| [0001](0001-adr-verwenden.md) | ADRs verwenden | akzeptiert |
+| [0002](0002-modulares-compose.md) | Modulare Compose-Struktur via `include` | vorgeschlagen |
+| [0003](0003-netzwerksegmentierung.md) | Netzwerksegmentierung | vorgeschlagen |
+| [0004](0004-getrennte-datenbanken-matrix-profil.md) | Getrennte Datenbanken (MariaDB/PostgreSQL), Matrix als Profil | akzeptiert |
+| [0005](0005-secrets-als-dateien.md) | Secrets als Dateien | vorgeschlagen |
+| [0006](0006-privacy-defaults-synapse-redis.md) | Privacy-Defaults für Synapse und Redis | vorgeschlagen |
+| [0007](0007-reverse-proxy-caddy.md) | Caddy als Reverse-Proxy | vorgeschlagen |
+| [0008](0008-projektentscheidungen-schritt-1.md) | Projektentscheidungen aus der Klärungsrunde | akzeptiert |
+| [0009](0009-drupal-codebase-layout.md) | Drupal-Codebase-Layout und Settings aus Secrets | akzeptiert |
+| [0010](0010-sso-drupal-als-oidc-provider.md) | SSO: Drupal (simple_oauth) als OIDC-Provider | akzeptiert |
+| [0011](0011-nonce-modul-dc-oidc.md) | Eigenes Modul `dc_oidc` ergänzt den OIDC-nonce | akzeptiert |
+| [0012](0012-matrix-benachrichtigungen.md) | Matrix-Benachrichtigungen (Danse, Push Framework, eigener Kanal) | akzeptiert |
+| [0013](0013-teststrategie.md) | Teststrategie (Unit + Kernel, SQLite) | akzeptiert |
+| [0014](0014-community-votes-reputation.md) | Community: Votes, akzeptierte Antworten, Reputation (Voting API) | akzeptiert |
+| [0015](0015-sdc-theme.md) | Frontend: SDC-Theme `dc_theme` mit Vote-Komponente | akzeptiert |
+| [0016](0016-faq-und-profil.md) | FAQ als Inhaltstyp, freiwillige Profilangaben | akzeptiert |
+| [0017](0017-badges-und-reputation-im-profil.md) | Badges und Reputationsanzeige im Profil | akzeptiert |
+| [0018](0018-theme-design.md) | Visuelles Design des Themes (Discourse-artig, datensparsam) | akzeptiert |
+| [0019](0019-forum-kategorien-fragen.md) | Forum: Kategorien, Fragen, Antworten, Themenliste, Dunkel als Standard | akzeptiert |
+| [0020](0020-deutsche-oberflaeche.md) | Deutsche Oberfläche mit mitgelieferten Übersetzungen (offline) | akzeptiert |
+| [0021](0021-docker-lauf-befunde.md) | Docker-Lauf: Befunde (Update-Feeds aus, obsolete Kernteile) | akzeptiert |
+| [0022](0022-matrix-ende-zu-ende.md) | Matrix-Ende-zu-Ende: SSO-Berechtigung, automatisches Folgen, Kommentartyp | akzeptiert |
+| [0023](0023-datenschutzdokumentation.md) | Datenschutzdokumentation und Korrekturen (Kommentar-IP, Zugriffslog, Stimmen, Export) | akzeptiert |
+| [0024](0024-matrix-loeschung-und-aufbewahrung.md) | Matrix-Kontolöschung, Aufbewahrungsfristen, Token-Laufzeiten, keine Fremdserver im SSO | akzeptiert |
+| [0025](0025-barrierefreiheit.md) | Barrierefreiheit: axe-Prüfung und Korrekturen | akzeptiert |
+| [0026](0026-faq-wysiwyg.md) | WYSIWYG-Editor (CKEditor 5) für die FAQ | akzeptiert |

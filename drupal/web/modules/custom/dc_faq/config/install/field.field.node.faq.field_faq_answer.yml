@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_faq_answer, node.type.faq]
+  module: [text]
+id: node.faq.field_faq_answer
+field_name: field_faq_answer
+entity_type: node
+bundle: faq
+label: Antwort
+description: ''
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

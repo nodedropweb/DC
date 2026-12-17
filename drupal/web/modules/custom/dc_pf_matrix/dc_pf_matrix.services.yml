@@ -1,0 +1,12 @@
+services:
+  dc_pf_matrix.bot:
+    class: Drupal\dc_pf_matrix\MatrixBot
+    arguments: ['@http_client', '@user.data', '@logger.channel.push_framework']
+  dc_pf_matrix.summarizer:
+    class: Drupal\dc_pf_matrix\NotificationSummarizer
+  Drupal\dc_pf_matrix\Hook\UserFormHooks:
+    class: Drupal\dc_pf_matrix\Hook\UserFormHooks
+    arguments: ['@dc_pf_matrix.bot']
+  Drupal\dc_pf_matrix\Hook\ThreadFollowHooks:
+    class: Drupal\dc_pf_matrix\Hook\ThreadFollowHooks
+    arguments: ['@user.data']

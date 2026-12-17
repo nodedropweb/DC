@@ -1,0 +1,21 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Themen-Filter
+status: stable
+description: 'Umschalter: Neu, Unbeantwortet, Gelöst, Top.'
+props:
+  type: object
+  required: [tabs]
+  properties:
+    tabs:
+      type: array
+      items:
+        type: object
+        required: [label, url]
+        properties:
+          label: {type: string}
+          url: {type: string}
+          active: {type: boolean, default: false}
+libraryOverrides:
+  css:
+    component:
+      topic-tabs.css: {}

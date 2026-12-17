@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [filter.format.faq_html, node.type.faq]
+  module: [filter, node]
+id: faq_editor
+label: 'FAQ-Redaktion'
+weight: 5
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access content overview'
+  - 'create faq content'
+  - 'edit any faq content'
+  - 'delete any faq content'
+  - 'view own unpublished content'
+  - 'use text format faq_html'

@@ -1,0 +1,32 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Kategorien
+status: stable
+description: 'Foren-Kategorien mit Farbpunkt und Themenanzahl, dazu weitere Bereiche (Handbuch, FAQ …).'
+props:
+  type: object
+  required: [categories]
+  properties:
+    categories:
+      type: array
+      items:
+        type: object
+        required: [label, url, color]
+        properties:
+          label: {type: string}
+          url: {type: string}
+          color: {type: integer, minimum: 1, maximum: 6}
+          count: {type: integer, default: 0}
+          active: {type: boolean, default: false}
+    sections:
+      type: array
+      default: []
+      items:
+        type: object
+        required: [label, url]
+        properties:
+          label: {type: string}
+          url: {type: string}
+libraryOverrides:
+  css:
+    component:
+      category-nav.css: {}

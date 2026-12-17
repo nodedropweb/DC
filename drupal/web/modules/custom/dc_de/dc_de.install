@@ -1,0 +1,67 @@
+<?php
+
+/**
+ * @file
+ * Installation: Deutsch als Standardsprache, Übersetzungen aus translations/de.po.
+ */
+
+use Drupal\Component\Gettext\PoStreamReader;
+use Drupal\language\Entity\ConfigurableLanguage;
+use Drupal\locale\PoDatabaseWriter;
+
+/**
+ * Implements hook_install().
+ */
+function dc_de_install(): void {
+  if (!ConfigurableLanguage::load('de')) {
+    ConfigurableLanguage::createFromLangcode('de')->save();
+  }
+  \Drupal::configFactory()->getEditable('system.site')
+    ->set('default_langcode', 'de')->save();
+  // Name für gelöschte/anonyme Autoren (erscheint an anonymisierten Beiträgen).
+  \Drupal::configFactory()->getEditable('user.settings')->set('anonymous', 'Anonym')->save();
+  // Deutsch ist Standard und braucht kein URL-Präfix (/fragen statt /de/fragen).
+  \Drupal::configFactory()->getEditable('language.negotiation')
+    ->set('url.prefixes.de', '')->save();
+  \Drupal::configFactory()->getEditable('system.date')
+    ->set('timezone.default', 'Europe/Berlin')
+    ->set('timezone.user.configurable', FALSE)
+    ->set('country.default', 'DE')
+    ->set('first_day', 1)->save();
+  // Deutsche Datumsformate (Anzeige ohne Wochentag/Monatsnamen in Englisch).
+  $formats = ['short' => 'd.m.Y - H:i', 'medium' => 'd.m.Y - H:i', 'long' => 'l, d. F Y - H:i'];
+  foreach ($formats as $id => $pattern) {
+    if ($format = \Drupal::entityTypeManager()->getStorage('date_format')->load($id)) {
+      $format->setPattern($pattern)->save();
+    }
+  }
+  dc_de_import_translations();
+}
+
+/**
+ * Importiert translations/de.po (bestehende Übersetzungen werden überschrieben).
+ */
+function dc_de_import_translations(): void {
+  $file = \Drupal::service('extension.list.module')->getPath('dc_de') . '/translations/de.po';
+  $reader = new PoStreamReader();
+  $reader->setLangcode('de');
+  $reader->setURI($file);
+  $reader->open();
+  $writer = new PoDatabaseWriter();
+  $writer->setLangcode('de');
+  $writer->setOptions([
+    'langcode' => 'de',
+    'overwrite_options' => ['not_customized' => TRUE, 'customized' => TRUE],
+    'customized' => LOCALE_CUSTOMIZED,
+  ]);
+  $writer->setHeader($reader->getHeader());
+  $writer->writeItems($reader);
+  $reader->close();
+}
+
+/**
+ * Übersetzungen erneut einlesen.
+ */
+function dc_de_update_10001(): void {
+  dc_de_import_translations();
+}

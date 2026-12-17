@@ -1,0 +1,7 @@
+global:
+  css:
+    theme:
+      css/tokens.css: {}
+      css/base.css: {}
+  js:
+    js/theme-toggle.js: {attributes: {defer: false}, preprocess: true}

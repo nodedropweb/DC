@@ -1,0 +1,8 @@
+name: 'Drupal Center: Deutsche Oberfläche'
+type: module
+description: 'Deutsch als Standardsprache mit mitgelieferten Übersetzungen (offline, ohne Abruf von localize.drupal.org). Siehe ADR-0020.'
+package: Drupal Center
+core_version_requirement: ^11
+dependencies:
+  - drupal:language
+  - drupal:locale

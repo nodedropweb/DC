@@ -1,0 +1,16 @@
+langcode: de
+status: true
+dependencies:
+  module: [link, user]
+id: user.field_dc_social
+field_name: field_dc_social
+entity_type: user
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 5
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,121 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\dc_forum\Controller;
+
+use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\Url;
+use Drupal\dc_forum\Categories;
+use Drupal\dc_forum\RelativeTime;
+use Drupal\dc_forum\Topics;
+use Drupal\taxonomy\TermInterface;
+use Symfony\Component\DependencyInjection\ContainerInterface;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpFoundation\RequestStack;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+
+/**
+ * Themenliste (Startseite) und Kategorieseiten.
+ */
+final class ForumController extends ControllerBase {
+
+  public function __construct(
+    private readonly Topics $topics,
+    private readonly RequestStack $requestStack,
+  ) {}
+
+  public static function create(ContainerInterface $container): static {
+    return new static($container->get('dc_forum.topics'), $container->get('request_stack'));
+  }
+
+  public function list(): array {
+    return $this->build(NULL);
+  }
+
+  public function category(TermInterface $taxonomy_term): array {
+    if ($taxonomy_term->bundle() !== 'categories' || !$taxonomy_term->isPublished()) {
+      throw new NotFoundHttpException();
+    }
+    return $this->build($taxonomy_term);
+  }
+
+  public function categoryTitle(TermInterface $taxonomy_term): string {
+    return (string) $taxonomy_term->label();
+  }
+
+  private function build(?TermInterface $term): array {
+    $request = $this->requestStack->getCurrentRequest();
+    $filter = (string) $request->query->get('f', 'neu');
+    if (!in_array($filter, Topics::FILTERS, TRUE)) {
+      $filter = 'neu';
+    }
+    $page = max(0, (int) $request->query->get('page', 0));
+    $result = $this->topics->list($filter, $term ? (int) $term->id() : NULL, $page);
+    $route = $term ? 'dc_forum.category' : 'dc_forum.list';
+    $params = $term ? ['taxonomy_term' => $term->id()] : [];
+    $link = static fn (array $query): string => Url::fromRoute($route, $params, ['query' => $query])->toString();
+
+    $labels = ['neu' => 'Neu', 'unbeantwortet' => 'Unbeantwortet', 'geloest' => 'Gelöst', 'top' => 'Top'];
+    $tabs = [];
+    foreach ($labels as $key => $label) {
+      $tabs[] = ['label' => $label, 'url' => $link($key === 'neu' ? [] : ['f' => $key]), 'active' => $key === $filter];
+    }
+    $build = [
+      '#cache' => [
+        'contexts' => ['url.query_args', 'user.permissions'],
+        'tags' => ['node_list:question', 'comment_list', 'taxonomy_term_list:categories'],
+      ],
+    ];
+    if ($this->currentUser()->hasPermission('create question content')) {
+      $build['ask'] = [
+        '#type' => 'html_tag', '#tag' => 'p',
+        'link' => [
+          '#type' => 'link', '#title' => $this->t('Frage stellen'),
+          '#url' => Url::fromRoute('node.add', ['node_type' => 'question']),
+          '#attributes' => ['class' => ['dc-button']],
+        ],
+        '#attributes' => ['class' => ['dc-actions']],
+      ];
+    }
+    $build['tabs'] = ['#type' => 'component', '#component' => 'dc_theme:topic-tabs', '#props' => ['tabs' => $tabs]];
+    $now = \Drupal::time()->getRequestTime();
+    $build['rows'] = ['#type' => 'container', '#attributes' => ['class' => ['dc-list']]];
+    foreach ($result['rows'] as $row) {
+      $build['rows'][$row['nid']] = [
+        '#type' => 'component',
+        '#component' => 'dc_theme:topic-row',
+        '#props' => [
+          'title' => $row['title'],
+          'url' => Url::fromRoute('entity.node.canonical', ['node' => $row['nid']])->toString(),
+          'category' => $row['category'],
+          'category_color' => Categories::colorFor($row['tid']),
+          'solved' => $row['solved'],
+          'replies' => $row['replies'],
+          'author' => $row['author'],
+          'author_hue' => $row['uid'] % 12,
+          'activity' => RelativeTime::format($row['activity'], $now),
+          'tags' => [],
+        ],
+      ];
+    }
+    if (!$result['rows']) {
+      $build['empty'] = ['#markup' => '<p class="dc-empty">' . $this->t('Hier ist noch nichts. Stelle die erste Frage.') . '</p>'];
+    }
+    $pager = [];
+    if ($page > 0) {
+      $pager[] = ['label' => $this->t('Neuere'), 'url' => $link(array_filter(['f' => $filter === 'neu' ? NULL : $filter, 'page' => $page > 1 ? $page - 1 : NULL]))];
+    }
+    if ($result['has_more']) {
+      $pager[] = ['label' => $this->t('Ältere'), 'url' => $link(array_filter(['f' => $filter === 'neu' ? NULL : $filter, 'page' => $page + 1]))];
+    }
+    if ($pager) {
+      $build['pager'] = ['#theme' => 'item_list', '#items' => array_map(
+        static fn ($p) => ['#type' => 'link', '#title' => $p['label'], '#url' => Url::fromUserInput($p['url'])],
+        $pager
+      ), '#attributes' => ['class' => ['dc-pager']]];
+    }
+    return $build;
+  }
+
+}

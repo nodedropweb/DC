@@ -1,0 +1,18 @@
+{#
+  Seitenaufbau: Kopfzeile, Kategorien links, Inhalt, Fuß. Die Daten für die
+  Kopfzeile liefert dc_theme_preprocess_page(); Kategorien und Inhalt kommen
+  aus Blöcken in den Regionen sidebar und content.
+#}
+<div class="dc-page">
+  <a class="skip-link" href="#main-content">{{ 'Zum Inhalt springen'|t }}</a>
+  {{ include('dc_theme:site-header', dc_header) }}
+  <div class="dc-body">
+    {% if dc_categories or page.sidebar %}<aside class="dc-sidebar">{% if dc_categories %}{{ include('dc_theme:category-nav', dc_categories) }}{% endif %}{{ page.sidebar }}</aside>{% endif %}
+    <main class="dc-main" id="main-content" tabindex="-1">
+      {{ page.highlighted }}
+      {{ page.header }}
+      {{ page.content }}
+    </main>
+  </div>
+  <footer class="dc-footer"><div class="dc-footer__inner">{{ page.footer }}</div></footer>
+</div>

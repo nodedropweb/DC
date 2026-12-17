@@ -1,0 +1,14 @@
+name: 'Drupal Center Forum'
+type: module
+description: 'Kategorien, Fragen und Antworten, Themenliste mit Filtern (Neu, Unbeantwortet, Gelöst, Top). Siehe ADR-0019.'
+package: Drupal Center
+core_version_requirement: ^11.3
+dependencies:
+  - drupal:node
+  - drupal:comment
+  - drupal:taxonomy
+  - drupal:text
+  - drupal:filter
+  - drupal:block
+  - drupal:field
+  - dc_community:dc_community

@@ -1,0 +1,18 @@
+dc_forum.list:
+  path: '/fragen'
+  defaults:
+    _controller: 'Drupal\dc_forum\Controller\ForumController::list'
+    _title: 'Fragen'
+  requirements:
+    _permission: 'access content'
+dc_forum.category:
+  path: '/kategorie/{taxonomy_term}'
+  defaults:
+    _controller: 'Drupal\dc_forum\Controller\ForumController::category'
+    _title_callback: 'Drupal\dc_forum\Controller\ForumController::categoryTitle'
+  requirements:
+    _permission: 'access content'
+  options:
+    parameters:
+      taxonomy_term:
+        type: entity:taxonomy_term

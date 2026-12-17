@@ -1,0 +1,15 @@
+{#
+  Antwort (Comment) mit Vote-Komponente. Gebaut auf stable9; `dc_votes` stellt
+  dc_community bereit (nur Summen, keine Einzelvotes).
+#}
+<article{{ attributes.addClass('comment', 'js-comment') }} role="article">
+  {% if dc_votes %}{{ dc_votes }}{% endif %}
+  <div class="comment__body">
+    {% if submitted %}
+      <footer class="comment__meta">{{ author }} · {{ created }}</footer>
+    {% endif %}
+    <div{{ content_attributes.addClass('comment__content') }}>
+      {{ content }}
+    </div>
+  </div>
+</article>

@@ -1,0 +1,84 @@
+*, *::before, *::after { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; background: var(--dc-paper); color: var(--dc-ink);
+  font: 400 var(--dc-fs-md)/1.65 var(--dc-font); font-feature-settings: "kern", "liga";
+}
+a { color: var(--dc-link); text-underline-offset: .18em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--dc-focus); outline-offset: 2px; border-radius: 2px; }
+h1, h2, h3 { font-family: var(--dc-display); line-height: 1.15; letter-spacing: -.01em; margin: 0 0 .5em; font-weight: 800; }
+h1 { font-size: var(--dc-fs-2xl); } h2 { font-size: var(--dc-fs-xl); } h3 { font-size: var(--dc-fs-lg); }
+p { margin: 0 0 1em; max-width: 68ch; }
+code, kbd, pre { font-family: var(--dc-mono); font-size: .9em; }
+code { background: var(--dc-brand-tint); padding: .1em .35em; border-radius: 4px; }
+pre { background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); padding: 1rem; overflow-x: auto; }
+.visually-hidden { position: absolute !important; clip: rect(1px,1px,1px,1px); width: 1px; height: 1px; overflow: hidden; }
+.skip-link { position: absolute; left: -999px; top: 0; background: var(--dc-brand); color: var(--dc-brand-ink); padding: .5rem 1rem; z-index: 10; }
+.skip-link:focus { left: 0; }
+
+/* Seitenaufbau: Kopf, Kategorien links, Inhalt */
+.dc-page { min-height: 100vh; display: flex; flex-direction: column; }
+.dc-body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; width: 100%; max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; flex: 1; }
+.dc-main { min-width: 0; }
+.dc-footer { border-top: 1px solid var(--dc-line); padding: 1.5rem 1rem; color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); }
+.dc-footer__inner { max-width: 76rem; margin: 0 auto; }
+@media (max-width: 52rem) { .dc-body { grid-template-columns: 1fr; gap: 1rem; } }
+@media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
+
+/* Antworten (Comment) */
+.comment { display: flex; gap: 1rem; padding: 1.25rem 1rem; border-bottom: 1px solid var(--dc-line); }
+.comment__body { flex: 1; min-width: 0; }
+.comment__meta { color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); margin-bottom: .5rem; }
+.comment__content h3 { font-size: var(--dc-fs-lg); margin-bottom: .4rem; }
+.comment__content h3 a { color: var(--dc-ink); text-decoration: none; }
+.comment__content h3 a:hover { color: var(--dc-link); text-decoration: underline; }
+.comment--accepted { box-shadow: inset 4px 0 0 var(--dc-solved); background: linear-gradient(90deg, var(--dc-solved-tint), transparent 40%); }
+
+/* Aktionen und Listen */
+.dc-button, .button { display: inline-block; background: var(--dc-brand); color: var(--dc-brand-ink); font-weight: 700; text-decoration: none; padding: .55rem 1.25rem; border: 0; border-radius: var(--dc-radius-pill); cursor: pointer; font: inherit; font-weight: 700; }
+.dc-button:hover, .button:hover { filter: brightness(1.12); text-decoration: none; }
+.dc-actions { margin: 0 0 1rem; display: flex; justify-content: flex-end; max-width: none; }
+.dc-empty { padding: 2rem 1rem; color: var(--dc-ink-soft); }
+.dc-pager { list-style: none; display: flex; gap: 1rem; padding: 1rem 0; margin: 0; }
+
+/* Frage-Seite */
+.question__meta { color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); margin: 0 0 .25rem; }
+.question__title { font-size: 2.1rem; }
+.question__body { margin-bottom: 2rem; }
+.question__answers h2 { margin-top: 1rem; }
+
+/* Formulare (Frage stellen, Antworten) */
+form label { display: block; font-weight: 600; margin: 1rem 0 .25rem; }
+input[type="text"], input[type="password"], input[type="email"], select, textarea {
+  width: 100%; max-width: 48rem; font: inherit; color: var(--dc-ink); background: var(--dc-surface);
+  border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); padding: .55rem .75rem; }
+textarea { font-family: var(--dc-font); }
+.messages, [role="alert"], [data-drupal-messages] { background: var(--dc-brand-tint); border-radius: var(--dc-radius-s); padding: .5rem 1rem; margin-bottom: 1rem; }
+
+/* Hinweise (Statusmeldungen) und Reiter */
+.dc-main .messages, .dc-main [data-drupal-messages] { margin-bottom: 1rem; }
+.messages--error { border-left: 4px solid #e5534b; }
+.messages--status { border-left: 4px solid var(--dc-solved); }
+/* Konto-/Bearbeiten-Reiter */
+.dc-tabs { margin: 0 0 1.25rem; border-bottom: 1px solid var(--dc-line); }
+.dc-tabs ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem; padding: 0; margin: 0; }
+.dc-tabs li { margin: 0; }
+.dc-tabs a { display: block; padding: .5rem .9rem; margin-bottom: -1px; border-bottom: 2px solid transparent;
+  color: var(--dc-ink-soft); text-decoration: none; font-weight: 600; }
+.dc-tabs a:hover { color: var(--dc-ink); }
+.dc-tabs a.is-active, .dc-tabs li.is-active > a { color: var(--dc-ink); border-bottom-color: var(--dc-drupal-blue); }
+.dc-tabs a:focus-visible { outline: 2px solid var(--dc-brand); outline-offset: 2px; border-radius: var(--dc-radius-s); }
+.dc-tabs--secondary a { font-weight: 400; font-size: .9rem; }
+
+/* Vertikale Reiter (Formulare, z. B. „Versionsinformationen“): Kontrast in beiden Modi */
+.vertical-tabs { border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); background: var(--dc-surface); color: var(--dc-ink); margin: 1rem 0; }
+.vertical-tabs__menu { background: var(--dc-paper); border-right: 1px solid var(--dc-line); }
+.vertical-tabs__menu-item, .vertical-tabs__menu-item a { background: transparent; color: var(--dc-ink); }
+.vertical-tabs__menu-item { border-color: var(--dc-line); }
+.vertical-tabs__menu-item.is-selected { background: var(--dc-surface); }
+.vertical-tabs__menu-item.is-selected a { color: var(--dc-ink); }
+.vertical-tabs__menu-item-summary { color: var(--dc-ink-soft); }
+.vertical-tabs__menu-item-title, .vertical-tabs__menu-item.is-selected .vertical-tabs__menu-item-title { color: var(--dc-ink); }
+.vertical-tabs__pane { background: var(--dc-surface); color: var(--dc-ink); border: 0; }
+.vertical-tabs__pane > summary, .vertical-tabs__pane legend { color: var(--dc-ink); }

@@ -1,0 +1,23 @@
+langcode: de
+status: true
+dependencies:
+  module: [options, user]
+id: user.field_dc_role
+field_name: field_dc_role
+entity_type: user
+type: list_string
+settings:
+  allowed_values:
+    - {value: member, label: Member}
+    - {value: developer, label: Entwickler}
+    - {value: agency, label: Agentur}
+    - {value: company, label: Unternehmen}
+    - {value: maintainer, label: Maintainer}
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

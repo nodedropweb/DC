@@ -1,2 +1,71 @@
-# DC
-Neuer Entwurf für das Drupal Center 
+# DC – Drupal Center (Relaunch)
+
+Neuer Entwurf für das Drupal Center: Drupal-Backend, Matrix/Synapse für Omnichannel-Benachrichtigungen, modernes Frontend mit Discourse-/Stack-Overflow-Dynamik. Privacy by Design ist verbindlich.
+
+## Schnellstart (Entwicklung)
+```bash
+cp .env.example .env
+./scripts/init-secrets.sh
+docker compose config -q                 # Konfiguration prüfen
+docker compose up -d --build            # Drupal, DB, Redis, Proxy
+./scripts/install-drupal.sh              # einmalig: composer install + drush site:install
+./scripts/setup-oidc.sh                  # einmalig: SSO-Client für Synapse (danach: docker compose restart synapse)
+./scripts/setup-notifications.sh         # einmalig: Danse, Push Framework, Matrix-Kanal
+./scripts/test.sh                        # Unit- und Kernel-Tests (SQLite, berührt die Drupal-DB nicht)
+docker compose --profile matrix up -d    # zusätzlich Synapse
+```
+Codebase: `drupal/` (Composer-Root, Docroot `drupal/web`). Falls `vendor/` fehlt, holt das Install-Skript es per `composer install` im `php`-Container.
+
+## Architektur im Überblick
+```
+Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► drupal-db (MariaDB)
+                │                                      ├─► redis (nur Cache)
+                └────────────► synapse ◄───────────────┘ (Brücke: bridge-matrix)
+                                  └─► synapse-db (PostgreSQL)
+```
+| Datei | Zweck |
+|---|---|
+| `compose.yaml` | Wurzel: `include`, Netze, Secrets, Volumes |
+| `compose/proxy.yaml` · `drupal.yaml` · `database.yaml` · `cache.yaml` · `matrix.yaml` | je ein Verantwortungsbereich |
+| `docker/` | Dockerfile, nginx-, Caddy- und Synapse-Konfiguration |
+| `docs/adr/` | Architekturentscheidungen (ADR-0001 bis -0018) |
+
+## Fortschritt
+- [x] 2026-12-17 · Schritt 1: Modulare Compose-Struktur, Netzsegmentierung, Secrets, Privacy-Defaults, ADR-0001–0007 (`docker compose config` validiert; Container noch **nicht** gestartet/getestet)
+- [x] 2026-12-17 · Klärungsrunde abgeschlossen (ADR-0008); Drupal-DB auf MariaDB umgestellt (ADR-0004)
+- [x] 2026-12-17 · Schritt 2: Drupal-11-Codebase (`drupal/`), `settings.php` aus Secrets, Redis-Anbindung, Install-Skript, Stack im Lauf getestet (ADR-0009)
+- [ ] Schritt 3: Drupal↔Matrix-Anbindung
+  - [x] SSO per `simple_oauth` + Mini-Modul `dc_oidc` für den `nonce` (ADR-0010/0011): Ende-zu-Ende im Browser geprüft (Drupal-Login → Matrix-Nutzer `@u1:…`)
+  - [x] Benachrichtigungen „Neue Antworten“ (ADR-0012): Danse + Push Framework + eigener Matrix-Kanal `dc_pf_matrix`, Bot als Application Service, Opt-in standardmäßig aus; Ende-zu-Ende per Skript geprüft
+  - [x] Nachrichtentext datensparsam („Neue Antwort auf „<Frage>“: <URL>“), Cron-Dienst, Fall „kein Matrix-Konto“ getestet
+  - [x] Unit- und Kernel-Tests für `dc_oidc` und `dc_pf_matrix` (27 Tests grün, ADR-0013): `./scripts/test.sh`
+  - [x] Eigene Aufgabe: `mglaman/drupalorg-cli` ausgewertet → [docs/drupalorg-cli.md](docs/drupalorg-cli.md), Skript `scripts/check-module.sh` (Modulbewertung über die Drupal.org-API)
+- [ ] Schritt 4: Frontend-Konzept (Discourse-/Stack-Overflow-Dynamiken)
+  - [x] Backend-Logik `dc_community` auf Voting API: Up-/Downvotes, akzeptierte Antwort, Reputation (berechnet, nicht gespeichert), kein IP-Hash (ADR-0014); 34 Tests grün
+  - [x] SDC-Theme `dc_theme` + Komponente `vote-buttons`, POST-/CSRF-Routen, Berechtigungen, `scripts/setup-community.sh` (ADR-0015); 40 Tests grün, **noch nicht im Browser getestet**
+  - [x] FAQ (`dc_faq`, bearbeitbar durch Rolle `faq_editor`, ADR-0016), Profilfelder Rolle/Firma/Soziale Links (`dc_profile`), Reputation + Badges im Profil (ADR-0017); 52 Tests grün, nicht im Browser getestet
+  - [x] Theme-Redesign (Discourse-artig, Dunkelmodus, selbst gehostete Schriften, Komponenten für Kopf/Kategorien/Themenzeile; ADR-0018) – mit Beispieldaten gerendert, noch nicht an echte Daten angebunden
+  - [x] Forum `dc_forum` (Kategorien, Fragen/Antworten, Filterliste, Dunkel als Standard mit Umschalter; ADR-0019); 71 Tests grün, **im Browser durchgespielt** (Fragen → Antworten → Voten → Akzeptieren → Profil)
+  - [x] Deutsche Oberfläche `dc_de` (Deutsch als Standard, Übersetzungen im Repo, kein externer Abruf; ADR-0020); 73 Tests grün
+  - [x] Antworten sortiert (akzeptiert, Bewertung, Alter), Reiter im Theme; 74 Tests grün
+  - [x] Docker-Lauf mit MariaDB/nginx/Caddy/Synapse: Browser-Durchlauf grün; Update-Feeds abgeschaltet, obsolete Kernteile entfernt (ADR-0021); Redis-Cache und Matrix-SSO-Login noch ungeprüft
+  - [x] Matrix-Ende-zu-Ende (SSO-Login, Opt-in, Frage → Antwort → Cron → Matrix-Nachricht) im Stack bestanden; 3 Fehler gefunden und behoben (ADR-0022); 75 Tests grün
+  - [x] Datenschutzdokumentation (`docs/datenschutz/`: Verarbeitungsverzeichnis, Löschkonzept, Betroffenenrechte, TOMs, Datenschutzerklärung-Entwurf, DSFA-Schwellwert; ADR-0023); dabei 4 Lücken im Code geschlossen (Kommentar-IP, nginx-Zugriffslog, Stimmen gelöschter Konten, Datenexport `drush dc:user-export`); 78 Tests grün; juristische Prüfung steht aus
+  - [x] Matrix-Kontolöschung (`scripts/matrix-delete-user.sh`), Aufbewahrung Danse 30 Tage/Push-Queue 7 Tage, Token-Laufzeiten 5 Min., keine Fremdserver im SSO (ADR-0024); im Stack geprüft; 79 Tests grün
+  - [x] Barrierefreiheit: axe-core-Prüfung (9 Seiten, Dunkel/Hell/mobil), Überschriften, H1, Kontrast, Marken-Link korrigiert; 2 Restbefunde im Kernmarkup (ADR-0025); 80 Tests grün
+  - [x] FAQ: WYSIWYG-Editor CKEditor 5 (Kern, ohne Fremdanfragen), Update-Hook für Bestandsinstallationen (ADR-0026); 81 Tests
+  - [ ] Offen: Hoster/Mail-AVV, Backup-Frist, WYSIWYG, Barrierefreiheitstest, Redis (phpredis) prüfen, Element-Client/Push prüfen, eigenes Basistheme statt Stable 9
+  - [ ] Fragenliste (Views), Frageformular, Sortierung (akzeptierte zuerst), WYSIWYG für FAQ, Browser-/Barrierefreiheitstest
+- [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
+
+## Teststand Schritt 2
+Im Lauf geprüft (Sandbox-Docker): alle Dienste `healthy`, Drupal-Installation (minimal) und HTTP 200 über nginx, DB/Redis/Web ohne Internetzugang, Redis verlangt Auth, `php`→`synapse` über `bridge-matrix` erreichbar, Synapse `healthy` mit abgeschalteter Föderation.
+**Nicht geprüft:** `phpredis`-Build und der Redis-Cache-Zweig (in der Sandbox ist der Alpine-Mirror gesperrt, getestet mit `INSTALL_PHPREDIS=0`); Caddy-TLS mit echter Domain; Backup/Restore. Bitte lokal mit `INSTALL_PHPREDIS=1` bauen und `drush en redis` prüfen.
+
+## Entscheidungen
+Alle Fragen aus Schritt 1 sind beantwortet und in [ADR-0008](docs/adr/0008-projektentscheidungen-schritt-1.md) festgehalten: MariaDB, Drupal-Theme (SDC), Föderation dauerhaft aus, SSO mit Drupal als IdP, Single-Host Compose, Drupal 11 vanilla + Recipes, keine Migration, Ziel ≈ 1.000 Nutzer.
+
+## Offen
+- **Update-Modul:** abgeschaltet (ADR-0021); Sicherheitsupdates per `composer audit`.
+- **Browser-Test für SSO** fehlt als Repo-Test (aktuell nur manuell geprüft).
+- **Domain:** derzeit Platzhalter `*.localhost`; vor Produktivstart festlegen (Matrix-`server_name` ist unveränderlich).

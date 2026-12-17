@@ -1,0 +1,19 @@
+{#
+  Frage-Seite: Kategorie, Titel, Text, danach die Antworten (content.comments).
+  Die Kategorie kommt aus field_category; Antworten und Antwortformular aus dem
+  Kommentarfeld.
+#}
+<article{{ attributes.addClass('question') }}>
+  <p class="question__meta">
+    {% if node.field_category.entity %}<a href="{{ path('dc_forum.category', {taxonomy_term: node.field_category.target_id}) }}">{{ node.field_category.entity.label }}</a> · {% endif %}
+    {{ author_name }} · {{ date }}
+  </p>
+  <h1 class="question__title">{{ label }}</h1>
+  <div{{ content_attributes.addClass('question__body') }}>
+    {{ content.field_question_body }}
+  </div>
+  <section class="question__answers" aria-labelledby="answers-title">
+    <h2 id="answers-title">{% trans %}{{ node.comments.comment_count }} Antwort{% plural node.comments.comment_count %}{{ node.comments.comment_count }} Antworten{% endtrans %}</h2>
+    {{ content.comments }}
+  </section>
+</article>

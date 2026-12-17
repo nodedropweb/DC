@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  module: [system, block]
+  theme: [dc_theme]
+id: dc_theme_messages
+theme: dc_theme
+region: highlighted
+weight: 0
+provider: null
+plugin: system_messages_block
+settings:
+  id: system_messages_block
+  label: 'Statusmeldungen'
+  label_display: '0'
+  provider: system
+visibility: {  }

@@ -1,0 +1,34 @@
+<?php
+
+/**
+ * @file
+ * Install-Hooks für dc_forum.
+ */
+
+declare(strict_types=1);
+
+use Drupal\taxonomy\Entity\Term;
+
+/**
+ * Implements hook_install().
+ *
+ * Legt die Start-Kategorien an (entsprechend den Foren von drupalcenter.de),
+ * vergibt Rechte und setzt die Startseite.
+ */
+function dc_forum_install(): void {
+  $names = ['Allgemeine Fragen', 'Modul-Entwicklung', 'Modulsuche', 'Themes & Theming', 'Übersetzungen', 'Tipps & Tricks'];
+  foreach ($names as $weight => $name) {
+    Term::create(['vid' => 'categories', 'name' => $name, 'weight' => $weight])->save();
+  }
+  if (\Drupal\user\Entity\Role::load('authenticated')) {
+    user_role_grant_permissions('authenticated', [
+      'access content', 'access comments', 'post comments', 'skip comment approval',
+      'create question content', 'edit own question content', 'edit own comments',
+      'use text format forum_html', 'vote on answers', 'accept answers',
+    ]);
+  }
+  if (\Drupal\user\Entity\Role::load('anonymous')) {
+    user_role_grant_permissions('anonymous', ['access content', 'access comments']);
+  }
+  \Drupal::configFactory()->getEditable('system.site')->set('page.front', '/fragen')->save();
+}

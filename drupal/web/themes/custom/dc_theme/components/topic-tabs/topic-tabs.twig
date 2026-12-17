@@ -1,0 +1,3 @@
+<nav class="topic-tabs" aria-label="{{ 'Themen filtern'|t }}">
+  {% for t in tabs %}<a class="topic-tabs__tab{{ t.active ? ' is-active' : '' }}" href="{{ t.url }}"{% if t.active %} aria-current="page"{% endif %}>{{ t.label }}</a>{% endfor %}
+</nav>

@@ -1,0 +1,10 @@
+dc_pf_matrix.settings:
+  type: config_object
+  label: 'Matrix-Kanal'
+  mapping:
+    active:
+      type: boolean
+      label: 'Kanal aktiv'
+    use_default_settings:
+      type: boolean
+      label: 'Standard-Einstellungen des Push Frameworks verwenden'

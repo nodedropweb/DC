@@ -1,0 +1,15 @@
+<article class="topic-row{{ solved ? ' topic-row--solved' : '' }}">
+  <div class="topic-row__status">
+    {% if solved %}<span class="topic-row__check" aria-hidden="true">✔</span><span class="visually-hidden">{{ 'Gelöst'|t }}</span>
+    {% else %}{{ include('dc_theme:avatar', {name: author|default('?'), hue: author_hue|default(0)}) }}{% endif %}
+  </div>
+  <div class="topic-row__main">
+    <h2 class="topic-row__title"><a href="{{ url }}">{{ title }}</a></h2>
+    <p class="topic-row__meta">
+      <span class="topic-row__cat"><span class="category-nav__dot category-nav__dot--{{ category_color }}" aria-hidden="true"></span>{{ category }}</span>
+      {% for tag in tags %}<span class="topic-row__tag">{{ tag }}</span>{% endfor %}
+    </p>
+  </div>
+  <div class="topic-row__replies"><strong>{{ replies }}</strong><span>{% trans %}Antwort{% plural replies %}Antworten{% endtrans %}</span></div>
+  <div class="topic-row__activity">{{ activity }}</div>
+</article>
