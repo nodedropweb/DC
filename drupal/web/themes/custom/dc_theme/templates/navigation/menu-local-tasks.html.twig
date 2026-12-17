@@ -1,0 +1,13 @@
+{#
+  Reiter (Ansehen / Bearbeiten …) als ruhige Reiterleiste statt Aufzählung.
+#}
+{% if primary %}
+  <nav class="dc-tabs" aria-label="{{ 'Primary tabs'|t }}">
+    <ul>{{ primary }}</ul>
+  </nav>
+{% endif %}
+{% if secondary %}
+  <nav class="dc-tabs dc-tabs--secondary" aria-label="{{ 'Secondary tabs'|t }}">
+    <ul>{{ secondary }}</ul>
+  </nav>
+{% endif %}

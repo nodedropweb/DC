@@ -47,7 +47,8 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [x] Theme-Redesign (Discourse-artig, Dunkelmodus, selbst gehostete Schriften, Komponenten für Kopf/Kategorien/Themenzeile; ADR-0018) – mit Beispieldaten gerendert, noch nicht an echte Daten angebunden
   - [x] Forum `dc_forum` (Kategorien, Fragen/Antworten, Filterliste, Dunkel als Standard mit Umschalter; ADR-0019); 71 Tests grün, **im Browser durchgespielt** (Fragen → Antworten → Voten → Akzeptieren → Profil)
   - [x] Deutsche Oberfläche `dc_de` (Deutsch als Standard, Übersetzungen im Repo, kein externer Abruf; ADR-0020); 73 Tests grün
-  - [ ] Offen: Antwortsortierung, WYSIWYG, Barrierefreiheitstest, Docker-Lauf
+  - [x] Antworten sortiert (akzeptiert, Bewertung, Alter), Reiter im Theme; 74 Tests grün
+  - [ ] Offen: WYSIWYG, Barrierefreiheitstest, Docker-Lauf
   - [ ] Fragenliste (Views), Frageformular, Sortierung (akzeptierte zuerst), WYSIWYG für FAQ, Browser-/Barrierefreiheitstest
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 

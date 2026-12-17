@@ -42,6 +42,7 @@ final class VoteUiKernelTest extends KernelTestBase {
     $this->installEntitySchema('vote');
     $this->installEntitySchema('vote_result');
     $this->installSchema('comment', ['comment_entity_statistics']);
+    $this->container->get('state')->set('comment.maintain_entity_statistics', TRUE);
     $this->installSchema('node', ['node_access']);
     $this->installConfig(['system', 'node', 'comment', 'votingapi', 'dc_community']);
     $this->container->get('router.builder')->rebuild();
@@ -156,6 +157,51 @@ final class VoteUiKernelTest extends KernelTestBase {
     $this->container->get('renderer')->renderRoot($build);
     $this->assertContains('user', $build['#cache']['contexts'], 'Der Kontext user bubbelt bis zur Antwort hoch.');
     $this->assertContains('dc_community:votes:' . $this->answer->id(), $build['#cache']['tags']);
+  }
+
+  /**
+   * Akzeptierte Antwort zuerst, dann höher bewertete, dann ältere.
+   */
+  public function testAnswersAreSortedAcceptedThenVotesThenAge(): void {
+    $make = function (string $name): Comment {
+      $c = Comment::create([
+        'entity_type' => 'node', 'entity_id' => $this->question->id(), 'field_name' => 'comments',
+        'comment_type' => 'answer', 'uid' => $this->makeUser($name)->id(), 'status' => 1, 'subject' => $name,
+      ]);
+      $c->save();
+      return $c;
+    };
+    $second = $make('zweite');
+    $third = $make('dritte');
+    $votes = $this->container->get('dc_community.voting');
+    $votes->cast($third, $this->voter, 1);
+    $this->question->set('dc_accepted_comment', $second->id())->save();
+
+    $order = $this->answerOrder();
+    $this->assertSame([(int) $second->id(), (int) $third->id(), (int) $this->answer->id()], $order, 'akzeptiert, bewertet, ältere');
+
+    $this->question->set('dc_accepted_comment', NULL)->save();
+    $this->assertSame([(int) $third->id(), (int) $this->answer->id(), (int) $second->id()], $this->answerOrder(), 'ohne Akzeptanz: Bewertung, dann Alter');
+  }
+
+  /**
+   * IDs der Antworten in Anzeigereihenfolge.
+   */
+  private function answerOrder(): array {
+    $this->setCurrentUser($this->voter);
+    if (!\Drupal\Core\Entity\Entity\EntityViewDisplay::load('node.question.default')) {
+      \Drupal\Core\Entity\Entity\EntityViewDisplay::create([
+      'targetEntityType' => 'node', 'bundle' => 'question', 'mode' => 'default', 'status' => TRUE,
+    ])->setComponent('comments', ['type' => 'comment_default', 'weight' => 20, 'label' => 'hidden', 'settings' => ['view_mode' => 'default', 'pager_id' => 0]])->save();
+    }
+    $vb = $this->container->get('entity_type.manager')->getViewBuilder('node');
+    $node = Node::load($this->question->id());
+    $build = $vb->view($node, 'full');
+    $build = $vb->build($build);
+    $items = $build['comments'][0]['comments'] ?? [];
+    $items = array_filter($items, static fn ($i, $k) => is_array($i) && isset($i['#comment']), ARRAY_FILTER_USE_BOTH);
+    uasort($items, static fn ($a, $b) => $a['#weight'] <=> $b['#weight']);
+    return array_map(static fn ($i) => (int) $i['#comment']->id(), array_values($items));
   }
 
 }

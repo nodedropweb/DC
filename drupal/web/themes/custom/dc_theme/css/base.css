@@ -60,4 +60,13 @@ textarea { font-family: var(--dc-font); }
 .dc-main .messages, .dc-main [data-drupal-messages] { margin-bottom: 1rem; }
 .messages--error { border-left: 4px solid #e5534b; }
 .messages--status { border-left: 4px solid var(--dc-solved); }
-.tabs ul, .tabs .tabs { list-style: none; display: flex; gap: .5rem; padding: 0; margin: 0 0 1rem; }
+/* Konto-/Bearbeiten-Reiter */
+.dc-tabs { margin: 0 0 1.25rem; border-bottom: 1px solid var(--dc-line); }
+.dc-tabs ul { list-style: none; display: flex; flex-wrap: wrap; gap: .25rem; padding: 0; margin: 0; }
+.dc-tabs li { margin: 0; }
+.dc-tabs a { display: block; padding: .5rem .9rem; margin-bottom: -1px; border-bottom: 2px solid transparent;
+  color: var(--dc-ink-soft); text-decoration: none; font-weight: 600; }
+.dc-tabs a:hover { color: var(--dc-ink); }
+.dc-tabs a.is-active, .dc-tabs li.is-active > a { color: var(--dc-ink); border-bottom-color: var(--dc-drupal-blue); }
+.dc-tabs a:focus-visible { outline: 2px solid var(--dc-brand); outline-offset: 2px; border-radius: var(--dc-radius-s); }
+.dc-tabs--secondary a { font-weight: 400; font-size: .9rem; }

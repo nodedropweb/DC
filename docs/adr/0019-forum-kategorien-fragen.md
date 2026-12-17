@@ -13,6 +13,9 @@ Votes, Reputation und Theme (ADR-0014/0015/0018) brauchten echte Inhalte: Fragen
 - **Theme liefert eigene Block-Konfiguration** (Hinweise, Seitentitel, Reiter), damit Drupal keine Standardblöcke einstreut; das Theme braucht dafür das Modul `block`.
 - **Lehre (Cache):** `BubbleableMetadata::applyTo()` ersetzt `#cache`. Cache-Kontext `user` und Tags müssen *vor* `applyTo()` ergänzt werden; sonst bekamen alle Nutzer die Vote-Buttons des ersten Betrachters. Abgesichert durch `testRenderedAnswerDeclaresUserCacheContext`. Der Browser-Durchlauf fand diesen Fehler, die Kernel-Tests zuvor nicht.
 
+- **Antwortreihenfolge:** akzeptierte Antwort zuerst, dann nach Bewertung (absteigend), dann ältere vor neueren (`node_view_alter` in `dc_community`, Cache-Tags der Votes am Knoten).
+- **Reiter** (Ansehen/Bearbeiten) als Reiterleiste über `templates/navigation/menu-local-tasks.html.twig`.
+
 ## Folgen
 - Browser-Durchlauf (SQLite-Wegwerfseite, Playwright) grün: fragen, antworten, voten, akzeptieren, Listen, Profil (Reputation 25, Badges).
-- Offen: deutsche Oberfläche (noch englische Standardtexte wie „Add new comment“, „Save“), Datumsformat, Sortierung der Antworten (akzeptiert zuerst), Tags, WYSIWYG, Barrierefreiheitstest, Docker-Lauf.
+- Offen: Tags, WYSIWYG, Barrierefreiheitstest, Docker-Lauf.

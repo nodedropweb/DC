@@ -89,6 +89,41 @@ final class CommunityHooks {
   /**
    * Reputation und Badges im Profil (Anzeige der Summe, keine Einzelvotes).
    */
+  /**
+   * Sortiert die Antworten: akzeptierte zuerst, dann nach Bewertung, dann alt vor neu.
+   *
+   * Die Reihenfolge hängt an den Votes; deren Cache-Tags werden deshalb am
+   * Knoten deklariert, damit eine neue Stimme die Sortierung auffrischt.
+   */
+  #[Hook('node_view_alter')]
+  public function sortAnswers(array &$build, EntityInterface $node, EntityViewDisplayInterface $display): void {
+    if (!isset($build['comments'][0]['comments']) || !$node->hasField(AcceptedAnswer::FIELD)) {
+      return;
+    }
+    $list = &$build['comments'][0]['comments'];
+    $acceptedId = $this->accepted->get($node);
+    $rows = [];
+    foreach ($list as $key => $item) {
+      if (!is_array($item) || !isset($item['#comment'])) {
+        continue;
+      }
+      $comment = $item['#comment'];
+      $cid = (int) $comment->id();
+      $rows[$key] = [
+        'accepted' => $cid === $acceptedId ? 0 : 1,
+        'total' => -$this->votes->total($comment),
+        'cid' => $cid,
+      ];
+      $build['#cache']['tags'][] = self::cacheTag($cid);
+    }
+    uasort($rows, static fn (array $a, array $b): int => [$a['accepted'], $a['total'], $a['cid']] <=> [$b['accepted'], $b['total'], $b['cid']]);
+    $weight = 0;
+    foreach (array_keys($rows) as $key) {
+      $list[$key]['#weight'] = $weight++;
+    }
+    unset($list['#sorted']);
+  }
+
   #[Hook('user_view')]
   public function userView(array &$build, EntityInterface $user, EntityViewDisplayInterface $display, string $view_mode): void {
     if ($view_mode !== 'full' || $user->isAnonymous()) {
