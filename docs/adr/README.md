@@ -31,3 +31,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0024](0024-matrix-loeschung-und-aufbewahrung.md) | Matrix-Kontolöschung, Aufbewahrungsfristen, Token-Laufzeiten, keine Fremdserver im SSO | akzeptiert |
 | [0025](0025-barrierefreiheit.md) | Barrierefreiheit: axe-Prüfung und Korrekturen | akzeptiert |
 | [0026](0026-faq-wysiwyg.md) | WYSIWYG-Editor (CKEditor 5) für die FAQ | akzeptiert |
+| [0027](0027-altbestand-archiv-import.md) | Altbestand drupalcenter.de: Archiv-Import nur aus öffentlichen Seiten, ohne Nutzer | akzeptiert (Einzelheiten offen) |

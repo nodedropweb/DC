@@ -27,7 +27,7 @@ Geprüft im laufenden Stack: aktive Module `block, ckeditor5, comment, dblog, ed
 1. **Registrierung und Passwort-Reset:** Registrierung steht auf `admin_only`; E-Mail-Versand (`php_mail`) funktioniert im Container nicht. SMTP und Mail-AVV sind in der README schon als offen vermerkt.
 2. **Suche:** kein Such-Modul aktiv (Bestand: `/search`).
 3. **Foren/Kategorien:** DC hat 6 Kategorien, der Bestand 15. Es fehlen Anfängerfragen, Views, Drupal Jobs, Off Topic, Events & lokale Usergroups, Community, Diskussion zum Benutzerhandbuch, Marketing, Diskussionen rund ums Drupalcenter. Verschachtelung (Module → Views usw.) gibt es in DC nicht.
-4. **Migration:** ADR-0008 legt „keine Migration“ fest. Das bedeutet den Verlust von ≈ 51.300 Themen und ≈ 242.300 Beiträgen, der Nutzerkonten, der Punkte und aller Links (`/node/NNNNN`, SEO). Die Entscheidung gehört bewusst neu getroffen (Teil- oder Archiv-Migration, 301-Weiterleitungen).
+4. **Altbestand:** Kein Zugriff auf die Datenbank von drupalcenter.de, daher nur Archiv-Import aus den öffentlichen Seiten ohne Nutzer, Punkte und Konten ([ADR-0027](adr/0027-altbestand-archiv-import.md)). Abruf mit 10 s Abstand (`robots.txt`), etwa 6 bis 10 Tage; vorher Erlaubnis des Teams und Datenschutzprüfung klären. Alte URLs (`/node/NNNNN`) per 301 erhalten.
 5. **Moderation und Spam-Schutz:** Meldefunktion, Moderator-Rolle, Captcha/Honeypot für die Registrierung.
 
 ### Mittel

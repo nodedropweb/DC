@@ -57,6 +57,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [ ] Offen: Hoster/Mail-AVV, Backup-Frist, WYSIWYG, Barrierefreiheitstest, Redis (phpredis) prüfen, Element-Client/Push prüfen, eigenes Basistheme statt Stable 9
   - [ ] Fragenliste (Views), Frageformular, Sortierung (akzeptierte zuerst), WYSIWYG für FAQ, Browser-/Barrierefreiheitstest
 - [x] 2026-12-17 · Abgleich mit dem Bestand drupalcenter.de: Lückenliste und Befunde aus dem Dev-Lauf unter WSL in [docs/abgleich-drupalcenter-de.md](docs/abgleich-drupalcenter-de.md) (Registrierung/Mail, Suche, Foren, Migration, Moderation offen)
+- [x] 2026-12-17 · ADR-0027: Altbestand drupalcenter.de nur als Archiv-Import aus öffentlichen Seiten (kein DB-Zugriff, keine Nutzer); Erlaubnis des Teams und Importtechnik offen
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2

@@ -10,6 +10,6 @@ Entschieden vom Auftraggeber per Auswahldialog:
 | Matrix-Konten | SSO mit Drupal als OIDC-Identity-Provider | Synapse nutzt `oidc_providers`; Registrierung und Passwörter bleiben bei Synapse aus; Löschung zentral in Drupal (Schritt 3) |
 | Hosting | Single-Host Docker Compose | Caddy bleibt im Stack; keine Swarm/K8s-Artefakte |
 | Drupal-Basis | Drupal 11 vanilla (`drupal/recommended-project`) + Recipes | Keine Distribution; Funktionen als Recipes/Config |
-| Migration | Keine, Neustart | Keine Migrate-Pipeline, kein Altdaten-DSGVO-Thema |
+| Migration | Keine, Neustart – **ersetzt durch [ADR-0027](0027-altbestand-archiv-import.md)** (Archiv-Import aus öffentlichen Seiten) | Keine Migrate-Pipeline aus der Datenbank (kein DB-Zugriff), kein Nutzer-Import |
 | Last | Klein, bis ca. 1.000 Nutzer | Synapse ohne Worker; Limits für ca. 4 vCPU / 8 GB RAM |
 | Domain | Platzhalter `*.localhost` | **Vor Produktivstart festlegen**; der Matrix-`server_name` ist unveränderlich, Matrix-Daten bis dahin als wegwerfbar behandeln |
