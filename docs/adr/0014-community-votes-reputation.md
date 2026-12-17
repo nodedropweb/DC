@@ -1,6 +1,6 @@
 # ADR-0014: Community-Dynamik mit Voting API (Votes, akzeptierte Antworten, Reputation)
 
-Status: angenommen · Datum: 2026-12-17
+Status: akzeptiert · Datum: 2026-12-17
 
 ## Kontext
 Schritt 4: Stack-Overflow-/Discourse-Dynamik im Drupal-Theme (ADR-0008). Wunsch des Besitzers: möglichst **Voting API** und Module, die darauf aufbauen.
