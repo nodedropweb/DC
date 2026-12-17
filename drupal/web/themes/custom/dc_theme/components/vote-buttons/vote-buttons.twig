@@ -1,0 +1,33 @@
+{#
+  Barrierefrei: echte <button>-Elemente in POST-Formularen (kein JS nötig),
+  aria-pressed für den Zustand, sichtbare Textalternativen für Screenreader.
+  Die Ziel-URLs tragen das CSRF-Token (Drupal-Route-Anforderung).
+#}
+{% set my_vote = my_vote|default(0) %}
+<div class="vote-buttons" role="group" aria-label="{{ 'Bewertung dieser Antwort'|t }}">
+  {% if can_vote and up_url %}
+    <form method="post" action="{{ up_url }}">
+      <button type="submit" class="vote-buttons__btn" aria-pressed="{{ my_vote == 1 ? 'true' : 'false' }}">
+        <span aria-hidden="true">▲</span><span class="visually-hidden">{{ 'Hilfreich (+1)'|t }}</span>
+      </button>
+    </form>
+  {% endif %}
+  <span class="vote-buttons__total" aria-label="{{ 'Summe der Bewertungen'|t }}">{{ total }}</span>
+  {% if can_vote and down_url %}
+    <form method="post" action="{{ down_url }}">
+      <button type="submit" class="vote-buttons__btn" aria-pressed="{{ my_vote == -1 ? 'true' : 'false' }}">
+        <span aria-hidden="true">▼</span><span class="visually-hidden">{{ 'Nicht hilfreich (-1)'|t }}</span>
+      </button>
+    </form>
+  {% endif %}
+  {% if can_accept and accept_url %}
+    <form method="post" action="{{ accept_url }}">
+      <button type="submit" class="vote-buttons__btn vote-buttons__accept" aria-pressed="{{ accepted ? 'true' : 'false' }}">
+        <span aria-hidden="true">✔</span>
+        <span class="visually-hidden">{{ accepted ? 'Akzeptierung aufheben'|t : 'Als Antwort akzeptieren'|t }}</span>
+      </button>
+    </form>
+  {% elseif accepted %}
+    <span class="vote-buttons__accepted"><span aria-hidden="true">✔</span><span class="visually-hidden">{{ 'Akzeptierte Antwort'|t }}</span></span>
+  {% endif %}
+</div>

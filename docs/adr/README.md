@@ -19,3 +19,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0012](0012-matrix-benachrichtigungen.md) | Matrix-Benachrichtigungen (Danse, Push Framework, eigener Kanal) | akzeptiert |
 | [0013](0013-teststrategie.md) | Teststrategie (Unit + Kernel, SQLite) | akzeptiert |
 | [0014](0014-community-votes-reputation.md) | Community: Votes, akzeptierte Antworten, Reputation (Voting API) | akzeptiert |
+| [0015](0015-sdc-theme.md) | Frontend: SDC-Theme `dc_theme` mit Vote-Komponente | akzeptiert |

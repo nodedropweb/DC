@@ -1,0 +1,16 @@
+/* System-Schriften: keine externen Webfonts (Privacy by Design, ADR-0015). */
+:root {
+  --dc-font: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --dc-text: #1b1f23;
+  --dc-muted: #5b636b;
+  --dc-border: #d0d7de;
+  --dc-accent: #0b5cad;
+  --dc-accepted: #1a7f37;
+  --dc-bg-accepted: #effaf1;
+}
+body { font-family: var(--dc-font); color: var(--dc-text); line-height: 1.5; margin: 0 auto; max-width: 60rem; padding: 1rem; }
+a { color: var(--dc-accent); }
+.comment { display: flex; gap: 1rem; padding: 1rem 0; border-bottom: 1px solid var(--dc-border); }
+.comment__body { flex: 1; min-width: 0; }
+.comment--accepted { background: var(--dc-bg-accepted); padding-inline: .75rem; border-radius: .5rem; }
+.comment__meta { color: var(--dc-muted); font-size: .875rem; }

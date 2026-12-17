@@ -7,3 +7,4 @@ dependencies:
   - votingapi:votingapi
   - drupal:comment
   - drupal:node
+  - drupal:sdc

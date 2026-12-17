@@ -12,3 +12,4 @@ services:
     arguments: ['@database', '@dc_community.reputation_calculator']
   Drupal\dc_community\Hook\CommunityHooks:
     class: Drupal\dc_community\Hook\CommunityHooks
+    arguments: ['@dc_community.voting', '@dc_community.accepted_answer']

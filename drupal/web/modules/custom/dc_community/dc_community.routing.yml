@@ -1,0 +1,37 @@
+dc_community.vote:
+  path: '/dc/answer/{comment}/vote/{value}'
+  defaults:
+    _controller: 'Drupal\dc_community\Controller\VoteController::vote'
+  methods: [POST]
+  requirements:
+    _permission: 'vote on answers'
+    _csrf_token: 'TRUE'
+    value: '^(up|down|clear)$'
+  options:
+    parameters:
+      comment:
+        type: entity:comment
+dc_community.accept:
+  path: '/dc/answer/{comment}/accept'
+  defaults:
+    _controller: 'Drupal\dc_community\Controller\VoteController::accept'
+  methods: [POST]
+  requirements:
+    _permission: 'accept answers'
+    _csrf_token: 'TRUE'
+  options:
+    parameters:
+      comment:
+        type: entity:comment
+dc_community.unaccept:
+  path: '/dc/answer/{comment}/unaccept'
+  defaults:
+    _controller: 'Drupal\dc_community\Controller\VoteController::unaccept'
+  methods: [POST]
+  requirements:
+    _permission: 'accept answers'
+    _csrf_token: 'TRUE'
+  options:
+    parameters:
+      comment:
+        type: entity:comment

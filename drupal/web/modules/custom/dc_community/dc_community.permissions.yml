@@ -1,0 +1,5 @@
+vote on answers:
+  title: 'Antworten bewerten'
+  description: 'Antworten mit +1 oder -1 bewerten.'
+accept answers:
+  title: 'Antworten auf eigene Fragen akzeptieren'

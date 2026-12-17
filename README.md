@@ -28,7 +28,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 | `compose.yaml` | Wurzel: `include`, Netze, Secrets, Volumes |
 | `compose/proxy.yaml` · `drupal.yaml` · `database.yaml` · `cache.yaml` · `matrix.yaml` | je ein Verantwortungsbereich |
 | `docker/` | Dockerfile, nginx-, Caddy- und Synapse-Konfiguration |
-| `docs/adr/` | Architekturentscheidungen (ADR-0001 bis -0014) |
+| `docs/adr/` | Architekturentscheidungen (ADR-0001 bis -0015) |
 
 ## Fortschritt
 - [x] 2026-12-17 · Schritt 1: Modulare Compose-Struktur, Netzsegmentierung, Secrets, Privacy-Defaults, ADR-0001–0007 (`docker compose config` validiert; Container noch **nicht** gestartet/getestet)
@@ -42,7 +42,8 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [x] Eigene Aufgabe: `mglaman/drupalorg-cli` ausgewertet → [docs/drupalorg-cli.md](docs/drupalorg-cli.md), Skript `scripts/check-module.sh` (Modulbewertung über die Drupal.org-API)
 - [ ] Schritt 4: Frontend-Konzept (Discourse-/Stack-Overflow-Dynamiken)
   - [x] Backend-Logik `dc_community` auf Voting API: Up-/Downvotes, akzeptierte Antwort, Reputation (berechnet, nicht gespeichert), kein IP-Hash (ADR-0014); 34 Tests grün
-  - [ ] SDC-Theme, Vote-Buttons, Fragen-/Antwortansichten, Berechtigungen, Profilanzeige
+  - [x] SDC-Theme `dc_theme` + Komponente `vote-buttons`, POST-/CSRF-Routen, Berechtigungen, `scripts/setup-community.sh` (ADR-0015); 40 Tests grün, **noch nicht im Browser getestet**
+  - [ ] Fragenliste (Views), Frageformular, Sortierung (akzeptierte zuerst), Profilanzeige der Reputation, Browser-/Barrierefreiheitstest
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2

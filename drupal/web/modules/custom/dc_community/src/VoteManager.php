@@ -83,4 +83,18 @@ class VoteManager {
     return $sum;
   }
 
+  /**
+   * Eigenes Votum eines Nutzers: +1, -1 oder 0.
+   */
+  public function current(CommentInterface $comment, int $uid): int {
+    $votes = $this->entityTypeManager->getStorage('vote')->loadByProperties([
+      'type' => self::VOTE_TYPE,
+      'entity_type' => 'comment',
+      'entity_id' => $comment->id(),
+      'user_id' => $uid,
+    ]);
+    $vote = reset($votes);
+    return $vote ? (int) $vote->getValue() : 0;
+  }
+
 }

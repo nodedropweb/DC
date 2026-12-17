@@ -1,0 +1,39 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Vote-Buttons
+status: stable
+description: 'Up-/Downvote, Summe und „akzeptiert“-Markierung einer Antwort. Zeigt nur Summen, nie Einzelvotes.'
+props:
+  type: object
+  required: [total]
+  properties:
+    total:
+      type: integer
+      title: Summe der Votes
+    my_vote:
+      type: integer
+      title: Eigenes Votum (-1, 0, 1)
+      enum: [-1, 0, 1]
+      default: 0
+    accepted:
+      type: boolean
+      title: Antwort ist akzeptiert
+      default: false
+    can_vote:
+      type: boolean
+      default: false
+    can_accept:
+      type: boolean
+      default: false
+    up_url:
+      type: string
+      default: ''
+    down_url:
+      type: string
+      default: ''
+    accept_url:
+      type: string
+      default: ''
+libraryOverrides:
+  css:
+    component:
+      vote-buttons.css: {}
