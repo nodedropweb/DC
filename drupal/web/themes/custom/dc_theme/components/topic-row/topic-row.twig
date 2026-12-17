@@ -4,7 +4,7 @@
     {% else %}{{ include('dc_theme:avatar', {name: author|default('?'), hue: author_hue|default(0)}) }}{% endif %}
   </div>
   <div class="topic-row__main">
-    <h3 class="topic-row__title"><a href="{{ url }}">{{ title }}</a></h3>
+    <h2 class="topic-row__title"><a href="{{ url }}">{{ title }}</a></h2>
     <p class="topic-row__meta">
       <span class="topic-row__cat"><span class="category-nav__dot category-nav__dot--{{ category_color }}" aria-hidden="true"></span>{{ category }}</span>
       {% for tag in tags %}<span class="topic-row__tag">{{ tag }}</span>{% endfor %}

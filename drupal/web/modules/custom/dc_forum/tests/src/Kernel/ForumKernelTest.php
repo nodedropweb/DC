@@ -180,4 +180,24 @@ final class ForumKernelTest extends KernelTestBase {
     $this->assertFalse(Role::load('anonymous')->hasPermission('vote on answers'));
   }
 
+  /**
+   * Barrierefreiheit: genau eine H1. Auf Fragenseiten steht sie im Beitrag, sonst im Titel-Block.
+   */
+  public function testPageTitleBlockIsHiddenOnlyOnQuestionPages(): void {
+    $block = $this->createMock(\Drupal\block\BlockInterface::class);
+    $block->method('getPluginId')->willReturn('page_title_block');
+    $account = $this->createMock(\Drupal\Core\Session\AccountInterface::class);
+    $check = function (string $route, ?string $bundle) use ($block, $account) {
+      $node = $bundle === NULL ? NULL : $this->createConfiguredMock(\Drupal\node\NodeInterface::class, ['bundle' => $bundle, 'id' => 1]);
+      $match = $this->createMock(\Drupal\Core\Routing\RouteMatchInterface::class);
+      $match->method('getRouteName')->willReturn($route);
+      $match->method('getParameter')->willReturn($node);
+      return (new \Drupal\dc_forum\Hook\BlockHooks($match))->blockAccess($block, 'view', $account);
+    };
+    $this->assertTrue($check('entity.node.canonical', 'question')->isForbidden(), 'Fragenseite: Titel-Block aus');
+    $this->assertFalse($check('entity.node.canonical', 'faq')->isForbidden());
+    $this->assertFalse($check('user.login', NULL)->isForbidden(), 'Anmeldung braucht den Titel-Block');
+    $this->assertFalse($check('dc_forum.list', NULL)->isForbidden());
+  }
+
 }

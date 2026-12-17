@@ -70,3 +70,15 @@ textarea { font-family: var(--dc-font); }
 .dc-tabs a.is-active, .dc-tabs li.is-active > a { color: var(--dc-ink); border-bottom-color: var(--dc-drupal-blue); }
 .dc-tabs a:focus-visible { outline: 2px solid var(--dc-brand); outline-offset: 2px; border-radius: var(--dc-radius-s); }
 .dc-tabs--secondary a { font-weight: 400; font-size: .9rem; }
+
+/* Vertikale Reiter (Formulare, z. B. „Versionsinformationen“): Kontrast in beiden Modi */
+.vertical-tabs { border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); background: var(--dc-surface); color: var(--dc-ink); margin: 1rem 0; }
+.vertical-tabs__menu { background: var(--dc-paper); border-right: 1px solid var(--dc-line); }
+.vertical-tabs__menu-item, .vertical-tabs__menu-item a { background: transparent; color: var(--dc-ink); }
+.vertical-tabs__menu-item { border-color: var(--dc-line); }
+.vertical-tabs__menu-item.is-selected { background: var(--dc-surface); }
+.vertical-tabs__menu-item.is-selected a { color: var(--dc-ink); }
+.vertical-tabs__menu-item-summary { color: var(--dc-ink-soft); }
+.vertical-tabs__menu-item-title, .vertical-tabs__menu-item.is-selected .vertical-tabs__menu-item-title { color: var(--dc-ink); }
+.vertical-tabs__pane { background: var(--dc-surface); color: var(--dc-ink); border: 0; }
+.vertical-tabs__pane > summary, .vertical-tabs__pane legend { color: var(--dc-ink); }

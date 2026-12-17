@@ -14,8 +14,4 @@ settings:
   label: 'Seitentitel'
   label_display: '0'
   provider: core
-visibility:
-  request_path:
-    id: request_path
-    negate: true
-    pages: "/node/*\n/user/*"
+visibility: {}

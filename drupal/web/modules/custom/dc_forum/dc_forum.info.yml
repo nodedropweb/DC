@@ -9,5 +9,6 @@ dependencies:
   - drupal:taxonomy
   - drupal:text
   - drupal:filter
+  - drupal:block
   - drupal:field
   - dc_community:dc_community
