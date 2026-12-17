@@ -1,0 +1,8 @@
+langcode: de
+status: true
+dependencies: {  }
+name: Kategorien
+vid: categories
+description: 'Foren-Kategorien für Fragen.'
+weight: 0
+new_revision: false

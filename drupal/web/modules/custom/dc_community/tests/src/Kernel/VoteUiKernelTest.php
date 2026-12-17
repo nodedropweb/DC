@@ -24,7 +24,7 @@ use Drupal\user\Entity\User;
 final class VoteUiKernelTest extends KernelTestBase {
 
   protected static $modules = [
-    'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'sdc', 'votingapi', 'dc_community',
+    'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'sdc', 'block', 'path_alias', 'votingapi', 'dc_community',
   ];
 
   private User $asker;
@@ -36,6 +36,7 @@ final class VoteUiKernelTest extends KernelTestBase {
   protected function setUp(): void {
     parent::setUp();
     $this->installEntitySchema('user');
+    $this->installEntitySchema('path_alias');
     $this->installEntitySchema('node');
     $this->installEntitySchema('comment');
     $this->installEntitySchema('vote');
@@ -141,6 +142,20 @@ final class VoteUiKernelTest extends KernelTestBase {
     $after = $this->renderAs($this->voter);
     $this->assertNotSame($before, $after);
     $this->assertMatchesRegularExpression('/vote-buttons__total[^>]*>\s*1\s*</', $after);
+  }
+
+  /**
+   * Regression: Die Anzeige hängt vom Nutzer ab, das muss der Cache wissen.
+   *
+   * Ohne den Kontext `user` würde der Render-Cache die Buttons des ersten
+   * Betrachters an alle ausliefern (im Browser beobachtet).
+   */
+  public function testRenderedAnswerDeclaresUserCacheContext(): void {
+    $this->setCurrentUser($this->voter);
+    $build = $this->container->get('entity_type.manager')->getViewBuilder('comment')->view($this->answer);
+    $this->container->get('renderer')->renderRoot($build);
+    $this->assertContains('user', $build['#cache']['contexts'], 'Der Kontext user bubbelt bis zur Antwort hoch.');
+    $this->assertContains('dc_community:votes:' . $this->answer->id(), $build['#cache']['tags']);
   }
 
 }

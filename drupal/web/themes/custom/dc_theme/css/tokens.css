@@ -9,7 +9,7 @@
   src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); }
 
 :root {
-  color-scheme: light dark;
+  color-scheme: dark;
   --dc-font: "Noto Sans", system-ui, sans-serif;
   --dc-display: "Urbanist", "Noto Sans", system-ui, sans-serif;
   --dc-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
@@ -17,7 +17,25 @@
   /* Typografie: Skala 1.2 */
   --dc-fs-sm: .875rem; --dc-fs-md: 1rem; --dc-fs-lg: 1.1875rem; --dc-fs-xl: 1.4375rem; --dc-fs-2xl: 1.75rem;
 
-  /* Licht – Palette des Project Store (Drupal-Cyan, Marineblau), Kontraste für Text angepasst */
+  /* Dunkel = Standard (Palette des Project Store) */
+  --dc-ink: #eaf2fb; --dc-ink-soft: #a9c8e8;
+  --dc-paper: #0a1330; --dc-surface: #12285f; --dc-line: #24407f;
+  --dc-brand: #009cde; --dc-brand-ink: #0a1330; --dc-brand-tint: #16346f;
+  --dc-link: #6cc6f2; --dc-drupal-blue: #009cde;
+  --dc-solved: #4cc38f; --dc-solved-tint: #12414a;
+  --dc-gold: #ffc423; --dc-gold-tint: #3a2f10; --dc-focus: #6cc6f2;
+
+  /* Kategorie-Farben (gleiche Sättigung, damit keine Farbe dominiert) */
+  --dc-cat-1: #009cde; --dc-cat-2: #a58ff0; --dc-cat-3: #e17db3;
+  --dc-cat-4: #ee9a5e; --dc-cat-5: #5bc4b5; --dc-cat-6: #9aa8b7;
+
+  --dc-radius-s: 6px; --dc-radius-pill: 999px;
+  --dc-gap: 1rem;
+}
+
+/* Hell: nur auf Wunsch (Umschalter), Werte siehe ADR-0018 */
+:root[data-theme="light"] {
+  color-scheme: light;
   --dc-ink: #0a1330;
   --dc-ink-soft: #44557a;
   --dc-paper: #eef4fa;
@@ -33,23 +51,6 @@
   --dc-gold: #6b4a00;
   --dc-gold-tint: #fff0bd;    /* Gelb #ffc423 als Tönung */
   --dc-focus: #0068a0;
-
-  /* Kategorie-Farben (gleiche Sättigung, damit keine Farbe dominiert) */
   --dc-cat-1: #009cde; --dc-cat-2: #7a5bd1; --dc-cat-3: #c4528d;
   --dc-cat-4: #d0702b; --dc-cat-5: #2e9a8b; --dc-cat-6: #7d8a99;
-
-  --dc-radius-s: 6px; --dc-radius-pill: 999px;
-  --dc-gap: 1rem;
-}
-@media (prefers-color-scheme: dark) {
-  :root {
-    --dc-ink: #eaf2fb; --dc-ink-soft: #a9c8e8;
-    --dc-paper: #0a1330; --dc-surface: #12285f; --dc-line: #24407f;
-    --dc-brand: #009cde; --dc-brand-ink: #0a1330; --dc-brand-tint: #16346f;
-    --dc-link: #6cc6f2; --dc-drupal-blue: #009cde;
-    --dc-solved: #4cc38f; --dc-solved-tint: #12414a;
-    --dc-gold: #ffc423; --dc-gold-tint: #3a2f10; --dc-focus: #6cc6f2;
-    --dc-cat-1: #009cde; --dc-cat-2: #a58ff0; --dc-cat-3: #e17db3;
-    --dc-cat-4: #ee9a5e; --dc-cat-5: #5bc4b5; --dc-cat-6: #9aa8b7;
-  }
 }

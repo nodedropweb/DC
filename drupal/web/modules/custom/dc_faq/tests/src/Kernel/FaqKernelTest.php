@@ -17,11 +17,12 @@ use Drupal\dc_faq\Controller\FaqController;
  */
 final class FaqKernelTest extends KernelTestBase {
 
-  protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'node', 'sdc', 'dc_faq'];
+  protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'node', 'sdc', 'block', 'path_alias', 'dc_faq'];
 
   protected function setUp(): void {
     parent::setUp();
     $this->installEntitySchema('user');
+    $this->installEntitySchema('path_alias');
     $this->installEntitySchema('node');
     $this->installSchema('node', ['node_access']);
     $this->installConfig(['system', 'node', 'filter', 'dc_faq']);

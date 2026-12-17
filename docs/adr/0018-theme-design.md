@@ -9,7 +9,7 @@ Die heutige Seite drupalcenter.de ist ein dreispaltiges Portal-Layout mit Cookie
 - **Layout:** Kopfzeile (Wortmarke, zentrale Suche, Konto), links Kategorien (Farbpunkt + Themenanzahl) und „Mehr“ (Handbuch, FAQ, Jobs, Events), rechts die Themenliste mit Filtern *Neu · Unbeantwortet · Gelöst · Top*. Mobil klappen die Kategorien zu einer horizontalen Chip-Leiste.
 - **Prägendes Element:** gelöste Fragen und akzeptierte Antworten tragen einen **grünen Randstreifen und ein ✔** – ersetzt das manuelle „[geloest]“ im Titel. Alles andere bleibt ruhig (Listenzeilen statt Kachel-Karten, keine Schatten).
 - **Typografie (wie der Project Store):** *Urbanist* für Überschriften, Wortmarke und Zahlen, *Noto Sans* für Fließtext, *JetBrains Mono* nur für Code und Tags; alle **selbst gehostet** (OFL, `fonts/`), Skala 1,2.
-- **Farben (Vorgabe des Besitzers: Palette des „Project Store“-Konzepts):** Marineblau `#0a1330` (Grund) und `#12285f` (Flächen), Drupal-Cyan `#009cde` (Akzent, Dunkelmodus-Buttons), helle Kachel `#ceecf7`, Gelb `#ffc423` für Badges; ausgelesen aus dem Feature-Tour-PDF. Hell: Navy-Buttons, Links in abgedunkeltem Cyan `#0068a0` (Kontrast ≥ 5,5:1, reines Cyan wäre zu hell für Text). Grün nur für „gelöst“. Dunkel (`prefers-color-scheme`) entspricht dem Project-Store-Look. Alle Werte in `css/tokens.css`.
+- **Farben (Vorgabe des Besitzers: Palette des „Project Store“-Konzepts):** Marineblau `#0a1330` (Grund) und `#12285f` (Flächen), Drupal-Cyan `#009cde` (Akzent, Dunkelmodus-Buttons), helle Kachel `#ceecf7`, Gelb `#ffc423` für Badges; ausgelesen aus dem Feature-Tour-PDF. Hell: Navy-Buttons, Links in abgedunkeltem Cyan `#0068a0` (Kontrast ≥ 5,5:1, reines Cyan wäre zu hell für Text). Grün nur für „gelöst“. **Dunkel ist Standard** (Project-Store-Look), Hell per Umschalter (`localStorage`, kein Cookie; ADR-0019). Alle Werte in `css/tokens.css`.
 - **Komponenten (SDC):** `site-header`, `category-nav`, `topic-tabs`, `topic-row`, `avatar`, dazu `vote-buttons`, `reputation-card`, `faq-item`. Gemeinsame Design-Tokens in `css/tokens.css`.
 
 ## Privacy by Design
@@ -21,5 +21,5 @@ Die heutige Seite drupalcenter.de ist ein dreispaltiges Portal-Layout mit Cookie
 Hohe Kontraste (Hell/Dunkel), sichtbarer Fokus, „Zum Inhalt springen“, `prefers-reduced-motion`, Kein formaler Test (axe/WCAG) bisher.
 
 ## Offen
-- Die Themenliste/Kategorien sind noch **nicht an echte Daten angebunden** (nächster Schritt: Taxonomie „Kategorien“, Fragenliste per View, Frageformular); die Screenshots zeigen echtes Komponenten-Markup mit Beispieldaten.
+- Liste/Kategorien sind seit ADR-0019 an echte Daten angebunden.
 - Datumsformat (derzeit Drupal-Standard, englisch), Profilfelder-Layout, Logo/Wortmarke final, Browser-Test im Stack.

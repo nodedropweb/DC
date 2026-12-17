@@ -1,0 +1,8 @@
+langcode: de
+status: true
+dependencies:
+  module: [node]
+id: answer
+label: Antwort
+target_entity_type_id: node
+description: 'Antwort auf eine Frage.'

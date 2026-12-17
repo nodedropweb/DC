@@ -22,13 +22,14 @@ use Drupal\user\Entity\User;
 final class ProfileKernelTest extends KernelTestBase {
 
   protected static $modules = [
-    'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'sdc', 'link', 'options',
+    'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'sdc', 'block', 'path_alias', 'link', 'options',
     'votingapi', 'dc_community', 'dc_profile',
   ];
 
   protected function setUp(): void {
     parent::setUp();
     $this->installEntitySchema('user');
+    $this->installEntitySchema('path_alias');
     $this->installEntitySchema('node');
     $this->installEntitySchema('comment');
     $this->installEntitySchema('vote');

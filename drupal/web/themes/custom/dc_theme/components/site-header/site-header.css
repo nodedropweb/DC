@@ -11,3 +11,6 @@
 .site-header__cta:hover { filter: brightness(1.1); }
 .site-header__me { display: flex; align-items: center; gap: .5rem; color: var(--dc-ink); text-decoration: none; font-weight: 600; }
 @media (max-width: 40rem) { .site-header__inner { flex-wrap: wrap; gap: .5rem 1rem; } .site-header__search { order: 3; flex-basis: 100%; max-width: none; } }
+.site-header__mode { font: inherit; font-size: var(--dc-fs-sm); font-weight: 600; color: var(--dc-ink-soft); background: none; border: 1px solid var(--dc-line); border-radius: var(--dc-radius-pill); padding: .3rem .8rem; cursor: pointer; margin-inline-start: auto; }
+.site-header__mode:hover { color: var(--dc-ink); border-color: var(--dc-ink-soft); }
+.site-header__mode + .site-header__account { margin-inline-start: 0; }

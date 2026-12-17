@@ -1,0 +1,183 @@
+<?php
+
+declare(strict_types=1);
+
+namespace Drupal\Tests\dc_forum\Kernel;
+
+use Drupal\comment\Entity\Comment;
+use Drupal\dc_forum\Controller\ForumController;
+use Drupal\KernelTests\KernelTestBase;
+use Drupal\node\Entity\Node;
+use Drupal\taxonomy\Entity\Term;
+use Drupal\user\Entity\Role;
+use Drupal\user\Entity\User;
+use Symfony\Component\HttpFoundation\Request;
+use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+
+/**
+ * Kernel-Test: Kategorien, Themenliste, Filter, Rechte, Ausgabe.
+ *
+ * @group dc_forum
+ */
+final class ForumKernelTest extends KernelTestBase {
+
+  protected static $modules = [
+    'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'taxonomy', 'sdc', 'block', 'path_alias',
+    'link', 'options', 'votingapi', 'dc_community', 'dc_forum',
+  ];
+
+  private array $cat = [];
+  private User $alice;
+  private User $bob;
+
+  protected function setUp(): void {
+    parent::setUp();
+    foreach (['user', 'path_alias', 'node', 'comment', 'taxonomy_term', 'vote', 'vote_result'] as $e) {
+      $this->installEntitySchema($e);
+    }
+    $this->installSchema('comment', ['comment_entity_statistics']);
+    $this->installSchema('node', ['node_access']);
+    // Kernel-Tests führen hook_install nicht aus: Statistik-Pflege wie in einer echten Installation einschalten.
+    $this->container->get('state')->set('comment.maintain_entity_statistics', TRUE);
+    $this->installConfig(['system', 'node', 'filter', 'comment', 'taxonomy', 'votingapi', 'dc_community', 'dc_forum']);
+    $this->container->get('theme_installer')->install(['dc_theme']);
+    $this->config('system.theme')->set('default', 'dc_theme')->save();
+    $this->container->get('theme.manager')->setActiveTheme($this->container->get('theme.initialization')->initTheme('dc_theme'));
+    $this->container->get('router.builder')->rebuild();
+    Role::create(['id' => 'authenticated', 'label' => 'a'])->save();
+    Role::create(['id' => 'anonymous', 'label' => 'anon'])->save();
+    user_role_grant_permissions('anonymous', ['access content', 'access comments']);
+    user_role_grant_permissions('authenticated', ['access content', 'access comments', 'create question content']);
+    User::create(['name' => 'anon', 'status' => 0])->save();
+    $this->alice = User::create(['name' => 'alice', 'status' => 1]);
+    $this->alice->save();
+    $this->bob = User::create(['name' => 'bob', 'status' => 1]);
+    $this->bob->save();
+    foreach (['A', 'B'] as $n) {
+      $t = Term::create(['vid' => 'categories', 'name' => "Kat $n"]);
+      $t->save();
+      $this->cat[$n] = (int) $t->id();
+    }
+  }
+
+  private function requestWithSession(Request $request): Request {
+    $request->setSession(new \Symfony\Component\HttpFoundation\Session\Session(new \Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage()));
+    return $request;
+  }
+
+  private function question(string $title, string $cat, ?User $author = NULL, bool $published = TRUE): Node {
+    $n = Node::create([
+      'type' => 'question', 'title' => $title, 'uid' => ($author ?? $this->alice)->id(),
+      'status' => (int) $published, 'field_category' => $this->cat[$cat],
+      'field_question_body' => ['value' => 'x', 'format' => 'forum_html'],
+    ]);
+    $n->save();
+    return $n;
+  }
+
+  private function answer(Node $q, User $by): Comment {
+    $c = Comment::create([
+      'entity_type' => 'node', 'entity_id' => $q->id(), 'field_name' => 'comments', 'comment_type' => 'answer',
+      'uid' => $by->id(), 'status' => 1, 'comment_body' => ['value' => 'a', 'format' => 'forum_html'],
+    ]);
+    $c->save();
+    return $c;
+  }
+
+  private function titles(string $filter, ?string $cat = NULL): array {
+    $this->container->get('current_user')->setAccount(User::getAnonymousUser());
+    $r = $this->container->get('dc_forum.topics')->list($filter, $cat ? $this->cat[$cat] : NULL, 0);
+    return array_column($r['rows'], 'title');
+  }
+
+  public function testFiltersAndCategories(): void {
+    $open = $this->question('Offen', 'A');
+    $solved = $this->question('Gelöst', 'A');
+    $busy = $this->question('Viel los', 'B');
+    $this->question('Entwurf', 'A', NULL, FALSE);
+    $a = $this->answer($solved, $this->bob);
+    $this->container->get('dc_community.accepted_answer')->accept($solved, $a, $this->alice);
+    foreach ([1, 2, 3] as $_) { $this->answer($busy, $this->bob); }
+
+    $this->assertEqualsCanonicalizing(['Offen', 'Gelöst', 'Viel los'], $this->titles('neu'), 'Entwurf bleibt verborgen.');
+    $this->assertSame(['Offen'], $this->titles('unbeantwortet', 'A'));
+    $this->assertSame(['Gelöst'], $this->titles('geloest'));
+    $this->assertSame('Viel los', $this->titles('top')[0]);
+    $this->assertEqualsCanonicalizing(['Offen', 'Gelöst'], $this->titles('neu', 'A'));
+  }
+
+  public function testRowCarriesRepliesSolvedAndAuthor(): void {
+    $q = $this->question('Mit Antwort', 'A');
+    $a = $this->answer($q, $this->bob);
+    $this->container->get('dc_community.accepted_answer')->accept($q, $a, $this->alice);
+    $row = $this->container->get('dc_forum.topics')->list('neu', NULL, 0)['rows'][0];
+    $this->assertSame(1, $row['replies']);
+    $this->assertTrue($row['solved']);
+    $this->assertSame('alice', $row['author']);
+    $this->assertSame('Kat A', $row['category']);
+  }
+
+  public function testPaging(): void {
+    foreach (range(1, 25) as $i) { $this->question("Frage $i", 'A'); }
+    $topics = $this->container->get('dc_forum.topics');
+    $p0 = $topics->list('neu', NULL, 0);
+    $p1 = $topics->list('neu', NULL, 1);
+    $this->assertCount(20, $p0['rows']);
+    $this->assertTrue($p0['has_more']);
+    $this->assertCount(5, $p1['rows']);
+    $this->assertFalse($p1['has_more']);
+  }
+
+  public function testCategoryCountsIgnoreDrafts(): void {
+    $this->question('1', 'A'); $this->question('2', 'A'); $this->question('3', 'B');
+    $this->question('Entwurf', 'B', NULL, FALSE);
+    $counts = array_column($this->container->get('dc_forum.categories')->all(), 'count', 'label');
+    $this->assertSame(2, $counts['Kat A']);
+    $this->assertSame(1, $counts['Kat B']);
+  }
+
+  public function testListRendersTopicRowsAndFilterTabs(): void {
+    $this->question('Sichtbare Frage', 'A');
+    $this->container->get('current_user')->setAccount(User::getAnonymousUser());
+    $request = $this->requestWithSession(Request::create('/fragen', 'GET', ['f' => 'unbeantwortet']));
+    $this->container->get('request_stack')->push($request);
+    $build = ForumController::create($this->container)->list();
+    $html = (string) $this->container->get('renderer')->renderRoot($build);
+    $this->assertStringContainsString('Sichtbare Frage', $html);
+    $this->assertStringContainsString('topic-row', $html);
+    $this->assertStringContainsString('Unbeantwortet', $html);
+    $this->assertStringNotContainsString('Frage stellen', $html, 'Anonyme dürfen keine Fragen stellen.');
+  }
+
+  public function testAskButtonOnlyWithPermission(): void {
+    $this->container->get('current_user')->setAccount($this->alice);
+    $this->container->get('request_stack')->push($this->requestWithSession(Request::create('/fragen')));
+    $html = (string) $this->container->get('renderer')->renderRoot(ForumController::create($this->container)->list());
+    $this->assertStringContainsString('Frage stellen', $html);
+    $this->assertStringContainsString('Hier ist noch nichts', $html);
+  }
+
+  public function testWrongVocabularyTermIs404(): void {
+    $tag = Term::create(['vid' => 'categories', 'name' => 'X']);
+    $tag->save();
+    $this->assertInstanceOf(ForumController::class, ForumController::create($this->container));
+    $other = $this->createMock(\Drupal\taxonomy\TermInterface::class);
+    $other->method('bundle')->willReturn('tags');
+    $this->expectException(NotFoundHttpException::class);
+    ForumController::create($this->container)->category($other);
+  }
+
+  public function testInstallHookCreatesCategoriesAndFrontPage(): void {
+    $this->container->get('module_handler')->loadInclude('dc_forum', 'install');
+    dc_forum_install();
+    $names = array_map(fn ($t) => $t->label(), Term::loadMultiple());
+    $this->assertContains('Allgemeine Fragen', $names);
+    $this->assertSame('/fragen', $this->config('system.site')->get('page.front'));
+    $this->assertTrue(Role::load('authenticated')->hasPermission('create question content'));
+    $this->assertTrue(Role::load('authenticated')->hasPermission('vote on answers'));
+    $this->assertTrue(Role::load('authenticated')->hasPermission('accept answers'));
+    $this->assertFalse(Role::load('anonymous')->hasPermission('create question content'));
+    $this->assertFalse(Role::load('anonymous')->hasPermission('vote on answers'));
+  }
+
+}

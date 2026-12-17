@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_question_body, node.type.question]
+  module: [text]
+id: node.question.field_question_body
+field_name: field_question_body
+entity_type: node
+bundle: question
+label: 'Deine Frage'
+description: 'Beschreibe das Problem: Was willst du erreichen, was hast du versucht, welche Fehlermeldung siehst du?'
+required: true
+translatable: true
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

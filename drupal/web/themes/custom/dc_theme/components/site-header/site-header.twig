@@ -7,6 +7,7 @@
         <input id="dc-search" name="keys" type="search" placeholder="{{ 'Fragen, Handbuch und FAQ durchsuchen'|t }}" autocomplete="off">
       </form>
     {% endif %}
+    <button type="button" class="site-header__mode" data-theme-toggle aria-pressed="false" title="{{ 'Darstellung wechseln'|t }}">{{ 'Hell'|t }}</button>
     <nav class="site-header__account" aria-label="{{ 'Konto'|t }}">
       {% if user_name %}
         <a class="site-header__me" href="{{ profile_url }}">{{ include('dc_theme:avatar', {name: user_name, hue: user_hue}) }}<span>{{ user_name }}</span></a>

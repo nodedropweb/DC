@@ -7,8 +7,9 @@
   <a class="skip-link" href="#main-content">{{ 'Zum Inhalt springen'|t }}</a>
   {{ include('dc_theme:site-header', dc_header) }}
   <div class="dc-body">
-    {% if page.sidebar %}<aside class="dc-sidebar">{{ page.sidebar }}</aside>{% endif %}
+    {% if dc_categories or page.sidebar %}<aside class="dc-sidebar">{% if dc_categories %}{{ include('dc_theme:category-nav', dc_categories) }}{% endif %}{{ page.sidebar }}</aside>{% endif %}
     <main class="dc-main" id="main-content" tabindex="-1">
+      {{ page.highlighted }}
       {{ page.header }}
       {{ page.content }}
     </main>

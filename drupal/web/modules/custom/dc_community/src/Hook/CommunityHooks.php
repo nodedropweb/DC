@@ -70,14 +70,14 @@ final class CommunityHooks {
       'down_url' => $url($canVote, 'dc_community.vote', ['value' => $mine === -1 ? 'clear' : 'down']),
       'accept_url' => $url($canAccept, $isAccepted ? 'dc_community.unaccept' : 'dc_community.accept'),
     ];
+    // Wichtig: applyTo() ersetzt #cache komplett, daher gehören Kontext und
+    // Tags VORHER in $meta (sonst bekäme jeder die Buttons des ersten Betrachters).
+    $meta->addCacheContexts(['user']);
+    $meta->addCacheTags([self::cacheTag((int) $comment->id()), 'node:' . $question->id()]);
     $build = [
       '#type' => 'component',
       '#component' => 'dc_theme:vote-buttons',
       '#props' => $props,
-      '#cache' => [
-        'contexts' => ['user'],
-        'tags' => [self::cacheTag((int) $comment->id()), 'node:' . $question->id()],
-      ],
     ];
     $meta->applyTo($build);
     $variables['dc_votes'] = $build;

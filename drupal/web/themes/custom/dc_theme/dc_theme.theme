@@ -38,6 +38,31 @@ function dc_theme_preprocess_page(array &$variables): void {
     }
   }
   $variables['dc_header'] = $header;
+
+  // Kategorien-Leiste aus dem Forum-Modul (falls aktiv).
+  $variables['dc_categories'] = NULL;
+  if (\Drupal::hasService('dc_forum.categories')) {
+    $term = \Drupal::routeMatch()->getParameter('taxonomy_term');
+    $active = is_object($term) ? (int) $term->id() : 0;
+    $items = [];
+    foreach (\Drupal::service('dc_forum.categories')->all() as $c) {
+      $items[] = [
+        'label' => $c['label'],
+        'url' => Url::fromRoute('dc_forum.category', ['taxonomy_term' => $c['tid']])->toString(),
+        'color' => $c['color'],
+        'count' => $c['count'],
+        'active' => $c['tid'] === $active,
+      ];
+    }
+    $sections = [['label' => 'Alle Fragen', 'url' => Url::fromRoute('dc_forum.list')->toString()]];
+    if (\Drupal::moduleHandler()->moduleExists('dc_faq')) {
+      $sections[] = ['label' => 'FAQ', 'url' => Url::fromRoute('dc_faq.page')->toString()];
+    }
+    $variables['dc_categories'] = ['categories' => $items, 'sections' => $sections];
+    $variables['#cache']['tags'][] = 'taxonomy_term_list:categories';
+    $variables['#cache']['tags'][] = 'node_list:question';
+    $variables['#cache']['contexts'][] = 'route';
+  }
   $variables['#cache']['contexts'][] = 'user';
   $variables['#cache']['tags'][] = 'config:user.settings';
 }

@@ -1,0 +1,19 @@
+langcode: de
+status: true
+dependencies:
+  module: [system, block]
+  theme: [dc_theme]
+id: dc_theme_local_tasks
+theme: dc_theme
+region: header
+weight: 0
+provider: null
+plugin: local_tasks_block
+settings:
+  id: local_tasks_block
+  label: Reiter
+  label_display: '0'
+  provider: core
+  primary: true
+  secondary: true
+visibility: {  }
