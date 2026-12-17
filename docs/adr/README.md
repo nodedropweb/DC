@@ -14,4 +14,5 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0007](0007-reverse-proxy-caddy.md) | Caddy als Reverse-Proxy | vorgeschlagen |
 | [0008](0008-projektentscheidungen-schritt-1.md) | Projektentscheidungen aus der Klärungsrunde | akzeptiert |
 | [0009](0009-drupal-codebase-layout.md) | Drupal-Codebase-Layout und Settings aus Secrets | akzeptiert |
-| [0010](0010-sso-drupal-als-oidc-provider.md) | SSO: Drupal (simple_oauth) als OIDC-Provider | teilweise, blockiert (nonce) |
+| [0010](0010-sso-drupal-als-oidc-provider.md) | SSO: Drupal (simple_oauth) als OIDC-Provider | akzeptiert |
+| [0011](0011-nonce-modul-dc-oidc.md) | Eigenes Modul `dc_oidc` ergänzt den OIDC-nonce | akzeptiert |

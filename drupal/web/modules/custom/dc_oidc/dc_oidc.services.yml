@@ -1,0 +1,8 @@
+services:
+  dc_oidc.nonce_store:
+    class: Drupal\dc_oidc\NonceStore
+    arguments: ['@keyvalue.expirable', '@request_stack']
+  dc_oidc.auth_code_repository:
+    class: Drupal\dc_oidc\Repositories\NonceAuthCodeRepository
+    decorates: simple_oauth.repositories.auth_code
+    arguments: ['@dc_oidc.auth_code_repository.inner', '@dc_oidc.nonce_store']
