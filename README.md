@@ -11,6 +11,7 @@ docker compose up -d --build            # Drupal, DB, Redis, Proxy
 ./scripts/install-drupal.sh              # einmalig: composer install + drush site:install
 ./scripts/setup-oidc.sh                  # einmalig: SSO-Client für Synapse (danach: docker compose restart synapse)
 ./scripts/setup-notifications.sh         # einmalig: Danse, Push Framework, Matrix-Kanal
+./scripts/test.sh                        # Unit- und Kernel-Tests (SQLite, berührt die Drupal-DB nicht)
 docker compose --profile matrix up -d    # zusätzlich Synapse
 ```
 Codebase: `drupal/` (Composer-Root, Docroot `drupal/web`). Falls `vendor/` fehlt, holt das Install-Skript es per `composer install` im `php`-Container.
@@ -27,7 +28,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 | `compose.yaml` | Wurzel: `include`, Netze, Secrets, Volumes |
 | `compose/proxy.yaml` · `drupal.yaml` · `database.yaml` · `cache.yaml` · `matrix.yaml` | je ein Verantwortungsbereich |
 | `docker/` | Dockerfile, nginx-, Caddy- und Synapse-Konfiguration |
-| `docs/adr/` | Architekturentscheidungen (ADR-0001 bis -0012) |
+| `docs/adr/` | Architekturentscheidungen (ADR-0001 bis -0013) |
 
 ## Fortschritt
 - [x] 2026-12-17 · Schritt 1: Modulare Compose-Struktur, Netzsegmentierung, Secrets, Privacy-Defaults, ADR-0001–0007 (`docker compose config` validiert; Container noch **nicht** gestartet/getestet)
@@ -36,7 +37,8 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [ ] Schritt 3: Drupal↔Matrix-Anbindung
   - [x] SSO per `simple_oauth` + Mini-Modul `dc_oidc` für den `nonce` (ADR-0010/0011): Ende-zu-Ende im Browser geprüft (Drupal-Login → Matrix-Nutzer `@u1:…`)
   - [x] Benachrichtigungen „Neue Antworten“ (ADR-0012): Danse + Push Framework + eigener Matrix-Kanal `dc_pf_matrix`, Bot als Application Service, Opt-in standardmäßig aus; Ende-zu-Ende per Skript geprüft
-  - [ ] Nachrichtentext kürzen und datensparsam gestalten, Cron-Takt, Test für Nutzer ohne Matrix-Konto
+  - [x] Nachrichtentext datensparsam („Neue Antwort auf „<Frage>“: <URL>“), Cron-Dienst, Fall „kein Matrix-Konto“ getestet
+  - [x] Unit- und Kernel-Tests für `dc_oidc` und `dc_pf_matrix` (27 Tests grün, ADR-0013): `./scripts/test.sh`
   - [x] Eigene Aufgabe: `mglaman/drupalorg-cli` ausgewertet → [docs/drupalorg-cli.md](docs/drupalorg-cli.md), Skript `scripts/check-module.sh` (Modulbewertung über die Drupal.org-API)
 - [ ] Schritt 4: Frontend-Konzept (Discourse-/Stack-Overflow-Dynamiken: Votes, Reputation, Akzeptierte Antworten)
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
@@ -49,4 +51,6 @@ Im Lauf geprüft (Sandbox-Docker): alle Dienste `healthy`, Drupal-Installation (
 Alle Fragen aus Schritt 1 sind beantwortet und in [ADR-0008](docs/adr/0008-projektentscheidungen-schritt-1.md) festgehalten: MariaDB, Drupal-Theme (SDC), Föderation dauerhaft aus, SSO mit Drupal als IdP, Single-Host Compose, Drupal 11 vanilla + Recipes, keine Migration, Ziel ≈ 1.000 Nutzer.
 
 ## Offen
+- **Update-Modul:** Das Minimalprofil fragt updates.drupal.org ab; für Produktion prüfen/abschalten (Privacy), stattdessen `composer audit`.
+- **Browser-Test für SSO** fehlt als Repo-Test (aktuell nur manuell geprüft).
 - **Domain:** derzeit Platzhalter `*.localhost`; vor Produktivstart festlegen (Matrix-`server_name` ist unveränderlich).

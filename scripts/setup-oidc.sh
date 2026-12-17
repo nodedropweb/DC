@@ -3,11 +3,10 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 source .env
-# Schlüsselordner kurz beschreibbar machen (root hat kein CAP_CHOWN), Schlüssel gehören dann www-data.
-docker compose exec -u root php sh -c 'mkdir -p /opt/drupal/private/keys && chmod 777 /opt/drupal/private/keys'
 docker compose exec -e MATRIX_HOST="$MATRIX_HOST" php sh -c '
   set -e
   vendor/bin/drush en simple_oauth consumers dc_oidc -y
+  mkdir -p /opt/drupal/private/keys
   [ -f /opt/drupal/private/keys/private.key ] || vendor/bin/drush simple-oauth:generate-keys /opt/drupal/private/keys
   chmod 600 /opt/drupal/private/keys/*.key
   vendor/bin/drush config:set simple_oauth.settings public_key /opt/drupal/private/keys/public.key -y
@@ -29,4 +28,3 @@ docker compose exec -e MATRIX_HOST="$MATRIX_HOST" php sh -c '
     echo \"consumer synapse: \" . \$c->id() . \"\n\";
   "
 '
-docker compose exec -u root php chmod 755 /opt/drupal/private/keys

@@ -63,3 +63,29 @@ services:
     healthcheck:
       test: ["CMD-SHELL", "php-fpm -t >/dev/null 2>&1 || exit 1"]
       interval: 30s
+
+  # Cron für Danse/Push Framework (Zustellung der Benachrichtigungen), alle 5 Minuten.
+  cron:
+    image: dc-php   # gleiches Image wie php (wird dort gebaut)
+    restart: unless-stopped
+    depends_on:
+      php: { condition: service_healthy }
+    command: ["sh", "-c", "while true; do sleep 300; vendor/bin/drush cron >/dev/null 2>&1 || echo 'cron fehlgeschlagen'; done"]
+    environment:
+      DRUPAL_DB_HOST: drupal-db
+      DRUPAL_DB_DRIVER: mysql
+      DRUPAL_DB_NAME: drupal
+      DRUPAL_DB_USER: drupal
+      DRUPAL_DB_PORT: "3306"
+      DRUPAL_HOST: ${DRUPAL_HOST}
+      REDIS_HOST: redis
+      MATRIX_API_URL: http://synapse:8008
+      MATRIX_SERVER_NAME: ${MATRIX_SERVER_NAME}
+    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_as_token]
+    volumes:
+      - ./drupal:/opt/drupal
+      - drupal_files:/opt/drupal/web/sites/default/files
+      - drupal_private:/opt/drupal/private
+    networks: [data-drupal, bridge-matrix, egress]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]

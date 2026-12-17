@@ -45,6 +45,7 @@ if ($host = getenv('DRUPAL_HOST')) {
 
 // Matrix-Brücke (Schritt 3): interne URL, nie öffentlich.
 $settings['dc_matrix_api_url'] = getenv('MATRIX_API_URL') ?: '';
+$settings['dc_public_base_url'] = getenv('DRUPAL_HOST') ? 'https://' . getenv('DRUPAL_HOST') : '';
 $settings['dc_matrix_server_name'] = getenv('MATRIX_SERVER_NAME') ?: '';
 $settings['dc_matrix_as_token'] = $dc_secret('synapse_as_token');
 
