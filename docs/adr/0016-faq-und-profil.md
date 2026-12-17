@@ -9,7 +9,7 @@ Wunsch des Besitzers: FAQ per vorhandenem Modul oder neu, **nachträglich bearbe
 - Modul `drupal/faq` geprüft: Security-Coverage ja, aber Core nur ^8.8–^10 → **nicht für Drupal 11 nutzbar**.
 - Eigenes Modul `dc_faq`: Inhaltstyp `faq` (Titel = Frage, `field_faq_answer`, `field_faq_weight` für die Reihenfolge), Seite `/faq` mit aufklappbaren Einträgen (SDC `faq-item`, `<details>`, ohne JavaScript), Menülink im Hauptmenü.
 - **Bearbeitung** über die normale Drupal-Oberfläche (Node-Formular, Revisionen) durch die Rolle `faq_editor` (nur FAQ-Rechte, keine Benutzer-/Node-Administration).
-- Antworttext mit eigenem Textformat `faq_html` (Whitelist-Tags, `nofollow`, Skripte werden entfernt – getestet). **Noch kein WYSIWYG-Editor**; CKEditor 5 ist ein möglicher Folgeschritt.
+- Antworttext mit eigenem Textformat `faq_html` (Whitelist-Tags, `nofollow`, Skripte werden entfernt – getestet). WYSIWYG-Editor siehe ADR-0026.
 
 ## Profil (`dc_profile`)
 - Felder am Benutzer, alle **freiwillig**: `field_dc_role` (Member, Entwickler, Agentur, Unternehmen, Maintainer – **Selbstauskunft, nicht geprüft**), `field_dc_company` (Name + https-Link), `field_dc_social` (bis zu 5 Links).

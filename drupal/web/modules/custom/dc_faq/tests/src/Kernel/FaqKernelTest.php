@@ -17,7 +17,7 @@ use Drupal\dc_faq\Controller\FaqController;
  */
 final class FaqKernelTest extends KernelTestBase {
 
-  protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'node', 'block', 'path_alias', 'dc_faq'];
+  protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'editor', 'ckeditor5', 'node', 'block', 'path_alias', 'dc_faq'];
 
   protected function setUp(): void {
     parent::setUp();
@@ -25,7 +25,7 @@ final class FaqKernelTest extends KernelTestBase {
     $this->installEntitySchema('path_alias');
     $this->installEntitySchema('node');
     $this->installSchema('node', ['node_access']);
-    $this->installConfig(['system', 'node', 'filter', 'dc_faq']);
+    $this->installConfig(['system', 'node', 'filter', 'editor', 'ckeditor5', 'dc_faq']);
     $this->container->get('theme_installer')->install(['dc_theme']);
     $this->config('system.theme')->set('default', 'dc_theme')->save();
     $this->container->get('theme.manager')->setActiveTheme($this->container->get('theme.initialization')->initTheme('dc_theme'));
@@ -84,6 +84,29 @@ final class FaqKernelTest extends KernelTestBase {
 
   public function testEmptyPageHasHint(): void {
     $this->assertStringContainsString('Noch keine Einträge', $this->page());
+  }
+
+
+  /**
+   * Der WYSIWYG-Editor (CKEditor 5) ist für das FAQ-Format gültig konfiguriert.
+   */
+  public function testFaqFormatUsesValidCkeditor5(): void {
+    $editor = \Drupal\editor\Entity\Editor::load('faq_html');
+    $this->assertNotNull($editor);
+    $this->assertSame('ckeditor5', $editor->getEditor());
+    $violations = $editor->getTypedData()->validate();
+    $messages = [];
+    foreach ($violations as $v) {
+      $messages[] = $v->getPropertyPath() . ': ' . $v->getMessage();
+    }
+    $this->assertSame([], $messages);
+    $format = \Drupal\filter\Entity\FilterFormat::load('faq_html');
+    $violations = $format->getTypedData()->validate();
+    $messages = [];
+    foreach ($violations as $v) {
+      $messages[] = $v->getPropertyPath() . ': ' . $v->getMessage();
+    }
+    $this->assertSame([], $messages);
   }
 
 }

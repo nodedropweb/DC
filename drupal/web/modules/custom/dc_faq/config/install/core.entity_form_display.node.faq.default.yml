@@ -9,7 +9,7 @@ bundle: faq
 mode: default
 content:
   title: {type: string_textfield, weight: 0, region: content, settings: {size: 80, placeholder: ''}, third_party_settings: {  }}
-  field_faq_answer: {type: text_textarea, weight: 1, region: content, settings: {rows: 8, placeholder: ''}, third_party_settings: {  }}
+  field_faq_answer: {type: text_textarea, weight: 1, region: content, settings: {rows: 10, placeholder: ''}, third_party_settings: {  }}
   field_faq_weight: {type: number, weight: 2, region: content, settings: {placeholder: ''}, third_party_settings: {  }}
   status: {type: boolean_checkbox, weight: 10, region: content, settings: {display_label: true}, third_party_settings: {  }}
 hidden: {  }

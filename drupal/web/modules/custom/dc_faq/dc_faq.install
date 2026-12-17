@@ -1,0 +1,24 @@
+<?php
+
+/**
+ * @file
+ * Installations- und Update-Hooks für dc_faq.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Config\FileStorage;
+
+/**
+ * Aktiviert den WYSIWYG-Editor (CKEditor 5) für das Textformat faq_html.
+ */
+function dc_faq_update_10001(): void {
+  \Drupal::service('module_installer')->install(['editor', 'ckeditor5']);
+  $source = new FileStorage(\Drupal::service('extension.list.module')->getPath('dc_faq') . '/config/install');
+  $config_factory = \Drupal::configFactory();
+  // Textformat ohne filter_autop (mit CKEditor 5 nicht kombinierbar) und Editor.
+  foreach (['filter.format.faq_html', 'editor.editor.faq_html'] as $name) {
+    $data = $source->read($name);
+    $config_factory->getEditable($name)->setData($data)->save();
+  }
+}

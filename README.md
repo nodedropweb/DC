@@ -53,6 +53,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [x] Datenschutzdokumentation (`docs/datenschutz/`: Verarbeitungsverzeichnis, Löschkonzept, Betroffenenrechte, TOMs, Datenschutzerklärung-Entwurf, DSFA-Schwellwert; ADR-0023); dabei 4 Lücken im Code geschlossen (Kommentar-IP, nginx-Zugriffslog, Stimmen gelöschter Konten, Datenexport `drush dc:user-export`); 78 Tests grün; juristische Prüfung steht aus
   - [x] Matrix-Kontolöschung (`scripts/matrix-delete-user.sh`), Aufbewahrung Danse 30 Tage/Push-Queue 7 Tage, Token-Laufzeiten 5 Min., keine Fremdserver im SSO (ADR-0024); im Stack geprüft; 79 Tests grün
   - [x] Barrierefreiheit: axe-core-Prüfung (9 Seiten, Dunkel/Hell/mobil), Überschriften, H1, Kontrast, Marken-Link korrigiert; 2 Restbefunde im Kernmarkup (ADR-0025); 80 Tests grün
+  - [x] FAQ: WYSIWYG-Editor CKEditor 5 (Kern, ohne Fremdanfragen), Update-Hook für Bestandsinstallationen (ADR-0026); 81 Tests
   - [ ] Offen: Hoster/Mail-AVV, Backup-Frist, WYSIWYG, Barrierefreiheitstest, Redis (phpredis) prüfen, Element-Client/Push prüfen, eigenes Basistheme statt Stable 9
   - [ ] Fragenliste (Views), Frageformular, Sortierung (akzeptierte zuerst), WYSIWYG für FAQ, Browser-/Barrierefreiheitstest
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)

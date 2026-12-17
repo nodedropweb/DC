@@ -12,15 +12,9 @@ filters:
     status: true
     weight: -10
     settings:
-      allowed_html: '<a href hreflang> <em> <strong> <cite> <code> <ul type> <ol start type> <li> <dl> <dt> <dd> <p> <br> <h3> <h4> <blockquote>'
+      allowed_html: '<br> <p> <h3> <h4> <a href> <em> <strong> <code> <ul> <ol start> <li> <blockquote>'
       filter_html_help: true
       filter_html_nofollow: true
-  filter_autop:
-    id: filter_autop
-    provider: filter
-    status: true
-    weight: 0
-    settings: {  }
   filter_url:
     id: filter_url
     provider: filter

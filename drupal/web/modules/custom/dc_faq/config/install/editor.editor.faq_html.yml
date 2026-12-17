@@ -1,0 +1,20 @@
+langcode: de
+status: true
+dependencies:
+  config: [filter.format.faq_html]
+  module: [ckeditor5]
+format: faq_html
+editor: ckeditor5
+settings:
+  toolbar:
+    items: [heading, bold, italic, code, '|', link, '|', bulletedList, numberedList, blockQuote, '|', undo, redo]
+  plugins:
+    ckeditor5_heading:
+      enabled_headings: [heading3, heading4]
+    ckeditor5_list:
+      properties:
+        reversed: false
+        startIndex: true
+      multiBlock: true
+image_upload:
+  status: false
