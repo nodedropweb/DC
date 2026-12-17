@@ -1,0 +1,8 @@
+name: 'Drupal Center Matrix-Benachrichtigungen'
+type: module
+description: 'Push-Framework-Kanal: stellt Danse-Benachrichtigungen per Matrix-Bot (Application Service) in einem privaten Raum zu. Opt-in, standardmäßig aus. Siehe ADR-0012.'
+package: Drupal Center
+core_version_requirement: ^11.3
+dependencies:
+  - push_framework:push_framework
+  - danse:danse

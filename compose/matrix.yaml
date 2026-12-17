@@ -36,9 +36,12 @@ services:
       - synapse_macaroon_secret
       - synapse_form_secret
       - synapse_oidc_client_secret
+      - synapse_as_token
+      - synapse_hs_token
     volumes:
       - synapse_data:/data
       - ./docker/synapse/homeserver.yaml.tpl:/homeserver.yaml.tpl:ro
+      - ./docker/synapse/appservice-dcbot.yaml.tpl:/appservice-dcbot.yaml.tpl:ro
       - ./docker/synapse/render-config.sh:/render-config.sh:ro
     # data-matrix: DB; bridge-matrix: Drupal-Zugriff; egress: Push-Gateways (optional abschaltbar)
     networks: [data-matrix, bridge-matrix, edge, egress]

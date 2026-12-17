@@ -44,6 +44,10 @@ secrets:
     file: ./secrets/synapse_form_secret
   synapse_oidc_client_secret:
     file: ./secrets/synapse_oidc_client_secret
+  synapse_as_token:
+    file: ./secrets/synapse_as_token
+  synapse_hs_token:
+    file: ./secrets/synapse_hs_token
 
 volumes:
   drupal_files:

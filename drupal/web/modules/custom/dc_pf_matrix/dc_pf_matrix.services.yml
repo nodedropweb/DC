@@ -1,0 +1,7 @@
+services:
+  dc_pf_matrix.bot:
+    class: Drupal\dc_pf_matrix\MatrixBot
+    arguments: ['@http_client', '@user.data', '@logger.channel.push_framework']
+  Drupal\dc_pf_matrix\Hook\UserFormHooks:
+    class: Drupal\dc_pf_matrix\Hook\UserFormHooks
+    arguments: ['@dc_pf_matrix.bot']

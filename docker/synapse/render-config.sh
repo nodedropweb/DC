@@ -16,6 +16,11 @@ sed -e "s|__SERVER_NAME__|${MATRIX_SERVER_NAME}|g" \
     -e "s|__MATRIX_HOST__|${MATRIX_HOST}|g" \
     -e "s|__DRUPAL_HOST__|${DRUPAL_HOST}|g" \
     /homeserver.yaml.tpl > "$CONF/homeserver.yaml"
+SERVER_RE=$(printf '%s' "$MATRIX_SERVER_NAME" | sed 's/\./\\./g')
+rm -f "$CONF/appservice-dcbot.yaml"
+sed -e "s|__AS_TOKEN__|$(rd synapse_as_token)|g" -e "s|__HS_TOKEN__|$(rd synapse_hs_token)|g" \
+    -e "s|__SERVER_NAME_RE__|${SERVER_RE}|g" /appservice-dcbot.yaml.tpl > "$CONF/appservice-dcbot.yaml"
+chmod 600 "$CONF/appservice-dcbot.yaml"
 cat > "$CONF/log.config" <<LOG
 version: 1
 formatters: { plain: { format: "%(asctime)s %(levelname)s %(name)s: %(message)s" } }
@@ -24,7 +29,7 @@ root: { level: WARNING, handlers: [console] }
 disable_existing_loggers: false
 LOG
 chmod 600 "$CONF/homeserver.yaml"
-chown 991:991 "$CONF/homeserver.yaml" "$CONF/log.config"
+chown 991:991 "$CONF/homeserver.yaml" "$CONF/log.config" "$CONF/appservice-dcbot.yaml"
 chown -R 991:991 /data
 # Nur Entwicklung (compose.dev.yaml): lokale Caddy-CA lesbar für UID 991 bereitstellen.
 if [ -n "${DEV_CA_FILE:-}" ] && [ -f "$DEV_CA_FILE" ]; then

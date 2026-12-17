@@ -15,6 +15,18 @@ services:
       test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
       interval: 30s
 
+  # Einmalig: Schreibrechte für www-data (UID 82) auf den Volumes; php läuft ohne CAP_CHOWN.
+  init-perms:
+    image: ${BUSYBOX_IMAGE:-busybox:1.37}
+    user: "0:0"
+    command: ["sh", "-c", "mkdir -p /files/php /private && chown -R 82:82 /files /private"]
+    volumes:
+      - drupal_files:/files
+      - drupal_private:/private
+    networks: []
+    network_mode: none
+    restart: "no"
+
   php:
     build:
       context: ./docker/drupal
@@ -23,6 +35,7 @@ services:
         INSTALL_PHPREDIS: ${INSTALL_PHPREDIS:-1}
     restart: unless-stopped
     depends_on:
+      init-perms: { condition: service_completed_successfully }
       drupal-db: { condition: service_healthy }
       redis:     { condition: service_healthy }
     environment:
@@ -33,8 +46,9 @@ services:
       DRUPAL_DB_PORT: "3306"
       REDIS_HOST: redis
       MATRIX_API_URL: http://synapse:8008
+      MATRIX_SERVER_NAME: ${MATRIX_SERVER_NAME}
       DRUPAL_HOST: ${DRUPAL_HOST}
-    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_oidc_client_secret]
+    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_oidc_client_secret, synapse_as_token]
     volumes:
       - ./drupal:/opt/drupal
       - drupal_files:/opt/drupal/web/sites/default/files

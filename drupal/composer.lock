@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "4c7120b8a6ee64619281e4cf8c061f3b",
+    "content-hash": "c9185dbb9b4510c7f8a9b944ea8c2d0c",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1020,6 +1020,92 @@
             "time": "2026-10-01T06:59:29+00:00"
         },
         {
+            "name": "drupal/advancedqueue",
+            "version": "1.8.0",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/advancedqueue.git",
+                "reference": "8.x-1.8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/advancedqueue-8.x-1.8.zip",
+                "reference": "8.x-1.8",
+                "shasum": "1a175d2a563e444ddf682a5ccb4edf9f988ae6c3"
+            },
+            "require": {
+                "drupal/core": "^11.4 || ^12"
+            },
+            "require-dev": {
+                "drupal/plugin": "^2"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "8.x-1.8",
+                    "datestamp": "1796232079",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "alexpott",
+                    "homepage": "https://www.drupal.org/user/157725"
+                },
+                {
+                    "name": "amitaibu",
+                    "homepage": "https://www.drupal.org/user/57511"
+                },
+                {
+                    "name": "bojanz",
+                    "homepage": "https://www.drupal.org/user/86106"
+                },
+                {
+                    "name": "damien tournoud",
+                    "homepage": "https://www.drupal.org/user/22211"
+                },
+                {
+                    "name": "dawehner",
+                    "homepage": "https://www.drupal.org/user/99340"
+                },
+                {
+                    "name": "jcnventura",
+                    "homepage": "https://www.drupal.org/user/122464"
+                },
+                {
+                    "name": "jsacksick",
+                    "homepage": "https://www.drupal.org/user/972218"
+                },
+                {
+                    "name": "mglaman",
+                    "homepage": "https://www.drupal.org/user/2416470"
+                },
+                {
+                    "name": "pjcdawkins",
+                    "homepage": "https://www.drupal.org/user/1025236"
+                },
+                {
+                    "name": "rszrama",
+                    "homepage": "https://www.drupal.org/user/49344"
+                }
+            ],
+            "description": "Provides a better Queue API.",
+            "homepage": "https://www.drupal.org/project/advancedqueue",
+            "keywords": [
+                "Actively maintained"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/advancedqueue"
+            }
+        },
+        {
             "name": "drupal/consumers",
             "version": "1.24.0",
             "source": {
@@ -1465,6 +1551,176 @@
                 "GPL-2.0-or-later"
             ],
             "description": "Core and its dependencies with known-compatible minor versions. Require this project INSTEAD OF drupal/core."
+        },
+        {
+            "name": "drupal/danse",
+            "version": "2.3.8",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/danse.git",
+                "reference": "2.3.8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/danse-2.3.8.zip",
+                "reference": "2.3.8",
+                "shasum": "e41963d17b8a1c97f33ca6ce0801fe9bd1ef8038"
+            },
+            "require": {
+                "drupal/core": "^11.3 || ^12",
+                "php": ">=8.1"
+            },
+            "conflict": {
+                "drupal/push_framework": "<2.3.7"
+            },
+            "require-dev": {
+                "drupal/eca": "^2.0 || ^3.0",
+                "drupal/push_framework": "^2.3.7"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "2.3.8",
+                    "datestamp": "1796634370",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "danielspeicher",
+                    "homepage": "https://www.drupal.org/user/3621778"
+                },
+                {
+                    "name": "jurgenhaas",
+                    "homepage": "https://www.drupal.org/user/168924"
+                }
+            ],
+            "description": "Event driven framework to audit system activity, create notifications from them and allow users to subscribe to them.",
+            "homepage": "https://www.drupal.org/project/danse",
+            "keywords": [
+                "Drupal",
+                "Notification",
+                "Subscription"
+            ],
+            "support": {
+                "source": "https://drupal.org/project/danse",
+                "issues": "https://drupal.org/project/issues/danse"
+            }
+        },
+        {
+            "name": "drupal/matrix_api",
+            "version": "2.0.6",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/matrix_api.git",
+                "reference": "2.0.6"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/matrix_api-2.0.6.zip",
+                "reference": "2.0.6",
+                "shasum": "63cb3b6c6111544f62dbbe16cf90420dbd349279"
+            },
+            "require": {
+                "drupal/core": "^8 || ^9 || ^10 || ^11"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "2.0.6",
+                    "datestamp": "1766432405",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0+"
+            ],
+            "authors": [
+                {
+                    "name": "freelock",
+                    "homepage": "https://www.drupal.org/user/313537"
+                }
+            ],
+            "description": "Matrix API Module",
+            "homepage": "https://www.drupal.org/project/matrix_api",
+            "keywords": [
+                "Drupal",
+                "Integrations"
+            ],
+            "support": {
+                "source": "http://cgit.drupalcode.org/matrix_api",
+                "issues": "https://www.drupal.org/project/issues/matrix_api"
+            }
+        },
+        {
+            "name": "drupal/push_framework",
+            "version": "2.3.8",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/push_framework.git",
+                "reference": "2.3.8"
+            },
+            "dist": {
+                "type": "zip",
+                "url": "https://ftp.drupal.org/files/projects/push_framework-2.3.8.zip",
+                "reference": "2.3.8",
+                "shasum": "c62c45bb63c3d98bbb13f998e28cdc11f4dbd28f"
+            },
+            "require": {
+                "drupal/advancedqueue": "^1.4",
+                "drupal/core": "^11.3 || ^12",
+                "php": ">=8.1"
+            },
+            "require-dev": {
+                "drupal/danse": "^2.3",
+                "drupal/eca": "^2.0 || ^3.0"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "drupal": {
+                    "version": "2.3.8",
+                    "datestamp": "1796636990",
+                    "security-coverage": {
+                        "status": "covered",
+                        "message": "Covered by Drupal's security advisory policy"
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "danielspeicher",
+                    "homepage": "https://www.drupal.org/user/3621778"
+                },
+                {
+                    "name": "jurgenhaas",
+                    "homepage": "https://www.drupal.org/user/168924"
+                }
+            ],
+            "description": "Base Module for Push Framework to deliver messages",
+            "homepage": "https://www.drupal.org/project/push_framework",
+            "keywords": [
+                "Delivery",
+                "Drupal",
+                "Push"
+            ],
+            "support": {
+                "source": "https://git.drupalcode.org/project/push_framework"
+            }
         },
         {
             "name": "drupal/redis",

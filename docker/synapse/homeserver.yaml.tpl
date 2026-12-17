@@ -53,3 +53,7 @@ oidc_providers:
         localpart_template: "u{{ user.sub }}"        # pseudonym: Drupal-UID, kein Klarname
         display_name_template: "{{ user.preferred_username or user.name }}"
     allow_existing_users: false
+
+# --- Benachrichtigungs-Bot (Application Service, ADR-0012) ---
+app_service_config_files:
+  - /run/synapse/appservice-dcbot.yaml

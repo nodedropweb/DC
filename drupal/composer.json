@@ -20,6 +20,9 @@
         "drupal/core-project-message": "^11.5",
         "drupal/core-recipe-unpack": "^11.5",
         "drupal/core-recommended": "^11.5",
+        "drupal/danse": "^2.3",
+        "drupal/matrix_api": "^2.0",
+        "drupal/push_framework": "^2.3",
         "drupal/redis": "^1.11",
         "drupal/simple_oauth": "^6.1",
         "drush/drush": "^13.8"
