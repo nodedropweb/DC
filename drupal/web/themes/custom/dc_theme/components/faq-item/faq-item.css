@@ -1,0 +1,4 @@
+.faq-item { border-bottom: 1px solid var(--dc-border, #d0d7de); padding: .75rem 0; }
+.faq-item__question { cursor: pointer; font-weight: 600; }
+.faq-item__question:focus-visible { outline: 3px solid var(--dc-accent, #0b5cad); outline-offset: 2px; }
+.faq-item__answer { margin-top: .5rem; }

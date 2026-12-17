@@ -1,0 +1,5 @@
+dc_faq.page:
+  title: FAQ
+  route_name: dc_faq.page
+  menu_name: main
+  weight: 50

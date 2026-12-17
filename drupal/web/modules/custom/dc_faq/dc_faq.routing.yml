@@ -1,0 +1,7 @@
+dc_faq.page:
+  path: '/faq'
+  defaults:
+    _controller: 'Drupal\dc_faq\Controller\FaqController::page'
+    _title: 'Häufige Fragen (FAQ)'
+  requirements:
+    _permission: 'access content'

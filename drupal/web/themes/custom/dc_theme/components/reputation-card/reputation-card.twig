@@ -1,0 +1,14 @@
+<section class="reputation-card" aria-labelledby="rep-title">
+  <h2 id="rep-title" class="reputation-card__title">{{ 'Reputation'|t }}</h2>
+  <p class="reputation-card__score"><strong>{{ reputation }}</strong>
+    <span class="reputation-card__stats">{{ answers }} {{ 'Antworten'|t }} · {{ accepted }} {{ 'akzeptiert'|t }}</span></p>
+  {% if badges %}
+    <ul class="reputation-card__badges" aria-label="{{ 'Badges'|t }}">
+      {% for badge in badges %}
+        <li class="reputation-card__badge reputation-card__badge--{{ badge.id }}" title="{{ badge.description }}">{{ badge.label }}</li>
+      {% endfor %}
+    </ul>
+  {% else %}
+    <p class="reputation-card__empty">{{ 'Noch keine Badges – beantworte Fragen, um welche zu verdienen.'|t }}</p>
+  {% endif %}
+</section>

@@ -6,7 +6,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 D="docker compose exec -T php vendor/bin/drush"
-$D en comment sdc votingapi dc_community -y
+$D en comment sdc votingapi dc_community dc_profile dc_faq -y
 $D theme:install dc_theme -y
 $D config:set system.theme default dc_theme -y
 $D php:eval '

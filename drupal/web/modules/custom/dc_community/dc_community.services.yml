@@ -7,9 +7,11 @@ services:
   dc_community.accepted_answer:
     class: Drupal\dc_community\AcceptedAnswer
     arguments: ['@entity_type.manager']
+  dc_community.badges:
+    class: Drupal\dc_community\BadgeCalculator
   dc_community.reputation:
     class: Drupal\dc_community\Reputation
     arguments: ['@database', '@dc_community.reputation_calculator']
   Drupal\dc_community\Hook\CommunityHooks:
     class: Drupal\dc_community\Hook\CommunityHooks
-    arguments: ['@dc_community.voting', '@dc_community.accepted_answer']
+    arguments: ['@dc_community.voting', '@dc_community.accepted_answer', '@dc_community.reputation', '@dc_community.badges']

@@ -21,6 +21,16 @@ class Reputation {
   ) {}
 
   public function forUser(int $uid): int {
+    $stats = $this->stats($uid);
+    return $this->calculator->score($stats['up'], $stats['down'], $stats['accepted']);
+  }
+
+  /**
+   * Kennzahlen eines Nutzers (Grundlage für Reputation und Badges).
+   *
+   * @return array{up:int,down:int,accepted:int,answers:int}
+   */
+  public function stats(int $uid): array {
     $votes = $this->database->select('votingapi_vote', 'v');
     $votes->innerJoin('comment_field_data', 'c', 'c.cid = v.entity_id AND c.default_langcode = 1');
     $votes->condition('v.type', VoteManager::VOTE_TYPE)
@@ -35,9 +45,17 @@ class Reputation {
     $accepted->innerJoin('comment_field_data', 'c', 'c.cid = n.' . AcceptedAnswer::FIELD . ' AND c.default_langcode = 1');
     $accepted->condition('c.uid', $uid)->condition('n.uid', $uid, '<>')
       ->condition('n.default_langcode', 1);
-    $count = (int) $accepted->countQuery()->execute()->fetchField();
 
-    return $this->calculator->score((int) ($row['up'] ?? 0), (int) ($row['down'] ?? 0), $count);
+    $answers = $this->database->select('comment_field_data', 'c')
+      ->condition('c.uid', $uid)->condition('c.status', 1)
+      ->condition('c.default_langcode', 1)->condition('c.entity_type', 'node');
+
+    return [
+      'up' => (int) ($row['up'] ?? 0),
+      'down' => (int) ($row['down'] ?? 0),
+      'accepted' => (int) $accepted->countQuery()->execute()->fetchField(),
+      'answers' => (int) $answers->countQuery()->execute()->fetchField(),
+    ];
   }
 
 }

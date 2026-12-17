@@ -1,0 +1,16 @@
+langcode: de
+status: true
+dependencies:
+  module: [link, user]
+id: user.field_dc_company
+field_name: field_dc_company
+entity_type: user
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

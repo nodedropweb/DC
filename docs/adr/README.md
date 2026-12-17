@@ -20,3 +20,5 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0013](0013-teststrategie.md) | Teststrategie (Unit + Kernel, SQLite) | akzeptiert |
 | [0014](0014-community-votes-reputation.md) | Community: Votes, akzeptierte Antworten, Reputation (Voting API) | akzeptiert |
 | [0015](0015-sdc-theme.md) | Frontend: SDC-Theme `dc_theme` mit Vote-Komponente | akzeptiert |
+| [0016](0016-faq-und-profil.md) | FAQ als Inhaltstyp, freiwillige Profilangaben | akzeptiert |
+| [0017](0017-badges-und-reputation-im-profil.md) | Badges und Reputationsanzeige im Profil | akzeptiert |

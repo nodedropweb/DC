@@ -11,6 +11,10 @@ use Drupal\Core\Render\BubbleableMetadata;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Url;
 use Drupal\dc_community\AcceptedAnswer;
+use Drupal\dc_community\BadgeCalculator;
+use Drupal\dc_community\Reputation;
+use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
+use Drupal\Core\Entity\EntityInterface;
 use Drupal\dc_community\VoteManager;
 use Drupal\votingapi\VoteInterface;
 
@@ -22,6 +26,8 @@ final class CommunityHooks {
   public function __construct(
     private readonly VoteManager $votes,
     private readonly AcceptedAnswer $accepted,
+    private readonly Reputation $reputation,
+    private readonly BadgeCalculator $badges,
   ) {}
 
   /**
@@ -80,6 +86,34 @@ final class CommunityHooks {
     }
   }
 
+  /**
+   * Reputation und Badges im Profil (Anzeige der Summe, keine Einzelvotes).
+   */
+  #[Hook('user_view')]
+  public function userView(array &$build, EntityInterface $user, EntityViewDisplayInterface $display, string $view_mode): void {
+    if ($view_mode !== 'full' || $user->isAnonymous()) {
+      return;
+    }
+    $stats = $this->reputation->stats((int) $user->id());
+    $score = $this->reputation->forUser((int) $user->id());
+    $build['dc_reputation'] = [
+      '#type' => 'component',
+      '#component' => 'dc_theme:reputation-card',
+      '#props' => [
+        'reputation' => $score,
+        'answers' => $stats['answers'],
+        'accepted' => $stats['accepted'],
+        'badges' => $this->badges->earned($stats, $score),
+      ],
+      '#weight' => -10,
+      '#cache' => [
+        'tags' => [self::ALL_VOTES_TAG, 'comment_list', 'node_list', 'user:' . $user->id()],
+      ],
+    ];
+  }
+
+  public const ALL_VOTES_TAG = 'dc_community:votes_all';
+
   public static function cacheTag(int $cid): string {
     return 'dc_community:votes:' . $cid;
   }
@@ -99,7 +133,7 @@ final class CommunityHooks {
 
   private function invalidate($entity): void {
     if ($entity instanceof VoteInterface && $entity->getVotedEntityType() === 'comment') {
-      Cache::invalidateTags([self::cacheTag((int) $entity->getVotedEntityId())]);
+      Cache::invalidateTags([self::cacheTag((int) $entity->getVotedEntityId()), self::ALL_VOTES_TAG]);
     }
   }
 

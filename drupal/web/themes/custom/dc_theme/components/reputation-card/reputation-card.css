@@ -1,0 +1,6 @@
+.reputation-card { border: 1px solid var(--dc-border, #d0d7de); border-radius: .5rem; padding: 1rem; margin-block: 1rem; }
+.reputation-card__title { margin: 0 0 .5rem; font-size: 1.125rem; }
+.reputation-card__score strong { font-size: 2rem; }
+.reputation-card__stats { color: var(--dc-muted, #5b636b); margin-inline-start: .75rem; }
+.reputation-card__badges { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
+.reputation-card__badge { background: var(--dc-bg-accepted, #effaf1); color: var(--dc-accepted, #1a7f37); border: 1px solid var(--dc-accepted, #1a7f37); border-radius: 1rem; padding: .125rem .75rem; font-size: .875rem; }

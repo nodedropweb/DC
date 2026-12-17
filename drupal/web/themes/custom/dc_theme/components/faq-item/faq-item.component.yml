@@ -1,0 +1,13 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: FAQ-Eintrag
+status: stable
+description: 'Aufklappbarer FAQ-Eintrag ohne JavaScript (<details>).'
+slots:
+  question:
+    title: Frage
+  answer:
+    title: Antwort
+libraryOverrides:
+  css:
+    component:
+      faq-item.css: {}

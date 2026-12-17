@@ -1,0 +1,31 @@
+<?php
+
+/**
+ * @file
+ * Setzt die Profilfelder in Formular- und Anzeigemodus.
+ */
+
+declare(strict_types=1);
+
+/**
+ * Implements hook_install().
+ */
+function dc_profile_install(): void {
+  $repository = \Drupal::service('entity_display.repository');
+  $form = $repository->getFormDisplay('user', 'user');
+  $form->setComponent('field_dc_role', ['type' => 'options_select', 'weight' => 60])
+    ->setComponent('field_dc_company', ['type' => 'link_default', 'weight' => 61])
+    ->setComponent('field_dc_social', ['type' => 'link_default', 'weight' => 62])
+    ->save();
+  $view = $repository->getViewDisplay('user', 'user');
+  $view->setComponent('field_dc_role', ['type' => 'list_default', 'label' => 'inline', 'weight' => 1])
+    ->setComponent('field_dc_company', [
+      'type' => 'link', 'label' => 'inline', 'weight' => 2,
+      'settings' => ['trim_length' => 80, 'rel' => 'nofollow ugc noopener', 'target' => '_blank', 'url_only' => FALSE, 'url_plain' => FALSE],
+    ])
+    ->setComponent('field_dc_social', [
+      'type' => 'link', 'label' => 'above', 'weight' => 3,
+      'settings' => ['trim_length' => 80, 'rel' => 'nofollow ugc noopener', 'target' => '_blank', 'url_only' => FALSE, 'url_plain' => FALSE],
+    ])
+    ->save();
+}
