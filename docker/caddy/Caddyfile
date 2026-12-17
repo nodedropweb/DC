@@ -10,6 +10,7 @@
 }
 
 {$MATRIX_HOST} {
+  header Referrer-Policy no-referrer
   # Nur Client-API und Föderation (falls aktiviert); keine Admin-API nach außen
   @admin path /_synapse/admin/*
   respond @admin 403

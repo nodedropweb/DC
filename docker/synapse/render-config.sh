@@ -28,7 +28,13 @@ handlers: { console: { class: logging.StreamHandler, formatter: plain } }
 root: { level: WARNING, handlers: [console] }
 disable_existing_loggers: false
 LOG
+# Datenschutz: Die Standard-Seitenvorlage (SSO-Bestätigung u. a.) lädt Logos von matrix.org, riot.im und
+# static.element.io – der Browser der Nutzer würde diese Fremdserver kontaktieren. Logo-Zeilen entfernen.
+TPL=$(python3 -c 'import os, synapse; print(os.path.join(os.path.dirname(synapse.__file__), "res", "templates"))')
+rm -rf "$CONF/templates"; mkdir -p "$CONF/templates"
+sed '/<img src="https:\/\//d' "$TPL/_base.html" > "$CONF/templates/_base.html"
 chmod 600 "$CONF/homeserver.yaml"
+chown -R 991:991 "$CONF/templates"
 chown 991:991 "$CONF/homeserver.yaml" "$CONF/log.config" "$CONF/appservice-dcbot.yaml"
 chown -R 991:991 /data
 # Nur Entwicklung (compose.dev.yaml): lokale Caddy-CA lesbar für UID 991 bereitstellen.

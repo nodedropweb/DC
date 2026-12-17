@@ -19,8 +19,9 @@ Diese Unterlagen beschreiben, welche personenbezogenen Daten das System tatsäch
 - Stimmen eines gelöschten Kontos werden **anonymisiert** (Summen bleiben).
 - Es gibt einen **Datenexport pro Konto**: `drush dc:user-export <uid>`.
 - Update-Modul und Sicherheits-Feed des Kerns (Anfragen an updates.drupal.org) sind aus.
+- Matrix-Konto-Löschung per `scripts/matrix-delete-user.sh <UID>`; Danse-/Push-Queue-Daten werden nach 30/7 Tagen gelöscht; Synapse-Seiten laden keine Fremdserver mehr (ADR-0024).
 
 Siehe ADR-0023.
 
 ## Offene Punkte (Kurzliste)
-Hosting-/Mail-Anbieter und AV-Verträge, Aufbewahrung von Backups, Löschung des Matrix-Kontos (manuell, ungetestet), Inaktivitätsfrist für Konten, Queue-Reste des Push-Frameworks, Impressum/Verantwortlicher. Details in den Dokumenten.
+Hosting-/Mail-Anbieter und AV-Verträge, Aufbewahrung von Backups, Inaktivitätsfrist für Konten, Impressum/Verantwortlicher. Details in den Dokumenten.

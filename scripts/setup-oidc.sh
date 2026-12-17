@@ -24,6 +24,8 @@ docker compose exec -e MATRIX_HOST="$MATRIX_HOST" php sh -c '
     \$c->set(\"confidential\", TRUE);
     \$c->set(\"automatic_authorization\", TRUE);
     \$c->set(\"pkce\", FALSE);
+    \$c->set(\"access_token_expiration\", 300);    // Auth-Code und Access-Token: 5 Minuten
+    \$c->set(\"refresh_token_expiration\", 3600);  // ungenutzt: nur der Grant authorization_code ist aktiv
     \$c->set(\"user_id\", 1);
     \$c->set(\"redirect\", \"https://\" . getenv(\"MATRIX_HOST\") . \"/_synapse/client/oidc/callback\");
     \$c->set(\"grant_types\", [[\"value\" => \"authorization_code\"]]);

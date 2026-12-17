@@ -30,6 +30,8 @@ retention:
 forget_rooms_on_leave: true
 redaction_retention_period: 7d
 user_ips_max_age: 28d
+templates:
+  custom_template_directory: /run/synapse/templates   # ohne externe Logos (ADR-0024)
 trusted_key_servers: []
 suppress_key_server_warning: true
 

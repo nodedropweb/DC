@@ -28,3 +28,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0021](0021-docker-lauf-befunde.md) | Docker-Lauf: Befunde (Update-Feeds aus, obsolete Kernteile) | akzeptiert |
 | [0022](0022-matrix-ende-zu-ende.md) | Matrix-Ende-zu-Ende: SSO-Berechtigung, automatisches Folgen, Kommentartyp | akzeptiert |
 | [0023](0023-datenschutzdokumentation.md) | Datenschutzdokumentation und Korrekturen (Kommentar-IP, Zugriffslog, Stimmen, Export) | akzeptiert |
+| [0024](0024-matrix-loeschung-und-aufbewahrung.md) | Matrix-Kontolöschung, Aufbewahrungsfristen, Token-Laufzeiten, keine Fremdserver im SSO | akzeptiert |

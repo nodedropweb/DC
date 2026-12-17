@@ -10,6 +10,7 @@ Nur Maßnahmen, die im Repository belegt sind. Quelle in Klammern.
 - SSO ohne E-Mail-Scope, Matrix-ID pseudonym `@u<UID>` (ADR-0010).
 - Keine externen Ressourcen: Schriften selbst gehostet, keine CDNs, keine Analyse, keine Gravatar-Anfragen (ADR-0018). Anzeigemodus nur im Browser-Speicher.
 - Matrix-Föderation dauerhaft aus, `report_stats: false`, Presence aus, keine Fremd-Schlüsselserver (ADR-0006/0008).
+- Synapse-Seitenvorlage ohne externe Logos, `Referrer-Policy: no-referrer` für den Matrix-Host; Aufbewahrungsfristen für Danse (30 Tage) und Push-Queue (7 Tage) (ADR-0024).
 - Update-Modul und Sicherheits-Feed des Kerns aus (kein Seitenabgleich mit drupal.org; ADR-0021).
 
 ## Zugriffskontrolle
@@ -28,7 +29,7 @@ Nur Maßnahmen, die im Repository belegt sind. Quelle in Klammern.
 Siehe Verarbeitungsverzeichnis V6: nginx-/Caddy-Zugriffslog aus, Synapse ab WARNING, Drupal-Ereignisprotokoll begrenzt auf 1.000 Einträge.
 
 ## Integrität und Tests
-- 78 Unit-/Kernel-Tests (ADR-0013), Browser-Durchläufe im Docker-Stack (ADR-0021/0022), Abhängigkeitsprüfung mit `composer audit` statt Update-Feed.
+- 79 Unit-/Kernel-Tests (ADR-0013), Browser-Durchläufe im Docker-Stack (ADR-0021/0022), Abhängigkeitsprüfung mit `composer audit` statt Update-Feed.
 
 ## Noch nicht umgesetzt (offen)
 - Verschlüsselung/Rotation der Backups, Wiederherstellungstest (Schritt 5).

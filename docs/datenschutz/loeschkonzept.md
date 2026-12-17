@@ -11,11 +11,13 @@ Grundsatz: so wenig speichern wie möglich, so kurz wie möglich. „Umgesetzt�
 | Abgegebene Stimmen | bis Kontolöschung | **anonymisiert** (Konto 0), Summen bleiben | umgesetzt + Kernel-Test |
 | Profilfelder | bis Änderung/Kontolöschung | mit dem Konto | umgesetzt |
 | Reputation, Badges | nicht gespeichert, laufend berechnet | entfällt mit den Beiträgen/Stimmen | umgesetzt |
-| Matrix-Opt-in, Raum-ID, Thread-Abos | bis Kontolöschung | `users_data` wird mit dem Konto gelöscht | umgesetzt (Kern) |
-| Danse-Benachrichtigungen | bis Kontolöschung | beim Löschen/Zuordnen werden sie gelöscht (Danse-Hook `user_cancel`) | umgesetzt (Modulcode geprüft); bei „Sperren“ nur als zugestellt markiert |
-| Push-Queue-Einträge (advancedqueue) | nach Verarbeitung | **offen**: prüfen, ob Reste mit UID/Entität bleiben, ggf. Aufräum-Job |
-| Matrix-Nachrichten | 365 Tage (Synapse-Retention), nach Kontolöschung früher auf Anfrage | Synapse-Admin-API (Deaktivieren mit Erase) | **manuell, ungetestet** |
-| Matrix-Konto | bis Löschung | `POST /_synapse/admin/v1/deactivate/<matrix-id>` mit `{"erase": true}` (nur intern, Caddy blockt `/_synapse/admin/*` von außen) | **manuell, ungetestet** |
+| Matrix-Opt-in, Raum-ID, Thread-Abos | bis Kontolöschung | `users_data` wird mit dem Konto gelöscht | umgesetzt (Kern); Matrix-Seite siehe unten |
+| Danse-Ereignisse und -Benachrichtigungen | **30 Tage** (Standard wäre „für immer“); bei Kontolöschung sofort | Danse-Prune per Cron (`danse.settings: prune.content`), beim Löschen/Zuordnen zusätzlich Danse-Hook `user_cancel` | umgesetzt + im Stack geprüft (gealterter Datensatz wurde gelöscht); bei „Sperren“ nur als zugestellt markiert |
+| Push-Queue-Jobs (advancedqueue, enthalten Nutzer-ID und Benachrichtigungs-ID) | **7 Tage** nach Verarbeitung (Standard wäre „für immer“) | Queue-Schwellwert, Aufräumen beim Cron | umgesetzt + im Stack geprüft (gealterter Job wurde gelöscht) |
+| Matrix-Nachrichten | 365 Tage (Synapse-Retention); bei Kontolöschung sofort | `scripts/matrix-delete-user.sh <UID>` entfernt den Benachrichtigungsraum samt allen Nachrichten | umgesetzt + im Stack geprüft (Räume und Ereignisse danach 0) |
+| Matrix-Konto | bis Löschung | dasselbe Skript: Verknüpfung Drupal-UID↔Matrix-ID entfernen, Konto deaktivieren und löschen („erase“: Anzeigename leer, Tokens weg). Läuft über einen kurzlebigen Admin im Container; die Admin-API bleibt von außen gesperrt | umgesetzt + im Stack geprüft. **Reihenfolge:** zuerst Matrix-Skript, dann Drupal-Konto löschen (die Raum-ID steht in den Nutzerdaten des Kontos) |
+| Matrix-Reste nach Löschung | Zeile des deaktivierten Kontos (nur pseudonyme ID `@u<UID>`, ohne Namen) bleibt in Synapse; IP-Zeilen 28 Tage | – | akzeptiert: ohne Verknüpfung nicht auf eine Person zurückführbar |
+| OAuth-Autorisierungscode/Access-Token | 5 Minuten; abgelaufene werden per Cron gelöscht | automatisch | umgesetzt + geprüft (Token-Tabelle nach Cron leer); Refresh-Token nicht aktiv (nur Grant `authorization_code`) |
 | Synapse-IP-Daten | 28 Tage (`user_ips_max_age`) | automatisch | umgesetzt (Konfiguration) |
 | Sitzungen | ≤ ca. 2,3 Tage nach letzter Aktivität (`gc_maxlifetime` 200000 s); Cookie max. ca. 23 Tage (`cookie_lifetime` 2000000 s, Drupal-Standard) | automatisch (Garbage Collection) | umgesetzt (Standardwerte) |
 | Anmeldeversuchs-Zähler (IP/Konto) | 1 h / 6 h | automatisch (`flood`) | umgesetzt (Kernwerte) |

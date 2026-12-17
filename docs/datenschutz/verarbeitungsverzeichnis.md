@@ -39,7 +39,7 @@ Betrieb: Drupal Center, ≈ bis 1.000 Konten, ein Host (Docker Compose), keine D
 | Daten | Opt-in-Flag, Raum-ID, Matrix-ID `@u<UID>:<Servername>` (pseudonym), Anzeigename = Benutzername, Nachricht „Neue Antwort auf „<Frage>“: <URL>“ (ohne Antworttext, ohne Autor), Thread-Abos als Flag |
 | Rechtsgrundlage | Art. 6 Abs. 1 lit. a (Einwilligung, Opt-in, **standardmäßig aus**, jederzeit abschaltbar) |
 | Empfänger | eigener Synapse-Server; **Föderation dauerhaft aus**, kein Push-Gateway, keine Statistik-Meldung |
-| Frist | Nachrichten max. 365 Tage (Synapse-Retention); Flags/Raum-ID bis Kontolöschung |
+| Frist | Nachrichten max. 365 Tage (Synapse-Retention); Danse-Ereignisse/-Benachrichtigungen 30 Tage; Push-Queue-Jobs 7 Tage; Flags/Raum-ID bis Kontolöschung |
 | Speicherort | Drupal (`users_data`, Danse-Tabellen), Synapse (PostgreSQL) |
 
 ## V5 SSO-Anmeldung bei Matrix
@@ -48,7 +48,7 @@ Betrieb: Drupal Center, ≈ bis 1.000 Konten, ein Host (Docker Compose), keine D
 | Zweck | Anmeldung bei Matrix ohne zweites Passwort (Drupal als OIDC-Anbieter) |
 | Daten | Drupal-UID (als Matrix-ID-Teil), Benutzername; Scopes nur `openid profile`, **keine E-Mail** |
 | Rechtsgrundlage | Art. 6 Abs. 1 lit. b / lit. a (nur wer Matrix nutzt) |
-| Frist | Autorisierungscodes/Tokens kurzlebig (pro OAuth-Client konfigurierbar; Werte **vor Produktion prüfen**) |
+| Frist | Autorisierungscode und Access-Token 5 Minuten, abgelaufene werden per Cron gelöscht; keine Refresh-Tokens |
 
 ## V6 Sicherheit und Betrieb
 | | |
@@ -69,3 +69,6 @@ Hell/Dunkel wird im Browser (`localStorage`) gespeichert, nicht auf dem Server, 
 | `[Mail-Dienstleister]` | Auftragsverarbeiter (Passwort-Mails) | **offen** |
 | drupal.org / updates.drupal.org | – | keine Anfragen (Update-Feeds aus) |
 | Matrix-Föderation | – | aus |
+
+## Hinweis Browser-Anfragen
+Die SSO-Seiten von Synapse luden in der Standardvorlage Logos von matrix.org, riot.im und static.element.io, der Browser hätte diese Fremdserver kontaktiert. Die Vorlage ist ersetzt; im Browser-Test werden nur noch eigene Hosts angefragt (ADR-0024).

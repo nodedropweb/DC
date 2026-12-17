@@ -216,4 +216,23 @@ final class MatrixChannelKernelTest extends KernelTestBase {
     $this->assertNull($data->get('danse', 0, $key), 'Anonyme folgen nie');
   }
 
+  /**
+   * Löschkonzept: Danse-Daten und erledigte Push-Jobs bleiben nicht unbegrenzt.
+   */
+  public function testRetentionIsConfigured(): void {
+    $this->installConfig(['danse']);
+    \Drupal\advancedqueue\Entity\Queue::create([
+      'id' => 'push_framework', 'label' => 'Push Framework', 'backend' => 'database',
+      'backend_configuration' => ['lease_time' => 300], 'processor' => 'cron', 'processing_time' => 90,
+    ])->save();
+    \Drupal::moduleHandler()->loadInclude('dc_pf_matrix', 'install');
+    dc_pf_matrix_apply_retention();
+    $prune = $this->config('danse.settings')->get('prune.content');
+    $this->assertSame('days', $prune['type']);
+    $this->assertSame(30, $prune['value']);
+    $queue = \Drupal::entityTypeManager()->getStorage('advancedqueue_queue')->load('push_framework');
+    $this->assertNotNull($queue, 'Queue des Push-Frameworks existiert.');
+    $this->assertSame(['type' => 2, 'limit' => 7, 'state' => 'all'], $queue->getThreshold());
+  }
+
 }

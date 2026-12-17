@@ -7,7 +7,7 @@ Fristen: Antwort ohne unangemessene Verzögerung, spätestens **1 Monat** (Art. 
 docker compose exec -T php vendor/bin/drush dc:user-export <UID> > auskunft-<UID>.json
 ```
 Der Export enthält: Konto (Name, E-Mail, Zeiten, Rollen, Sprache), freiwillige Profilfelder, eigene Beiträge und Antworten (mit Text), abgegebene Stimmen, Reputation, sowie gespeicherte Einstellungen und Abos (`users_data`). Maschinenlesbar (JSON). Test: Kernel-Test `testExportContainsAllPersonalDataOfAnAccount`.
-**Nicht enthalten:** Matrix-Nachrichten (liegen in Synapse; auf Anfrage über die Synapse-Admin-API exportierbar, ungetestet), Sicherungskopien, Sitzungs-/Flood-/Ereignisprotokoll-Zeilen mit IP (kurzlebig, nur mit Konto-Zuordnung auffindbar über `drush watchdog:show`).
+**Nicht enthalten:** Matrix-Nachrichten (liegen in Synapse; auf Anfrage über die Synapse-Admin-API exportierbar, nicht als Skript umgesetzt), Sicherungskopien, Sitzungs-/Flood-/Ereignisprotokoll-Zeilen mit IP (kurzlebig, nur mit Konto-Zuordnung auffindbar über `drush watchdog:show`).
 
 ## Berichtigung (Art. 16)
 Nutzer ändern Name (nur über Betreiber), E-Mail, Profilfelder selbst unter „Konto bearbeiten“.
@@ -15,11 +15,11 @@ Nutzer ändern Name (nur über Betreiber), E-Mail, Profilfelder selbst unter „
 ## Löschung (Art. 17)
 1. Anfrage bestätigen, Frist notieren.
 2. Wunsch klären: Inhalte anonymisieren (Standard) oder löschen.
-3. Konto löschen:
+3. Matrix **vor** dem Drupal-Konto löschen (sonst fehlt die Raum-ID): `./scripts/matrix-delete-user.sh <UID>` – entfernt den Benachrichtigungsraum samt Nachrichten, hebt die Verknüpfung auf und löscht das Matrix-Konto. Im Stack geprüft (ADR-0024). Danach Schritt 4.
+4. Drupal-Konto löschen:
    - **Inhalte anonymisieren (Standard):** `drush user:cancel <name> --reassign-content` (Konto wird gelöscht, Beiträge gehören „Anonym“). Alternativ über die Oberfläche: `/user/<UID>/cancel`.
    - **Inhalte löschen:** `drush user:cancel <name> --delete-content`.
    - Achtung: `drush user:cancel <name>` ohne Option **sperrt** das Konto nur, es löscht nicht.
-4. Matrix: Konto deaktivieren und Daten löschen (Synapse-Admin-API, intern; **ungetestet**, vor Produktion einmal proben).
 5. Backups: Löschung gilt nach Ablauf der Backup-Frist; Rückspielen nur mit erneuter Löschung (**Prozess offen**).
 6. Bestätigung an die Person.
 
