@@ -13,3 +13,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0006](0006-privacy-defaults-synapse-redis.md) | Privacy-Defaults für Synapse und Redis | vorgeschlagen |
 | [0007](0007-reverse-proxy-caddy.md) | Caddy als Reverse-Proxy | vorgeschlagen |
 | [0008](0008-projektentscheidungen-schritt-1.md) | Projektentscheidungen aus der Klärungsrunde | akzeptiert |
+| [0009](0009-drupal-codebase-layout.md) | Drupal-Codebase-Layout und Settings aus Secrets | akzeptiert |

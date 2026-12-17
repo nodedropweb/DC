@@ -28,7 +28,6 @@ services:
     entrypoint: ["/bin/sh", "/render-config.sh"]
     environment:
       MATRIX_SERVER_NAME: ${MATRIX_SERVER_NAME}
-      SYNAPSE_CONFIG_PATH: /data/homeserver.yaml
     secrets:
       - synapse_db_password
       - synapse_registration_secret
@@ -41,6 +40,7 @@ services:
     # data-matrix: DB; bridge-matrix: Drupal-Zugriff; egress: Push-Gateways (optional abschaltbar)
     networks: [data-matrix, bridge-matrix, edge, egress]
     cap_drop: [ALL]
+    cap_add: [CHOWN, SETUID, SETGID]   # start.py wechselt auf UID 991
     security_opt: ["no-new-privileges:true"]
     healthcheck:
       test: ["CMD-SHELL", "curl -fsS http://localhost:8008/health || exit 1"]

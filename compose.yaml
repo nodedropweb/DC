@@ -3,11 +3,16 @@
 name: dc
 
 include:
-  - compose/proxy.yaml
-  - compose/drupal.yaml
-  - compose/database.yaml
-  - compose/cache.yaml
-  - compose/matrix.yaml
+  - path: compose/proxy.yaml
+    project_directory: .
+  - path: compose/drupal.yaml
+    project_directory: .
+  - path: compose/database.yaml
+    project_directory: .
+  - path: compose/cache.yaml
+    project_directory: .
+  - path: compose/matrix.yaml
+    project_directory: .
 
 # Netzwerksegmentierung (ADR-0003). `internal: true` = kein Internetzugang.
 networks:
@@ -40,6 +45,7 @@ secrets:
 
 volumes:
   drupal_files:
+  drupal_private:
   drupal_db:
   redis_data:
   synapse_data:

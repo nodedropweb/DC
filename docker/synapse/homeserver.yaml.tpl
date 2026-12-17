@@ -5,12 +5,13 @@ listeners:
   - port: 8008
     type: http
     tls: false
+    bind_addresses: ["0.0.0.0"]
     x_forwarded: true
     resources: [{ names: [client] }]   # Föderation bewusst NICHT aktiv
 database:
   name: psycopg2
   args: { user: synapse, password: "__DB_PASSWORD__", database: synapse, host: synapse-db, cp_min: 5, cp_max: 10 }
-log_config: "/data/log.config"
+log_config: "/run/synapse/log.config"
 media_store_path: /data/media_store
 signing_key_path: /data/signing.key
 registration_shared_secret: "__REGISTRATION_SECRET__"
