@@ -9,7 +9,7 @@ Die heutige Seite drupalcenter.de ist ein dreispaltiges Portal-Layout mit Cookie
 - **Layout:** Kopfzeile (Wortmarke, zentrale Suche, Konto), links Kategorien (Farbpunkt + Themenanzahl) und „Mehr“ (Handbuch, FAQ, Jobs, Events), rechts die Themenliste mit Filtern *Neu · Unbeantwortet · Gelöst · Top*. Mobil klappen die Kategorien zu einer horizontalen Chip-Leiste.
 - **Prägendes Element:** gelöste Fragen und akzeptierte Antworten tragen einen **grünen Randstreifen und ein ✔** – ersetzt das manuelle „[geloest]“ im Titel. Alles andere bleibt ruhig (Listenzeilen statt Kachel-Karten, keine Schatten).
 - **Typografie:** *Atkinson Hyperlegible Next* (Fließtext/Überschriften) und *JetBrains Mono* (nur Code, Tags, Versionen); beide **selbst gehostet** (OFL, `fonts/`), Skala 1,2.
-- **Farben:** blau getönte Tinte und kühles Papier, tiefes Blau (`#0b63b6`) als Marke, Grün nur für „gelöst“, Gold nur für Badges; sechs Kategoriefarben gleicher Sättigung. **Dunkelmodus** über `prefers-color-scheme`.
+- **Farben (Drupal-Palette, Vorgabe des Besitzers):** Die Palette folgt der Claro-Oberfläche, die auch das Project-Browser-Modul nutzt: Primärblau `#003ecc`, Text `#232429`, Hintergrund `#f3f4f9`, Linien `#d3d4d9`. Das klassische Drupal-Blau `#0678be` steht als Akzent in der Wortmarke. Grün nur für „gelöst“, Gold nur für Badges; sechs Kategoriefarben gleicher Sättigung. **Dunkelmodus** über `prefers-color-scheme`. Alle Werte stehen in `css/tokens.css`.
 - **Komponenten (SDC):** `site-header`, `category-nav`, `topic-tabs`, `topic-row`, `avatar`, dazu `vote-buttons`, `reputation-card`, `faq-item`. Gemeinsame Design-Tokens in `css/tokens.css`.
 
 ## Privacy by Design

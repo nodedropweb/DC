@@ -15,19 +15,20 @@
   --dc-fs-sm: .875rem; --dc-fs-md: 1rem; --dc-fs-lg: 1.1875rem; --dc-fs-xl: 1.4375rem; --dc-fs-2xl: 1.75rem;
 
   /* Licht */
-  --dc-ink: #14222e;
-  --dc-ink-soft: #46586a;
-  --dc-paper: #f2f5f8;
+  --dc-ink: #232429;
+  --dc-ink-soft: #55565b;
+  --dc-paper: #f3f4f9;
   --dc-surface: #ffffff;
-  --dc-line: #d9e1e9;
-  --dc-brand: #0b63b6;
+  --dc-line: #d3d4d9;
+  --dc-brand: #003ecc;
   --dc-brand-ink: #ffffff;
-  --dc-brand-tint: #e5f0fb;
+  --dc-brand-tint: #e7edff;
   --dc-solved: #0f7b55;
   --dc-solved-tint: #e4f5ed;
   --dc-gold: #7a4d00;
   --dc-gold-tint: #fff1cf;
-  --dc-focus: #0b63b6;
+  --dc-focus: #003ecc;
+  --dc-drupal-blue: #0678be; /* klassisches Drupal-Blau (Wortmarke) */
 
   /* Kategorie-Farben (gleiche Sättigung, damit keine Farbe dominiert) */
   --dc-cat-1: #2f7fc9; --dc-cat-2: #7a5bd1; --dc-cat-3: #c4528d;
@@ -38,11 +39,11 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --dc-ink: #e6edf3; --dc-ink-soft: #a5b4c3;
-    --dc-paper: #0d1620; --dc-surface: #142130; --dc-line: #263648;
-    --dc-brand: #6cb2f2; --dc-brand-ink: #0d1620; --dc-brand-tint: #15304a;
+    --dc-ink: #e8e9ee; --dc-ink-soft: #a9aab3;
+    --dc-paper: #1b1c21; --dc-surface: #25262c; --dc-line: #3a3b42;
+    --dc-brand: #8fa9ff; --dc-brand-ink: #10131f; --dc-brand-tint: #232c52;
     --dc-solved: #4cc38f; --dc-solved-tint: #12342a;
-    --dc-gold: #f2c35b; --dc-gold-tint: #3a2e0f; --dc-focus: #6cb2f2;
+    --dc-gold: #f2c35b; --dc-gold-tint: #3a2e0f; --dc-focus: #8fa9ff; --dc-drupal-blue: #47a7e8;
     --dc-cat-1: #62a9ea; --dc-cat-2: #a58ff0; --dc-cat-3: #e17db3;
     --dc-cat-4: #ee9a5e; --dc-cat-5: #5bc4b5; --dc-cat-6: #9aa8b7;
   }
