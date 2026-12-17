@@ -37,7 +37,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [x] SSO per `simple_oauth` + Mini-Modul `dc_oidc` für den `nonce` (ADR-0010/0011): Ende-zu-Ende im Browser geprüft (Drupal-Login → Matrix-Nutzer `@u1:…`)
   - [x] Benachrichtigungen „Neue Antworten“ (ADR-0012): Danse + Push Framework + eigener Matrix-Kanal `dc_pf_matrix`, Bot als Application Service, Opt-in standardmäßig aus; Ende-zu-Ende per Skript geprüft
   - [ ] Nachrichtentext kürzen und datensparsam gestalten, Cron-Takt, Test für Nutzer ohne Matrix-Konto
-  - [ ] Eigene Aufgabe: Informationen aus `mglaman/drupalorg-cli` auswerten (Nutzen für Drupal Center)
+  - [x] Eigene Aufgabe: `mglaman/drupalorg-cli` ausgewertet → [docs/drupalorg-cli.md](docs/drupalorg-cli.md), Skript `scripts/check-module.sh` (Modulbewertung über die Drupal.org-API)
 - [ ] Schritt 4: Frontend-Konzept (Discourse-/Stack-Overflow-Dynamiken: Votes, Reputation, Akzeptierte Antworten)
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
