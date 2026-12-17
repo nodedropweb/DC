@@ -1,0 +1,14 @@
+# Architecture Decision Records
+
+Kurze Entscheidungsprotokolle (Format: Kontext · Entscheidung · Folgen). Status: `vorgeschlagen`, `akzeptiert`, `ersetzt`.
+Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
+
+| Nr. | Titel | Status |
+|---|---|---|
+| [0001](0001-adr-verwenden.md) | ADRs verwenden | akzeptiert |
+| [0002](0002-modulares-compose.md) | Modulare Compose-Struktur via `include` | vorgeschlagen |
+| [0003](0003-netzwerksegmentierung.md) | Netzwerksegmentierung | vorgeschlagen |
+| [0004](0004-getrennte-datenbanken-matrix-profil.md) | Getrennte Datenbanken, Matrix als Profil | vorgeschlagen |
+| [0005](0005-secrets-als-dateien.md) | Secrets als Dateien | vorgeschlagen |
+| [0006](0006-privacy-defaults-synapse-redis.md) | Privacy-Defaults für Synapse und Redis | vorgeschlagen |
+| [0007](0007-reverse-proxy-caddy.md) | Caddy als Reverse-Proxy | vorgeschlagen |

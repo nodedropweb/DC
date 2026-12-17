@@ -1,0 +1,48 @@
+# Wurzel-Datei: bindet modulare Teil-Stacks ein (ADR-0002).
+# Einzelne Module lassen sich über `-f compose/<modul>.yaml` oder Profile isolieren.
+name: dc
+
+include:
+  - compose/proxy.yaml
+  - compose/drupal.yaml
+  - compose/database.yaml
+  - compose/cache.yaml
+  - compose/matrix.yaml
+
+# Netzwerksegmentierung (ADR-0003). `internal: true` = kein Internetzugang.
+networks:
+  edge:            # Reverse-Proxy <-> Web-Container
+  app:             # nginx <-> php-fpm
+    internal: true
+  data-drupal:     # php <-> drupal-db, redis
+    internal: true
+  data-matrix:     # synapse <-> synapse-db
+    internal: true
+  bridge-matrix:   # php <-> synapse (nur Benachrichtigungs-API)
+    internal: true
+  egress:          # nur für Dienste mit nötigem Ausgang (Synapse-Push, Drupal-Updates/Mail)
+
+secrets:
+  drupal_db_password:
+    file: ./secrets/drupal_db_password
+  drupal_hash_salt:
+    file: ./secrets/drupal_hash_salt
+  redis_password:
+    file: ./secrets/redis_password
+  synapse_db_password:
+    file: ./secrets/synapse_db_password
+  synapse_registration_secret:
+    file: ./secrets/synapse_registration_secret
+  synapse_macaroon_secret:
+    file: ./secrets/synapse_macaroon_secret
+  synapse_form_secret:
+    file: ./secrets/synapse_form_secret
+
+volumes:
+  drupal_files:
+  drupal_db:
+  redis_data:
+  synapse_data:
+  synapse_db:
+  caddy_data:
+  caddy_config:
