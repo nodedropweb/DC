@@ -1,0 +1,19 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Kopfzeile
+status: stable
+description: 'Wortmarke, Suche und Konto. Die Suche erscheint nur, wenn eine Such-URL übergeben wird.'
+props:
+  type: object
+  required: [home_url]
+  properties:
+    home_url: {type: string}
+    search_url: {type: string, default: ''}
+    user_name: {type: string, default: ''}
+    user_hue: {type: integer, default: 0}
+    profile_url: {type: string, default: ''}
+    login_url: {type: string, default: ''}
+    register_url: {type: string, default: ''}
+libraryOverrides:
+  css:
+    component:
+      site-header.css: {}

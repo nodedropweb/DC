@@ -1,0 +1,49 @@
+/* Design-Tokens. Schriften sind selbst gehostet (OFL), es gibt keine externen Anfragen. */
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: italic; font-weight: 200 800; font-display: swap;
+  src: url("../fonts/atkinson-hyperlegible-next-latin-wght-italic.woff2") format("woff2"); }
+@font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
+  src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); }
+
+:root {
+  color-scheme: light dark;
+  --dc-font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --dc-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
+
+  /* Typografie: Skala 1.2 */
+  --dc-fs-sm: .875rem; --dc-fs-md: 1rem; --dc-fs-lg: 1.1875rem; --dc-fs-xl: 1.4375rem; --dc-fs-2xl: 1.75rem;
+
+  /* Licht */
+  --dc-ink: #14222e;
+  --dc-ink-soft: #46586a;
+  --dc-paper: #f2f5f8;
+  --dc-surface: #ffffff;
+  --dc-line: #d9e1e9;
+  --dc-brand: #0b63b6;
+  --dc-brand-ink: #ffffff;
+  --dc-brand-tint: #e5f0fb;
+  --dc-solved: #0f7b55;
+  --dc-solved-tint: #e4f5ed;
+  --dc-gold: #7a4d00;
+  --dc-gold-tint: #fff1cf;
+  --dc-focus: #0b63b6;
+
+  /* Kategorie-Farben (gleiche Sättigung, damit keine Farbe dominiert) */
+  --dc-cat-1: #2f7fc9; --dc-cat-2: #7a5bd1; --dc-cat-3: #c4528d;
+  --dc-cat-4: #d0702b; --dc-cat-5: #2e9a8b; --dc-cat-6: #7d8a99;
+
+  --dc-radius-s: 6px; --dc-radius-pill: 999px;
+  --dc-gap: 1rem;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --dc-ink: #e6edf3; --dc-ink-soft: #a5b4c3;
+    --dc-paper: #0d1620; --dc-surface: #142130; --dc-line: #263648;
+    --dc-brand: #6cb2f2; --dc-brand-ink: #0d1620; --dc-brand-tint: #15304a;
+    --dc-solved: #4cc38f; --dc-solved-tint: #12342a;
+    --dc-gold: #f2c35b; --dc-gold-tint: #3a2e0f; --dc-focus: #6cb2f2;
+    --dc-cat-1: #62a9ea; --dc-cat-2: #a58ff0; --dc-cat-3: #e17db3;
+    --dc-cat-4: #ee9a5e; --dc-cat-5: #5bc4b5; --dc-cat-6: #9aa8b7;
+  }
+}

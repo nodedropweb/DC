@@ -22,3 +22,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0015](0015-sdc-theme.md) | Frontend: SDC-Theme `dc_theme` mit Vote-Komponente | akzeptiert |
 | [0016](0016-faq-und-profil.md) | FAQ als Inhaltstyp, freiwillige Profilangaben | akzeptiert |
 | [0017](0017-badges-und-reputation-im-profil.md) | Badges und Reputationsanzeige im Profil | akzeptiert |
+| [0018](0018-theme-design.md) | Visuelles Design des Themes (Discourse-artig, datensparsam) | akzeptiert |

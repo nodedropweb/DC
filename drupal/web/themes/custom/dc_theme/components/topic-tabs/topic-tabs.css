@@ -1,0 +1,4 @@
+.topic-tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--dc-line); margin-bottom: .25rem; overflow-x: auto; }
+.topic-tabs__tab { padding: .6rem 1rem; color: var(--dc-ink-soft); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
+.topic-tabs__tab:hover { color: var(--dc-ink); }
+.topic-tabs__tab.is-active { color: var(--dc-ink); border-bottom-color: var(--dc-brand); }

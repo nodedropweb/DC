@@ -7,7 +7,7 @@ core_version_requirement: ^11.3
 libraries:
   - dc_theme/global
 regions:
-  header: Kopfbereich
+  header: 'Kopf des Inhalts'
   content: Inhalt
-  sidebar: Seitenleiste
+  sidebar: Kategorien
   footer: Fußbereich

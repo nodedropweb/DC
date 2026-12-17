@@ -1,0 +1,14 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Avatar
+status: stable
+description: 'Initialen-Kreis, lokal erzeugt (kein Gravatar, keine externen Bilder).'
+props:
+  type: object
+  required: [name]
+  properties:
+    name: {type: string}
+    hue: {type: integer, minimum: 0, maximum: 11, default: 0, description: 'Farbton-Index, z. B. Benutzer-ID modulo 12'}
+libraryOverrides:
+  css:
+    component:
+      avatar.css: {}

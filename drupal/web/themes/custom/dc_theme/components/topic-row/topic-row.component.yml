@@ -1,0 +1,25 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Themenzeile
+status: stable
+description: 'Eine Frage in der Themenliste. Gelöste Fragen tragen den grünen Randstreifen und ein Häkchen. Keine Aufrufzähler (Datensparsamkeit).'
+props:
+  type: object
+  required: [title, url, category, category_color, replies]
+  properties:
+    title: {type: string}
+    url: {type: string}
+    category: {type: string}
+    category_color: {type: integer, minimum: 1, maximum: 6}
+    solved: {type: boolean, default: false}
+    replies: {type: integer}
+    author: {type: string, default: ''}
+    author_hue: {type: integer, default: 0}
+    activity: {type: string, default: '', description: 'Bereits formatierter, lesbarer Zeitpunkt, z. B. „vor 3 Std.“'}
+    tags:
+      type: array
+      default: []
+      items: {type: string}
+libraryOverrides:
+  css:
+    component:
+      topic-row.css: {}
