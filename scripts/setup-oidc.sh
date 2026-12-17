@@ -6,6 +6,9 @@ source .env
 docker compose exec -e MATRIX_HOST="$MATRIX_HOST" php sh -c '
   set -e
   vendor/bin/drush en simple_oauth consumers dc_oidc -y
+  # Ohne diese Berechtigung können normale Nutzer die SSO-Anfrage von Synapse nur ablehnen
+  # (access_denied); nur Administratoren kämen durch. Im Ende-zu-Ende-Test gefunden (ADR-0022).
+  vendor/bin/drush role:perm:add authenticated "grant simple_oauth codes" -y
   mkdir -p /opt/drupal/private/keys
   [ -f /opt/drupal/private/keys/private.key ] || vendor/bin/drush simple-oauth:generate-keys /opt/drupal/private/keys
   chmod 600 /opt/drupal/private/keys/*.key

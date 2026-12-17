@@ -196,4 +196,24 @@ final class MatrixChannelKernelTest extends KernelTestBase {
     $this->assertNull($data->get('dc_pf_matrix', $uid, MatrixBot::DATA_ENABLED));
   }
 
+  /**
+   * Fragesteller und Antwortende folgen dem Thread automatisch (Danse-Abo).
+   */
+  public function testAskerAndAnswererFollowTheThreadAutomatically(): void {
+    $comment = $this->question('Frage');
+    $node = $comment->getCommentedEntity();
+    $asker = (int) $node->getOwnerId();
+    $answerer = User::create(['name' => 'antwortender', 'mail' => 'a@example.invalid', 'status' => 1]);
+    $answerer->save();
+    Comment::create([
+      'entity_type' => 'node', 'entity_id' => $node->id(), 'field_name' => 'comment', 'comment_type' => 'comment',
+      'uid' => $answerer->id(), 'status' => 1, 'comment_body' => ['value' => 'x', 'format' => 'plain_text'],
+    ])->save();
+    $key = 'content-node-' . $node->id() . '-1-comment';
+    $data = $this->container->get('user.data');
+    $this->assertSame(1, (int) $data->get('danse', $asker, $key), 'Fragesteller folgt');
+    $this->assertSame(1, (int) $data->get('danse', (int) $answerer->id(), $key), 'Antwortender folgt');
+    $this->assertNull($data->get('danse', 0, $key), 'Anonyme folgen nie');
+  }
+
 }
