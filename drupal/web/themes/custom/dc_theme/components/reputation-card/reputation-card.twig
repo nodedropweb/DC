@@ -1,7 +1,7 @@
 <section class="reputation-card" aria-labelledby="rep-title">
   <h2 id="rep-title" class="reputation-card__title">{{ 'Reputation'|t }}</h2>
   <p class="reputation-card__score"><strong>{{ reputation }}</strong>
-    <span class="reputation-card__stats">{{ answers }} {{ 'Antworten'|t }} · {{ accepted }} {{ 'akzeptiert'|t }}</span></p>
+    <span class="reputation-card__stats">{% trans %}{{ answers }} Antwort{% plural answers %}{{ answers }} Antworten{% endtrans %} · {% trans %}{{ accepted }} akzeptiert{% plural accepted %}{{ accepted }} akzeptiert{% endtrans %}</span></p>
   {% if badges %}
     <ul class="reputation-card__badges" aria-label="{{ 'Badges'|t }}">
       {% for badge in badges %}

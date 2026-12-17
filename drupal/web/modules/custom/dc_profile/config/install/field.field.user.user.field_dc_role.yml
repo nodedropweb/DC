@@ -7,8 +7,8 @@ id: user.user.field_dc_role
 field_name: field_dc_role
 entity_type: user
 bundle: user
-label: 'Ich bin … (Selbstauskunft)'
-description: 'Freiwillig. Wird öffentlich im Profil angezeigt, aber nicht geprüft.'
+label: Rolle
+description: 'Freiwillige Selbstauskunft, wird öffentlich angezeigt und nicht geprüft.'
 required: false
 translatable: false
 default_value: {  }
