@@ -10,5 +10,4 @@ dependencies:
   - drupal:text
   - drupal:filter
   - drupal:field
-  - drupal:sdc
   - dc_community:dc_community

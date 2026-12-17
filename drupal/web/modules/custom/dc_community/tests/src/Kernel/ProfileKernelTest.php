@@ -22,7 +22,7 @@ use Drupal\user\Entity\User;
 final class ProfileKernelTest extends KernelTestBase {
 
   protected static $modules = [
-    'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'sdc', 'block', 'path_alias', 'link', 'options',
+    'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'block', 'path_alias', 'link', 'options',
     'votingapi', 'dc_community', 'dc_profile',
   ];
 

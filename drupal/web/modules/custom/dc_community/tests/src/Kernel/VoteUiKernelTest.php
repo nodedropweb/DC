@@ -24,7 +24,7 @@ use Drupal\user\Entity\User;
 final class VoteUiKernelTest extends KernelTestBase {
 
   protected static $modules = [
-    'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'sdc', 'block', 'path_alias', 'votingapi', 'dc_community',
+    'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'block', 'path_alias', 'votingapi', 'dc_community',
   ];
 
   private User $asker;

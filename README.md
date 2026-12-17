@@ -48,7 +48,8 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [x] Forum `dc_forum` (Kategorien, Fragen/Antworten, Filterliste, Dunkel als Standard mit Umschalter; ADR-0019); 71 Tests grün, **im Browser durchgespielt** (Fragen → Antworten → Voten → Akzeptieren → Profil)
   - [x] Deutsche Oberfläche `dc_de` (Deutsch als Standard, Übersetzungen im Repo, kein externer Abruf; ADR-0020); 73 Tests grün
   - [x] Antworten sortiert (akzeptiert, Bewertung, Alter), Reiter im Theme; 74 Tests grün
-  - [ ] Offen: WYSIWYG, Barrierefreiheitstest, Docker-Lauf
+  - [x] Docker-Lauf mit MariaDB/nginx/Caddy/Synapse: Browser-Durchlauf grün; Update-Feeds abgeschaltet, obsolete Kernteile entfernt (ADR-0021); Redis-Cache und Matrix-SSO-Login noch ungeprüft
+  - [ ] Offen: WYSIWYG, Barrierefreiheitstest, Redis (phpredis) und Matrix-Login prüfen, eigenes Basistheme statt Stable 9
   - [ ] Fragenliste (Views), Frageformular, Sortierung (akzeptierte zuerst), WYSIWYG für FAQ, Browser-/Barrierefreiheitstest
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 

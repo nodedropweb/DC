@@ -25,3 +25,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0018](0018-theme-design.md) | Visuelles Design des Themes (Discourse-artig, datensparsam) | akzeptiert |
 | [0019](0019-forum-kategorien-fragen.md) | Forum: Kategorien, Fragen, Antworten, Themenliste, Dunkel als Standard | akzeptiert |
 | [0020](0020-deutsche-oberflaeche.md) | Deutsche Oberfläche mit mitgelieferten Übersetzungen (offline) | akzeptiert |
+| [0021](0021-docker-lauf-befunde.md) | Docker-Lauf: Befunde (Update-Feeds aus, obsolete Kernteile) | akzeptiert |

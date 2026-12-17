@@ -22,7 +22,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 final class ForumKernelTest extends KernelTestBase {
 
   protected static $modules = [
-    'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'taxonomy', 'sdc', 'block', 'path_alias',
+    'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'taxonomy', 'block', 'path_alias',
     'link', 'options', 'votingapi', 'dc_community', 'dc_forum',
   ];
 

@@ -17,7 +17,7 @@ use Drupal\dc_faq\Controller\FaqController;
  */
 final class FaqKernelTest extends KernelTestBase {
 
-  protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'node', 'sdc', 'block', 'path_alias', 'dc_faq'];
+  protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'node', 'block', 'path_alias', 'dc_faq'];
 
   protected function setUp(): void {
     parent::setUp();
