@@ -42,6 +42,8 @@ secrets:
     file: ./secrets/synapse_macaroon_secret
   synapse_form_secret:
     file: ./secrets/synapse_form_secret
+  synapse_oidc_client_secret:
+    file: ./secrets/synapse_oidc_client_secret
 
 volumes:
   drupal_files:

@@ -21,6 +21,7 @@
         "drupal/core-recipe-unpack": "^11.5",
         "drupal/core-recommended": "^11.5",
         "drupal/redis": "^1.11",
+        "drupal/simple_oauth": "^6.1",
         "drush/drush": "^13.8"
     },
     "conflict": {

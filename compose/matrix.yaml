@@ -28,11 +28,14 @@ services:
     entrypoint: ["/bin/sh", "/render-config.sh"]
     environment:
       MATRIX_SERVER_NAME: ${MATRIX_SERVER_NAME}
+      MATRIX_HOST: ${MATRIX_HOST}
+      DRUPAL_HOST: ${DRUPAL_HOST}
     secrets:
       - synapse_db_password
       - synapse_registration_secret
       - synapse_macaroon_secret
       - synapse_form_secret
+      - synapse_oidc_client_secret
     volumes:
       - synapse_data:/data
       - ./docker/synapse/homeserver.yaml.tpl:/homeserver.yaml.tpl:ro

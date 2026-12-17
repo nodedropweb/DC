@@ -25,13 +25,15 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 | `compose.yaml` | Wurzel: `include`, Netze, Secrets, Volumes |
 | `compose/proxy.yaml` · `drupal.yaml` · `database.yaml` · `cache.yaml` · `matrix.yaml` | je ein Verantwortungsbereich |
 | `docker/` | Dockerfile, nginx-, Caddy- und Synapse-Konfiguration |
-| `docs/adr/` | Architekturentscheidungen (ADR-0001 bis -0009) |
+| `docs/adr/` | Architekturentscheidungen (ADR-0001 bis -0010) |
 
 ## Fortschritt
 - [x] 2026-12-17 · Schritt 1: Modulare Compose-Struktur, Netzsegmentierung, Secrets, Privacy-Defaults, ADR-0001–0007 (`docker compose config` validiert; Container noch **nicht** gestartet/getestet)
 - [x] 2026-12-17 · Klärungsrunde abgeschlossen (ADR-0008); Drupal-DB auf MariaDB umgestellt (ADR-0004)
 - [x] 2026-12-17 · Schritt 2: Drupal-11-Codebase (`drupal/`), `settings.php` aus Secrets, Redis-Anbindung, Install-Skript, Stack im Lauf getestet (ADR-0009)
-- [ ] Schritt 3: Drupal↔Matrix-Anbindung (Benachrichtigungen, Konten-Provisionierung)
+- [ ] Schritt 3: Drupal↔Matrix-Anbindung
+  - [~] SSO per `simple_oauth` (ADR-0010): Konfiguration, Client-Setup und Flow bis zum Synapse-Callback laufen; **blockiert**, weil `simple_oauth` keinen OIDC-`nonce` ausgibt (Entscheidung offen)
+  - [ ] Benachrichtigungen: erstes Ereignis ist **„Neue Antworten“** (Vorgabe Auftraggeber); weitere Ereignisse später
 - [ ] Schritt 4: Frontend-Konzept (Discourse-/Stack-Overflow-Dynamiken: Votes, Reputation, Akzeptierte Antworten)
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
@@ -43,4 +45,5 @@ Im Lauf geprüft (Sandbox-Docker): alle Dienste `healthy`, Drupal-Installation (
 Alle Fragen aus Schritt 1 sind beantwortet und in [ADR-0008](docs/adr/0008-projektentscheidungen-schritt-1.md) festgehalten: MariaDB, Drupal-Theme (SDC), Föderation dauerhaft aus, SSO mit Drupal als IdP, Single-Host Compose, Drupal 11 vanilla + Recipes, keine Migration, Ziel ≈ 1.000 Nutzer.
 
 ## Offen
+- **SSO-Blocker:** fehlender `nonce` in `simple_oauth` (siehe ADR-0010) – Weg wählen.
 - **Domain:** derzeit Platzhalter `*.localhost`; vor Produktivstart festlegen (Matrix-`server_name` ist unveränderlich).

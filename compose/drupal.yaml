@@ -34,7 +34,7 @@ services:
       REDIS_HOST: redis
       MATRIX_API_URL: http://synapse:8008
       DRUPAL_HOST: ${DRUPAL_HOST}
-    secrets: [drupal_db_password, drupal_hash_salt, redis_password]
+    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_oidc_client_secret]
     volumes:
       - ./drupal:/opt/drupal
       - drupal_files:/opt/drupal/web/sites/default/files
