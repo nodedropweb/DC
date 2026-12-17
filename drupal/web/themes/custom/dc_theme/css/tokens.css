@@ -1,37 +1,41 @@
 /* Design-Tokens. Schriften sind selbst gehostet (OFL), es gibt keine externen Anfragen. */
-@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: normal; font-weight: 200 800; font-display: swap;
-  src: url("../fonts/atkinson-hyperlegible-next-latin-wght-normal.woff2") format("woff2"); }
-@font-face { font-family: "Atkinson Hyperlegible Next"; font-style: italic; font-weight: 200 800; font-display: swap;
-  src: url("../fonts/atkinson-hyperlegible-next-latin-wght-italic.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/noto-sans-latin-wght-normal.woff2") format("woff2"); }
+@font-face { font-family: "Noto Sans"; font-style: italic; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/noto-sans-latin-wght-italic.woff2") format("woff2"); }
+@font-face { font-family: "Urbanist"; font-style: normal; font-weight: 100 900; font-display: swap;
+  src: url("../fonts/urbanist-latin-wght-normal.woff2") format("woff2"); }
 @font-face { font-family: "JetBrains Mono"; font-style: normal; font-weight: 100 800; font-display: swap;
   src: url("../fonts/jetbrains-mono-latin-wght-normal.woff2") format("woff2"); }
 
 :root {
   color-scheme: light dark;
-  --dc-font: "Atkinson Hyperlegible Next", system-ui, sans-serif;
+  --dc-font: "Noto Sans", system-ui, sans-serif;
+  --dc-display: "Urbanist", "Noto Sans", system-ui, sans-serif;
   --dc-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
   /* Typografie: Skala 1.2 */
   --dc-fs-sm: .875rem; --dc-fs-md: 1rem; --dc-fs-lg: 1.1875rem; --dc-fs-xl: 1.4375rem; --dc-fs-2xl: 1.75rem;
 
-  /* Licht */
-  --dc-ink: #232429;
-  --dc-ink-soft: #55565b;
-  --dc-paper: #f3f4f9;
+  /* Licht – Palette des Project Store (Drupal-Cyan, Marineblau), Kontraste für Text angepasst */
+  --dc-ink: #0a1330;
+  --dc-ink-soft: #44557a;
+  --dc-paper: #eef4fa;
   --dc-surface: #ffffff;
-  --dc-line: #d3d4d9;
-  --dc-brand: #003ecc;
+  --dc-line: #cfdceb;
+  --dc-brand: #12285f;        /* Marineblau: Buttons, aktive Reiter */
   --dc-brand-ink: #ffffff;
-  --dc-brand-tint: #e7edff;
+  --dc-brand-tint: #ceecf7;   /* helle Kachel aus dem Project Store */
+  --dc-link: #0068a0;         /* Drupal-Cyan, abgedunkelt für Lesbarkeit (>= 5,5:1) */
+  --dc-drupal-blue: #009cde;  /* Drupal-Cyan #009cde */
   --dc-solved: #0f7b55;
   --dc-solved-tint: #e4f5ed;
-  --dc-gold: #7a4d00;
-  --dc-gold-tint: #fff1cf;
-  --dc-focus: #003ecc;
-  --dc-drupal-blue: #0678be; /* klassisches Drupal-Blau (Wortmarke) */
+  --dc-gold: #6b4a00;
+  --dc-gold-tint: #fff0bd;    /* Gelb #ffc423 als Tönung */
+  --dc-focus: #0068a0;
 
   /* Kategorie-Farben (gleiche Sättigung, damit keine Farbe dominiert) */
-  --dc-cat-1: #2f7fc9; --dc-cat-2: #7a5bd1; --dc-cat-3: #c4528d;
+  --dc-cat-1: #009cde; --dc-cat-2: #7a5bd1; --dc-cat-3: #c4528d;
   --dc-cat-4: #d0702b; --dc-cat-5: #2e9a8b; --dc-cat-6: #7d8a99;
 
   --dc-radius-s: 6px; --dc-radius-pill: 999px;
@@ -39,12 +43,13 @@
 }
 @media (prefers-color-scheme: dark) {
   :root {
-    --dc-ink: #e8e9ee; --dc-ink-soft: #a9aab3;
-    --dc-paper: #1b1c21; --dc-surface: #25262c; --dc-line: #3a3b42;
-    --dc-brand: #8fa9ff; --dc-brand-ink: #10131f; --dc-brand-tint: #232c52;
-    --dc-solved: #4cc38f; --dc-solved-tint: #12342a;
-    --dc-gold: #f2c35b; --dc-gold-tint: #3a2e0f; --dc-focus: #8fa9ff; --dc-drupal-blue: #47a7e8;
-    --dc-cat-1: #62a9ea; --dc-cat-2: #a58ff0; --dc-cat-3: #e17db3;
+    --dc-ink: #eaf2fb; --dc-ink-soft: #a9c8e8;
+    --dc-paper: #0a1330; --dc-surface: #12285f; --dc-line: #24407f;
+    --dc-brand: #009cde; --dc-brand-ink: #0a1330; --dc-brand-tint: #16346f;
+    --dc-link: #6cc6f2; --dc-drupal-blue: #009cde;
+    --dc-solved: #4cc38f; --dc-solved-tint: #12414a;
+    --dc-gold: #ffc423; --dc-gold-tint: #3a2f10; --dc-focus: #6cc6f2;
+    --dc-cat-1: #009cde; --dc-cat-2: #a58ff0; --dc-cat-3: #e17db3;
     --dc-cat-4: #ee9a5e; --dc-cat-5: #5bc4b5; --dc-cat-6: #9aa8b7;
   }
 }

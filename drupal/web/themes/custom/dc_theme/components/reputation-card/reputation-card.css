@@ -1,6 +1,6 @@
 .reputation-card { background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: 10px; padding: 1rem; margin-block: 1rem; }
 .reputation-card__title { margin: 0 0 .5rem; font-size: 1.125rem; }
-.reputation-card__score strong { font-size: 2rem; }
+.reputation-card__score strong { font-family: var(--dc-display); font-size: 2.4rem; font-weight: 800; }
 .reputation-card__stats { color: var(--dc-ink-soft); margin-inline-start: .75rem; }
 .reputation-card__badges { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
 .reputation-card__badge { background: var(--dc-gold-tint); color: var(--dc-gold); border: 1px solid color-mix(in srgb, var(--dc-gold) 40%, transparent); border-radius: 1rem; padding: .125rem .75rem; font-size: .875rem; }
