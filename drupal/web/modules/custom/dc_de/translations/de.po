@@ -1,0 +1,224 @@
+msgid ""
+msgstr ""
+"Project-Id-Version: Drupal Center\n"
+"Language: de\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n != 1);\n"
+
+msgid "%name: may not be longer than @max characters."
+msgstr "%name: darf höchstens @max Zeichen lang sein."
+
+msgid "%name: the email address can not be longer than @max characters."
+msgstr "%name: Die E-Mail-Adresse darf höchstens @max Zeichen lang sein."
+
+msgid "%name: this field cannot hold more than @count values."
+msgstr "%name: Dieses Feld darf höchstens @count Werte enthalten."
+
+msgid "(active tab)"
+msgstr "(aktiver Reiter)"
+
+msgid "- Select a value -"
+msgstr "- Wert auswählen -"
+
+msgid "<em>Edit @type</em> @title"
+msgstr "<em>@type bearbeiten:</em> @title"
+
+msgid "@type %title has been created."
+msgstr "@type %title wurde angelegt."
+
+msgid "@type %title has been updated."
+msgstr "@type %title wurde gespeichert."
+
+msgid "Access denied"
+msgstr "Zugriff verweigert"
+
+msgid "Add new comment"
+msgstr "Antwort schreiben"
+
+msgid "All Components"
+msgstr "Alle Komponenten"
+
+msgid "Allowed HTML tags: @tags"
+msgstr "Erlaubte HTML-Tags: @tags"
+
+msgid "Are you sure you want to log out?"
+msgstr "Möchtest du dich wirklich abmelden?"
+
+msgid "Authored by"
+msgstr "Verfasst von"
+
+msgid "Authored on"
+msgstr "Verfasst am"
+
+msgid "Authored on @date"
+msgstr "Verfasst am @date"
+
+msgid "Briefly describe the changes you have made."
+msgstr "Beschreibe kurz, was du geändert hast."
+
+msgid "By @name"
+msgstr "Von @name"
+
+msgid "By @name on @date"
+msgstr "Von @name am @date"
+
+msgid "Cancel"
+msgstr "Abbrechen"
+
+msgid "Changed"
+msgstr "Geändert"
+
+msgid "Comment type"
+msgstr "Antworttyp"
+
+msgid "Content type"
+msgstr "Inhaltstyp"
+
+msgid "Create @name"
+msgstr "@name erstellen"
+
+msgid "Create new account"
+msgstr "Konto erstellen"
+
+msgid "Create new revision"
+msgstr "Neue Version anlegen"
+
+msgid "Created"
+msgstr "Erstellt"
+
+msgid "Default"
+msgstr "Standard"
+
+msgid "Delete"
+msgstr "Löschen"
+
+msgid "Edit"
+msgstr "Bearbeiten"
+
+msgid "Email"
+msgstr "E-Mail"
+
+msgid "Homepage"
+msgstr "Webseite"
+
+msgid "Language"
+msgstr "Sprache"
+
+msgid "Lines and paragraphs break automatically."
+msgstr "Zeilen und Absätze werden automatisch umbrochen."
+
+msgid "Log in"
+msgstr "Anmelden"
+
+msgid "Log out"
+msgstr "Abmelden"
+
+msgid "Name"
+msgstr "Name"
+
+msgid "New revision"
+msgstr "Neue Version"
+
+msgid "No revision"
+msgstr "Keine neue Version"
+
+msgid "Page not found"
+msgstr "Seite nicht gefunden"
+
+msgid "Parent ID"
+msgstr "Übergeordnete ID"
+
+msgid "Password"
+msgstr "Passwort"
+
+msgid "Password reset instructions will be sent to your registered email address."
+msgstr "Eine Anleitung zum Zurücksetzen des Passworts wird an deine hinterlegte E-Mail-Adresse geschickt."
+
+msgid "Permalink"
+msgstr "Dauerlink"
+
+msgid "Preview"
+msgstr "Vorschau"
+
+msgid "Primary tabs"
+msgstr "Hauptreiter"
+
+msgid "Promoted"
+msgstr "Hervorgehoben"
+
+msgid "Not promoted"
+msgstr "Nicht hervorgehoben"
+
+msgid "Published"
+msgstr "Veröffentlicht"
+
+msgid "Reset your password"
+msgstr "Passwort zurücksetzen"
+
+msgid "Revision information"
+msgstr "Versionsinformationen"
+
+msgid "Revision log message"
+msgstr "Änderungsnotiz"
+
+msgid "Revisions"
+msgstr "Versionen"
+
+msgid "Save"
+msgstr "Speichern"
+
+msgid "Skip to main content"
+msgstr "Zum Inhalt springen"
+
+msgid "Status message"
+msgstr "Statusmeldung"
+
+msgid "Sticky at top of lists"
+msgstr "Oben in Listen anheften"
+
+msgid "Subject"
+msgstr "Betreff"
+
+msgid "Submit"
+msgstr "Absenden"
+
+msgid "The requested page could not be found."
+msgstr "Die angeforderte Seite wurde nicht gefunden."
+
+msgid "Title"
+msgstr "Titel"
+
+msgid "Username"
+msgstr "Benutzername"
+
+msgid "Username or email address"
+msgstr "Benutzername oder E-Mail-Adresse"
+
+msgid "Vertical Tabs"
+msgstr "Vertikale Reiter"
+
+msgid "View"
+msgstr "Ansehen"
+
+msgid "Web page addresses and email addresses turn into links automatically."
+msgstr "Webadressen und E-Mail-Adressen werden automatisch zu Links."
+
+msgid "You are not authorized to access this page."
+msgstr "Du hast keinen Zugriff auf diese Seite."
+
+msgid "Your comment has been posted."
+msgstr "Deine Antwort wurde veröffentlicht."
+
+msgid "Request new password"
+msgstr "Neues Passwort anfordern"
+
+msgid "Enter your @s username."
+msgstr "Gib deinen @s-Benutzernamen ein."
+
+msgid "Email address"
+msgstr "E-Mail-Adresse"
+
+msgid "Member for"
+msgstr "Mitglied seit"

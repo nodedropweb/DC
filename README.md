@@ -46,7 +46,8 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [x] FAQ (`dc_faq`, bearbeitbar durch Rolle `faq_editor`, ADR-0016), Profilfelder Rolle/Firma/Soziale Links (`dc_profile`), Reputation + Badges im Profil (ADR-0017); 52 Tests grün, nicht im Browser getestet
   - [x] Theme-Redesign (Discourse-artig, Dunkelmodus, selbst gehostete Schriften, Komponenten für Kopf/Kategorien/Themenzeile; ADR-0018) – mit Beispieldaten gerendert, noch nicht an echte Daten angebunden
   - [x] Forum `dc_forum` (Kategorien, Fragen/Antworten, Filterliste, Dunkel als Standard mit Umschalter; ADR-0019); 71 Tests grün, **im Browser durchgespielt** (Fragen → Antworten → Voten → Akzeptieren → Profil)
-  - [ ] Offen: deutsche UI-Texte, Antwortsortierung, WYSIWYG, Barrierefreiheitstest, Docker-Lauf
+  - [x] Deutsche Oberfläche `dc_de` (Deutsch als Standard, Übersetzungen im Repo, kein externer Abruf; ADR-0020); 73 Tests grün
+  - [ ] Offen: Antwortsortierung, WYSIWYG, Barrierefreiheitstest, Docker-Lauf
   - [ ] Fragenliste (Views), Frageformular, Sortierung (akzeptierte zuerst), WYSIWYG für FAQ, Browser-/Barrierefreiheitstest
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
