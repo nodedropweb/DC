@@ -77,6 +77,16 @@ Hell/Dunkel wird im Browser (`localStorage`) gespeichert, nicht auf dem Server, 
 ## V9 Rolle „Moderation“
 Personen mit der Rolle `moderator` können Fragen und Kommentare bearbeiten, Kommentare freigeben und Fragen löschen. Sie haben **keinen** Zugriff auf Nutzerverwaltung, E-Mail-Adressen, Konfiguration und Module (ADR-0029). Vergabe der Rolle nur durch die Administration.
 
+## V10 Volltextsuche
+| | |
+|---|---|
+| Zweck | Fragen, Antworten und FAQ auffindbar machen (ADR-0030) |
+| Betroffene | Besucher, die suchen; Autoren der durchsuchten Beiträge |
+| Daten | Suchanfrage nur im Moment der Abfrage (GET `/suche?keys=…`), **kein Suchprotokoll**, keine Speicherung der Begriffe; Suchindex: Titel, Beitragstext und Texte veröffentlichter Antworten sowie technische Felder (Typ, Kategorie, Änderungsdatum, Autor-ID für die Zugriffsprüfung). Unveröffentlichte Beiträge und zurückgehaltene Antworten sind nicht im Index |
+| Rechtsgrundlage | Art. 6 Abs. 1 lit. b (Nutzung des Forums) bzw. lit. f für die Suche durch Besucher |
+| Empfänger | keine; der Index liegt in der Drupal-Datenbank, es gibt keinen externen Suchdienst |
+| Frist | Indexeinträge folgen dem Beitrag (Löschung des Beitrags entfernt den Eintrag); neue oder geänderte Antworten erscheinen nach dem nächsten Cron-Lauf (5 Minuten) |
+
 ## Empfänger und Auftragsverarbeiter
 | Stelle | Rolle | Stand |
 |---|---|---|

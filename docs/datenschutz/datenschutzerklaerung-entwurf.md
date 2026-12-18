@@ -17,6 +17,8 @@
 
 **Sicherheit:** Zum Schutz vor Missbrauch speichern wir kurzzeitig technische Daten, darunter deine IP-Adresse: Sitzungsdaten (bis ca. 2,3 Tage nach deiner letzten Aktivität), Zähler für fehlgeschlagene Anmeldungen (1 bis 6 Stunden) und ein begrenztes Ereignisprotokoll (die letzten 1.000 Einträge). Zum Schutz vor automatisierten Absendungen prüfen unsere Formulare mit einem versteckten Feld und einer Mindestzeit, ob ein Mensch sie ausfüllt, ohne externen Dienst und ohne Cookie. Scheitert eine Absendung, speichern wir deine IP-Adresse kurzzeitig (spätestens nach etwa zehn Minuten wird sie gelöscht), um wiederholte Versuche zu bremsen. Rechtsgrundlage ist unser berechtigtes Interesse an Sicherheit (Art. 6 Abs. 1 lit. f).
 
+**Suche:** Wenn du die Suche benutzt, verarbeiten wir deine Suchbegriffe nur, um dir die Treffer anzuzeigen. Wir speichern sie nicht und schreiben kein Suchprotokoll. Durchsucht werden ausschließlich öffentliche Beiträge.
+
 ## Cookies und lokaler Speicher
 Wir setzen nur das Sitzungs-Cookie, das für die Anmeldung nötig ist (Laufzeit bis ca. 23 Tage). Ob du die helle oder dunkle Darstellung bevorzugst, merkt sich dein Browser lokal; es wird nicht an uns übertragen. Ein Cookie-Banner ist daher nicht nötig. `[Vor Livegang prüfen]`
 

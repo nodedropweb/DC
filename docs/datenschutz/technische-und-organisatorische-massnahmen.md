@@ -12,6 +12,7 @@ Nur Maßnahmen, die im Repository belegt sind. Quelle in Klammern.
 - Matrix-Föderation dauerhaft aus, `report_stats: false`, Presence aus, keine Fremd-Schlüsselserver (ADR-0006/0008).
 - Synapse-Seitenvorlage ohne externe Logos, `Referrer-Policy: no-referrer` für den Matrix-Host; Aufbewahrungsfristen für Danse (30 Tage) und Push-Queue (7 Tage) (ADR-0024).
 - Update-Modul und Sicherheits-Feed des Kerns aus (kein Seitenabgleich mit drupal.org; ADR-0021).
+- Volltextsuche ohne externen Dienst (Search API, Datenbank-Backend), Suchbegriffe nirgends gespeichert, zurückgehaltene Antworten nicht indiziert, Zugriffsprüfung im Index (ADR-0030).
 - Spam-Schutz ohne Fremddienst (Honeypot statt Captcha-Dienst); blockierte Versuche nicht protokolliert, IP nur kurzzeitig in `honeypot_user` (ADR-0029).
 
 ## Zugriffskontrolle

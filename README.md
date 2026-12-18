@@ -11,6 +11,7 @@ docker compose up -d --build            # Drupal, DB, Redis, Proxy
 ./scripts/install-drupal.sh              # einmalig: composer install + drush site:install
 ./scripts/setup-oidc.sh                  # einmalig: SSO-Client für Synapse (danach: docker compose restart synapse)
 ./scripts/setup-notifications.sh         # einmalig: Danse, Push Framework, Matrix-Kanal
+./scripts/setup-suche.sh                 # einmalig: Volltextsuche /suche (Search API, Datenbank)
 ./scripts/setup-spamschutz.sh            # einmalig: Spam-Schutz (Honeypot) und Rolle „Moderation“
 ./scripts/setup-mail.sh                  # einmalig: Mailversand (smtp), Registrierung, Passwort-Reset (Dev: Mailpit, http://localhost:8025)
 ./scripts/test.sh                        # Unit- und Kernel-Tests (SQLite, berührt die Drupal-DB nicht)
@@ -62,6 +63,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-17 · ADR-0027: Altbestand drupalcenter.de nur als Archiv-Import aus öffentlichen Seiten (kein DB-Zugriff, keine Nutzer); Erlaubnis des Teams und Importtechnik offen
 - [x] 2026-12-18 · Registrierung, Passwort-Reset und Mailversand (ADR-0028): Modul `smtp`, Mailpit im Dev-Stack, `scripts/setup-mail.sh`; im Dev-Stack geprüft, Produktions-SMTP, deutsche Mailtexte und Spam-Schutz offen
 - [x] 2026-12-18 · Spam-Schutz (Honeypot) und Rolle „Moderation“ (ADR-0029): im Dev-Stack geprüft (Bots blockiert, Moderator ohne Admin-Rechte); Meldefunktion, Konten sperren, Rate-Limits und Datenschutzdokumentation (IP in `honeypot_user`) offen
+- [x] 2026-12-18 · Volltextsuche `/suche` über Fragen, Antworten und FAQ (Search API mit Datenbank-Backend, Modul `dc_search`, ADR-0030): im Dev-Stack geprüft (Treffer, zurückgehaltene Antworten unauffindbar, keine Suchbegriffe im Protokoll); Solr, Kategorie-Filter und Messung mit Altbestand offen. Nach `composer require` den PHP-Container neu starten
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2

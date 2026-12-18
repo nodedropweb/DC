@@ -19,7 +19,7 @@ function dc_theme_preprocess_page(array &$variables): void {
   $account = \Drupal::currentUser();
   $header = [
     'home_url' => Url::fromRoute('<front>')->toString(),
-    'search_url' => \Drupal::moduleHandler()->moduleExists('search') ? Url::fromRoute('search.view')->toString() : '',
+    'search_url' => \Drupal::moduleHandler()->moduleExists('dc_search') ? Url::fromRoute('view.dc_suche.page_1')->toString() : '',
     'user_name' => '',
     'user_hue' => 0,
     'profile_url' => '',

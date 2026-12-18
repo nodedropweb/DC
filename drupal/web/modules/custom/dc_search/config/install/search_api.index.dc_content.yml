@@ -1,0 +1,199 @@
+langcode: de
+status: true
+dependencies:
+  config:
+    - field.storage.node.field_category
+    - field.storage.node.field_faq_answer
+    - field.storage.node.field_question_body
+    - search_api.server.dc_db
+  module:
+    - dc_search
+    - node
+id: dc_content
+name: 'Fragen, Antworten und FAQ'
+description: null
+read_only: false
+field_settings:
+  answers:
+    label: answers
+    datasource_id: 'entity:node'
+    property_path: dc_published_answers
+    type: text
+    boost: 0.8
+  category:
+    label: category
+    datasource_id: 'entity:node'
+    property_path: field_category
+    type: integer
+    dependencies:
+      config:
+        - field.storage.node.field_category
+  changed:
+    label: changed
+    datasource_id: 'entity:node'
+    property_path: changed
+    type: date
+    dependencies:
+      module:
+        - node
+  faq_answer:
+    label: faq_answer
+    datasource_id: 'entity:node'
+    property_path: field_faq_answer
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_faq_answer
+  node_grants:
+    label: 'Zugriffsinformationen für Inhalte'
+    property_path: search_api_node_grants
+    type: string
+    indexed_locked: true
+    type_locked: true
+    hidden: true
+  question_body:
+    label: question_body
+    datasource_id: 'entity:node'
+    property_path: field_question_body
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_question_body
+  status:
+    label: Boolesch
+    datasource_id: 'entity:node'
+    property_path: status
+    type: boolean
+    indexed_locked: true
+    type_locked: true
+    dependencies:
+      module:
+        - node
+  title:
+    label: title
+    datasource_id: 'entity:node'
+    property_path: title
+    type: text
+    boost: 5.0
+    dependencies:
+      module:
+        - node
+  type:
+    label: type
+    datasource_id: 'entity:node'
+    property_path: type
+    type: string
+    dependencies:
+      module:
+        - node
+  uid:
+    label: 'Entity reference'
+    datasource_id: 'entity:node'
+    property_path: uid
+    type: integer
+    indexed_locked: true
+    type_locked: true
+    dependencies:
+      module:
+        - node
+datasource_settings:
+  'entity:node':
+    bundles:
+      default: false
+      selected:
+        - faq
+        - question
+    languages:
+      default: true
+      selected: {  }
+processor_settings:
+  add_url: {  }
+  aggregated_field: {  }
+  content_access:
+    weights:
+      preprocess_index: -6
+      preprocess_query: -4
+  custom_value: {  }
+  dc_published_answers: {  }
+  entity_status:
+    weights:
+      preprocess_index: -30
+  entity_type: {  }
+  highlight:
+    weights:
+      postprocess_query: 0
+    prefix: '<strong>'
+    suffix: '</strong>'
+    excerpt: true
+    excerpt_always: false
+    excerpt_length: 256
+    exclude_fields: {  }
+    highlight: always
+    highlight_partial: false
+  html_filter:
+    weights:
+      preprocess_index: -3
+      preprocess_query: -3
+    all_fields: true
+    fields:
+      - answers
+      - faq_answer
+      - question_body
+      - title
+      - type
+    title: true
+    alt: true
+    tags:
+      b: 2.0
+      h1: 5.0
+      h2: 3.0
+      h3: 2.0
+      strong: 2.0
+  ignorecase:
+    weights:
+      preprocess_index: -20
+      preprocess_query: -20
+    all_fields: true
+    fields:
+      - answers
+      - faq_answer
+      - question_body
+      - title
+      - type
+  language_with_fallback: {  }
+  rendered_item: {  }
+  tokenizer:
+    weights:
+      preprocess_index: -6
+      preprocess_query: -6
+    all_fields: true
+    fields:
+      - answers
+      - faq_answer
+      - question_body
+      - title
+    spaces: ''
+    ignored: ._-
+    overlap_cjk: 1
+    minimum_word_size: '3'
+  transliteration:
+    weights:
+      preprocess_index: -20
+      preprocess_query: -20
+    all_fields: true
+    fields:
+      - answers
+      - faq_answer
+      - question_body
+      - title
+      - type
+tracker_settings:
+  default:
+    indexing_order: fifo
+options:
+  cron_limit: 50
+  delete_on_fail: true
+  index_directly: true
+  track_changes_in_references: true
+server: dc_db
+
