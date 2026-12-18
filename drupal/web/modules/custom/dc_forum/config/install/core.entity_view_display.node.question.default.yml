@@ -1,13 +1,14 @@
 langcode: de
 status: true
 dependencies:
-  config: [field.field.node.question.comments, field.field.node.question.field_category, field.field.node.question.field_question_body, node.type.question]
-  module: [comment, text]
+  config: [field.field.node.question.comments, field.field.node.question.field_category, field.field.node.question.field_drupal_version, field.field.node.question.field_question_body, node.type.question]
+  module: [comment, options, text]
 id: node.question.default
 targetEntityType: node
 bundle: question
 mode: default
 content:
+  field_drupal_version: {type: list_default, label: hidden, weight: 1, region: content, settings: {  }, third_party_settings: {  }}
   field_question_body: {type: text_default, label: hidden, weight: 0, region: content, settings: {  }, third_party_settings: {  }}
   comments: {type: comment_default, label: hidden, weight: 10, region: content, settings: {view_mode: default, pager_id: 0}, third_party_settings: {  }}
 hidden: {field_category: true}

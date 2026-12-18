@@ -6,6 +6,7 @@ props:
   type: object
   required: [tabs]
   properties:
+    label: {type: string, default: '', description: 'Beschriftung der Navigation für Screenreader'}
     tabs:
       type: array
       items:

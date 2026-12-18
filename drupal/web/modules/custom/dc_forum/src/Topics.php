@@ -24,22 +24,27 @@ class Topics {
   /**
    * @return array{rows: list<array<string,mixed>>, has_more: bool}
    */
-  public function list(string $filter, ?int $tid, int $page, int $perPage = 20): array {
+  public function list(string $filter, ?int $tid, int $page, int $perPage = 20, ?string $version = NULL): array {
     $query = $this->database->select('node_field_data', 'n');
     $query->addTag('node_access');
     $query->innerJoin('node__field_category', 'c', 'c.entity_id = n.nid AND c.deleted = 0');
     $query->leftJoin('comment_entity_statistics', 's', "s.entity_id = n.nid AND s.entity_type = 'node' AND s.field_name = 'comments'");
     $query->innerJoin('users_field_data', 'u', 'u.uid = n.uid AND u.default_langcode = 1');
+    $query->leftJoin('node__field_drupal_version', 'v', 'v.entity_id = n.nid AND v.deleted = 0 AND v.delta = 0');
     $query->condition('n.type', 'question')->condition('n.status', 1)->condition('n.default_langcode', 1);
     $query->fields('n', ['nid', 'title', 'uid', AcceptedAnswer::FIELD]);
     $query->addField('n', 'created', 'created');
     $query->addField('c', 'field_category_target_id', 'tid');
     $query->addField('u', 'name', 'author');
+    $query->addField('v', 'field_drupal_version_value', 'version');
     $query->addExpression('COALESCE(s.comment_count, 0)', 'replies');
     $query->addExpression('COALESCE(s.last_comment_timestamp, n.created)', 'activity');
     if ($tid !== NULL) {
       // Eine übergeordnete Kategorie zeigt auch die Fragen ihrer Unterkategorien.
       $query->condition('c.field_category_target_id', $this->categories->withDescendants($tid), 'IN');
+    }
+    if ($version !== NULL && $version !== '') {
+      $query->condition('v.field_drupal_version_value', $version);
     }
     switch ($filter) {
       case 'unbeantwortet':
@@ -73,6 +78,7 @@ class Topics {
         'solved' => $r[AcceptedAnswer::FIELD] !== NULL,
         'replies' => (int) $r['replies'],
         'activity' => (int) $r['activity'],
+        'version' => (string) ($r['version'] ?? ''),
       ];
     }
     return ['rows' => $rows, 'has_more' => $hasMore];

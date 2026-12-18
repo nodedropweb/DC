@@ -277,4 +277,101 @@ final class ForumKernelTest extends KernelTestBase {
     $this->assertStringNotContainsString('<b>fett</b>', $html);
   }
 
+  private function versioned(string $title, string $cat, ?string $version): Node {
+    $n = Node::create([
+      'type' => 'question', 'title' => $title, 'uid' => $this->alice->id(), 'status' => 1,
+      'field_category' => $this->cat[$cat], 'field_question_body' => ['value' => 'x', 'format' => 'forum_html'],
+      'field_drupal_version' => $version,
+    ]);
+    $n->save();
+    return $n;
+  }
+
+  private function listHtml(string $uri, array $query): string {
+    $this->container->get('current_user')->setAccount(User::getAnonymousUser());
+    $this->container->get('request_stack')->push($this->requestWithSession(Request::create($uri, 'GET', $query)));
+    return (string) $this->container->get('renderer')->renderRoot(ForumController::create($this->container)->list());
+  }
+
+  public function testVersionsComeFromFieldConfig(): void {
+    $all = $this->container->get('dc_forum.versions')->all();
+    $this->assertSame(['11', '10', '9', '8', '7', 'older'], array_map('strval', array_keys($all)));
+    $this->assertSame('Drupal 10', $all['10']);
+    $v = $this->container->get('dc_forum.versions');
+    $this->assertTrue($v->isValid('11'));
+    $this->assertFalse($v->isValid(''));
+    $this->assertFalse($v->isValid('12'));
+    $this->assertSame('', $v->label('12'));
+  }
+
+  public function testVersionFilterCombinesWithCategoryAndFilter(): void {
+    $this->versioned('a10', 'A', '10');
+    $this->versioned('a11', 'A', '11');
+    $this->versioned('b10', 'B', '10');
+    $this->versioned('ohne', 'A', NULL);
+    $topics = $this->container->get('dc_forum.topics');
+    $this->container->get('current_user')->setAccount(User::getAnonymousUser());
+    $titles = static fn (array $r) => array_column($r['rows'], 'title');
+    $this->assertEqualsCanonicalizing(['a10', 'b10'], $titles($topics->list('neu', NULL, 0, 20, '10')));
+    $this->assertSame(['a10'], $titles($topics->list('neu', $this->cat['A'], 0, 20, '10')));
+    $this->assertEqualsCanonicalizing(['a10', 'a11', 'b10', 'ohne'], $titles($topics->list('neu', NULL, 0, 20, NULL)));
+    $this->assertEqualsCanonicalizing(['a10', 'a11', 'b10', 'ohne'], $titles($topics->list('neu', NULL, 0, 20, '')), 'Leer heißt: kein Filter.');
+    $this->assertSame([], $titles($topics->list('neu', NULL, 0, 20, '7')));
+    $rows = array_column($topics->list('neu', NULL, 0)['rows'], 'version', 'title');
+    $this->assertSame('10', $rows['a10']);
+    $this->assertSame('', $rows['ohne']);
+  }
+
+  public function testListShowsVersionTagAndTabsKeepFilters(): void {
+    $this->versioned('Alt', 'A', '7');
+    $this->versioned('Neu', 'A', '10');
+    $html = $this->listHtml('/fragen', ['f' => 'unbeantwortet', 'v' => '10']);
+    $this->assertStringContainsString('Neu', $html);
+    $this->assertStringNotContainsString('Alt', $html, 'Filter nach Version blendet andere aus.');
+    $this->assertStringContainsString('topic-row__tag', $html);
+    $this->assertStringContainsString('Nach Drupal-Version filtern', $html);
+    $this->assertStringContainsString('Alle Versionen', $html);
+    // Versionsumschalter behält den Filter, Filterumschalter behält die Version.
+    $this->assertMatchesRegularExpression('~href="[^"]*f=unbeantwortet[^"]*v=9|href="[^"]*v=9[^"]*f=unbeantwortet~', $html);
+    $this->assertMatchesRegularExpression('~href="[^"]*(f=geloest[^"]*v=10|v=10[^"]*f=geloest)~', $html);
+  }
+
+  public function testUnknownVersionParameterIsIgnored(): void {
+    $this->versioned('Sichtbar', 'A', '10');
+    foreach (['abc', '12', "10' OR 1=1"] as $bad) {
+      $this->assertStringContainsString('Sichtbar', $this->listHtml('/fragen', ['v' => $bad]), $bad);
+    }
+    $this->assertStringContainsString('Sichtbar', $this->listHtml('/fragen', ['v' => ['x']]), 'Array als Parameter wird ignoriert.');
+  }
+
+  public function testQuestionPageShowsVersion(): void {
+    $with = $this->versioned('Mit Version', 'A', '9');
+    $without = $this->versioned('Ohne Version', 'A', NULL);
+    $this->container->get('current_user')->setAccount(User::getAnonymousUser());
+    $render = fn (Node $n) => (string) $this->container->get('renderer')->renderRoot(
+      $this->container->get('entity_type.manager')->getViewBuilder('node')->view($n, 'full')
+    );
+    $this->assertStringContainsString('Drupal 9', $render($with));
+    $this->assertStringNotContainsString('Drupal 9', $render($without));
+  }
+
+  public function testUpdateAddsFieldToExistingSiteAndIsRepeatable(): void {
+    $this->container->get('module_handler')->loadInclude('dc_forum', 'install');
+    \Drupal\field\Entity\FieldConfig::loadByName('node', 'question', 'field_drupal_version')->delete();
+    // Das letzte Feld zu löschen entfernt auch den Speicher.
+    field_purge_batch(10);
+    $this->assertNull(\Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_drupal_version'));
+    $this->assertSame([], $this->container->get('dc_forum.versions')->all());
+
+    dc_forum_update_10002();
+    $this->assertNotNull(\Drupal\field\Entity\FieldConfig::loadByName('node', 'question', 'field_drupal_version'));
+    $this->assertCount(6, $this->container->get('dc_forum.versions')->all());
+    $form = \Drupal\Core\Entity\Entity\EntityFormDisplay::load('node.question.default');
+    $this->assertNotNull($form->getComponent('field_drupal_version'));
+    $this->assertSame(3, $form->getComponent('field_question_body')['weight']);
+    $this->assertNotNull(\Drupal\Core\Entity\Entity\EntityViewDisplay::load('node.question.default')->getComponent('field_drupal_version'));
+    dc_forum_update_10002();
+    $this->assertCount(6, $this->container->get('dc_forum.versions')->all(), 'Zweiter Lauf ändert nichts.');
+  }
+
 }

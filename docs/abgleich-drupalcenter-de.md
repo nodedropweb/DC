@@ -31,7 +31,7 @@ Geprüft im laufenden Stack: aktive Module `block, ckeditor5, comment, dblog, ed
 5. **Moderation und Spam-Schutz:** *Teilweise erledigt* ([ADR-0029](adr/0029-spamschutz-und-moderation.md)): Honeypot und Rolle „Moderation“ im Dev-Stack. Offen: Meldefunktion, Konten sperren (nur mit `administer users` möglich), Vorab-Moderation für Erstbeiträge, Rate-Limits, Datenschutzdokumentation (Honeypot speichert kurzzeitig IP-Adressen).
 
 ### Mittel
-6. **Drupal-Version** als Feld am Forenthema (und der Block „Forenthemen mit Version“).
+6. **Drupal-Version** am Forenthema: *Erledigt im Dev-Stack* ([ADR-0033](adr/0033-drupal-version.md)): optionales Feld, Marke in der Liste, Filterleiste. Offen: Version in der Suche, Block „Forenthemen mit Version“ (mit den Startseiten-Blöcken), Zuordnung beim Import.
 7. **Dateianhänge** an Themen und Antworten (Upload-Regeln, Virenscan, Datenschutz).
 8. **Handbuch/Kochbuch/Book**, News (Startseite, RSS), Showroom, Podcast, Planet-Aggregator.
 9. **Statische Seiten:** Team, Verhaltensregeln, Kontakt, Infos; Impressum und Datenschutzerklärung (Entwurf liegt in `docs/datenschutz/`, noch nicht als Seite).

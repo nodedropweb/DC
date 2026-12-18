@@ -1,8 +1,8 @@
 langcode: de
 status: true
 dependencies:
-  config: [field.field.node.question.field_category, field.field.node.question.field_question_body, node.type.question]
-  module: [text]
+  config: [field.field.node.question.field_category, field.field.node.question.field_drupal_version, field.field.node.question.field_question_body, node.type.question]
+  module: [options, text]
 id: node.question.default
 targetEntityType: node
 bundle: question
@@ -10,5 +10,6 @@ mode: default
 content:
   title: {type: string_textfield, weight: 0, region: content, settings: {size: 80, placeholder: ''}, third_party_settings: {  }}
   field_category: {type: options_select, weight: 1, region: content, settings: {  }, third_party_settings: {  }}
-  field_question_body: {type: text_textarea, weight: 2, region: content, settings: {rows: 10, placeholder: ''}, third_party_settings: {  }}
+  field_drupal_version: {type: options_select, weight: 2, region: content, settings: {  }, third_party_settings: {  }}
+  field_question_body: {type: text_textarea, weight: 3, region: content, settings: {rows: 10, placeholder: ''}, third_party_settings: {  }}
 hidden: {  }

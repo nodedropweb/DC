@@ -6,6 +6,7 @@
 <article{{ attributes.addClass('question') }}>
   <p class="question__meta">
     {% if node.field_category.entity %}<a href="{{ path('dc_forum.category', {taxonomy_term: node.field_category.target_id}) }}">{{ node.field_category.entity.label }}</a> · {% endif %}
+    {% if content.field_drupal_version.0 %}{{ content.field_drupal_version.0 }} · {% endif %}
     {{ author_name }} · {{ date }}
   </p>
   <h1 class="question__title">{{ label }}</h1>

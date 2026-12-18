@@ -9,6 +9,7 @@ use Drupal\Core\Url;
 use Drupal\dc_forum\Categories;
 use Drupal\dc_forum\RelativeTime;
 use Drupal\dc_forum\Topics;
+use Drupal\dc_forum\Versions;
 use Drupal\taxonomy\TermInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\Request;
@@ -23,10 +24,11 @@ final class ForumController extends ControllerBase {
   public function __construct(
     private readonly Topics $topics,
     private readonly RequestStack $requestStack,
+    private readonly Versions $versions,
   ) {}
 
   public static function create(ContainerInterface $container): static {
-    return new static($container->get('dc_forum.topics'), $container->get('request_stack'));
+    return new static($container->get('dc_forum.topics'), $container->get('request_stack'), $container->get('dc_forum.versions'));
   }
 
   public function list(): array {
@@ -51,10 +53,12 @@ final class ForumController extends ControllerBase {
       $filter = 'neu';
     }
     $page = max(0, (int) $request->query->get('page', 0));
-    $result = $this->topics->list($filter, $term ? (int) $term->id() : NULL, $page);
+    $rawVersion = $request->query->all()['v'] ?? '';
+    $version = is_string($rawVersion) && $this->versions->isValid($rawVersion) ? $rawVersion : '';
+    $result = $this->topics->list($filter, $term ? (int) $term->id() : NULL, $page, 20, $version !== '' ? $version : NULL);
     $route = $term ? 'dc_forum.category' : 'dc_forum.list';
     $params = $term ? ['taxonomy_term' => $term->id()] : [];
-    $link = static fn (array $query): string => Url::fromRoute($route, $params, ['query' => $query])->toString();
+    $link = static fn (array $query): string => Url::fromRoute($route, $params, ['query' => $query + ($version !== '' ? ['v' => $version] : [])])->toString();
 
     $labels = ['neu' => 'Neu', 'unbeantwortet' => 'Unbeantwortet', 'geloest' => 'Gelöst', 'top' => 'Top'];
     $tabs = [];
@@ -64,7 +68,7 @@ final class ForumController extends ControllerBase {
     $build = [
       '#cache' => [
         'contexts' => ['url.query_args', 'user.permissions'],
-        'tags' => ['node_list:question', 'comment_list', 'taxonomy_term_list:categories'],
+        'tags' => ['node_list:question', 'comment_list', 'taxonomy_term_list:categories', 'config:field.storage.node.field_drupal_version'],
       ],
     ];
     if ($term && trim((string) $term->getDescription()) !== '') {
@@ -82,6 +86,14 @@ final class ForumController extends ControllerBase {
       ];
     }
     $build['tabs'] = ['#type' => 'component', '#component' => 'dc_theme:topic-tabs', '#props' => ['tabs' => $tabs]];
+    if ($this->versions->all()) {
+      $versionLink = fn (string $key): string => Url::fromRoute($route, $params, ['query' => array_filter(['f' => $filter === 'neu' ? NULL : $filter, 'v' => $key])])->toString();
+      $versionTabs = [['label' => (string) $this->t('Alle Versionen'), 'url' => $versionLink(''), 'active' => $version === '']];
+      foreach ($this->versions->all() as $key => $label) {
+        $versionTabs[] = ['label' => $label, 'url' => $versionLink((string) $key), 'active' => $version === (string) $key];
+      }
+      $build['version_tabs'] = ['#type' => 'component', '#component' => 'dc_theme:topic-tabs', '#props' => ['tabs' => $versionTabs, 'label' => (string) $this->t('Nach Drupal-Version filtern')]];
+    }
     $now = \Drupal::time()->getRequestTime();
     $build['rows'] = ['#type' => 'container', '#attributes' => ['class' => ['dc-list']]];
     foreach ($result['rows'] as $row) {
@@ -98,7 +110,7 @@ final class ForumController extends ControllerBase {
           'author' => $row['author'],
           'author_hue' => $row['uid'] % 12,
           'activity' => RelativeTime::format($row['activity'], $now),
-          'tags' => [],
+          'tags' => $row['version'] !== '' ? [$this->versions->label($row['version'])] : [],
         ],
       ];
     }

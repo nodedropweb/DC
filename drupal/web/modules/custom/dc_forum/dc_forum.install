@@ -82,3 +82,32 @@ function dc_forum_update_10001(): string {
   $created = dc_forum_sync_categories();
   return "Kategorien eingeordnet, $created neu angelegt.";
 }
+
+/**
+ * Feld „Drupal-Version“ an der Frage (ADR-0033): Feld anlegen, in Formular und Anzeige aufnehmen.
+ */
+function dc_forum_update_10002(): string {
+  $dir = \Drupal::service('extension.list.module')->getPath('dc_forum') . '/config/install';
+  $made = 0;
+  foreach (['field.storage.node.field_drupal_version', 'field.field.node.question.field_drupal_version'] as $name) {
+    if (\Drupal::configFactory()->get($name)->isNew()) {
+      $data = Yaml::decode((string) file_get_contents("$dir/$name.yml"));
+      $type = \Drupal::service('config.manager')->getEntityTypeIdByName($name);
+      \Drupal::entityTypeManager()->getStorage($type)->createFromStorageRecord($data)->save();
+      $made++;
+    }
+  }
+  $form = \Drupal\Core\Entity\Entity\EntityFormDisplay::load('node.question.default');
+  if ($form) {
+    $form->setComponent('field_drupal_version', ['type' => 'options_select', 'weight' => 2, 'region' => 'content']);
+    if ($form->getComponent('field_question_body')) {
+      $form->setComponent('field_question_body', ['weight' => 3] + $form->getComponent('field_question_body'));
+    }
+    $form->save();
+  }
+  $view = \Drupal\Core\Entity\Entity\EntityViewDisplay::load('node.question.default');
+  if ($view) {
+    $view->setComponent('field_drupal_version', ['type' => 'list_default', 'label' => 'hidden', 'weight' => 1, 'region' => 'content'])->save();
+  }
+  return "Feld Drupal-Version: $made Konfigurationsobjekte angelegt, Anzeigen aktualisiert.";
+}

@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_drupal_version, node.type.question]
+  module: [options]
+id: node.question.field_drupal_version
+field_name: field_drupal_version
+entity_type: node
+bundle: question
+label: Drupal-Version
+description: 'Optional. Die Version, um die es geht; so finden Antworten schneller zur passenden Lösung.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string
