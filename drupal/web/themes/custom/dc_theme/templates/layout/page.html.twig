@@ -5,7 +5,10 @@
 #}
 <div class="dc-page">
   <a class="skip-link" href="#main-content">{{ 'Zum Inhalt springen'|t }}</a>
-  {{ include('dc_theme:site-header', dc_header) }}
+  {% embed 'dc_theme:site-header' with dc_header %}
+    {% block primary_nav %}{% if page.primary_menu %}<div class="site-header__nav"><div class="site-header__nav-inner">{{ page.primary_menu }}</div></div>{% endif %}{% endblock %}
+    {% block secondary_nav %}{% if page.secondary_menu %}<div class="site-header__secondary">{{ page.secondary_menu }}</div>{% elseif login_url %}<a class="site-header__link" href="{{ login_url }}">{{ 'Anmelden'|t }}</a>{% endif %}{% endblock %}
+  {% endembed %}
   <div class="dc-body">
     {% if dc_categories or page.sidebar %}<aside class="dc-sidebar">{% if dc_categories %}{{ include('dc_theme:category-nav', dc_categories) }}{% endif %}{{ page.sidebar }}</aside>{% endif %}
     <main class="dc-main" id="main-content" tabindex="-1">

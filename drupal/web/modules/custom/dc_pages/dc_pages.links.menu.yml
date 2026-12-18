@@ -1,0 +1,5 @@
+dc_pages.infos:
+  title: 'Über Drupal Center'
+  url: 'internal:/infos'
+  menu_name: main
+  weight: 90

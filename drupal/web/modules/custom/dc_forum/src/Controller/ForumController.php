@@ -8,6 +8,7 @@ use Drupal\Core\Controller\ControllerBase;
 use Drupal\Core\Url;
 use Drupal\dc_forum\Categories;
 use Drupal\dc_forum\RelativeTime;
+use Drupal\dc_forum\Stats;
 use Drupal\dc_forum\Topics;
 use Drupal\dc_forum\Versions;
 use Drupal\taxonomy\TermInterface;
@@ -25,10 +26,11 @@ final class ForumController extends ControllerBase {
     private readonly Topics $topics,
     private readonly RequestStack $requestStack,
     private readonly Versions $versions,
+    private readonly Stats $stats,
   ) {}
 
   public static function create(ContainerInterface $container): static {
-    return new static($container->get('dc_forum.topics'), $container->get('request_stack'), $container->get('dc_forum.versions'));
+    return new static($container->get('dc_forum.topics'), $container->get('request_stack'), $container->get('dc_forum.versions'), $container->get('dc_forum.stats'));
   }
 
   public function list(): array {
@@ -68,13 +70,17 @@ final class ForumController extends ControllerBase {
     $build = [
       '#cache' => [
         'contexts' => ['url.query_args', 'user.permissions'],
-        'tags' => ['node_list:question', 'comment_list', 'taxonomy_term_list:categories', 'config:field.storage.node.field_drupal_version'],
+        'tags' => ['node_list:question', 'comment_list', 'taxonomy_term_list:categories', 'config:field.storage.node.field_drupal_version', 'config:user.settings'],
       ],
     ];
     if ($term && trim((string) $term->getDescription()) !== '') {
       $build['description'] = ['#type' => 'html_tag', '#tag' => 'p', '#attributes' => ['class' => ['dc-category-description']], '#plain_text' => trim((string) $term->getDescription())];
     }
-    if ($this->currentUser()->hasPermission('create question content')) {
+    if ($term === NULL) {
+      // Startseite der Fragen: voller Kopfbereich, bei Filtern und weiteren Seiten die kompakte Form.
+      $build['hero'] = $this->hero($filter !== 'neu' || $page > 0 || $version !== '');
+    }
+    elseif ($this->currentUser()->hasPermission('create question content')) {
       $build['ask'] = [
         '#type' => 'html_tag', '#tag' => 'p',
         'link' => [
@@ -131,6 +137,47 @@ final class ForumController extends ControllerBase {
       ), '#attributes' => ['class' => ['dc-pager']]];
     }
     return $build;
+  }
+
+  /**
+   * Kopfbereich der Fragenliste (Komponente dc_theme:hero).
+   */
+  private function hero(bool $compact): array {
+    $user = $this->currentUser();
+    $actions = [];
+    if ($user->hasPermission('create question content')) {
+      $actions[] = ['label' => (string) $this->t('Frage stellen'), 'url' => Url::fromRoute('node.add', ['node_type' => 'question'])->toString(), 'primary' => TRUE];
+    }
+    elseif ($user->isAnonymous()) {
+      if (in_array($this->config('user.settings')->get('register'), ['visitors', 'visitors_admin_approval'], TRUE)) {
+        $actions[] = ['label' => (string) $this->t('Registrieren'), 'url' => Url::fromRoute('user.register')->toString(), 'primary' => TRUE];
+      }
+      $actions[] = ['label' => (string) $this->t('Anmelden'), 'url' => Url::fromRoute('user.login')->toString(), 'primary' => FALSE];
+    }
+    $props = [
+      'title' => $compact ? (string) $this->t('Fragen') : (string) $this->t('Drupal-Fragen, auf Deutsch beantwortet'),
+      'compact' => $compact,
+      'actions' => $actions,
+    ];
+    if (!$compact) {
+      $props['lead'] = (string) $this->t('Stell deine Frage, finde Lösungen und nimm die beste Antwort an. Ohne Tracking und ohne externe Dienste.');
+      if ($this->moduleHandler()->moduleExists('dc_search')) {
+        $props['search'] = [
+          'url' => Url::fromRoute('view.dc_suche.page_1')->toString(),
+          'label' => (string) $this->t('Fragen, Antworten und FAQ durchsuchen'),
+          'placeholder' => (string) $this->t('Fragen, Antworten und FAQ durchsuchen'),
+        ];
+      }
+      $s = $this->stats->summary();
+      if ($s['questions'] > 0) {
+        $props['stats'] = [
+          ['value' => (string) $s['questions'], 'label' => (string) $this->formatPlural($s['questions'], 'Frage', 'Fragen')],
+          ['value' => (string) $s['answers'], 'label' => (string) $this->formatPlural($s['answers'], 'Antwort', 'Antworten')],
+          ['value' => (string) $s['solved'], 'label' => (string) $this->formatPlural($s['solved'], 'gelöst', 'gelöst')],
+        ];
+      }
+    }
+    return ['#type' => 'component', '#component' => 'dc_theme:hero', '#props' => $props];
   }
 
 }

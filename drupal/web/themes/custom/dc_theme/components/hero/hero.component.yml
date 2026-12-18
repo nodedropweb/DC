@@ -1,0 +1,40 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Kopfbereich
+status: stable
+description: 'Kopfbereich der Fragenliste: Titel, kurzer Text, große Suche, Aktionen und Zahlen. In der kompakten Form nur Titel und Aktionen (bei Filtern und Seiten).'
+props:
+  type: object
+  required: [title]
+  properties:
+    title: {type: string}
+    lead: {type: string, default: ''}
+    compact: {type: boolean, default: false}
+    search:
+      type: object
+      properties:
+        url: {type: string}
+        label: {type: string}
+        placeholder: {type: string}
+    actions:
+      type: array
+      default: []
+      items:
+        type: object
+        required: [label, url]
+        properties:
+          label: {type: string}
+          url: {type: string}
+          primary: {type: boolean, default: false}
+    stats:
+      type: array
+      default: []
+      items:
+        type: object
+        required: [value, label]
+        properties:
+          value: {type: string}
+          label: {type: string}
+libraryOverrides:
+  css:
+    component:
+      hero.css: {}

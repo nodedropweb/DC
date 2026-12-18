@@ -111,3 +111,27 @@ function dc_forum_update_10002(): string {
   }
   return "Feld Drupal-Version: $made Konfigurationsobjekte angelegt, Anzeigen aktualisiert.";
 }
+
+/**
+ * Hauptnavigation und Zweitnavigation: Menü-Blöcke des Themes für bestehende Seiten anlegen (ADR-0036).
+ *
+ * Eine frische Installation bringt die Blöcke über die Theme-Konfiguration mit.
+ * Ein vorhandener Block (auch ein vom Team verschobener) bleibt unangetastet.
+ * Der Update-Hook steht hier, weil Drupal Updates für ein Theme nicht ausführt,
+ * das schon vor seiner .install-Datei installiert war.
+ */
+function dc_forum_update_10003(): string {
+  if (!\Drupal::service('theme_handler')->themeExists('dc_theme')) {
+    return 'Theme dc_theme ist nicht installiert, nichts zu tun.';
+  }
+  $dir = \Drupal::service('extension.list.theme')->getPath('dc_theme') . '/config/install';
+  $made = 0;
+  foreach (['block.block.dc_theme_main_menu', 'block.block.dc_theme_account_menu'] as $name) {
+    if (\Drupal::configFactory()->get($name)->isNew()) {
+      $data = Yaml::decode((string) file_get_contents("$dir/$name.yml"));
+      \Drupal::entityTypeManager()->getStorage('block')->createFromStorageRecord($data)->save();
+      $made++;
+    }
+  }
+  return "Menü-Blöcke: $made angelegt.";
+}

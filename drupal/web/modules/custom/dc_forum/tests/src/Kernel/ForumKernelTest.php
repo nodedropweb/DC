@@ -197,7 +197,8 @@ final class ForumKernelTest extends KernelTestBase {
     $this->assertTrue($check('entity.node.canonical', 'question')->isForbidden(), 'Fragenseite: Titel-Block aus');
     $this->assertFalse($check('entity.node.canonical', 'faq')->isForbidden());
     $this->assertFalse($check('user.login', NULL)->isForbidden(), 'Anmeldung braucht den Titel-Block');
-    $this->assertFalse($check('dc_forum.list', NULL)->isForbidden());
+    $this->assertTrue($check('dc_forum.list', NULL)->isForbidden(), 'Fragenliste: Titel steht im Kopfbereich');
+    $this->assertFalse($check('dc_forum.category', NULL)->isForbidden(), 'Kategorieseite braucht den Titel-Block');
   }
 
   /**
@@ -372,6 +373,101 @@ final class ForumKernelTest extends KernelTestBase {
     $this->assertNotNull(\Drupal\Core\Entity\Entity\EntityViewDisplay::load('node.question.default')->getComponent('field_drupal_version'));
     dc_forum_update_10002();
     $this->assertCount(6, $this->container->get('dc_forum.versions')->all(), 'Zweiter Lauf ändert nichts.');
+  }
+
+  private function listAs(?User $user, array $query = []): string {
+    $this->container->get('current_user')->setAccount($user ?? User::getAnonymousUser());
+    $this->container->get('request_stack')->push($this->requestWithSession(Request::create('/fragen', 'GET', $query)));
+    return (string) $this->container->get('renderer')->renderRoot(ForumController::create($this->container)->list());
+  }
+
+  public function testStatsCountOnlyPublishedAndSolved(): void {
+    $solved = $this->question('Gelöst', 'A');
+    $this->question('Offen', 'A');
+    $this->question('Entwurf', 'A', NULL, FALSE);
+    $good = $this->answer($solved, $this->bob);
+    $this->answer($solved, $this->bob)->setUnpublished()->save();
+    $this->container->get('dc_community.accepted_answer')->accept($solved, $good, $this->alice);
+    $draft = Node::load((int) array_key_last(Node::loadMultiple()));
+    $this->answer($draft, $this->bob);
+    $this->assertSame(['questions' => 2, 'answers' => 1, 'solved' => 1], $this->container->get('dc_forum.stats')->summary());
+  }
+
+  public function testHeroShowsTitleLeadStatsAndAccountActionsForAnonymous(): void {
+    $solved = $this->question('Gelöst', 'A');
+    $this->question('Offen', 'B');
+    $this->container->get('dc_community.accepted_answer')->accept($solved, $this->answer($solved, $this->bob), $this->alice);
+    $this->config('user.settings')->set('register', 'visitors_admin_approval')->save();
+    $html = $this->listAs(NULL);
+    $this->assertSame(1, substr_count($html, '<h1'), 'Genau eine H1.');
+    $this->assertStringContainsString('Drupal-Fragen, auf Deutsch beantwortet', $html);
+    $this->assertStringContainsString('hero__lead', $html);
+    $this->assertMatchesRegularExpression('~<dt>Fragen</dt>\s*<dd>2</dd>~', $html);
+    $this->assertMatchesRegularExpression('~<dt>Antwort</dt>\s*<dd>1</dd>~', $html);
+    $this->assertMatchesRegularExpression('~<dt>gelöst</dt>\s*<dd>1</dd>~', $html);
+    $this->assertStringContainsString('Registrieren', $html);
+    $this->assertStringContainsString('Anmelden', $html);
+    $this->assertStringNotContainsString('Frage stellen', $html);
+  }
+
+  public function testHeroWithoutRegistrationOffersOnlyLogin(): void {
+    $this->config('user.settings')->set('register', 'admin_only')->save();
+    $html = $this->listAs(NULL);
+    $this->assertStringNotContainsString('Registrieren', $html);
+    $this->assertStringContainsString('Anmelden', $html);
+  }
+
+  public function testHeroHasSingleAskButtonForMembersAndNoStatsWhenEmpty(): void {
+    $html = $this->listAs($this->alice);
+    $this->assertSame(1, substr_count($html, 'Frage stellen'), 'Eine Aktion, keine doppelte Schaltfläche.');
+    $this->assertStringContainsString('hero__lead', $html);
+    $this->assertStringNotContainsString('hero__stats', $html, 'Ohne Fragen keine Nullen anzeigen.');
+  }
+
+  public function testHeroIsCompactWithFiltersAndPages(): void {
+    $this->question('Offen', 'A');
+    foreach ([['f' => 'unbeantwortet'], ['page' => 1], ['v' => '10']] as $q) {
+      $html = $this->listAs($this->alice, $q);
+      $this->assertStringContainsString('hero--compact', $html, json_encode($q));
+      $this->assertStringNotContainsString('hero__lead', $html);
+      $this->assertStringNotContainsString('hero__stats', $html);
+      $this->assertSame(1, substr_count($html, '<h1'));
+      $this->assertSame(1, substr_count($html, 'Frage stellen'));
+    }
+  }
+
+  public function testCategoryPageHasNoHeroButKeepsAskButton(): void {
+    $term = Term::load($this->cat['A']);
+    $this->container->get('current_user')->setAccount($this->alice);
+    $this->container->get('request_stack')->push($this->requestWithSession(Request::create('/kategorie/' . $term->id())));
+    $html = (string) $this->container->get('renderer')->renderRoot(ForumController::create($this->container)->category($term));
+    $this->assertStringNotContainsString('class="hero', $html);
+    $this->assertSame(1, substr_count($html, 'Frage stellen'));
+  }
+
+  public function testThemeDeclaresNavigationRegionsAndMenuBlocks(): void {
+    $regions = \Drupal::service('extension.list.theme')->get('dc_theme')->info['regions'];
+    $this->assertArrayHasKey('primary_menu', $regions);
+    $this->assertArrayHasKey('secondary_menu', $regions);
+    $main = \Drupal\block\Entity\Block::load('dc_theme_main_menu');
+    $account = \Drupal\block\Entity\Block::load('dc_theme_account_menu');
+    $this->assertSame('primary_menu', $main->getRegion());
+    $this->assertSame('system_menu_block:main', $main->getPluginId());
+    $this->assertSame('secondary_menu', $account->getRegion());
+    $this->assertSame('system_menu_block:account', $account->getPluginId());
+    $this->assertSame('dc_theme', $main->getTheme());
+  }
+
+  public function testThemeUpdateAddsMenuBlocksToExistingSiteAndKeepsMovedOnes(): void {
+    $this->container->get('module_handler')->loadInclude('dc_forum', 'install');
+    \Drupal\block\Entity\Block::load('dc_theme_main_menu')->delete();
+    $moved = \Drupal\block\Entity\Block::load('dc_theme_account_menu');
+    $moved->setRegion('footer')->save();
+    dc_forum_update_10003();
+    $this->assertSame('primary_menu', \Drupal\block\Entity\Block::load('dc_theme_main_menu')->getRegion());
+    $this->assertSame('footer', \Drupal\block\Entity\Block::load('dc_theme_account_menu')->getRegion(), 'Vom Team verschobener Block bleibt.');
+    dc_forum_update_10003();
+    $this->assertCount(2, \Drupal\block\Entity\Block::loadMultiple(['dc_theme_main_menu', 'dc_theme_account_menu']));
   }
 
 }

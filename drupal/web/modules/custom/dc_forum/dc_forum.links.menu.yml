@@ -1,0 +1,5 @@
+dc_forum.list:
+  title: Fragen
+  route_name: dc_forum.list
+  menu_name: main
+  weight: 0

@@ -25,7 +25,7 @@ Alle Text-Farbpaare erreichen WCAG AA (mindestens 4,5:1), in Dunkel und Hell; Ka
 Im Dev-Stack mit Demodaten (acht Fragen, Antworten, gelöste und ungelöste; danach gelöscht): Themenliste, Fragenseite, Usergroups und Anmeldung in Dunkel, Themenliste in Hell, Handyansicht (375 px). Die Forum-Tests laufen unverändert durch (29 Tests). **Nicht geprüft:** Safari und Firefox, Druckansicht, ein automatischer Barrierefreiheits-Test (axe) und die Admin-Oberfläche (sie nutzt das Admin-Theme).
 
 ## Offen
-- Startseite mit größerem Kopfbereich (Titel, Suche, „Frage stellen“) im Stil der Dracula-Seite, falls gewünscht.
+- ~~Startseite mit größerem Kopfbereich~~: umgesetzt in [ADR-0036](0036-kopfbereich-und-navigation.md).
 - Logo und Wortmarke final; Favicon in den neuen Farben.
 - Browser-Tests und axe-Prüfung vor dem Livegang.
 - Englische Kernhinweise wie „Log in or register to post comments“ unter Antworten (Übersetzung steht in der Lückenliste bei den deutschen Texten).

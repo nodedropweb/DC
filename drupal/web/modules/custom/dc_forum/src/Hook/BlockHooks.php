@@ -12,7 +12,8 @@ use Drupal\Core\Session\AccountInterface;
 use Drupal\block\BlockInterface;
 
 /**
- * Auf Fragenseiten steht der Titel als H1 im Beitrag selbst (mit Kategorie davor).
+ * Auf Fragenseiten steht der Titel als H1 im Beitrag selbst (mit Kategorie davor),
+ * auf der Fragenliste im Kopfbereich (Komponente hero).
  *
  * Der Seitentitel-Block würde ihn doppeln. Überall sonst bleibt er sichtbar,
  * damit jede Seite genau eine H1 hat (Barrierefreiheit, WCAG 2.4.6).
@@ -25,6 +26,9 @@ final class BlockHooks {
   public function blockAccess(BlockInterface $block, string $operation, AccountInterface $account): AccessResultInterface {
     if ($operation !== 'view' || $block->getPluginId() !== 'page_title_block') {
       return AccessResult::neutral();
+    }
+    if ($this->routeMatch->getRouteName() === 'dc_forum.list') {
+      return AccessResult::forbidden()->addCacheContexts(['route']);
     }
     $node = $this->routeMatch->getRouteName() === 'entity.node.canonical' ? $this->routeMatch->getParameter('node') : NULL;
     $hide = is_object($node) && method_exists($node, 'bundle') && $node->bundle() === 'question';

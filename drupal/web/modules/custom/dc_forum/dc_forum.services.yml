@@ -2,6 +2,9 @@ services:
   dc_forum.categories:
     class: Drupal\dc_forum\Categories
     arguments: ['@entity_type.manager', '@database']
+  dc_forum.stats:
+    class: Drupal\dc_forum\Stats
+    arguments: ['@database']
   dc_forum.versions:
     class: Drupal\dc_forum\Versions
   dc_forum.topics:

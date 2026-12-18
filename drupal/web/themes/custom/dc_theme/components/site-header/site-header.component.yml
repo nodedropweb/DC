@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Kopfzeile
 status: stable
-description: 'Wortmarke, Suche und Konto. Die Suche erscheint nur, wenn eine Such-URL übergeben wird.'
+description: 'Wortmarke, Suche, Konto, Hauptnavigation und Zweitnavigation. Die Suche erscheint nur, wenn eine Such-URL übergeben wird.'
 props:
   type: object
   required: [home_url]
@@ -13,6 +13,13 @@ props:
     profile_url: {type: string, default: ''}
     login_url: {type: string, default: ''}
     register_url: {type: string, default: ''}
+slots:
+  primary_nav:
+    title: Hauptnavigation
+    description: 'Zweite Zeile unter der Kopfzeile (Region primary_menu).'
+  secondary_nav:
+    title: Zweitnavigation
+    description: 'Konto-Links neben Suche und Umschalter (Region secondary_menu).'
 libraryOverrides:
   css:
     component:

@@ -8,13 +8,14 @@
       </form>
     {% endif %}
     <button type="button" class="site-header__mode" data-theme-toggle aria-pressed="false" title="{{ 'Darstellung wechseln'|t }}">{{ 'Hell'|t }}</button>
-    <nav class="site-header__account" aria-label="{{ 'Konto'|t }}">
+    <div class="site-header__account">
+      {% block secondary_nav %}{% if login_url %}<a class="site-header__link" href="{{ login_url }}">{{ 'Anmelden'|t }}</a>{% endif %}{% endblock %}
       {% if user_name %}
         <a class="site-header__me" href="{{ profile_url }}">{{ include('dc_theme:avatar', {name: user_name, hue: user_hue}) }}<span>{{ user_name }}</span></a>
-      {% else %}
-        {% if login_url %}<a class="site-header__link" href="{{ login_url }}">{{ 'Anmelden'|t }}</a>{% endif %}
-        {% if register_url %}<a class="site-header__cta" href="{{ register_url }}">{{ 'Registrieren'|t }}</a>{% endif %}
+      {% elseif register_url %}
+        <a class="site-header__cta" href="{{ register_url }}">{{ 'Registrieren'|t }}</a>
       {% endif %}
-    </nav>
+    </div>
   </div>
+  {% block primary_nav %}{% endblock %}
 </header>
