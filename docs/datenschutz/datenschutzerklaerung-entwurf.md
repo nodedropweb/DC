@@ -9,13 +9,13 @@
 
 **Beim Besuch ohne Konto:** Wir schreiben keine Zugriffsprotokolle mit deiner IP-Adresse, setzen keine Tracking- oder Analysewerkzeuge ein und laden keine Inhalte von fremden Servern (Schriften sind selbst gehostet). Deine IP-Adresse ist technisch nötig, um die Seite auszuliefern, und wird von uns nicht gespeichert. `[Hoster]` kann als unser Dienstleister eigene Serverprotokolle führen: `[Angabe ergänzen]`.
 
-**Mit Konto:** Für dein Konto speichern wir Benutzername, E-Mail-Adresse, ein verschlüsseltes Passwort (Hash), den Zeitpunkt der Registrierung und der letzten Anmeldung. Rechtsgrundlage ist das Nutzungsverhältnis (Art. 6 Abs. 1 lit. b DSGVO).
+**Mit Konto:** Für dein Konto speichern wir Benutzername, E-Mail-Adresse, ein verschlüsseltes Passwort (Hash), den Zeitpunkt der Registrierung und der letzten Anmeldung. Rechtsgrundlage ist das Nutzungsverhältnis (Art. 6 Abs. 1 lit. b DSGVO). Für die Registrierung und das Zurücksetzen deines Passworts senden wir dir E-Mails mit einem Einmal-Link, dazu Hinweise zum Status deines Kontos; Newsletter oder Werbung senden wir nicht. Neue Konten gibt die Administration `[zunächst]` frei.
 
 **Beiträge:** Deine Fragen und Antworten sind öffentlich und tragen deinen Benutzernamen. Deine Stimmen (hilfreich/nicht hilfreich) sind für andere nur als Summe sichtbar. Reputation und Badges werden aus deinen Beiträgen berechnet und in deinem öffentlichen Profil angezeigt. Wir speichern bei Beiträgen **keine IP-Adresse**.
 
 **Freiwillige Profilangaben:** Rolle, Firma und Links zu sozialen Netzwerken sind freiwillig, im Profil öffentlich sichtbar und können jederzeit geändert oder gelöscht werden (Einwilligung, Art. 6 Abs. 1 lit. a).
 
-**Sicherheit:** Zum Schutz vor Missbrauch speichern wir kurzzeitig technische Daten, darunter deine IP-Adresse: Sitzungsdaten (bis ca. 2,3 Tage nach deiner letzten Aktivität), Zähler für fehlgeschlagene Anmeldungen (1 bis 6 Stunden) und ein begrenztes Ereignisprotokoll (die letzten 1.000 Einträge). Rechtsgrundlage ist unser berechtigtes Interesse an Sicherheit (Art. 6 Abs. 1 lit. f).
+**Sicherheit:** Zum Schutz vor Missbrauch speichern wir kurzzeitig technische Daten, darunter deine IP-Adresse: Sitzungsdaten (bis ca. 2,3 Tage nach deiner letzten Aktivität), Zähler für fehlgeschlagene Anmeldungen (1 bis 6 Stunden) und ein begrenztes Ereignisprotokoll (die letzten 1.000 Einträge). Zum Schutz vor automatisierten Absendungen prüfen unsere Formulare mit einem versteckten Feld und einer Mindestzeit, ob ein Mensch sie ausfüllt, ohne externen Dienst und ohne Cookie. Scheitert eine Absendung, speichern wir deine IP-Adresse kurzzeitig (spätestens nach etwa zehn Minuten wird sie gelöscht), um wiederholte Versuche zu bremsen. Rechtsgrundlage ist unser berechtigtes Interesse an Sicherheit (Art. 6 Abs. 1 lit. f).
 
 ## Cookies und lokaler Speicher
 Wir setzen nur das Sitzungs-Cookie, das für die Anmeldung nötig ist (Laufzeit bis ca. 23 Tage). Ob du die helle oder dunkle Darstellung bevorzugst, merkt sich dein Browser lokal; es wird nicht an uns übertragen. Ein Cookie-Banner ist daher nicht nötig. `[Vor Livegang prüfen]`

@@ -8,9 +8,9 @@ Betrieb: Drupal Center, ≈ bis 1.000 Konten, ein Host (Docker Compose), keine D
 |---|---|
 | Zweck | Registrierung, Anmeldung, Passwort-Zurücksetzen |
 | Betroffene | Nutzer mit Konto |
-| Daten | Benutzername, E-Mail-Adresse, Passwort (nur als Hash), Registrierungs- und letzter Login-Zeitpunkt, Sprache, Rollen |
+| Daten | Benutzername, E-Mail-Adresse, Passwort (nur als Hash), Registrierungs- und letzter Login-Zeitpunkt, Sprache, Rollen; Einmal-Links in Bestätigungs- und Passwort-Mails (laufen ab) |
 | Rechtsgrundlage | Art. 6 Abs. 1 lit. b (Nutzungsverhältnis) |
-| Empfänger | keine; E-Mail-Versand über `[Mail-Dienstleister, AVV]` (**offen**: noch kein Mailserver konfiguriert) |
+| Empfänger | keine; E-Mail-Versand (Bestätigungs-, Passwort-Reset- und Statusmails; Modul `smtp`, ADR-0028) über `[Mail-Dienstleister, AVV]` (**offen**: Produktions-SMTP nicht festgelegt; im Dev-Stack nur Mailpit lokal, nur im Arbeitsspeicher). Registrierungsanfragen (Name, E-Mail) sieht bis zur Freigabe die Administration (Standard: Freigabe durch Admin) |
 | Frist | bis zur Löschung des Kontos, siehe Löschkonzept |
 | Speicherort | Drupal-Datenbank (MariaDB) |
 
@@ -54,7 +54,7 @@ Betrieb: Drupal Center, ≈ bis 1.000 Konten, ein Host (Docker Compose), keine D
 | | |
 |---|---|
 | Zweck | Missbrauchsschutz, Fehleranalyse (Art. 32) |
-| Daten | Sitzungen (u. a. IP-Adresse, Drupal-Standard), Anmeldeversuchs-Zähler (IP/Konto), Drupal-Ereignisprotokoll (u. a. IP, URL), Synapse-Verbindungsdaten (IP) |
+| Daten | Sitzungen (u. a. IP-Adresse, Drupal-Standard), Anmeldeversuchs-Zähler (IP/Konto), Drupal-Ereignisprotokoll (u. a. IP, URL), Synapse-Verbindungsdaten (IP); Spam-Schutz siehe V8 |
 | Rechtsgrundlage | Art. 6 Abs. 1 lit. f (berechtigtes Interesse an Sicherheit) |
 | Frist | Sitzung ≤ ca. 2,3 Tage nach letzter Aktivität; Anmeldeversuchs-Zähler 1 h (IP) bzw. 6 h (Konto); Ereignisprotokoll letzte 1.000 Einträge; Synapse-IP 28 Tage |
 | Nicht erhoben | nginx-Zugriffslog (aus), Caddy-Zugriffslog (nicht aktiviert), Synapse-Log nur ab WARNING, keine Analyse-/Tracking-Dienste, keine externen Schriften/CDNs |
@@ -62,11 +62,26 @@ Betrieb: Drupal Center, ≈ bis 1.000 Konten, ein Host (Docker Compose), keine D
 ## V7 Lokale Anzeigeeinstellung
 Hell/Dunkel wird im Browser (`localStorage`) gespeichert, nicht auf dem Server, kein Cookie. Keine Verarbeitung durch uns.
 
+## V8 Spam-Schutz (Honeypot)
+| | |
+|---|---|
+| Zweck | Schutz von Registrierung, Passwort-Reset und Beitragsformularen vor automatisierten Absendungen (Art. 32), ohne Fremddienst (ADR-0029) |
+| Betroffene | Besucher, die ein Formular absenden |
+| Daten | Im Formular: verstecktes Feld und ein verschlüsselter Zeitstempel (ohne Personenbezug, kein Cookie). Nur bei **fehlgeschlagener** Absendung (Honeypot-Feld gefüllt oder Mindestzeit von 5 s unterschritten): Client-IP, Nutzer-ID (bei Anonymen 0) und Zeitpunkt in der Tabelle `honeypot_user`; die Wartezeit wächst je IP |
+| Rechtsgrundlage | Art. 6 Abs. 1 lit. f (berechtigtes Interesse an Sicherheit) |
+| Empfänger | keine; blockierte Versuche werden **nicht** ins Ereignisprotokoll geschrieben (`log: false`) |
+| Frist | `expire` = 300 s; der Cron (alle 5 Minuten) löscht ältere Einträge, also spätestens nach rund 10 Minuten |
+| Speicherort | Drupal-Datenbank (MariaDB) |
+| Voraussetzung | In Produktion muss `REVERSE_PROXY_ADDRESSES` gesetzt sein, damit die echte Client-IP (nicht die des Proxys) gezählt wird |
+
+## V9 Rolle „Moderation“
+Personen mit der Rolle `moderator` können Fragen und Kommentare bearbeiten, Kommentare freigeben und Fragen löschen. Sie haben **keinen** Zugriff auf Nutzerverwaltung, E-Mail-Adressen, Konfiguration und Module (ADR-0029). Vergabe der Rolle nur durch die Administration.
+
 ## Empfänger und Auftragsverarbeiter
 | Stelle | Rolle | Stand |
 |---|---|---|
 | `[Hosting-Anbieter]` | Auftragsverarbeiter (Server, ggf. Backups) | **offen**, AVV nötig |
-| `[Mail-Dienstleister]` | Auftragsverarbeiter (Passwort-Mails) | **offen** |
+| `[Mail-Dienstleister]` | Auftragsverarbeiter (Bestätigungs-, Passwort- und Statusmails) | **offen** |
 | drupal.org / updates.drupal.org | – | keine Anfragen (Update-Feeds aus) |
 | Matrix-Föderation | – | aus |
 

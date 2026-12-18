@@ -21,6 +21,9 @@ Grundsatz: so wenig speichern wie möglich, so kurz wie möglich. „Umgesetzt�
 | Synapse-IP-Daten | 28 Tage (`user_ips_max_age`) | automatisch | umgesetzt (Konfiguration) |
 | Sitzungen | ≤ ca. 2,3 Tage nach letzter Aktivität (`gc_maxlifetime` 200000 s); Cookie max. ca. 23 Tage (`cookie_lifetime` 2000000 s, Drupal-Standard) | automatisch (Garbage Collection) | umgesetzt (Standardwerte) |
 | Anmeldeversuchs-Zähler (IP/Konto) | 1 h / 6 h | automatisch (`flood`) | umgesetzt (Kernwerte) |
+| Spam-Schutz-Einträge (Honeypot, Tabelle `honeypot_user`: IP, Nutzer-ID, Zeit fehlgeschlagener Absendungen) | **300 s** (`honeypot.settings: expire`), Löschung beim nächsten Cron (alle 5 Minuten), also spätestens nach rund 10 Minuten | automatisch (Cron, Modul-Hook) | umgesetzt (Konfiguration; Löschung im Modulcode belegt, im Stack nicht gesondert geprüft). Blockierte Versuche stehen nicht im Ereignisprotokoll (`log: false`, ADR-0029) |
+| Registrierungsanfragen ohne Freigabe (Name, E-Mail) | `[z. B. 14 Tage]`, danach Konto löschen | manuell per Drush | **offen** (Frist festlegen; Standard ist Freigabe durch Admin, ADR-0028) |
+| Bestätigungs- und Passwort-Mails | Einmal-Links laufen ab (Drupal-Kern, Standard 24 h; Wert nicht gesondert geprüft); Aufbewahrung der Mails beim Mail-Dienstleister `[Frist]` | Mailserver | **offen** (Produktions-SMTP); im Dev-Stack hält Mailpit Mails nur im Arbeitsspeicher |
 | Ereignisprotokoll (dblog) | letzte 1.000 Einträge | automatisch (Cron) | umgesetzt (Standardwert); enthält u. a. IP |
 | Kommentar-IP | wird nicht gespeichert | – | umgesetzt + Kernel-Test |
 | Zugriffslogs nginx/Caddy | werden nicht geschrieben | – | umgesetzt (Konfiguration) |
