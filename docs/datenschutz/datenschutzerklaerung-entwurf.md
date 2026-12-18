@@ -1,5 +1,7 @@
 # Datenschutzerklärung – Entwurf
 
+> Als Seite `/datenschutz` übernommen (Modul `dc_pages`, ADR-0034); ab Livegang gilt der Text auf der Seite, dieser Entwurf bleibt Vorlage.
+>
 > Entwurf auf Basis der technischen Ist-Analyse. Vor Veröffentlichung juristisch prüfen und die Platzhalter `[…]` ausfüllen. Er ist so geschrieben, dass er direkt als Seite übernommen werden kann.
 
 ## Wer ist verantwortlich?

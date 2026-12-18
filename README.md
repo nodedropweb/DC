@@ -12,6 +12,7 @@ docker compose up -d --build            # Drupal, DB, Redis, Proxy
 ./scripts/setup-oidc.sh                  # einmalig: SSO-Client für Synapse (danach: docker compose restart synapse)
 ./scripts/setup-notifications.sh         # einmalig: Danse, Push Framework, Matrix-Kanal
 ./scripts/setup-usergroups.sh            # einmalig: Usergroup-Liste /usergroups (redaktionell pflegbar)
+./scripts/setup-seiten.sh                # einmalig: feste Seiten (Impressum, Datenschutz, Kontakt, Team, Verhaltensregeln, Infos)
 ./scripts/setup-suche.sh                 # einmalig: Volltextsuche /suche (Search API, Datenbank)
 ./scripts/setup-spamschutz.sh            # einmalig: Spam-Schutz (Honeypot) und Rolle „Moderation“
 ./scripts/setup-mail.sh                  # einmalig: Mailversand (smtp), Registrierung, Passwort-Reset (Dev: Mailpit, http://localhost:8025)
@@ -68,6 +69,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-18 · Usergroup-Liste `/usergroups` (Modul `dc_usergroups`, ADR-0031): Inhaltstyp mit Redaktionsrolle, 18 Startdaten mit Quelle und Aktivitätsstufe (drupal.org 12.12.2026 als aktuelle Quelle), Kernel-Test (5 Tests); Aktivität der älteren Einträge noch nicht bei den Gruppen bestätigt
 - [x] 2026-12-18 · Foren-Kategorien als Baum (ADR-0032): 14 Kategorien nach dem Vorbild von drupalcenter.de (Module → Views, Modul-Entwicklung, Modulsuche; Community → Marketing, Diskussionen rund ums Drupalcenter), Update erhält vorhandene IDs, Oberkategorien zeigen Fragen der Unterkategorien, Beschreibung je Kategorie; 23 Kernel-Tests grün; Drupal Jobs, Handbuch-Forum und Weiterleitung alter Forenadressen offen
 - [x] 2026-12-18 · Drupal-Version an der Frage (ADR-0033): optionales Feld (11 bis 7, älter), Marke in der Themenzeile, Meta-Zeile der Fragenseite, Filterleiste kombinierbar mit Kategorie und Neu/Unbeantwortet/Gelöst/Top; Update für bestehende Seiten; 29 Kernel-Tests grün; Version in der Suche und Block „Forenthemen mit Version“ offen
+- [x] 2026-12-18 · Feste Seiten (Modul `dc_pages`, ADR-0034): Impressum, Datenschutz (aus dem Entwurf), Kontakt, Team, Verhaltensregeln, Infos mit Fußzeilen-Links und Rolle „Seitenredaktion“; Lücken mit PLATZHALTER markiert, `scripts/check-pflichtseiten.sh` und Statusseite melden, was vor dem Livegang offen ist; 9 Kernel-Tests grün; **Inhalte und rechtliche Prüfung durch das Team offen**
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2

@@ -1,0 +1,12 @@
+name: 'Drupal Center Seiten'
+type: module
+description: 'Statische Seiten (Impressum, Datenschutz, Kontakt, Team, Verhaltensregeln, Infos) als redaktionell pflegbarer Inhaltstyp mit Fußzeilen-Links. Siehe ADR-0034.'
+package: Drupal Center
+core_version_requirement: ^11.3
+dependencies:
+  - drupal:node
+  - drupal:text
+  - drupal:filter
+  - drupal:field
+  - drupal:editor
+  - drupal:ckeditor5

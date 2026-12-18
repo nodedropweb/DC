@@ -1,0 +1,9 @@
+# Feste Seiten (ADR-0034). Inhalte stehen in data/pages/<slug>.html; sie werden nur bei der Installation angelegt,
+# danach pflegt die Seitenredaktion sie in der Oberfläche. Platzhalter sind mit PLATZHALTER markiert.
+pages:
+  - {slug: infos, title: 'Über Drupal Center', weight: -50}
+  - {slug: verhaltensregeln, title: Verhaltensregeln, weight: 10}
+  - {slug: team, title: Team, weight: 20}
+  - {slug: kontakt, title: Kontakt, weight: 30}
+  - {slug: datenschutz, title: Datenschutz, weight: 40}
+  - {slug: impressum, title: Impressum, weight: 50}

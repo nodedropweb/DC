@@ -14,5 +14,8 @@
       {{ page.content }}
     </main>
   </div>
-  <footer class="dc-footer"><div class="dc-footer__inner">{{ page.footer }}</div></footer>
+  <footer class="dc-footer"><div class="dc-footer__inner">
+    {% if dc_footer_links %}<nav class="dc-footer__nav" aria-label="{{ 'Fußbereich'|t }}"><ul>{% for l in dc_footer_links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul></nav>{% endif %}
+    {{ page.footer }}
+  </div></footer>
 </div>

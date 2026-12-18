@@ -1,0 +1,60 @@
+<?php
+
+/**
+ * @file
+ * Installation von dc_pages: feste Seiten aus data/pages.yml.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Component\Serialization\Yaml;
+use Drupal\node\Entity\Node;
+use Drupal\path_alias\Entity\PathAlias;
+
+/**
+ * Implements hook_install().
+ */
+function dc_pages_install(): void {
+  dc_pages_seed();
+}
+
+/**
+ * Legt die festen Seiten an (idempotent: vorhandene Titel werden übersprungen).
+ *
+ * Die Seiten bekommen eine feste Adresse (z. B. /impressum). Inhalte mit
+ * Platzhaltern werden veröffentlicht, damit die Links in der Fußzeile im
+ * Entwicklungsstand funktionieren; `OpenItems` und die Statusseite melden, was
+ * vor dem Livegang noch offen ist.
+ *
+ * @return int
+ *   Anzahl neu angelegter Seiten.
+ */
+function dc_pages_seed(): int {
+  $dir = \Drupal::service('extension.list.module')->getPath('dc_pages') . '/data';
+  $rows = Yaml::decode((string) file_get_contents($dir . '/pages.yml'))['pages'] ?? [];
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $created = 0;
+  foreach ($rows as $row) {
+    $exists = $storage->getQuery()->accessCheck(FALSE)
+      ->condition('type', 'static_page')->condition('title', $row['title'])->range(0, 1)->execute();
+    if ($exists) {
+      continue;
+    }
+    $node = Node::create([
+      'type' => 'static_page',
+      'title' => $row['title'],
+      'uid' => 0,
+      'status' => 1,
+      'field_page_body' => ['value' => (string) file_get_contents($dir . '/pages/' . $row['slug'] . '.html'), 'format' => 'page_html'],
+      'field_page_weight' => $row['weight'],
+    ]);
+    $node->save();
+    $alias = '/' . $row['slug'];
+    $taken = \Drupal::entityTypeManager()->getStorage('path_alias')->loadByProperties(['alias' => $alias]);
+    if (!$taken) {
+      PathAlias::create(['path' => '/node/' . $node->id(), 'alias' => $alias, 'langcode' => 'und'])->save();
+    }
+    $created++;
+  }
+  return $created;
+}

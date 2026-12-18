@@ -1,0 +1,12 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.field.node.static_page.field_page_body, node.type.static_page]
+  module: [text]
+id: node.static_page.default
+targetEntityType: node
+bundle: static_page
+mode: default
+content:
+  field_page_body: {type: text_default, label: hidden, weight: 0, region: content, settings: {  }, third_party_settings: {  }}
+hidden: {  }

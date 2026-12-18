@@ -1,0 +1,7 @@
+services:
+  dc_pages.links:
+    class: Drupal\dc_pages\PageLinks
+    arguments: ['@entity_type.manager']
+  dc_pages.open_items:
+    class: Drupal\dc_pages\OpenItems
+    arguments: ['@entity_type.manager']

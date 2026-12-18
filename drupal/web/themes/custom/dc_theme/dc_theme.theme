@@ -64,6 +64,9 @@ function dc_theme_preprocess_page(array &$variables): void {
     $variables['#cache']['tags'][] = 'node_list:question';
     $variables['#cache']['contexts'][] = 'route';
   }
+  // Fußzeile: feste Seiten (Impressum, Datenschutz …), falls das Modul aktiv ist.
+  $variables['dc_footer_links'] = \Drupal::hasService('dc_pages.links') ? \Drupal::service('dc_pages.links')->footer() : [];
+  $variables['#cache']['tags'][] = 'node_list:static_page';
   $variables['#cache']['contexts'][] = 'user';
   $variables['#cache']['tags'][] = 'config:user.settings';
 }

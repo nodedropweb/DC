@@ -38,3 +38,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0031](0031-usergroups.md) | Liste der Drupal-Usergroups (Seite /usergroups, redaktionell gepflegt) | akzeptiert (Dev), Pflege offen |
 | [0032](0032-foren-kategorien.md) | Foren-Kategorien als Baum (14 Kategorien, Abgleich mit drupalcenter.de) | akzeptiert (Dev), Feinschliff offen |
 | [0033](0033-drupal-version.md) | Drupal-Version an der Frage, Filter in der Themenliste | akzeptiert (Dev), Feinschliff offen |
+| [0034](0034-feste-seiten.md) | Feste Seiten (Impressum, Datenschutz, Kontakt, Team, Verhaltensregeln, Infos), Platzhalter und Prüfung vor dem Livegang | akzeptiert (Dev), Inhalte offen |

@@ -34,7 +34,7 @@ Geprüft im laufenden Stack: aktive Module `block, ckeditor5, comment, dblog, ed
 6. **Drupal-Version** am Forenthema: *Erledigt im Dev-Stack* ([ADR-0033](adr/0033-drupal-version.md)): optionales Feld, Marke in der Liste, Filterleiste. Offen: Version in der Suche, Block „Forenthemen mit Version“ (mit den Startseiten-Blöcken), Zuordnung beim Import.
 7. **Dateianhänge** an Themen und Antworten (Upload-Regeln, Virenscan, Datenschutz).
 8. **Handbuch/Kochbuch/Book**, News (Startseite, RSS), Showroom, Podcast, Planet-Aggregator.
-9. **Statische Seiten:** Team, Verhaltensregeln, Kontakt, Infos; Impressum und Datenschutzerklärung (Entwurf liegt in `docs/datenschutz/`, noch nicht als Seite).
+9. **Statische Seiten:** *Gerüst erledigt im Dev-Stack* ([ADR-0034](adr/0034-feste-seiten.md)): Impressum, Datenschutz, Kontakt, Team, Verhaltensregeln, Infos mit Fußzeile. **Offen: die Inhalte** (Betreiber, Anschrift, Hoster, Fristen, Teammitglieder mit Einwilligung) und die rechtliche Prüfung; `scripts/check-pflichtseiten.sh` zeigt den Stand. Showcase und News sind eigene Punkte.
 10. **Nutzerfunktionen:** Lesezeichen („Beitrag merken“), „Meine Beiträge“, Benutzerliste, Rangliste, Signatur, Benutzerbild, persönliches Kontaktformular. Userpoints → Reputation: Abbildung oder Übernahme der Punkte klären.
 11. **Startseiten-Blöcke:** Aktive Themen, Neueste Kommentare, Events, Jobs, Statistik.
 12. **Usergroups-Liste** (Bestand: `/links`, Abschnitt „Deutschsprachige Drupal-Usergroups“): *Erledigt im Dev-Stack* ([ADR-0031](adr/0031-usergroups.md)): Seite `/usergroups`, redaktionell pflegbar; aktuelle Quelle ist drupal.org „Find an event to attend“. Offen: Aktivität der übernommenen älteren Gruppen bestätigen, weitere Abschnitte der Seite `/links`.

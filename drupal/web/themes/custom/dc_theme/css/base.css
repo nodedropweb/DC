@@ -23,6 +23,9 @@ pre { background: var(--dc-surface); border: 1px solid var(--dc-line); border-ra
 .dc-main { min-width: 0; }
 .dc-footer { border-top: 1px solid var(--dc-line); padding: 1.5rem 1rem; color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); }
 .dc-footer__inner { max-width: 76rem; margin: 0 auto; }
+.dc-footer__nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
+.dc-footer__nav a { color: var(--dc-ink-soft); }
+.dc-footer__nav a:hover { color: var(--dc-ink); }
 @media (max-width: 52rem) { .dc-body { grid-template-columns: 1fr; gap: 1rem; } }
 @media (prefers-reduced-motion: reduce) { * { animation: none !important; transition: none !important; } }
 

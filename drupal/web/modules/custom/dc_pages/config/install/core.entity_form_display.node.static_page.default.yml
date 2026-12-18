@@ -1,0 +1,15 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.field.node.static_page.field_page_body, field.field.node.static_page.field_page_weight, node.type.static_page]
+  module: [text]
+id: node.static_page.default
+targetEntityType: node
+bundle: static_page
+mode: default
+content:
+  title: {type: string_textfield, weight: 0, region: content, settings: {size: 80, placeholder: ''}, third_party_settings: {  }}
+  field_page_body: {type: text_textarea, weight: 1, region: content, settings: {rows: 20, placeholder: ''}, third_party_settings: {  }}
+  field_page_weight: {type: number, weight: 2, region: content, settings: {placeholder: ''}, third_party_settings: {  }}
+  status: {type: boolean_checkbox, weight: 10, region: content, settings: {display_label: true}, third_party_settings: {  }}
+hidden: {  }
