@@ -1,8 +1,30 @@
 # Nur Entwicklung: `docker compose -f compose.yaml -f compose.dev.yaml --profile matrix up -d`
 # Synapse vertraut der lokalen Caddy-CA (Caddy stellt für *.localhost interne Zertifikate aus).
+# Mailpit fängt alle Mails von Drupal lokal ab (Registrierung, Passwort-Reset); nichts verlässt den Rechner (ADR-0028).
 services:
   synapse:
     environment:
       DEV_CA_FILE: /caddy-data/caddy/pki/authorities/local/root.crt
     volumes:
       - caddy_data:/caddy-data:ro
+
+  mailpit:
+    image: ${MAILPIT_IMAGE:-axllent/mailpit:v1.27.0}
+    restart: unless-stopped
+    user: "65534:65534"
+    # Mails nur im Arbeitsspeicher (keine Persistenz). Weboberfläche nur lokal: http://localhost:8025
+    ports: ["127.0.0.1:8025:8025"]
+    networks: [mail, mail-ui]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "/mailpit", "readyz"]
+      interval: 30s
+
+  php:
+    networks: [mail]
+
+networks:
+  mail:        # php -> mailpit (SMTP); ohne Internetzugang
+    internal: true
+  mail-ui:     # nur damit der Port der Weboberfläche auf localhost veröffentlicht werden kann

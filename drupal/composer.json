@@ -25,6 +25,7 @@
         "drupal/push_framework": "^2.3",
         "drupal/redis": "^1.11",
         "drupal/simple_oauth": "^6.1",
+        "drupal/smtp": "^1.6",
         "drupal/votingapi": "^4.0@alpha",
         "drush/drush": "^13.8"
     },
