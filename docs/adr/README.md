@@ -36,3 +36,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0029](0029-spamschutz-und-moderation.md) | Spam-Schutz (Honeypot) und Rolle „Moderation“ | akzeptiert (Dev), Teile offen |
 | [0030](0030-volltextsuche.md) | Volltextsuche mit Search API und Datenbank-Backend (Kern-Search ist veraltet) | akzeptiert (Dev), Ausbau offen |
 | [0031](0031-usergroups.md) | Liste der Drupal-Usergroups (Seite /usergroups, redaktionell gepflegt) | akzeptiert (Dev), Pflege offen |
+| [0032](0032-foren-kategorien.md) | Foren-Kategorien als Baum (14 Kategorien, Abgleich mit drupalcenter.de) | akzeptiert (Dev), Feinschliff offen |

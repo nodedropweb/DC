@@ -200,4 +200,81 @@ final class ForumKernelTest extends KernelTestBase {
     $this->assertFalse($check('dc_forum.list', NULL)->isForbidden());
   }
 
+  /**
+   * Hilfsmethode: Baum P > (C1, C2) plus die beiden Wurzeln aus setUp().
+   */
+  private function tree(): void {
+    $p = Term::create(['vid' => 'categories', 'name' => 'Eltern', 'weight' => -10, 'parent' => [0]]);
+    $p->save();
+    $this->cat['P'] = (int) $p->id();
+    foreach (['C1' => -2, 'C2' => -1] as $name => $w) {
+      $c = Term::create(['vid' => 'categories', 'name' => "Kind $name", 'weight' => $w, 'parent' => [$p->id()]]);
+      $c->save();
+      $this->cat[$name] = (int) $c->id();
+    }
+  }
+
+  public function testCategoryTreeHasDepthOrderAndAggregatedCounts(): void {
+    $this->tree();
+    $this->question('k1', 'C1'); $this->question('k2', 'C1'); $this->question('e', 'P'); $this->question('a', 'A');
+    $this->question('Entwurf', 'C2', NULL, FALSE);
+    $all = $this->container->get('dc_forum.categories')->all();
+    $labels = array_column($all, 'label');
+    $this->assertSame(['Eltern', 'Kind C1', 'Kind C2'], array_slice($labels, 0, 3), 'Eltern vor ihren Kindern, Kinder nach Gewicht.');
+    $by = array_column($all, NULL, 'label');
+    $this->assertSame(0, $by['Eltern']['depth']);
+    $this->assertSame(1, $by['Kind C1']['depth']);
+    $this->assertSame($this->cat['P'], $by['Kind C1']['parent']);
+    $this->assertSame(3, $by['Eltern']['count'], 'Eltern zählt eigene Fragen und die der Kinder (Entwurf nicht).');
+    $this->assertSame(2, $by['Kind C1']['count']);
+    $this->assertSame(0, $by['Kind C2']['count']);
+    $this->assertSame(1, $by['Kat A']['count']);
+  }
+
+  public function testParentCategoryListsQuestionsOfSubcategories(): void {
+    $this->tree();
+    $this->question('im Kind', 'C1'); $this->question('im Eltern', 'P'); $this->question('woanders', 'A');
+    $this->assertEqualsCanonicalizing(['im Kind', 'im Eltern'], $this->titles('neu', 'P'));
+    $this->assertSame(['im Kind'], $this->titles('neu', 'C1'), 'Ein Kind zeigt nur sich selbst.');
+  }
+
+  public function testSyncBuildsTreeKeepsExistingIdsAndEditorChanges(): void {
+    $this->container->get('module_handler')->loadInclude('dc_forum', 'install');
+    // Bestehende Kategorie von früher: flach, gleiche ID soll erhalten bleiben.
+    $old = Term::create(['vid' => 'categories', 'name' => 'Modul-Entwicklung']);
+    $old->save();
+    $oldId = (int) $old->id();
+
+    $created = dc_forum_sync_categories();
+    $this->assertGreaterThan(5, $created);
+    $by = [];
+    foreach (Term::loadMultiple() as $t) {
+      $by[$t->label()] = $t;
+    }
+    $this->assertSame($oldId, (int) $by['Modul-Entwicklung']->id(), 'ID bleibt, Fragen bleiben zugeordnet.');
+    $this->assertSame((int) $by['Module']->id(), (int) $by['Modul-Entwicklung']->get('parent')->target_id);
+    foreach (['Views', 'Modulsuche'] as $child) {
+      $this->assertSame((int) $by['Module']->id(), (int) $by[$child]->get('parent')->target_id, $child);
+    }
+    $this->assertSame((int) $by['Community']->id(), (int) $by['Marketing']->get('parent')->target_id);
+    $this->assertSame(0, (int) $by['Anfängerfragen']->get('parent')->target_id);
+    $this->assertNotEmpty($by['Views']->getDescription());
+
+    // Redaktionelle Änderung der Beschreibung bleibt beim nächsten Lauf erhalten; zweiter Lauf legt nichts neu an.
+    $by['Views']->set('description', ['value' => 'Eigener Text'])->save();
+    $this->assertSame(0, dc_forum_sync_categories());
+    $this->assertSame('Eigener Text', Term::load((int) $by['Views']->id())->getDescription());
+  }
+
+  public function testCategoryPageShowsDescriptionAsPlainText(): void {
+    $t = Term::create(['vid' => 'categories', 'name' => 'Mit Text', 'description' => ['value' => 'Hilfe <b>fett</b> & mehr']]);
+    $t->save();
+    $this->container->get('current_user')->setAccount(User::getAnonymousUser());
+    $this->container->get('request_stack')->push($this->requestWithSession(Request::create('/kategorie/' . $t->id())));
+    $html = (string) $this->container->get('renderer')->renderRoot(ForumController::create($this->container)->category($t));
+    $this->assertStringContainsString('dc-category-description', $html);
+    $this->assertStringContainsString('Hilfe &lt;b&gt;fett&lt;/b&gt; &amp; mehr', $html, 'Beschreibung wird als Text ausgegeben, nicht als HTML.');
+    $this->assertStringNotContainsString('<b>fett</b>', $html);
+  }
+
 }

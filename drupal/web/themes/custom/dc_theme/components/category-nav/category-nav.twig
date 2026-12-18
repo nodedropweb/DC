@@ -2,7 +2,7 @@
   <h2 class="category-nav__title">{{ 'Kategorien'|t }}</h2>
   <ul class="category-nav__list">
     {% for c in categories %}
-      <li><a class="category-nav__item{{ c.active ? ' is-active' : '' }}" href="{{ c.url }}"{% if c.active %} aria-current="page"{% endif %}>
+      <li><a class="category-nav__item{{ c.depth ? ' category-nav__item--child' : '' }}{{ c.active ? ' is-active' : '' }}" href="{{ c.url }}"{% if c.active %} aria-current="page"{% endif %}>
         <span class="category-nav__dot category-nav__dot--{{ c.color }}" aria-hidden="true"></span>
         <span class="category-nav__label">{{ c.label }}</span>
         {% if c.count %}<span class="category-nav__count">{{ c.count }}</span>{% endif %}

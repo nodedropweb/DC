@@ -67,6 +67,9 @@ final class ForumController extends ControllerBase {
         'tags' => ['node_list:question', 'comment_list', 'taxonomy_term_list:categories'],
       ],
     ];
+    if ($term && trim((string) $term->getDescription()) !== '') {
+      $build['description'] = ['#type' => 'html_tag', '#tag' => 'p', '#attributes' => ['class' => ['dc-category-description']], '#plain_text' => trim((string) $term->getDescription())];
+    }
     if ($this->currentUser()->hasPermission('create question content')) {
       $build['ask'] = [
         '#type' => 'html_tag', '#tag' => 'p',

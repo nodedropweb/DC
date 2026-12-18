@@ -4,7 +4,7 @@ services:
     arguments: ['@entity_type.manager', '@database']
   dc_forum.topics:
     class: Drupal\dc_forum\Topics
-    arguments: ['@database', '@entity_type.manager']
+    arguments: ['@database', '@entity_type.manager', '@dc_forum.categories']
   Drupal\dc_forum\Hook\BlockHooks:
     class: Drupal\dc_forum\Hook\BlockHooks
     arguments: ['@current_route_match']

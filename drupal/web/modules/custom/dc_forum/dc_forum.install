@@ -7,6 +7,7 @@
 
 declare(strict_types=1);
 
+use Drupal\Component\Serialization\Yaml;
 use Drupal\taxonomy\Entity\Term;
 
 /**
@@ -16,10 +17,7 @@ use Drupal\taxonomy\Entity\Term;
  * vergibt Rechte und setzt die Startseite.
  */
 function dc_forum_install(): void {
-  $names = ['Allgemeine Fragen', 'Modul-Entwicklung', 'Modulsuche', 'Themes & Theming', 'Übersetzungen', 'Tipps & Tricks'];
-  foreach ($names as $weight => $name) {
-    Term::create(['vid' => 'categories', 'name' => $name, 'weight' => $weight])->save();
-  }
+  dc_forum_sync_categories();
   if (\Drupal\user\Entity\Role::load('authenticated')) {
     user_role_grant_permissions('authenticated', [
       'access content', 'access comments', 'post comments', 'skip comment approval',
@@ -31,4 +29,56 @@ function dc_forum_install(): void {
     user_role_grant_permissions('anonymous', ['access content', 'access comments']);
   }
   \Drupal::configFactory()->getEditable('system.site')->set('page.front', '/fragen')->save();
+}
+
+/**
+ * Legt die Kategorien aus data/categories.yml an bzw. ordnet vorhandene ein.
+ *
+ * Vorhandene Kategorien werden am Namen erkannt und behalten ihre ID (Fragen
+ * bleiben zugeordnet). Übergeordnete Kategorie und Reihenfolge folgen der Datei;
+ * Beschreibungen werden nur bei leerem Feld gesetzt. Nur bei Installation und
+ * Update aufrufen, nicht im laufenden Betrieb (überschreibt die Hierarchie).
+ *
+ * @return int
+ *   Anzahl neu angelegter Kategorien.
+ */
+function dc_forum_sync_categories(): int {
+  $file = \Drupal::service('extension.list.module')->getPath('dc_forum') . '/data/categories.yml';
+  $tree = Yaml::decode((string) file_get_contents($file))['categories'] ?? [];
+  $storage = \Drupal::entityTypeManager()->getStorage('taxonomy_term');
+  $existing = [];
+  foreach ($storage->loadByProperties(['vid' => 'categories']) as $term) {
+    $existing[(string) $term->label()] = $term;
+  }
+  $weight = 0;
+  $created = 0;
+  $visit = function (array $items, int $parent) use (&$visit, &$weight, &$created, &$existing): void {
+    foreach ($items as $item) {
+      $term = $existing[$item['name']] ?? NULL;
+      if (!$term) {
+        $term = Term::create(['vid' => 'categories', 'name' => $item['name']]);
+        $created++;
+      }
+      $term->set('parent', [$parent]);
+      $term->setWeight($weight++);
+      if ($term->get('description')->isEmpty() && !empty($item['description'])) {
+        $term->set('description', ['value' => $item['description']]);
+      }
+      $term->save();
+      $existing[$item['name']] = $term;
+      if (!empty($item['children'])) {
+        $visit($item['children'], (int) $term->id());
+      }
+    }
+  };
+  $visit($tree, 0);
+  return $created;
+}
+
+/**
+ * Hierarchische Kategorien: Module (Views, Modul-Entwicklung, Modulsuche), Community und neue Foren.
+ */
+function dc_forum_update_10001(): string {
+  $created = dc_forum_sync_categories();
+  return "Kategorien eingeordnet, $created neu angelegt.";
 }

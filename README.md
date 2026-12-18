@@ -66,6 +66,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-18 · Spam-Schutz (Honeypot) und Rolle „Moderation“ (ADR-0029): im Dev-Stack geprüft (Bots blockiert, Moderator ohne Admin-Rechte); Meldefunktion, Konten sperren, Rate-Limits und Datenschutzdokumentation (IP in `honeypot_user`) offen
 - [x] 2026-12-18 · Volltextsuche `/suche` über Fragen, Antworten und FAQ (Search API mit Datenbank-Backend, Modul `dc_search`, ADR-0030): im Dev-Stack geprüft (Treffer, zurückgehaltene Antworten unauffindbar, keine Suchbegriffe im Protokoll); Solr, Kategorie-Filter und Messung mit Altbestand offen. Nach `composer require` den PHP-Container neu starten
 - [x] 2026-12-18 · Usergroup-Liste `/usergroups` (Modul `dc_usergroups`, ADR-0031): Inhaltstyp mit Redaktionsrolle, 18 Startdaten mit Quelle und Aktivitätsstufe (drupal.org 12.12.2026 als aktuelle Quelle), Kernel-Test (5 Tests); Aktivität der älteren Einträge noch nicht bei den Gruppen bestätigt
+- [x] 2026-12-18 · Foren-Kategorien als Baum (ADR-0032): 14 Kategorien nach dem Vorbild von drupalcenter.de (Module → Views, Modul-Entwicklung, Modulsuche; Community → Marketing, Diskussionen rund ums Drupalcenter), Update erhält vorhandene IDs, Oberkategorien zeigen Fragen der Unterkategorien, Beschreibung je Kategorie; 23 Kernel-Tests grün; Drupal Jobs, Handbuch-Forum und Weiterleitung alter Forenadressen offen
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2

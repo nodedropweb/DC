@@ -1,0 +1,33 @@
+# Foren-Kategorien (ADR-0032). Reihenfolge = Reihenfolge in der Seitenleiste; "children" bildet die Hierarchie.
+# Beschreibungen werden nur gesetzt, wenn die Kategorie noch keine hat (redaktionelle Änderungen bleiben erhalten).
+categories:
+  - name: Anfängerfragen
+    description: 'Neu bei Drupal? Fragen zur Installation und zu den ersten Schritten.'
+  - name: Allgemeine Fragen
+    description: 'Fragen und Probleme rund um Installation und Betrieb von Drupal und seinen Kernmodulen.'
+  - name: Module
+    description: 'Fragen zum Einsatz von Drupal-Modulen.'
+    children:
+      - name: Views
+        description: 'Hilfe rund um das Modul Views.'
+      - name: Modul-Entwicklung
+        description: 'Fragen und Tipps zur Entwicklung eigener Module.'
+      - name: Modulsuche
+        description: 'Du suchst ein Modul für eine Aufgabe? Hier hilft die Community.'
+  - name: 'Themes & Theming'
+    description: 'Einsatz, Entwicklung und Anpassung von Themes.'
+  - name: Übersetzungen
+    description: 'Übersetzung von Drupal-Core und Modulen.'
+  - name: 'Tipps & Tricks'
+    description: 'Anleitungen und Lösungen. Bitte hier keine Fragen stellen.'
+  - name: 'Events & Usergroups'
+    description: 'Veranstaltungen, Konferenzen und lokale Usergroups.'
+  - name: Off Topic
+    description: 'Alles, was in kein anderes Forum passt oder nichts mit Drupal zu tun hat.'
+  - name: Community
+    description: 'Projekte der Drupal-Community für die Community.'
+    children:
+      - name: Marketing
+        description: 'Ideen, um Drupal in Deutschland bekannter zu machen.'
+      - name: Diskussionen rund ums Drupalcenter
+        description: 'Rückmeldungen, Fragen und Anregungen zu dieser Seite.'

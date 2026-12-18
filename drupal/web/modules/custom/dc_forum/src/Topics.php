@@ -18,6 +18,7 @@ class Topics {
   public function __construct(
     private readonly Connection $database,
     private readonly EntityTypeManagerInterface $entityTypeManager,
+    private readonly Categories $categories,
   ) {}
 
   /**
@@ -37,7 +38,8 @@ class Topics {
     $query->addExpression('COALESCE(s.comment_count, 0)', 'replies');
     $query->addExpression('COALESCE(s.last_comment_timestamp, n.created)', 'activity');
     if ($tid !== NULL) {
-      $query->condition('c.field_category_target_id', $tid);
+      // Eine übergeordnete Kategorie zeigt auch die Fragen ihrer Unterkategorien.
+      $query->condition('c.field_category_target_id', $this->categories->withDescendants($tid), 'IN');
     }
     switch ($filter) {
       case 'unbeantwortet':

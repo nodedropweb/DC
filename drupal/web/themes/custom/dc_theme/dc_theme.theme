@@ -51,6 +51,7 @@ function dc_theme_preprocess_page(array &$variables): void {
         'url' => Url::fromRoute('dc_forum.category', ['taxonomy_term' => $c['tid']])->toString(),
         'color' => $c['color'],
         'count' => $c['count'],
+        'depth' => $c['depth'],
         'active' => $c['tid'] === $active,
       ];
     }
