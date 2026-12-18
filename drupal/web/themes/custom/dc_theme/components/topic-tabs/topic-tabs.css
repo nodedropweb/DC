@@ -1,4 +1,7 @@
-.topic-tabs { display: flex; gap: .25rem; border-bottom: 1px solid var(--dc-line); margin-bottom: .25rem; overflow-x: auto; }
-.topic-tabs__tab { padding: .6rem 1rem; color: var(--dc-ink-soft); font-weight: 600; text-decoration: none; border-bottom: 3px solid transparent; margin-bottom: -1px; white-space: nowrap; }
-.topic-tabs__tab:hover { color: var(--dc-ink); }
-.topic-tabs__tab.is-active { color: var(--dc-ink); border-bottom-color: var(--dc-brand); }
+.topic-tabs { display: flex; gap: .4rem; margin: 0 0 .6rem; overflow-x: auto; overflow-y: hidden; scrollbar-width: none; padding: .1rem 0; }
+.topic-tabs::-webkit-scrollbar { display: none; }
+.topic-tabs__tab { padding: .4rem 1rem; color: var(--dc-ink-soft); font-weight: 600; text-decoration: none; border: 1px solid transparent; border-radius: var(--dc-radius-pill); white-space: nowrap; transition: background .15s ease, color .15s ease; }
+.topic-tabs__tab:hover { color: var(--dc-ink); background: var(--dc-surface-2); }
+.topic-tabs__tab.is-active { color: var(--dc-ink); background: var(--dc-brand-tint); border-color: color-mix(in srgb, var(--dc-brand) 55%, transparent); }
+/* zweite Leiste (Drupal-Version): kleiner, in Monospace */
+.topic-tabs + .topic-tabs .topic-tabs__tab { font-family: var(--dc-mono); font-size: .8rem; font-weight: 500; padding: .25rem .8rem; }

@@ -1,4 +1,4 @@
-/* Design-Tokens. Schriften sind selbst gehostet (OFL), es gibt keine externen Anfragen. */
+/* Design-Tokens (ADR-0035). Schriften sind selbst gehostet (OFL), es gibt keine externen Anfragen. */
 @font-face { font-family: "Noto Sans"; font-style: normal; font-weight: 100 900; font-display: swap;
   src: url("../fonts/noto-sans-latin-wght-normal.woff2") format("woff2"); }
 @font-face { font-family: "Noto Sans"; font-style: italic; font-weight: 100 900; font-display: swap;
@@ -14,43 +14,54 @@
   --dc-display: "Urbanist", "Noto Sans", system-ui, sans-serif;
   --dc-mono: "JetBrains Mono", ui-monospace, "SFMono-Regular", Menlo, monospace;
 
-  /* Typografie: Skala 1.2 */
-  --dc-fs-sm: .875rem; --dc-fs-md: 1rem; --dc-fs-lg: 1.1875rem; --dc-fs-xl: 1.4375rem; --dc-fs-2xl: 1.75rem;
+  /* Typografie: Skala 1,2 */
+  --dc-fs-sm: .875rem; --dc-fs-md: 1rem; --dc-fs-lg: 1.1875rem; --dc-fs-xl: 1.4375rem; --dc-fs-2xl: 1.9rem;
 
-  /* Dunkel = Standard (Palette des Project Store) */
-  --dc-ink: #eaf2fb; --dc-ink-soft: #a9c8e8;
-  --dc-paper: #0a1330; --dc-surface: #12285f; --dc-line: #24407f;
-  --dc-brand: #009cde; --dc-brand-ink: #0a1330; --dc-brand-tint: #16346f;
-  --dc-link: #6cc6f2; --dc-drupal-blue: #009cde;
-  --dc-solved: #4cc38f; --dc-solved-tint: #12414a;
-  --dc-gold: #ffc423; --dc-gold-tint: #3a2f10; --dc-focus: #6cc6f2;
+  /* Dunkel = Standard. Grundlage: das freie Dracula-Farbschema (MIT-Lizenz), Flächen und Töne abgeleitet. */
+  --dc-ink: #f8f8f2; --dc-ink-soft: #b9bed6;
+  --dc-paper: #191a21; --dc-surface: #21222c; --dc-surface-2: #282a36; --dc-line: #373a4d;
+  --dc-brand: #bd93f9; --dc-brand-ink: #191a21; --dc-brand-tint: #2d2b44;
+  --dc-grad: linear-gradient(135deg, #ff79c6 0%, #bd93f9 100%);
+  --dc-link: #8be9fd; --dc-drupal-blue: #8be9fd;
+  --dc-solved: #50fa7b; --dc-solved-tint: #1c3a2b;
+  --dc-gold: #f1fa8c; --dc-gold-tint: #35381f; --dc-focus: #8be9fd;
+  --dc-danger: #ff6e6e;
+  --dc-code: #ff79c6;
+  --dc-glow: rgb(189 147 249 / .16);
+  --dc-shadow: 0 14px 34px -16px rgb(0 0 0 / .75);
 
-  /* Kategorie-Farben (gleiche Sättigung, damit keine Farbe dominiert) */
-  --dc-cat-1: #009cde; --dc-cat-2: #a58ff0; --dc-cat-3: #e17db3;
-  --dc-cat-4: #ee9a5e; --dc-cat-5: #5bc4b5; --dc-cat-6: #9aa8b7;
+  /* Kategorie-Farben (gleiche Helligkeit, damit keine Farbe dominiert) */
+  --dc-cat-1: #bd93f9; --dc-cat-2: #ff79c6; --dc-cat-3: #8be9fd;
+  --dc-cat-4: #ffb86c; --dc-cat-5: #50fa7b; --dc-cat-6: #8e94b3;
 
-  --dc-radius-s: 6px; --dc-radius-pill: 999px;
+  --dc-radius-s: 10px; --dc-radius: 14px; --dc-radius-pill: 999px;
   --dc-gap: 1rem;
 }
 
-/* Hell: nur auf Wunsch (Umschalter), Werte siehe ADR-0018 */
+/* Hell: nur auf Wunsch (Umschalter), eigene Abstimmung auf dasselbe Violett */
 :root[data-theme="light"] {
   color-scheme: light;
-  --dc-ink: #0a1330;
-  --dc-ink-soft: #44557a;
-  --dc-paper: #eef4fa;
+  --dc-ink: #1e1f2e;
+  --dc-ink-soft: #54587a;
+  --dc-paper: #f6f5fb;
   --dc-surface: #ffffff;
-  --dc-line: #cfdceb;
-  --dc-brand: #12285f;        /* Marineblau: Buttons, aktive Reiter */
+  --dc-surface-2: #efeef8;
+  --dc-line: #d9d8e8;
+  --dc-brand: #6b3fd4;
   --dc-brand-ink: #ffffff;
-  --dc-brand-tint: #ceecf7;   /* helle Kachel aus dem Project Store */
-  --dc-link: #0068a0;         /* Drupal-Cyan, abgedunkelt für Lesbarkeit (>= 5,5:1) */
-  --dc-drupal-blue: #009cde;  /* Drupal-Cyan #009cde */
-  --dc-solved: #0f7b55;
-  --dc-solved-tint: #e4f5ed;
-  --dc-gold: #6b4a00;
-  --dc-gold-tint: #fff0bd;    /* Gelb #ffc423 als Tönung */
-  --dc-focus: #0068a0;
-  --dc-cat-1: #009cde; --dc-cat-2: #7a5bd1; --dc-cat-3: #c4528d;
-  --dc-cat-4: #d0702b; --dc-cat-5: #2e9a8b; --dc-cat-6: #7d8a99;
+  --dc-brand-tint: #ece6fb;
+  --dc-grad: linear-gradient(135deg, #a8338a 0%, #6b3fd4 100%);
+  --dc-link: #5b32b8;
+  --dc-drupal-blue: #5b32b8;
+  --dc-solved: #0d7a3a;
+  --dc-solved-tint: #e1f5e8;
+  --dc-gold: #6b5200;
+  --dc-gold-tint: #fbf2c4;
+  --dc-focus: #5b32b8;
+  --dc-danger: #b3261e;
+  --dc-code: #a8338a;
+  --dc-glow: rgb(107 63 212 / .10);
+  --dc-shadow: 0 14px 30px -16px rgb(60 40 120 / .28);
+  --dc-cat-1: #7a4fd9; --dc-cat-2: #c4338a; --dc-cat-3: #0a7ea4;
+  --dc-cat-4: #b4570f; --dc-cat-5: #0d7a3a; --dc-cat-6: #6c7194;
 }

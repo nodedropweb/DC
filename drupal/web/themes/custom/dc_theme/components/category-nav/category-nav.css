@@ -1,8 +1,8 @@
-.category-nav__title { font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); font-weight: 600; margin: 0 0 .5rem .75rem; }
+.category-nav__title { font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); font-weight: 700; letter-spacing: .04em; text-transform: uppercase; margin: 0 0 .5rem .75rem; }
 .category-nav__title--secondary { margin-top: 1.5rem; }
-.category-nav__list { list-style: none; margin: 0; padding: 0; }
-.category-nav__item { display: flex; align-items: center; gap: .6rem; padding: .4rem .75rem; border-radius: var(--dc-radius-s); color: var(--dc-ink); text-decoration: none; }
-.category-nav__item:hover { background: var(--dc-brand-tint); }
+.category-nav__list { list-style: none; margin: 0; padding: 0; display: grid; gap: .1rem; }
+.category-nav__item { display: flex; align-items: center; gap: .6rem; padding: .4rem .75rem; border-radius: var(--dc-radius-s); color: var(--dc-ink); text-decoration: none; transition: background .15s ease; }
+.category-nav__item:hover { background: var(--dc-surface-2); }
 .category-nav__item.is-active { background: var(--dc-brand-tint); font-weight: 700; box-shadow: inset 3px 0 0 var(--dc-brand); }
 .category-nav__item--child { padding-inline-start: 1.75rem; font-size: var(--dc-fs-sm); }
 .category-nav__label { flex: 1; min-width: 0; }
@@ -12,9 +12,9 @@
 .category-nav__dot--3 { background: var(--dc-cat-3); } .category-nav__dot--4 { background: var(--dc-cat-4); }
 .category-nav__dot--5 { background: var(--dc-cat-5); } .category-nav__dot--6 { background: var(--dc-cat-6); }
 @media (max-width: 52rem) {
-  .category-nav__list { display: flex; flex-wrap: nowrap; gap: .4rem; overflow-x: auto; padding-bottom: .25rem; }
+  .category-nav__list { display: flex; flex-wrap: nowrap; gap: .4rem; overflow-x: auto; padding-bottom: .25rem; scrollbar-width: none; }
   .category-nav__item { white-space: nowrap; }
-  .category-nav__item--child { padding-inline-start: .75rem; }
   .category-nav__item { border: 1px solid var(--dc-line); border-radius: var(--dc-radius-pill); background: var(--dc-surface); }
+  .category-nav__item--child { padding-inline-start: .75rem; }
   .category-nav__title { margin-left: 0; }
 }

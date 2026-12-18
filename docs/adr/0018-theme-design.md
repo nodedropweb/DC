@@ -1,6 +1,6 @@
 # ADR-0018: Visuelles Design des Themes (Discourse-artig, datensparsam)
 
-Status: akzeptiert · Datum: 2026-12-17
+Status: akzeptiert (Farben abgelöst durch [ADR-0035](0035-modernes-erscheinungsbild.md)) · Datum: 2026-12-17
 
 ## Kontext
 Die heutige Seite drupalcenter.de ist ein dreispaltiges Portal-Layout mit Cookie-Banner, sehr kleiner Schrift und allen Inhalten (Forum, Handbuch, Jobs, Events) in Seitenspalten. Gelöste Fragen werden von Hand im Titel markiert („[geloest]“, „[erledigt]“). Der Besitzer wünscht ein modernes, Discourse-artiges Theme.

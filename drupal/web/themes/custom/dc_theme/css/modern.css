@@ -1,0 +1,57 @@
+/* Moderne Oberfläche (ADR-0035): Glanzlicht, Karten, Verlaufs-Akzent. Überschreibt gezielt base.css. */
+body {
+  background:
+    radial-gradient(70rem 26rem at 78% -12rem, var(--dc-glow), transparent 70%),
+    radial-gradient(50rem 22rem at 5% -10rem, color-mix(in srgb, #ff79c6 7%, transparent), transparent 70%),
+    var(--dc-paper);
+  background-repeat: no-repeat;
+  scrollbar-color: var(--dc-line) transparent;
+}
+::selection { background: color-mix(in srgb, var(--dc-brand) 40%, transparent); }
+a { text-decoration-color: color-mix(in srgb, var(--dc-link) 45%, transparent); }
+a:hover { text-decoration-color: currentColor; }
+
+h1 { font-size: clamp(1.7rem, 2.6vw, var(--dc-fs-2xl)); }
+.dc-main h1:not(.question__title)::after { content: ""; display: block; width: 3rem; height: 4px; border-radius: 4px; margin-top: .55rem; background: var(--dc-grad); }
+@media (forced-colors: active) { .dc-main h1:not(.question__title)::after { background: CanvasText; } }
+
+code { background: var(--dc-surface-2); color: var(--dc-code); }
+pre { background: var(--dc-paper); border-radius: var(--dc-radius-s); }
+pre code { background: none; color: var(--dc-ink); padding: 0; }
+
+/* Schaltflächen: Verlauf, leichtes Anheben */
+.dc-button, .button, .site-header__cta {
+  background: var(--dc-grad); color: var(--dc-brand-ink); border-radius: var(--dc-radius-pill);
+  box-shadow: 0 6px 18px -8px color-mix(in srgb, var(--dc-brand) 70%, transparent);
+  transition: transform .15s ease, box-shadow .15s ease, filter .15s ease;
+}
+.dc-button:hover, .button:hover, .site-header__cta:hover { transform: translateY(-1px); filter: brightness(1.06); box-shadow: 0 10px 22px -8px color-mix(in srgb, var(--dc-brand) 80%, transparent); }
+
+/* Formulare */
+input[type="text"], input[type="password"], input[type="email"], input[type="search"], select, textarea {
+  border-radius: var(--dc-radius-s); background: var(--dc-surface); transition: border-color .15s, box-shadow .15s; }
+input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focus, input[type="search"]:focus, select:focus, textarea:focus {
+  outline: none; border-color: var(--dc-brand); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dc-brand) 30%, transparent); }
+.messages, [role="alert"], [data-drupal-messages] { border-radius: var(--dc-radius-s); }
+.messages--error { border-left-color: var(--dc-danger); }
+
+/* Themenliste als Karten */
+.dc-list { display: grid; gap: .6rem; margin-top: .6rem; }
+.dc-actions { margin-top: .25rem; }
+
+/* Antworten */
+.comment { border: 1px solid var(--dc-line); border-radius: var(--dc-radius); background: var(--dc-surface); margin-bottom: .75rem; }
+.comment--accepted { border-color: color-mix(in srgb, var(--dc-solved) 55%, var(--dc-line)); box-shadow: none; background: linear-gradient(90deg, var(--dc-solved-tint), var(--dc-surface) 55%); }
+.question__title { font-size: clamp(1.7rem, 3vw, 2.3rem); }
+
+/* Fußzeile */
+.dc-footer { border-top: 1px solid var(--dc-line); background: color-mix(in srgb, var(--dc-surface) 60%, transparent); }
+.dc-footer__nav a { text-decoration: none; }
+.dc-footer__nav a:hover { color: var(--dc-link); text-decoration: underline; }
+
+/* Reiter oben (lokale Aufgaben) */
+.dc-tabs a { border-radius: var(--dc-radius-s) var(--dc-radius-s) 0 0; }
+.dc-tabs a.is-active, .dc-tabs li.is-active > a { border-bottom-color: var(--dc-brand); }
+
+/* Handy: Spalte darf schmaler als die Chip-Leiste werden (sonst läuft der Inhalt über den Rand) */
+@media (max-width: 52rem) { .dc-body { grid-template-columns: minmax(0, 1fr); padding-top: 1rem; } .dc-sidebar { min-width: 0; } }

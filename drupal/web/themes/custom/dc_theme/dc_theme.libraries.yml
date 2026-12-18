@@ -3,5 +3,6 @@ global:
     theme:
       css/tokens.css: {}
       css/base.css: {}
+      css/modern.css: {}
   js:
     js/theme-toggle.js: {attributes: {defer: false}, preprocess: true}

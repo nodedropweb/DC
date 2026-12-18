@@ -2,8 +2,8 @@
 .vote-buttons form { margin: 0; }
 .vote-buttons__total { font-size: 1.25rem; font-weight: 600; }
 .vote-buttons__btn { background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: 50%; width: 2.5rem; height: 2.5rem; cursor: pointer; font-size: 1rem; color: inherit; }
-.vote-buttons__btn:hover { border-color: var(--dc-brand); }
-.vote-buttons__btn:focus-visible { outline: 3px solid var(--dc-brand); outline-offset: 2px; }
+.vote-buttons__btn:hover { border-color: var(--dc-brand); background: var(--dc-brand-tint); }
+.vote-buttons__btn:focus-visible { outline: 3px solid var(--dc-focus); outline-offset: 2px; }
 .vote-buttons__btn[aria-pressed="true"] { background: var(--dc-brand); color: var(--dc-brand-ink); }
 .vote-buttons__accept[aria-pressed="true"], .vote-buttons__accepted { background: var(--dc-solved); color: var(--dc-brand-ink); }
 .vote-buttons__accepted { border-radius: 50%; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; }

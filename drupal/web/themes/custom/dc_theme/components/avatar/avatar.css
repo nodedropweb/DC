@@ -1,27 +1,15 @@
-.avatar { display: inline-grid; place-items: center; width: 2rem; height: 2rem; border-radius: 50%; font-size: .75rem; font-weight: 700; flex: none; }
-.avatar--h0 { background: hsl(210 55% 90%); color: hsl(210 60% 28%); }
-.avatar--h1 { background: hsl(265 55% 90%); color: hsl(265 60% 28%); }
-.avatar--h2 { background: hsl(330 55% 90%); color: hsl(330 60% 28%); }
-.avatar--h3 { background: hsl(25 55% 90%); color: hsl(25 60% 28%); }
-.avatar--h4 { background: hsl(170 55% 90%); color: hsl(170 60% 28%); }
-.avatar--h5 { background: hsl(45 55% 90%); color: hsl(45 60% 28%); }
-.avatar--h6 { background: hsl(0 55% 90%); color: hsl(0 60% 28%); }
-.avatar--h7 { background: hsl(120 55% 90%); color: hsl(120 60% 28%); }
-.avatar--h8 { background: hsl(290 55% 90%); color: hsl(290 60% 28%); }
-.avatar--h9 { background: hsl(190 55% 90%); color: hsl(190 60% 28%); }
-.avatar--h10 { background: hsl(75 55% 90%); color: hsl(75 60% 28%); }
-.avatar--h11 { background: hsl(235 55% 90%); color: hsl(235 60% 28%); }
-@media (prefers-color-scheme: dark) {
-  .avatar--h0 { background: hsl(210 35% 24%); color: hsl(210 70% 82%); }
-  .avatar--h1 { background: hsl(265 35% 24%); color: hsl(265 70% 82%); }
-  .avatar--h2 { background: hsl(330 35% 24%); color: hsl(330 70% 82%); }
-  .avatar--h3 { background: hsl(25 35% 24%); color: hsl(25 70% 82%); }
-  .avatar--h4 { background: hsl(170 35% 24%); color: hsl(170 70% 82%); }
-  .avatar--h5 { background: hsl(45 35% 24%); color: hsl(45 70% 82%); }
-  .avatar--h6 { background: hsl(0 35% 24%); color: hsl(0 70% 82%); }
-  .avatar--h7 { background: hsl(120 35% 24%); color: hsl(120 70% 82%); }
-  .avatar--h8 { background: hsl(290 35% 24%); color: hsl(290 70% 82%); }
-  .avatar--h9 { background: hsl(190 35% 24%); color: hsl(190 70% 82%); }
-  .avatar--h10 { background: hsl(75 35% 24%); color: hsl(75 70% 82%); }
-  .avatar--h11 { background: hsl(235 35% 24%); color: hsl(235 70% 82%); }
-}
+.avatar { display: inline-grid; place-items: center; width: 2.25rem; height: 2.25rem; border-radius: 50%; font-size: .75rem; font-weight: 700; flex: none;
+  background: hsl(var(--h) 35% 26%); color: hsl(var(--h) 75% 84%); }
+:root[data-theme="light"] .avatar { background: hsl(var(--h) 55% 90%); color: hsl(var(--h) 60% 28%); }
+.avatar--h0 { --h: 210; }
+.avatar--h1 { --h: 265; }
+.avatar--h2 { --h: 330; }
+.avatar--h3 { --h: 25; }
+.avatar--h4 { --h: 170; }
+.avatar--h5 { --h: 45; }
+.avatar--h6 { --h: 0; }
+.avatar--h7 { --h: 120; }
+.avatar--h8 { --h: 290; }
+.avatar--h9 { --h: 190; }
+.avatar--h10 { --h: 75; }
+.avatar--h11 { --h: 235; }

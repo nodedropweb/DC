@@ -1,4 +1,4 @@
-.usergroup-card { background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius, .5rem); padding: .75rem 1rem; margin-bottom: .75rem; }
+.usergroup-card { background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius); padding: .75rem 1rem; margin-bottom: .75rem; }
 .usergroup-card__name { margin: 0 0 .25rem; font-size: 1.1rem; }
 .usergroup-card__status { margin: 0 0 .5rem; font-size: var(--dc-fs-sm); font-weight: 600; color: var(--dc-ink-soft); }
 .usergroup-card--active .usergroup-card__status { color: var(--dc-link); }
