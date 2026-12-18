@@ -1,0 +1,7 @@
+dc_usergroups.page:
+  path: '/usergroups'
+  defaults:
+    _controller: 'Drupal\dc_usergroups\Controller\UsergroupsController::page'
+    _title: 'Drupal-Usergroups im deutschsprachigen Raum'
+  requirements:
+    _permission: 'access content'

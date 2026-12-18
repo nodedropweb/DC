@@ -1,0 +1,20 @@
+langcode: de
+status: true
+dependencies:
+  config:
+    - field.field.node.usergroup.field_ug_country
+    - field.field.node.usergroup.field_ug_links
+    - field.field.node.usergroup.field_ug_source
+    - field.field.node.usergroup.field_ug_status
+    - node.type.usergroup
+  module: [link, options]
+id: node.usergroup.default
+targetEntityType: node
+bundle: usergroup
+mode: default
+content:
+  field_ug_country: {type: list_default, label: inline, weight: 0, region: content, settings: {  }, third_party_settings: {  }}
+  field_ug_status: {type: list_default, label: inline, weight: 1, region: content, settings: {  }, third_party_settings: {  }}
+  field_ug_links: {type: link, label: above, weight: 2, region: content, settings: {trim_length: 80, url_only: false, url_plain: false, rel: 'nofollow noopener noreferrer', target: ''}, third_party_settings: {  }}
+  field_ug_source: {type: string, label: inline, weight: 3, region: content, settings: {link_to_entity: false}, third_party_settings: {  }}
+hidden: {  }

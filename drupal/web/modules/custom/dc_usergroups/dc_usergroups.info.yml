@@ -1,0 +1,10 @@
+name: 'Drupal Center Usergroups'
+type: module
+description: 'Redaktionell gepflegte Liste deutschsprachiger Drupal-Usergroups (Inhaltstyp, Seite /usergroups, Redaktionsrolle). Siehe ADR-0031.'
+package: Drupal Center
+core_version_requirement: ^11.3
+dependencies:
+  - drupal:node
+  - drupal:field
+  - drupal:options
+  - drupal:link

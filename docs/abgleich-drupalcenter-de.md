@@ -37,6 +37,7 @@ Geprüft im laufenden Stack: aktive Module `block, ckeditor5, comment, dblog, ed
 9. **Statische Seiten:** Team, Verhaltensregeln, Kontakt, Infos; Impressum und Datenschutzerklärung (Entwurf liegt in `docs/datenschutz/`, noch nicht als Seite).
 10. **Nutzerfunktionen:** Lesezeichen („Beitrag merken“), „Meine Beiträge“, Benutzerliste, Rangliste, Signatur, Benutzerbild, persönliches Kontaktformular. Userpoints → Reputation: Abbildung oder Übernahme der Punkte klären.
 11. **Startseiten-Blöcke:** Aktive Themen, Neueste Kommentare, Events, Jobs, Statistik.
+12. **Usergroups-Liste** (Bestand: `/links`, Abschnitt „Deutschsprachige Drupal-Usergroups“): *Erledigt im Dev-Stack* ([ADR-0031](adr/0031-usergroups.md)): Seite `/usergroups`, redaktionell pflegbar; aktuelle Quelle ist drupal.org „Find an event to attend“. Offen: Aktivität der übernommenen älteren Gruppen bestätigen, weitere Abschnitte der Seite `/links`.
 
 ### Niedrig / später
 12. Cookie-Hinweis (DC setzt nur technisch notwendige Cookies, ggf. nicht nötig; rechtlich prüfen).

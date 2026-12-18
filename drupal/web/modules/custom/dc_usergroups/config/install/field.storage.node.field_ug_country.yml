@@ -1,0 +1,21 @@
+langcode: de
+status: true
+dependencies:
+  module: [node, options]
+id: node.field_ug_country
+field_name: field_ug_country
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    - {value: de, label: Deutschland}
+    - {value: at, label: Österreich}
+    - {value: ch, label: Schweiz}
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

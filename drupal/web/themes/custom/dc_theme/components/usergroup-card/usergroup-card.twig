@@ -1,0 +1,10 @@
+<article class="usergroup-card usergroup-card--{{ status|default('unverified') }}">
+  <h3 class="usergroup-card__name">{{ name }}</h3>
+  {% if status_label %}<p class="usergroup-card__status">{{ status_label }}</p>{% endif %}
+  {% if links %}
+    <ul class="usergroup-card__links">
+      {% for link in links %}<li><a href="{{ link.url }}" rel="noopener noreferrer nofollow">{{ link.label }}</a></li>{% endfor %}
+    </ul>
+  {% endif %}
+  {% if source %}<p class="usergroup-card__source">{{ 'Quelle:'|t }} {{ source }}</p>{% endif %}
+</article>

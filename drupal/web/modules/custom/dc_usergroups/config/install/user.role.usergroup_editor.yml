@@ -1,0 +1,16 @@
+langcode: de
+status: true
+dependencies:
+  config: [node.type.usergroup]
+  module: [node]
+id: usergroup_editor
+label: 'Usergroup-Redaktion'
+weight: 6
+is_admin: false
+permissions:
+  - 'access content'
+  - 'access content overview'
+  - 'create usergroup content'
+  - 'edit any usergroup content'
+  - 'delete any usergroup content'
+  - 'view own unpublished content'

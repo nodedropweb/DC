@@ -1,0 +1,25 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Usergroup-Karte
+status: stable
+description: 'Eine Usergroup mit Aktivitätshinweis, Links und Quellenangabe.'
+props:
+  type: object
+  required: [name]
+  properties:
+    name: {type: string, title: Name}
+    status: {type: string, title: Aktivität, enum: [active, unverified, dormant], default: unverified}
+    status_label: {type: string, title: 'Beschriftung der Aktivität', default: ''}
+    links:
+      type: array
+      title: Links
+      items:
+        type: object
+        properties:
+          url: {type: string}
+          label: {type: string}
+      default: []
+    source: {type: string, title: 'Quelle und Stand', default: ''}
+libraryOverrides:
+  css:
+    component:
+      usergroup-card.css: {}

@@ -1,0 +1,5 @@
+dc_usergroups.page:
+  title: Usergroups
+  route_name: dc_usergroups.page
+  menu_name: main
+  weight: 55

@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_ug_source, node.type.usergroup]
+  module: [core]
+id: node.usergroup.field_ug_source
+field_name: field_ug_source
+entity_type: node
+bundle: usergroup
+label: Quelle und Stand
+description: 'Woher stammt die Angabe, und von wann? Beispiel: drupal.org, 12.12.2026.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

@@ -1,0 +1,50 @@
+<?php
+
+/**
+ * @file
+ * Installation von dc_usergroups: Startdaten aus data/usergroups.yml.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Component\Serialization\Yaml;
+use Drupal\node\Entity\Node;
+
+/**
+ * Implements hook_install().
+ */
+function dc_usergroups_install(): void {
+  dc_usergroups_seed();
+}
+
+/**
+ * Legt die Startdaten an (idempotent: vorhandene Titel werden übersprungen).
+ *
+ * @return int
+ *   Anzahl neu angelegter Einträge.
+ */
+function dc_usergroups_seed(): int {
+  $file = \Drupal::service('extension.list.module')->getPath('dc_usergroups') . '/data/usergroups.yml';
+  $rows = Yaml::decode((string) file_get_contents($file))['usergroups'] ?? [];
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $created = 0;
+  foreach ($rows as $row) {
+    $exists = $storage->getQuery()->accessCheck(FALSE)
+      ->condition('type', 'usergroup')->condition('title', $row['title'])->range(0, 1)->execute();
+    if ($exists) {
+      continue;
+    }
+    Node::create([
+      'type' => 'usergroup',
+      'title' => $row['title'],
+      'uid' => 0,
+      'status' => 1,
+      'field_ug_country' => $row['country'],
+      'field_ug_status' => $row['status'],
+      'field_ug_source' => $row['source'] ?? '',
+      'field_ug_links' => array_map(static fn(array $l): array => ['uri' => $l['url'], 'title' => $l['title'] ?? ''], $row['links']),
+    ])->save();
+    $created++;
+  }
+  return $created;
+}

@@ -1,0 +1,18 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_ug_country, node.type.usergroup]
+  module: [options]
+id: node.usergroup.field_ug_country
+field_name: field_ug_country
+entity_type: node
+bundle: usergroup
+label: Land
+description: ''
+required: true
+translatable: false
+default_value: 
+  - {value: de}
+default_value_callback: ''
+settings: {  }
+field_type: list_string

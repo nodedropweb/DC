@@ -1,0 +1,19 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_ug_links, node.type.usergroup]
+  module: [link]
+id: node.usergroup.field_ug_links
+field_name: field_ug_links
+entity_type: node
+bundle: usergroup
+label: Links
+description: 'Webseite, Meetup, Chat. Nur http oder https; die Beschriftung ist optional.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: 
+  link_type: 16
+  title: 1
+field_type: link

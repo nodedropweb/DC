@@ -1,0 +1,131 @@
+# Startdaten der Usergroup-Liste (ADR-0031). Nur Angaben aus den im ADR genannten Quellen.
+# status: active     = auf drupal.org "Find an event to attend" aufgeführt (Stand 12.12.2026)
+#         unverified = nur in der älteren Liste (german_community #2982080, zuletzt bearbeitet 18.06.2026); Aktivität nicht geprüft
+#         dormant    = in dieser älteren Liste als "derzeit nicht wirklich aktiv" markiert
+usergroups:
+  - title: Berlin
+    country: de
+    status: active
+    source: 'drupal.org (12.12.2026); Links ergänzt aus Ticket #2982080'
+    links:
+      - {url: 'https://drupal.berlin/', title: 'Webseite'}
+      - {url: 'https://groups.drupal.org/berlin', title: 'groups.drupal.org'}
+      - {url: 'https://bsky.app/profile/drupal.berlin', title: 'Bluesky'}
+  - title: Bodensee / Konstanz
+    country: de
+    status: active
+    source: 'drupal.org (12.12.2026); Link ergänzt aus Ticket #2982080'
+    links:
+      - {url: 'https://www.drupal-bodensee.de/', title: 'Webseite'}
+      - {url: 'https://groups.drupal.org/bodensee-lake-constance', title: 'groups.drupal.org'}
+  - title: München
+    country: de
+    status: active
+    source: 'drupal.org (12.12.2026)'
+    links:
+      - {url: 'https://drupal-usergroup-muenchen.de/', title: 'Webseite'}
+      - {url: 'https://www.meetup.com/munchen-drupal-user-group-meetup/', title: 'Meetup'}
+  - title: Ruhrgebiet
+    country: de
+    status: active
+    source: 'drupal.org (12.12.2026); Links ergänzt aus Ticket #2982080'
+    links:
+      - {url: 'https://bsky.app/profile/drupalruhr.bsky.social', title: 'Bluesky'}
+      - {url: 'https://ruhr.social/@drupalUG', title: 'Mastodon'}
+      - {url: 'https://drupalruhr.de/', title: 'Webseite'}
+      - {url: 'https://www.meetup.com/de-DE/Dortmund-Drupal-Meetup', title: 'Meetup'}
+  - title: Dresden
+    country: de
+    status: unverified
+    source: 'Ticket #2982080 (ältere Liste)'
+    links:
+      - {url: 'https://groups.drupal.org/dresden', title: 'groups.drupal.org'}
+      - {url: 'https://www.meetup.com/de-DE/D3UG-Meetup/', title: 'Meetup'}
+  - title: Düsseldorf
+    country: de
+    status: unverified
+    source: 'Ticket #2982080 (ältere Liste)'
+    links:
+      - {url: 'https://drupal-in-duesseldorf.de/', title: 'Webseite'}
+      - {url: 'https://groups.drupal.org/d%C3%BCsseldorf', title: 'groups.drupal.org'}
+      - {url: 'https://drupal-freunde.de', title: 'Drupal-Freunde'}
+  - title: Frankfurt / Rhein-Main
+    country: de
+    status: unverified
+    source: 'Ticket #2982080 (ältere Liste)'
+    links:
+      - {url: 'https://groups.drupal.org/rhein-main-gebiet', title: 'groups.drupal.org'}
+      - {url: 'https://www.meetup.com/Drupal-User-Group-Rhein-Main/', title: 'Meetup'}
+  - title: Hamburg / Schleswig-Holstein
+    country: de
+    status: unverified
+    source: 'Ticket #2982080 (ältere Liste)'
+    links:
+      - {url: 'https://www.meetup.com/de-DE/drupal-usergroup-hamburg/', title: 'Meetup'}
+      - {url: 'https://groups.drupal.org/hamburg-schleswigholstein', title: 'groups.drupal.org'}
+  - title: Hannover
+    country: de
+    status: unverified
+    source: 'Ticket #2982080 (ältere Liste)'
+    links:
+      - {url: 'https://www.meetup.com/de-DE/Hannover-Drupal-Group', title: 'Meetup'}
+      - {url: 'https://groups.drupal.org/hannover', title: 'groups.drupal.org'}
+  - title: Karlsruhe
+    country: de
+    status: unverified
+    source: 'Ticket #2982080 (ältere Liste)'
+    links:
+      - {url: 'https://www.meetup.com/de-DE/Drupal-User-Group-Karlsruhe/', title: 'Meetup'}
+  - title: Thüringen
+    country: de
+    status: unverified
+    source: 'Ticket #2982080 (ältere Liste)'
+    links:
+      - {url: 'https://groups.drupal.org/drupal-user-group-th%C3%BCringen', title: 'groups.drupal.org'}
+  - title: Mecklenburg-Vorpommern / Rostock
+    country: de
+    status: dormant
+    source: 'Ticket #2982080 (ältere Liste, als derzeit nicht aktiv markiert)'
+    links:
+      - {url: 'http://drupal-mv.de/', title: 'Webseite'}
+      - {url: 'https://groups.drupal.org/rostock', title: 'groups.drupal.org'}
+  - title: Rhein-Neckar
+    country: de
+    status: dormant
+    source: 'Ticket #2982080 (ältere Liste, als derzeit nicht aktiv markiert)'
+    links:
+      - {url: 'https://groups.drupal.org/rheinneckarkreis', title: 'groups.drupal.org'}
+      - {url: 'https://www.meetup.com/Drupal-User-Group-Rhein-Neckar/', title: 'Meetup'}
+  - title: Rheinland (Köln / Düsseldorf)
+    country: de
+    status: dormant
+    source: 'Ticket #2982080 (ältere Liste, als derzeit nicht aktiv markiert)'
+    links:
+      - {url: 'https://www.meetup.com/de-DE/Drupal-8-Usergroup/', title: 'Meetup'}
+      - {url: 'https://groups.drupal.org/k%C3%B6ln-bonn', title: 'groups.drupal.org'}
+  - title: Saarland
+    country: de
+    status: dormant
+    source: 'Ticket #2982080 (ältere Liste, als derzeit nicht aktiv markiert)'
+    links:
+      - {url: 'https://groups.drupal.org/saar-lor-lux', title: 'groups.drupal.org'}
+  - title: Stuttgart / Baden-Württemberg
+    country: de
+    status: dormant
+    source: 'Ticket #2982080 (ältere Liste, als derzeit nicht aktiv markiert)'
+    links:
+      - {url: 'https://groups.drupal.org/stuttgart-and-badenw%C3%BCrttemberg-bw', title: 'groups.drupal.org'}
+  - title: Österreich
+    country: at
+    status: active
+    source: 'drupal.org (12.12.2026)'
+    links:
+      - {url: 'https://www.drupal-austria.at/', title: 'Webseite'}
+      - {url: 'https://www.meetup.com/drupal-austria/', title: 'Meetup'}
+      - {url: 'https://groups.drupal.org/austria', title: 'groups.drupal.org'}
+  - title: Schweiz
+    country: ch
+    status: active
+    source: 'drupal.org (12.12.2026): Kanal #drupal-switzerland im Drupal-Slack; Link aus älterer Liste'
+    links:
+      - {url: 'https://groups.drupal.org/switzerland', title: 'groups.drupal.org'}
