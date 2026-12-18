@@ -45,6 +45,6 @@ Geprüft im laufenden Stack: aktive Module `block, ckeditor5, comment, dblog, ed
 ## Befunde beim Aufsetzen unter WSL (Docker, Dev)
 - Das Projekt muss `dc` heißen (`docker compose -p dc …`), weil `cron` das Image `dc-php` nutzt; vorher `docker compose -p dc build php`, sonst schlägt der Pull fehl.
 - Für Matrix im Dev-Stack immer `-f compose.yaml -f compose.dev.yaml --profile matrix` verwenden, sonst vertraut Synapse der Caddy-CA nicht (Fehlerbild: „Timeout“ beim OIDC-Start).
-- Synapse hängt nach `stop`/`start` in einer Neustartschleife (`rm: cannot remove '/run/synapse/templates/_base.html'`), weil `cap_drop: ALL` das Löschen fremder Dateien verbietet. Abhilfe: `up -d --force-recreate synapse`. Eigentliche Korrektur steht noch aus (z. B. Templates ins tmpfs oder Dateien nicht löschen).
+- Synapse hing nach `stop`/`start` in einer Neustartschleife (`rm: cannot remove '/run/synapse/templates/_base.html'`), weil `cap_drop: ALL` dem Startskript das Löschen 991-eigener Dateien verbot. **Behoben** in `docker/synapse/render-config.sh`: Die Vorlagen bleiben root-eigen und sind nur lesbar (`chmod` statt `chown`). Getestet: Erststart, `stop`/`start` und `restart` bleiben `healthy`.
 - `drupal/` muss UID 82 (`www-data`) gehören, sonst kann `composer install` `vendor/` nicht anlegen.
 - Unter Windows/WSL (Mirrored Mode) blockt die Hyper-V-Firewall eingehende Verbindungen aus dem Host, bis eine Regel für die Ports 80/443 angelegt ist. Die Distro läuft nur, solange ein WSL-Prozess offen ist.

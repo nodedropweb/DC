@@ -34,7 +34,10 @@ TPL=$(python3 -c 'import os, synapse; print(os.path.join(os.path.dirname(synapse
 rm -rf "$CONF/templates"; mkdir -p "$CONF/templates"
 sed '/<img src="https:\/\//d' "$TPL/_base.html" > "$CONF/templates/_base.html"
 chmod 600 "$CONF/homeserver.yaml"
-chown -R 991:991 "$CONF/templates"
+# Vorlagen bleiben root-eigen (lesbar für UID 991): Mit cap_drop ALL fehlt CAP_DAC_OVERRIDE, root könnte
+# sonst beim Neustart desselben Containers (stop/start) die 991-eigenen Dateien nicht mehr ersetzen.
+chmod 755 "$CONF/templates"
+chmod 644 "$CONF/templates/_base.html"
 chown 991:991 "$CONF/homeserver.yaml" "$CONF/log.config" "$CONF/appservice-dcbot.yaml"
 chown -R 991:991 /data
 # Nur Entwicklung (compose.dev.yaml): lokale Caddy-CA lesbar für UID 991 bereitstellen.
