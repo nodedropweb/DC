@@ -28,7 +28,7 @@ Geprüft im laufenden Stack: aktive Module `block, ckeditor5, comment, dblog, ed
 2. **Suche:** kein Such-Modul aktiv (Bestand: `/search`).
 3. **Foren/Kategorien:** DC hat 6 Kategorien, der Bestand 15. Es fehlen Anfängerfragen, Views, Drupal Jobs, Off Topic, Events & lokale Usergroups, Community, Diskussion zum Benutzerhandbuch, Marketing, Diskussionen rund ums Drupalcenter. Verschachtelung (Module → Views usw.) gibt es in DC nicht.
 4. **Altbestand:** Kein Zugriff auf die Datenbank von drupalcenter.de, daher nur Archiv-Import aus den öffentlichen Seiten ohne Nutzer, Punkte und Konten ([ADR-0027](adr/0027-altbestand-archiv-import.md)). Abruf mit 10 s Abstand (`robots.txt`), etwa 6 bis 10 Tage; vorher Erlaubnis des Teams und Datenschutzprüfung klären. Alte URLs (`/node/NNNNN`) per 301 erhalten.
-5. **Moderation und Spam-Schutz:** Meldefunktion, Moderator-Rolle, Captcha/Honeypot für die Registrierung.
+5. **Moderation und Spam-Schutz:** *Teilweise erledigt* ([ADR-0029](adr/0029-spamschutz-und-moderation.md)): Honeypot und Rolle „Moderation“ im Dev-Stack. Offen: Meldefunktion, Konten sperren (nur mit `administer users` möglich), Vorab-Moderation für Erstbeiträge, Rate-Limits, Datenschutzdokumentation (Honeypot speichert kurzzeitig IP-Adressen).
 
 ### Mittel
 6. **Drupal-Version** als Feld am Forenthema (und der Block „Forenthemen mit Version“).

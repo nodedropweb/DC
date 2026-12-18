@@ -33,3 +33,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0026](0026-faq-wysiwyg.md) | WYSIWYG-Editor (CKEditor 5) für die FAQ | akzeptiert |
 | [0027](0027-altbestand-archiv-import.md) | Altbestand drupalcenter.de: Archiv-Import nur aus öffentlichen Seiten, ohne Nutzer | akzeptiert (Einzelheiten offen) |
 | [0028](0028-registrierung-und-mailversand.md) | Registrierung, Passwort-Reset und Mailversand (smtp, Mailpit im Dev-Stack) | akzeptiert (Dev), Produktion offen |
+| [0029](0029-spamschutz-und-moderation.md) | Spam-Schutz (Honeypot) und Rolle „Moderation“ | akzeptiert (Dev), Teile offen |
