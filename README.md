@@ -72,6 +72,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-18 · Feste Seiten (Modul `dc_pages`, ADR-0034): Impressum, Datenschutz (aus dem Entwurf), Kontakt, Team, Verhaltensregeln, Infos mit Fußzeilen-Links und Rolle „Seitenredaktion“; Lücken mit PLATZHALTER markiert, `scripts/check-pflichtseiten.sh` und Statusseite melden, was vor dem Livegang offen ist; 9 Kernel-Tests grün; **Inhalte und rechtliche Prüfung durch das Team offen**
 - [x] 2026-12-18 · Modernes Erscheinungsbild (ADR-0035): Dracula-Palette (freies Schema, MIT) in Dunkel, eigenes helles Gegenstück, Verlaufs-Akzent, Karten, halbtransparente Kopfzeile; alle Textfarben WCAG AA (`scripts/pruefe-kontraste.py`); im Dev-Stack in Dunkel, Hell und mobil angesehen; Browser-Tests (Safari, Firefox) und axe offen
 - [x] 2026-12-19 · Kopfbereich der Fragenliste und Navigation (ADR-0036): großer Kopfbereich mit Titel, Suche, „Frage stellen“/„Registrieren“ und Zahlen (Fragen, Antworten, gelöst); Theme-Regionen `primary_menu` und `secondary_menu` mit Menüblöcken (Hauptnavigation: Fragen, FAQ, Usergroups, Über Drupal Center; Zweitnavigation: Konto); 37 Kernel-Tests grün
+- [x] 2026-12-19 · Usergroups als Raster oder Liste (ADR-0037): Umschalter per Link ohne Cookie, Logo-Feld (nur PNG/JPG/WebP, lokal verkleinert, keine Fremdserver), Anfangsbuchstaben-Kachel als Ersatz; echte Logos nur mit Erlaubnis der Gruppen; 10 Kernel-Tests grün
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2

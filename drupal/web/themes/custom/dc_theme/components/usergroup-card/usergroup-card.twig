@@ -1,10 +1,15 @@
 <article class="usergroup-card usergroup-card--{{ status|default('unverified') }}">
-  <h3 class="usergroup-card__name">{{ name }}</h3>
-  {% if status_label %}<p class="usergroup-card__status">{{ status_label }}</p>{% endif %}
+  <div class="usergroup-card__logo usergroup-card__logo--h{{ hue|default(0) }}{{ logo ? ' has-image' : '' }}" aria-hidden="true">
+    {%- if logo -%}<img src="{{ logo }}" alt="" loading="lazy" decoding="async">{%- else -%}<span>{{ initials }}</span>{%- endif -%}
+  </div>
+  <div class="usergroup-card__body">
+    <h3 class="usergroup-card__name">{{ name }}</h3>
+    {% if status_label %}<p class="usergroup-card__status">{{ status_label }}</p>{% endif %}
+    {% if source %}<p class="usergroup-card__source">{{ 'Quelle:'|t }} {{ source }}</p>{% endif %}
+  </div>
   {% if links %}
     <ul class="usergroup-card__links">
       {% for link in links %}<li><a href="{{ link.url }}" rel="noopener noreferrer nofollow">{{ link.label }}</a></li>{% endfor %}
     </ul>
   {% endif %}
-  {% if source %}<p class="usergroup-card__source">{{ 'Quelle:'|t }} {{ source }}</p>{% endif %}
 </article>

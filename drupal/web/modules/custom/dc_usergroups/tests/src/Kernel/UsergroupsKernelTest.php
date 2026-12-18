@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Drupal\Tests\dc_usergroups\Kernel;
 
+use Drupal\file\Entity\File;
 use Drupal\KernelTests\KernelTestBase;
+use Symfony\Component\HttpFoundation\Request;
 use Drupal\node\Entity\Node;
 use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
@@ -17,13 +19,15 @@ use Drupal\dc_usergroups\Controller\UsergroupsController;
  */
 final class UsergroupsKernelTest extends KernelTestBase {
 
-  protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'options', 'link', 'node', 'block', 'path_alias', 'dc_usergroups'];
+  protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'options', 'link', 'node', 'block', 'path_alias', 'file', 'image', 'dc_usergroups'];
 
   protected function setUp(): void {
     parent::setUp();
     $this->installEntitySchema('user');
     $this->installEntitySchema('path_alias');
     $this->installEntitySchema('node');
+    $this->installEntitySchema('file');
+    $this->installSchema('file', ['file_usage']);
     $this->installSchema('node', ['node_access']);
     $this->installConfig(['system', 'node', 'filter', 'dc_usergroups']);
     $this->container->get('theme_installer')->install(['dc_theme']);
@@ -44,7 +48,10 @@ final class UsergroupsKernelTest extends KernelTestBase {
     return $node;
   }
 
-  private function page(): string {
+  private function page(array $query = []): string {
+    $request = Request::create('/usergroups', 'GET', $query);
+    $request->setSession(new \Symfony\Component\HttpFoundation\Session\Session(new \Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage()));
+    $this->container->get('request_stack')->push($request);
     $this->container->get('current_user')->setAccount(User::getAnonymousUser());
     $build = UsergroupsController::create($this->container)->page();
     return (string) $this->container->get('renderer')->renderRoot($build);
@@ -105,6 +112,70 @@ final class UsergroupsKernelTest extends KernelTestBase {
 
   public function testEmptyPageHasHint(): void {
     $this->assertStringContainsString('Noch keine Einträge', $this->page());
+  }
+
+  public function testGridIsDefaultAndListViewIsSelectable(): void {
+    $this->group('Alpha', 'de', 'active', [['uri' => 'https://example.org/a', 'title' => 'A']]);
+    $grid = $this->page();
+    $this->assertStringContainsString('usergroups__items--raster', $grid);
+    $this->assertStringNotContainsString('usergroups__items--liste', $grid);
+    $this->assertMatchesRegularExpression('~topic-tabs__tab is-active"[^>]*>Raster~', $grid);
+    $list = $this->page(['ansicht' => 'liste']);
+    $this->assertStringContainsString('usergroups__items--liste', $list);
+    $this->assertMatchesRegularExpression('~topic-tabs__tab is-active"[^>]*>Liste~', $list);
+    $this->assertStringContainsString('/usergroups?ansicht=liste', $grid, 'Umschalter ist ein normaler Link.');
+    $odd = $this->page(['ansicht' => '<script>']);
+    $this->assertStringContainsString('usergroups__items--raster', $odd, 'Unbekannte Ansicht fällt auf das Raster zurück.');
+    $this->assertStringNotContainsString('<script>', $odd);
+  }
+
+  public function testCardWithoutLogoShowsInitials(): void {
+    $this->group('Bodensee / Konstanz', 'de', 'active', [['uri' => 'https://example.org/b', 'title' => 'B']]);
+    $this->group('Berlin', 'de', 'active', [['uri' => 'https://example.org/c', 'title' => 'C']]);
+    $this->group('Drupal Usergroup Köln', 'de', 'active', [['uri' => 'https://example.org/k', 'title' => 'K']]);
+    $html = $this->page();
+    $this->assertStringContainsString('<span>BK</span>', $html);
+    $this->assertStringContainsString('<span>BE</span>', $html);
+    $this->assertStringContainsString('<span>KÖ</span>', $html, 'Füllwörter zählen nicht.');
+    $this->assertStringNotContainsString('<img', $html);
+  }
+
+  public function testCardWithLogoUsesLocalImageStyleUrl(): void {
+    $png = base64_decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mP8z8BQDwAEhQGAhKmMIQAAAABJRU5ErkJggg==');
+    $dir = 'public://usergroups';
+    \Drupal::service('file_system')->prepareDirectory($dir, 1);
+    $uri = \Drupal::service('file_system')->saveData($png, $dir . '/logo.png');
+    $file = File::create(['uri' => $uri, 'status' => 1, 'uid' => 0]);
+    $file->save();
+    $node = $this->group('Mit Logo', 'de', 'active', [['uri' => 'https://example.org/l', 'title' => 'L']]);
+    $node->set('field_ug_logo', ['target_id' => $file->id()])->save();
+    $this->group('Ohne', 'de', 'active', [['uri' => 'https://example.org/o', 'title' => 'O']]);
+    $html = $this->page();
+    $this->assertMatchesRegularExpression('~<img src="/[^"]*styles/usergroup_logo/public/usergroups/logo\.png[^"]*" alt=""~', $html);
+    $this->assertDoesNotMatchRegularExpression('~<img src="https?://~', $html, 'Logos kommen nie von fremden Servern.');
+    $this->assertSame(1, substr_count($html, '<img'), 'Nur die Gruppe mit Logo hat ein Bild.');
+    $this->assertStringContainsString('<span>OH</span>', $html);
+  }
+
+  public function testLogoFieldIsRestrictedToSafeImageTypes(): void {
+    $field = \Drupal\field\Entity\FieldConfig::loadByName('node', 'usergroup', 'field_ug_logo');
+    $this->assertNotNull($field);
+    $ext = explode(' ', $field->getSetting('file_extensions'));
+    sort($ext);
+    $this->assertSame(['jpeg', 'jpg', 'png', 'webp'], $ext, 'Kein SVG: eingebettete Skripte wären ein Risiko.');
+    $this->assertSame('512 KB', $field->getSetting('max_filesize'));
+  }
+
+  public function testUpdateAddsLogoFieldToExistingSite(): void {
+    $this->container->get('module_handler')->loadInclude('dc_usergroups', 'install');
+    \Drupal\field\Entity\FieldConfig::loadByName('node', 'usergroup', 'field_ug_logo')->delete();
+    \Drupal\image\Entity\ImageStyle::load('usergroup_logo')->delete();
+    \Drupal\Core\Entity\Entity\EntityFormDisplay::load('node.usergroup.default')->removeComponent('field_ug_logo')->save();
+    dc_usergroups_update_10001();
+    $this->assertNotNull(\Drupal\field\Entity\FieldConfig::loadByName('node', 'usergroup', 'field_ug_logo'));
+    $this->assertNotNull(\Drupal\image\Entity\ImageStyle::load('usergroup_logo'));
+    $this->assertNotNull(\Drupal\Core\Entity\Entity\EntityFormDisplay::load('node.usergroup.default')->getComponent('field_ug_logo'));
+    dc_usergroups_update_10001();
   }
 
 }

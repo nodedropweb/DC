@@ -41,3 +41,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0034](0034-feste-seiten.md) | Feste Seiten (Impressum, Datenschutz, Kontakt, Team, Verhaltensregeln, Infos), Platzhalter und Prüfung vor dem Livegang | akzeptiert (Dev), Inhalte offen |
 | [0035](0035-modernes-erscheinungsbild.md) | Modernes Erscheinungsbild im Dracula-Stil (löst die Farben aus ADR-0018 ab) | akzeptiert (Dev) |
 | [0036](0036-kopfbereich-und-navigation.md) | Kopfbereich der Fragenliste, Hauptnavigation und Zweitnavigation | akzeptiert (Dev) |
+| [0037](0037-usergroups-raster-liste-logos.md) | Usergroups als Raster oder Liste, mit Logos | akzeptiert (Dev) |

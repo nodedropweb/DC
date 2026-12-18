@@ -1,0 +1,11 @@
+langcode: de
+status: true
+dependencies: {  }
+name: usergroup_logo
+label: 'Usergroup-Logo (höchstens 192 px)'
+effects:
+  b0d4f1a2-6c3e-4f6a-9a51-7d2e8c1f4a10:
+    uuid: b0d4f1a2-6c3e-4f6a-9a51-7d2e8c1f4a10
+    id: image_scale
+    weight: 1
+    data: {width: 192, height: 192, upscale: false}

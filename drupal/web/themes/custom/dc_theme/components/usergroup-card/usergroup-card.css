@@ -1,7 +1,33 @@
-.usergroup-card { background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius); padding: .75rem 1rem; margin-bottom: .75rem; }
-.usergroup-card__name { margin: 0 0 .25rem; font-size: 1.1rem; }
-.usergroup-card__status { margin: 0 0 .5rem; font-size: var(--dc-fs-sm); font-weight: 600; color: var(--dc-ink-soft); }
+.usergroup-card { display: grid; gap: .75rem 1rem; background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius); padding: 1rem; margin: 0; transition: transform .15s ease, border-color .15s ease, box-shadow .15s ease; }
+.usergroup-card:hover { border-color: color-mix(in srgb, var(--dc-brand) 55%, var(--dc-line)); box-shadow: var(--dc-shadow); }
+.usergroup-card__name { margin: 0 0 .15rem; font-size: 1.1rem; overflow-wrap: anywhere; }
+.usergroup-card__status { margin: 0; font-size: var(--dc-fs-sm); font-weight: 600; color: var(--dc-ink-soft); }
 .usergroup-card--active .usergroup-card__status { color: var(--dc-link); }
 .usergroup-card--dormant { opacity: .8; }
-.usergroup-card__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; }
-.usergroup-card__source { margin: .5rem 0 0; font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }
+.usergroup-card__links { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1rem; align-content: flex-start; }
+.usergroup-card__source { margin: .35rem 0 0; font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }
+/* Logo-Kachel: Bild oder Anfangsbuchstaben im Farbton der Gruppe */
+.usergroup-card__logo { --h: 210; display: grid; place-items: center; width: 4rem; height: 4rem; border-radius: 16px; overflow: hidden; flex: none;
+  background: hsl(var(--h) 35% 26%); color: hsl(var(--h) 75% 84%); font-family: var(--dc-display); font-weight: 800; font-size: 1.35rem; letter-spacing: .02em; }
+:root[data-theme="light"] .usergroup-card__logo { background: hsl(var(--h) 55% 90%); color: hsl(var(--h) 60% 28%); }
+.usergroup-card__logo.has-image { background: #fff; padding: .4rem; }
+.usergroup-card__logo img { display: block; max-width: 100%; max-height: 100%; width: auto; height: auto; object-fit: contain; }
+.usergroup-card__logo--h0 { --h: 210; } .usergroup-card__logo--h1 { --h: 265; } .usergroup-card__logo--h2 { --h: 330; } .usergroup-card__logo--h3 { --h: 25; }
+.usergroup-card__logo--h4 { --h: 170; } .usergroup-card__logo--h5 { --h: 45; } .usergroup-card__logo--h6 { --h: 0; } .usergroup-card__logo--h7 { --h: 120; }
+.usergroup-card__logo--h8 { --h: 290; } .usergroup-card__logo--h9 { --h: 190; } .usergroup-card__logo--h10 { --h: 75; } .usergroup-card__logo--h11 { --h: 235; }
+
+/* Ansicht Raster: Karten nebeneinander, Logo oben */
+.usergroups__items { margin-bottom: 1.5rem; }
+.usergroups__items--raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: 1rem; }
+.usergroups__items--raster .usergroup-card { grid-template-rows: auto 1fr auto; }
+.usergroups__items--raster .usergroup-card:hover { transform: translateY(-2px); }
+/* Ansicht Liste: eine Zeile je Gruppe, Links rechts */
+.usergroups__items--liste { display: grid; gap: .6rem; }
+.usergroups__items--liste .usergroup-card { grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; padding: .65rem 1rem; }
+.usergroups__items--liste .usergroup-card__logo { width: 3rem; height: 3rem; border-radius: 12px; font-size: 1.05rem; }
+.usergroups__items--liste .usergroup-card__links { justify-content: flex-end; }
+@media (max-width: 40rem) {
+  .usergroups__items--liste .usergroup-card { grid-template-columns: auto minmax(0, 1fr); }
+  .usergroups__items--liste .usergroup-card__links { grid-column: 1 / -1; justify-content: flex-start; }
+}
+@media (prefers-reduced-motion: reduce) { .usergroup-card, .usergroup-card:hover { transition: none; transform: none; } }

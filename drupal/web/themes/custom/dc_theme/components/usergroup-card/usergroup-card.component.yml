@@ -1,7 +1,7 @@
 $schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
 name: Usergroup-Karte
 status: stable
-description: 'Eine Usergroup mit Aktivitätshinweis, Links und Quellenangabe.'
+description: 'Eine Usergroup mit Logo (oder Anfangsbuchstaben), Aktivitätshinweis, Links und Quellenangabe.'
 props:
   type: object
   required: [name]
@@ -19,6 +19,9 @@ props:
           label: {type: string}
       default: []
     source: {type: string, title: 'Quelle und Stand', default: ''}
+    logo: {type: string, title: 'Logo (lokale URL)', default: ''}
+    initials: {type: string, title: 'Anfangsbuchstaben ohne Logo', default: ''}
+    hue: {type: integer, title: Farbton, default: 0}
 libraryOverrides:
   css:
     component:

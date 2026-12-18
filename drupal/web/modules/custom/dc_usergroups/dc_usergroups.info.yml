@@ -8,3 +8,5 @@ dependencies:
   - drupal:field
   - drupal:options
   - drupal:link
+  - drupal:file
+  - drupal:image
