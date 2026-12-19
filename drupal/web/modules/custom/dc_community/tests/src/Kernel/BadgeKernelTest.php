@@ -167,4 +167,55 @@ final class BadgeKernelTest extends KernelTestBase {
     $controller->detail('nope');
   }
 
+  public function testModerationCanGrantAndRevokeEveryBadgeOfTheCatalog(): void {
+    $user = $this->user('alleskoenner');
+    $uid = (int) $user->id();
+    $bulk = $this->container->get('dc_community.badge_bulk');
+    $all = array_keys(BadgeCatalog::all());
+    $r = $bulk->apply([$uid], $all, 'grant');
+    $this->assertSame(count($all), $r['changed'], 'Auch automatische Abzeichen lassen sich von Hand verleihen.');
+    $this->assertEqualsCanonicalizing($all, array_keys($this->engine->awardedMap($uid)));
+    $this->assertSame(0, $bulk->apply([$uid], $all, 'grant')['changed'], 'nichts doppelt');
+    $this->assertSame(count($all), $bulk->apply([$uid], $all, 'revoke')['changed']);
+    $this->assertSame([], $this->engine->awardedMap($uid));
+  }
+
+  public function testBulkSearchFiltersByNameRoleAndBadgeAndGrantsManyAtOnce(): void {
+    $bulk = $this->container->get('dc_community.badge_bulk');
+    \Drupal\user\Entity\Role::create(['id' => 'moderator', 'label' => 'Moderation'])->save();
+    $a = $this->user('anna');
+    $b = $this->user('berta');
+    $c = $this->user('anton');
+    $b->addRole('moderator');
+    $b->save();
+    $blocked = $this->user('antje');
+    $blocked->block()->save();
+    $this->assertSame(['anna', 'anton'], array_column($bulk->members(['q' => 'an'])['rows'], 'name'));
+    // Das gesperrte Konto „anon“ aus setUp() trägt ebenfalls „an“ im Namen.
+    $this->assertSame(4, $bulk->members(['q' => 'an', 'status' => 'all'])['total']);
+    $this->assertSame(['anon', 'antje'], array_column($bulk->members(['q' => 'an', 'status' => 'blocked'])['rows'], 'name'));
+    $this->assertSame(['berta'], array_column($bulk->members(['role' => 'moderator'])['rows'], 'name'));
+    $uids = $bulk->matchingUids(['q' => 'an']);
+    $this->assertCount(2, $uids);
+    $r = $bulk->apply([(int) $a->id(), (int) $b->id(), (int) $blocked->id(), 9999], ['modulautor', 'tester', 'gibt_es_nicht'], 'grant');
+    $this->assertSame(4, $r['changed'], 'Gesperrte und unbekannte Konten und Abzeichen werden übersprungen.');
+    $this->assertSame(2, $r['members']);
+    $with = $bulk->members(['badge' => 'modulautor', 'has' => '1']);
+    $this->assertSame(['anna', 'berta'], array_column($with['rows'], 'name'));
+    $this->assertSame(['modulautor' => TRUE, 'tester' => TRUE], array_intersect_key($with['rows'][(int) $a->id()]['badges'], ['modulautor' => 1, 'tester' => 1]));
+    $without = $bulk->members(['badge' => 'modulautor', 'has' => '0']);
+    $this->assertSame(['anton'], array_column($without['rows'], 'name'));
+    $this->assertSame(2, $bulk->apply([(int) $a->id(), (int) $b->id()], ['modulautor'], 'revoke')['changed']);
+  }
+
+  public function testGrantFormRendersForModerationAndNeedsEitherPermission(): void {
+    $form = $this->container->get('form_builder')->getForm(\Drupal\dc_community\Form\BadgeGrantForm::class);
+    $this->assertArrayHasKey('members', $form);
+    $this->assertArrayHasKey('badges', $form['bulk']);
+    $this->assertNotEmpty($form['bulk']['badges']['#options']);
+    $routes = $this->container->get('router.route_provider')->getRouteByName('dc_community.badge_grant');
+    $this->assertSame('grant badges+administer badges', $routes->getRequirement('_permission'));
+  }
+
 }
+

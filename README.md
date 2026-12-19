@@ -118,6 +118,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-19 · Theme `dc_eu` im Aussehen von drupal.de (themekit aus la_eu, Ubuntu selbst gehostet, `scripts/setup-theme-eu.sh`); Farbschema „Drupal EU“ wieder entfernt (ADR-0059).
 - [x] 2026-12-19 · Glocke meldet neue Fragen in gefolgten Kategorien (mit Name, Kategorie, Titel und Einladung zu antworten); „Kategorie folgen“ und Profil-Schalter „Alle neuen Fragen“ (ADR-0058, Nachtrag).
 - [x] 2026-12-19 · Comment Mover: `git` in der Bauphase des Release-Images, deutsche Beschriftungen (Ausschneiden, Einfügen, Zwischenablage), Test; Übersetzungen von localize.drupal.org (Kern und Module) einmalig eingecheckt, unsere `de.po` gewinnt (ADR-0060).
+- [x] 2026-12-19 · Abzeichen: Sammelvergabe mit Suche und Filtern, Verleihen und Entziehen für viele Mitglieder und mehrere Abzeichen zugleich, Rückfrage, Mitgliederliste je Abzeichen (ADR-0061).
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 

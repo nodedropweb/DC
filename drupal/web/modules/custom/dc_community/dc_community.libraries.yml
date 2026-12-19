@@ -1,0 +1,4 @@
+badge_grant:
+  css:
+    theme:
+      css/badge-grant.css: {}

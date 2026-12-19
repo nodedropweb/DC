@@ -31,9 +31,9 @@ final class BadgeAdminController extends ControllerBase {
         $def['type_name'],
         $def['group_label'],
         BadgeCatalog::KIND_NAMES[$def['kind']],
-        $counts[$id] ?? 0,
+        ['data' => ($counts[$id] ?? 0) > 0 ? ['#type' => 'link', '#title' => (string) $counts[$id], '#url' => Url::fromRoute('dc_community.badge_grant', [], ['query' => ['badge' => $id, 'has' => '1']])] : ['#markup' => '0']],
         $def['enabled'] ? $this->t('ja') : $this->t('nein'),
-        ['data' => ['#type' => 'link', '#title' => $this->t('Bearbeiten'), '#url' => Url::fromRoute('dc_community.badge_edit', ['badge' => $id])]],
+        ['data' => ['#type' => 'container', 'edit' => ['#type' => 'link', '#title' => $this->t('Bearbeiten'), '#url' => Url::fromRoute('dc_community.badge_edit', ['badge' => $id])], 'sep' => ['#markup' => ' · '], 'grant' => ['#type' => 'link', '#title' => $this->t('Verleihen'), '#url' => Url::fromRoute('dc_community.badge_grant', [], ['query' => ['badge' => $id, 'has' => '0']]), '#access' => $this->currentUser()->hasPermission('grant badges') || $this->currentUser()->hasPermission('administer badges')]]],
       ];
     }
     return [

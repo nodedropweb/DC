@@ -94,9 +94,9 @@ dc_community.badge_grant:
   path: '/admin/config/people/badges/grant'
   defaults:
     _form: 'Drupal\dc_community\Form\BadgeGrantForm'
-    _title: 'Abzeichen verleihen'
+    _title: 'Abzeichen verleihen und entziehen'
   requirements:
-    _permission: 'grant badges'
+    _permission: 'grant badges+administer badges'
 dc_community.badge_edit:
   path: '/admin/config/people/badges/{badge}/edit'
   defaults:
