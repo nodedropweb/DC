@@ -82,7 +82,7 @@ Schon Drupal-12-fähig: `search_api` 1.44, `smtp` 1.6, `danse` 2.3.8, `push_fram
 2. **Composer-Anhebung** (`core-recommended`, `core-composer-scaffold`, `core-project-message`, `core-recipe-unpack` auf `^12.0`, `drush` auf 14, dazu `core-dev ^12` für Tests). In der Testkopie erprobt, in der Haupt-`composer.json` noch nicht geändert, weil die fremden Module oben es verhindern.
 3. **Drush-Befehl `dc:user-export`**: Upgrade Status rät, ihn auf die neue Konsole von Drupal 12 (`vendor/bin/dr`) umzustellen. Mit Drush 14 läuft er unverändert, deshalb zählt das nicht als Blocker. Das Umstellen bleibt eine Aufgabe für später.
 4. **Nach Drupal 12, Drupal 13:** Code in `dc_theme.theme` ist seit 11.5 veraltet; die Hooks sollen in Klassen mit `#[Hook]` umziehen (Upgrade Status, „After Drupal 12“). Rector wollte außerdem `FencedCode::tips($long = FALSE)` auf `tips()` kürzen. Das haben wir nicht übernommen: Die Core-Filter in Drupal 12 benutzen dieselbe Schreibweise.
-5. **Prüflücken:** `dc_profile` und `dc_search` haben keine Tests. Die Oberfläche (Anmeldung, Formulare, Bearbeitung, Klaro-Dialog, Editor im Vollbild) wurde unter Drupal 12 nicht im Browser angesehen, nur die Seiten abgerufen. Das neue Theme ohne Stable9 wurde nur auf der Startseite im Dunkel-Design im Browser verglichen.
+5. **Prüflücken:** `dc_profile` und `dc_search` haben keine Tests. Die Oberfläche wurde unter Drupal 12 im Browser durchgegangen (siehe unten), aber nur mit dem Konto 1 und mit wenig Inhalt; Rollen, Rechte und Abläufe wie Moderation oder Abzeichen wurden dort nicht durchgespielt.
 6. **Konfiguration der Instanz:** Die Drupal-12-Instanz war eine neue Installation, kein Update einer bestehenden Dev-Datenbank. Ein Aktualisierungstest (`updatedb` über die vorhandene MariaDB-Datenbank) steht aus.
 
 ## Empfohlene Reihenfolge
@@ -90,3 +90,16 @@ Schon Drupal-12-fähig: `search_api` 1.44, `smtp` 1.6, `danse` 2.3.8, `push_fram
 1. Diese Änderungen (Code und Tests) einspielen; sie laufen unter 11.5 und 12.
 2. Für `simple_oauth`/`consumers`, `votingapi`, `ckeditor5_fullscreen`, `honeypot`, `comment_mover` regelmäßig die verlinkten Tickets und `composer why-not drupal/core 12.0.1` ansehen; ein Release mit `^12` abwarten.
 3. Sobald die fremden Module freigegeben sind: Docker-Images auf PHP 8.5, Composer-Anhebung, `updatedb` auf einer Kopie der Dev-Datenbank, dann Browser-Durchlauf.
+
+## Browser-Durchlauf unter Drupal 12.0.1 (2026-12-19)
+
+Eine neue Drupal-12-Instanz (SQLite, PHP 8.5, Klaro 3.2.0-rc2, alle Module außer `dc_oidc`) mit je einer Frage und einem Handbuch-Beitrag, geöffnet im eingebauten Browser, erst als Gast, dann als Konto 1.
+
+- **Aussehen:** Das Theme sieht ohne `stable9` wie unter Drupal 11 aus (Startseite im Dunkel-Design verglichen).
+- **Seiten als Gast:** 17 Seiten (Startseite, Kategorien, Frage, Handbuch, Veranstaltungen in Raster und Liste, Ausschreibungen, FAQ, Usergroups, Suche, Abzeichen, Anmeldung, Impressum, Datenschutz) antworten mit 200 und ohne PHP-Fehler. `/user/register` liefert erwartungsgemäß 403.
+- **Seiten als Konto 1:** 22 Seiten antworten mit 200 und ohne PHP-Fehler: Formulare für Frage, Handbuch, Veranstaltung und Ausschreibung, Bearbeiten, Prüfungen, Abzeichen und Projekte, Klaro-Einstellungen, Inhalte, Statusbericht, Protokoll, Suchindex, Module, Erscheinungsbild, Textformate.
+- **Formulare:** Eine Frage (mit Kategorie und Drupal-Version, über den Editor) wurde gespeichert und angezeigt, eine Antwort dazu auch; die Abstimmungsknöpfe erscheinen.
+- **Editor:** CKEditor 5 lädt mit dem Vollbild-Knopf von `ckeditor5_fullscreen` (dort mit angepasster Info-Datei); der Vollbildmodus füllt das ganze Fenster.
+- **Klaro:** Der Link „Datenschutz-Einstellungen“ in der Fußzeile öffnet den Dialog; ohne Einwilligung gibt es keinen `iframe` und keine Anfrage an Dritte. Auffällig: Der Dialogtitel lautet unter Klaro 3.2.0-rc2 „Datenschutz“, unter 3.1.2 „Datenschutz-Einstellungen“.
+- **Nicht geprüft:** Anmeldung per Kennwort und Rollen jenseits von Konto 1, das tatsächliche Laden eines YouTube-Videos, Handy-Ansicht, Mail und Matrix-Benachrichtigung, OIDC.
+- **Einschränkung der Testumgebung:** Der eingebaute PHP-Server liefert die erzeugten Sprach- und Aggregations-Dateien nicht von allein aus; deshalb war dort die CSS- und JS-Bündelung abgeschaltet und ein eigener Router nötig. Das betrifft die Testumgebung, nicht den Code.
