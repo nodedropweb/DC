@@ -16,6 +16,9 @@ msgstr "%name: Die E-Mail-Adresse darf höchstens @max Zeichen lang sein."
 msgid "%name: this field cannot hold more than @count values."
 msgstr "%name: Dieses Feld darf höchstens @count Werte enthalten."
 
+msgid "%title by @author"
+msgstr "%title von @author"
+
 msgid "(active tab)"
 msgstr "(aktiver Reiter)"
 
@@ -36,6 +39,9 @@ msgstr "Zugriff verweigert"
 
 msgid "Add new comment"
 msgstr "Antwort schreiben"
+
+msgid "Administer comment_mover configuration"
+msgstr "Einstellungen von Comment Mover verwalten"
 
 msgid "All Components"
 msgstr "Alle Komponenten"
@@ -70,6 +76,9 @@ msgstr "Abbrechen"
 msgid "Changed"
 msgstr "Geändert"
 
+msgid "Clear clipboard"
+msgstr "Zwischenablage leeren"
+
 msgid "Comment type"
 msgstr "Antworttyp"
 
@@ -88,6 +97,9 @@ msgstr "Neue Version anlegen"
 msgid "Created"
 msgstr "Erstellt"
 
+msgid "Cut"
+msgstr "Ausschneiden"
+
 msgid "Default"
 msgstr "Standard"
 
@@ -99,6 +111,12 @@ msgstr "Bearbeiten"
 
 msgid "Email"
 msgstr "E-Mail"
+
+msgid "Email address"
+msgstr "E-Mail-Adresse"
+
+msgid "Enter your @s username."
+msgstr "Gib deinen @s-Benutzernamen ein."
 
 msgid "Homepage"
 msgstr "Webseite"
@@ -115,6 +133,9 @@ msgstr "Anmelden"
 msgid "Log out"
 msgstr "Abmelden"
 
+msgid "Member for"
+msgstr "Mitglied seit"
+
 msgid "Name"
 msgstr "Name"
 
@@ -123,6 +144,9 @@ msgstr "Neue Version"
 
 msgid "No revision"
 msgstr "Keine neue Version"
+
+msgid "Not promoted"
+msgstr "Nicht hervorgehoben"
 
 msgid "Page not found"
 msgstr "Seite nicht gefunden"
@@ -136,6 +160,9 @@ msgstr "Passwort"
 msgid "Password reset instructions will be sent to your registered email address."
 msgstr "Eine Anleitung zum Zurücksetzen des Passworts wird an deine hinterlegte E-Mail-Adresse geschickt."
 
+msgid "Paste"
+msgstr "Einfügen"
+
 msgid "Permalink"
 msgstr "Dauerlink"
 
@@ -148,11 +175,11 @@ msgstr "Hauptreiter"
 msgid "Promoted"
 msgstr "Hervorgehoben"
 
-msgid "Not promoted"
-msgstr "Nicht hervorgehoben"
-
 msgid "Published"
 msgstr "Veröffentlicht"
+
+msgid "Request new password"
+msgstr "Neues Passwort anfordern"
 
 msgid "Reset your password"
 msgstr "Passwort zurücksetzen"
@@ -184,8 +211,20 @@ msgstr "Betreff"
 msgid "Submit"
 msgstr "Absenden"
 
+msgid "The @entityType has been added to the clipboard."
+msgstr "Der Eintrag („@entityType“) liegt jetzt in der Zwischenablage."
+
+msgid "The clipboard is empty."
+msgstr "Die Zwischenablage ist leer."
+
 msgid "The requested page could not be found."
 msgstr "Die angeforderte Seite wurde nicht gefunden."
+
+msgid "There are @number comments on the clipboard."
+msgstr "@number Kommentare liegen in der Zwischenablage."
+
+msgid "There is one comment on the clipboard."
+msgstr "Ein Kommentar liegt in der Zwischenablage."
 
 msgid "Title"
 msgstr "Titel"
@@ -208,17 +247,20 @@ msgstr "Webadressen und E-Mail-Adressen werden automatisch zu Links."
 msgid "You are not authorized to access this page."
 msgstr "Du hast keinen Zugriff auf diese Seite."
 
+msgid "You cannot cut this comment because it is already on the clipboard."
+msgstr "Du kannst diesen Kommentar nicht ausschneiden, weil er schon in der Zwischenablage liegt."
+
+msgid "You cannot cut this comment because there is already a child comment in the clipboard. Please paste the child, or remove from comments before cutting this comment."
+msgstr "Du kannst diesen Kommentar nicht ausschneiden, weil schon ein Antwort-Kommentar darauf in der Zwischenablage liegt. Füge zuerst den Antwort-Kommentar ein oder entferne ihn aus der Zwischenablage."
+
+msgid "You cannot cut this comment because there is already an ancestor comment in the clipboard. Please paste or empty the clipboard first."
+msgstr "Du kannst diesen Kommentar nicht ausschneiden, weil schon ein übergeordneter Kommentar in der Zwischenablage liegt. Füge die Zwischenablage zuerst ein oder leere sie."
+
+msgid "You cannot paste under this @entity because there is an ancestor of it in the clipboard."
+msgstr "Hier kannst du nichts einfügen, weil ein übergeordneter Kommentar in der Zwischenablage liegt."
+
+msgid "You have pasted @pasted comment(s)."
+msgstr "Du hast @pasted Kommentar(e) eingefügt."
+
 msgid "Your comment has been posted."
 msgstr "Deine Antwort wurde veröffentlicht."
-
-msgid "Request new password"
-msgstr "Neues Passwort anfordern"
-
-msgid "Enter your @s username."
-msgstr "Gib deinen @s-Benutzernamen ein."
-
-msgid "Email address"
-msgstr "E-Mail-Adresse"
-
-msgid "Member for"
-msgstr "Mitglied seit"

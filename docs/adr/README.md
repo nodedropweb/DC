@@ -64,3 +64,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0057](0057-bestenliste-ohne-userpoints.md) | Bestenliste aus der berechneten Reputation, ohne Userpoints und Gamification | akzeptiert (Dev) |
 | [0058](0058-benachrichtigungs-glocke.md) | Benachrichtigungs-Glocke aus den Danse-Meldungen | akzeptiert (Dev) |
 | [0059](0059-theme-dc-eu.md) | Theme dc_eu im Aussehen von drupal.de (themekit aus la_eu) | akzeptiert (Dev) |
+| [0060](0060-comment-mover-release-und-deutsch.md) | Comment Mover im Release-Image (git in der Bauphase) und auf Deutsch | akzeptiert (Dev) |

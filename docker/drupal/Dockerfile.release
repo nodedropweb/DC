@@ -8,6 +8,9 @@ FROM ${BASE_IMAGE} AS build
 USER root
 WORKDIR /opt/drupal
 # Zuerst nur die Abhängigkeiten, damit diese Schicht zwischengespeichert bleibt, solange sich composer.lock nicht ändert.
+# git nur in dieser Bauphase: Entwicklungsstände (z. B. comment_mover 2.0.x-dev) kommen als Git-Quelle, nicht als Archiv.
+# Im fertigen Image ist git nicht enthalten.
+RUN apk add --no-cache git
 COPY drupal/composer.json drupal/composer.lock ./
 RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader
 # Dann Code, Konfiguration und Theme (vendor, core und contrib kommen aus composer, siehe .dockerignore).

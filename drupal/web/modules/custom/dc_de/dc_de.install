@@ -39,10 +39,27 @@ function dc_de_install(): void {
 }
 
 /**
- * Importiert translations/de.po (bestehende Übersetzungen werden überschrieben).
+ * Importiert die Übersetzungen: zuerst die von localize.drupal.org, dann unsere eigenen.
+ *
+ * `translations/ldo/*.de.po` ist der einmalig heruntergeladene Stand von localize.drupal.org (Quelle und
+ * Datum in `translations/ldo/README.md`). Er füllt nur Lücken und überschreibt nichts, was angepasst wurde.
+ * `translations/de.po` ist unsere Auswahl (Du-Form, eigene Begriffe) und gewinnt immer. Zur Laufzeit wird
+ * nichts abgerufen (ADR-0020).
  */
 function dc_de_import_translations(): void {
-  $file = \Drupal::service('extension.list.module')->getPath('dc_de') . '/translations/de.po';
+  $dir = \Drupal::service('extension.list.module')->getPath('dc_de') . '/translations';
+  $files = glob($dir . '/ldo/*.de.po') ?: [];
+  sort($files);
+  foreach ($files as $file) {
+    dc_de_import_file($file, FALSE);
+  }
+  dc_de_import_file($dir . '/de.po', TRUE);
+}
+
+/**
+ * Liest eine .po-Datei ein; `$ours` = unsere eigene Auswahl (überschreibt alles, gilt als angepasst).
+ */
+function dc_de_import_file(string $file, bool $ours): void {
   $reader = new PoStreamReader();
   $reader->setLangcode('de');
   $reader->setURI($file);
@@ -51,8 +68,8 @@ function dc_de_import_translations(): void {
   $writer->setLangcode('de');
   $writer->setOptions([
     'langcode' => 'de',
-    'overwrite_options' => ['not_customized' => TRUE, 'customized' => TRUE],
-    'customized' => \Drupal\locale\LocaleDefaultOptions::CUSTOMIZED,
+    'overwrite_options' => ['not_customized' => TRUE, 'customized' => $ours],
+    'customized' => $ours ? \Drupal\locale\LocaleDefaultOptions::CUSTOMIZED : \Drupal\locale\LocaleDefaultOptions::NOT_CUSTOMIZED,
   ]);
   $writer->setHeader($reader->getHeader());
   $writer->writeItems($reader);
@@ -63,5 +80,19 @@ function dc_de_import_translations(): void {
  * Übersetzungen erneut einlesen.
  */
 function dc_de_update_10001(): void {
+  dc_de_import_translations();
+}
+
+/**
+ * Übersetzungen für Comment Mover (Ausschneiden/Einfügen von Kommentaren) einlesen.
+ */
+function dc_de_update_10002(): void {
+  dc_de_import_translations();
+}
+
+/**
+ * Übersetzungen von localize.drupal.org (Kern und eingesetzte Module) einlesen.
+ */
+function dc_de_update_10003(): void {
   dc_de_import_translations();
 }
