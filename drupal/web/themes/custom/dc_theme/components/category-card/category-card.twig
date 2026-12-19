@@ -3,7 +3,7 @@
     {%- if image -%}
       <img src="{{ image }}" alt="" width="640" height="360" loading="lazy" decoding="async">
     {%- else -%}
-      <span class="category-card__art"><span class="category-card__initial">{{ title|first|upper }}</span></span>
+      <span class="category-card__art">{% if art %}<img src="{{ art }}" alt="" width="640" height="360" loading="lazy" decoding="async">{% endif %}<span class="category-card__initial">{{ title|first|upper }}</span></span>
     {%- endif -%}
   </a>
   <div class="category-card__body">

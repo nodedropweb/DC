@@ -12,6 +12,7 @@ props:
     count: {type: integer, title: 'Anzahl Fragen', default: 0}
     image: {type: string, title: 'Bild (lokale URL)', default: ''}
     color: {type: integer, title: Farbindex, default: 6}
+    art: {type: string, title: 'Grafik ohne Bild (lokale URL)', default: ''}
     children:
       type: array
       title: Unterkategorien

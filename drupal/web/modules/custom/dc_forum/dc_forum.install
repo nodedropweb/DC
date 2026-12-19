@@ -199,6 +199,22 @@ function dc_forum_apply_editor_and_theme(): string {
     \Drupal::entityTypeManager()->getStorage('editor')->createFromStorageRecord($data)->save();
     $notes[] = 'Editor angelegt';
   }
+  if ($format) {
+    $filters = $format->get('filters');
+    if (empty($filters['dc_forum_fenced_code']['status'])) {
+      $filters['dc_forum_fenced_code'] = ['id' => 'dc_forum_fenced_code', 'provider' => 'dc_forum', 'status' => TRUE, 'weight' => -20, 'settings' => []];
+      $format->set('filters', $filters)->save();
+      $notes[] = 'Codesprache aus ```sprache eingeschaltet';
+    }
+  }
+  $hint = 'Code einfügen: ``` tippen, dann Sprache (php, twig, yaml, bash …), Zeilenumbruch, Code. Die Sprache in der ersten Zeile wird für die Farben genutzt und nicht angezeigt.';
+  foreach (['field.field.node.question.field_question_body', 'field.field.comment.answer.comment_body'] as $name) {
+    $field = \Drupal::configFactory()->getEditable($name);
+    if (!$field->isNew() && $field->get('description') !== $hint) {
+      $field->set('description', $hint)->save();
+      $notes[] = 'Hinweis am Feld';
+    }
+  }
   $editor = \Drupal\editor\Entity\Editor::load('forum_html');
   if ($editor) {
     $want = Yaml::decode((string) file_get_contents("$dir/editor.editor.forum_html.yml"))['settings']['plugins']['ckeditor5_codeBlock']['languages'] ?? [];
@@ -280,4 +296,11 @@ function dc_forum_apply_category_image(): string {
 function dc_forum_update_10007(): string {
   \Drupal::service('module_installer')->install(['image', 'file']);
   return dc_forum_apply_category_image();
+}
+
+/**
+ * Sprache für Codeblöcke wie in Obsidian (```php), ADR-0045.
+ */
+function dc_forum_update_10008(): string {
+  return dc_forum_apply_editor_and_theme();
 }

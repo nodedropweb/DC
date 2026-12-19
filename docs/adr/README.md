@@ -48,3 +48,5 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0041](0041-anbindbare-messenger.md) | Anbindbare Messenger (Matrix-Brücken): Überblick, Einstufung, Voraussetzungen | vorgeschlagen |
 | [0042](0042-ausschreibungen-editor-formulare.md) | Ausschreibungen, Editor in Themefarben, Formulare im Frontend-Theme, Logo mit Tropfen | akzeptiert (Dev) |
 | [0043](0043-code-hervorhebung-kategorien-kopfbereich.md) | Code-Hervorhebung, Kategorieübersicht, Kopfbereich, Tabellen, Antwort-Aktionen | akzeptiert (Dev) |
+| [0044](0044-comment-mover-und-grafiken.md) | Comment Mover für die Moderation, eigene Grafiken für Kategorien und Kopfbereich | akzeptiert (Dev) |
+| [0045](0045-codesprache-wie-in-obsidian.md) | Codesprache wie in Obsidian (```php) | akzeptiert (Dev) |

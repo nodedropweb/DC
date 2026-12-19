@@ -29,3 +29,8 @@
 @media (prefers-reduced-motion: reduce) { .category-card, .category-card__media img { transition: none; } .category-card:hover { transform: none; } }
 @media (max-width: 40rem) { .dc-card-grid { grid-template-columns: 1fr; } }
 .category-card__media { text-decoration: none; }
+.category-card__art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.category-card__art:has(> img)::before, .category-card__art:has(> img)::after { display: none; }
+.category-card__art:has(> img) .category-card__initial { font-size: 3.2rem; opacity: .92; position: absolute; left: 1rem; bottom: .4rem; }
+.category-card__art:has(> img) { place-items: start; }
+.category-card__art:has(> img) .category-card__initial { color: #fff; text-shadow: 0 2px 14px rgba(18, 40, 95, .55); }

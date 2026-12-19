@@ -6,6 +6,12 @@ name: 'Forum (eingeschränktes HTML)'
 format: forum_html
 weight: 0
 filters:
+  dc_forum_fenced_code:
+    id: dc_forum_fenced_code
+    provider: dc_forum
+    status: true
+    weight: -20
+    settings: {  }
   filter_html:
     id: filter_html
     provider: filter

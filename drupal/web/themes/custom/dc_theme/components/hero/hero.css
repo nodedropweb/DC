@@ -60,3 +60,27 @@
 @keyframes dc-hero-beam { 0%, 100% { opacity: .4; transform: scaleY(.92); } 50% { opacity: .7; transform: scaleY(1.04); } }
 @media (prefers-reduced-motion: reduce) { .hero__drop, .hero__beam { animation: none; } }
 @media (max-width: 40rem) { .hero:not(.hero--compact) { min-height: 0; } .hero__beam { display: none; } .hero__pixels { display: none; } }
+.hero__glow::before { content: ""; position: absolute; inset: 0; background: url("../../images/art/header.svg") right center / auto 120% no-repeat; opacity: .95; }
+.hero__glow::after { content: ""; position: absolute; inset: 0; background: linear-gradient(90deg, color-mix(in srgb, var(--dc-surface) 92%, transparent) 0, color-mix(in srgb, var(--dc-surface) 70%, transparent) 38%, transparent 68%); }
+.hero__drop, .hero__beam { display: none; }
+:root[data-theme="light"] .hero__glow::before { opacity: .55; }
+
+/* Kopfbereich in den Vereinsfarben (Navy #12285F, Rot #F46351, Gelb #FFC423), in Hell und Dunkel gleich */
+.hero:not(.hero--compact), :root[data-theme="light"] .hero:not(.hero--compact) { background: #12285f; border-color: #12285f; color: #fff; }
+.hero:not(.hero--compact)::before { background-image: radial-gradient(rgba(255,255,255,.16) 1px, transparent 1px); }
+.hero:not(.hero--compact) .hero__title { color: #fff; }
+.hero:not(.hero--compact) .hero__lead { color: rgba(255,255,255,.86); }
+.hero:not(.hero--compact) .hero__link { color: #fff; }
+.hero:not(.hero--compact) .hero__link:hover { color: #ffc423; }
+.hero:not(.hero--compact) .hero__stats dt { color: rgba(255,255,255,.8); }
+.hero:not(.hero--compact) .hero__stats dd { background: none; color: #ffc423; -webkit-background-clip: border-box; background-clip: border-box; }
+.hero:not(.hero--compact) .dc-button, .hero:not(.hero--compact) .hero__search-btn { background: #ffc423; color: #12285f; box-shadow: none; }
+.hero:not(.hero--compact) .hero__search { border-color: rgba(255,255,255,.35); }
+.hero__glow::before, :root[data-theme="light"] .hero__glow::before { opacity: 1; background-size: auto 112%; }
+.hero__glow::after { background: linear-gradient(90deg, #12285f 0, rgba(18,40,95,.92) 44%, rgba(18,40,95,0) 72%); }
+.hero__pixels { background:
+    linear-gradient(var(--dc-paper), var(--dc-paper)) 0 100% / 2rem 2rem no-repeat,
+    linear-gradient(#f46351, #f46351) 2rem 100% / 1.25rem 1.25rem no-repeat,
+    linear-gradient(#ffc423, #ffc423) 0 2rem / 1.25rem 1.25rem no-repeat; }
+.hero:not(.hero--compact) .hero__title { max-width: min(19ch, 62%); }
+@media (max-width: 40rem) { .hero:not(.hero--compact) .hero__title { max-width: none; } .hero__glow::before { opacity: .35; } }

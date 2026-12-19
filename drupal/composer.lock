@@ -4,7 +4,7 @@
         "Read more about it at https://getcomposer.org/doc/01-basic-usage.md#installing-dependencies",
         "This file is @generated automatically"
     ],
-    "content-hash": "2bd3bb7d4efe79ad537808547d67af27",
+    "content-hash": "2867cf329e6f4c03725945446c2e2cfa",
     "packages": [
         {
             "name": "asm89/stack-cors",
@@ -1103,6 +1103,70 @@
             ],
             "support": {
                 "source": "https://git.drupalcode.org/project/advancedqueue"
+            }
+        },
+        {
+            "name": "drupal/comment_mover",
+            "version": "dev-2.0.x",
+            "source": {
+                "type": "git",
+                "url": "https://git.drupalcode.org/project/comment_mover.git",
+                "reference": "012b114dcccd1baf97c23d8e62446a3302c51aac"
+            },
+            "require": {
+                "drupal/core": "^10 || ^11",
+                "php": ">=8.1"
+            },
+            "type": "drupal-module",
+            "extra": {
+                "branch-alias": {
+                    "dev-2.0.x": "2.0.x-dev"
+                },
+                "drupal": {
+                    "version": "2.0.0-alpha1+11-dev",
+                    "datestamp": "1757635304",
+                    "security-coverage": {
+                        "status": "not-covered",
+                        "message": "Dev releases are not covered by Drupal security advisories."
+                    }
+                }
+            },
+            "notification-url": "https://packages.drupal.org/8/downloads",
+            "license": [
+                "GPL-2.0-or-later"
+            ],
+            "authors": [
+                {
+                    "name": "lostcarpark",
+                    "homepage": "https://www.drupal.org/u/lostcarpark",
+                    "role": "Maintainer"
+                },
+                {
+                    "name": "dragonwize",
+                    "homepage": "https://www.drupal.org/user/137882"
+                },
+                {
+                    "name": "heine",
+                    "homepage": "https://www.drupal.org/user/17943"
+                },
+                {
+                    "name": "lostcarpark",
+                    "homepage": "https://www.drupal.org/user/346773"
+                },
+                {
+                    "name": "nikita petrov",
+                    "homepage": "https://www.drupal.org/user/1133806"
+                },
+                {
+                    "name": "webchick",
+                    "homepage": "https://www.drupal.org/user/24967"
+                }
+            ],
+            "description": "Drupal module for moving comments between nodes.",
+            "homepage": "https://www.drupal.org/project/comment_mover",
+            "support": {
+                "source": "https://git.drupalcode.org/project/comment_mover",
+                "issues": "https://drupal.org/project/issues/comment_mover"
             }
         },
         {
@@ -10784,6 +10848,7 @@
     "aliases": [],
     "minimum-stability": "stable",
     "stability-flags": {
+        "drupal/comment_mover": 20,
         "drupal/votingapi": 15
     },
     "prefer-stable": true,

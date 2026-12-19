@@ -587,4 +587,28 @@ final class ForumKernelTest extends KernelTestBase {
     $this->assertStringContainsString('/kategorie/' . $this->cat['A'], $html);
   }
 
+  public function testFencedCodeGetsLanguageFromFenceOrFirstLine(): void {
+    $convert = static fn (string $html): string => \Drupal\dc_forum\Plugin\Filter\FencedCode::convert($html);
+    // Zaun in getrennten Absätzen (wie ihn der Editor beim Tippen von ```php erzeugt).
+    $this->assertSame('<pre><code class="language-php">$a = 1;' . "\n" . 'echo $a;</code></pre>', $convert('<p>```php</p><p>$a = 1;</p><p>echo $a;</p><p>```</p>'));
+    // Zaun in einem Absatz mit Zeilenumbrüchen.
+    $this->assertSame('<pre><code class="language-yaml">a: 1</code></pre>', $convert('<p>```yml<br>a: 1<br>```</p>'));
+    // Codeblock aus dem Editor, Sprache steht in der ersten Zeile.
+    $this->assertSame('<pre><code class="language-nginx">server {}</code></pre>', $convert('<pre><code class="language-plaintext">nginx' . "\n" . 'server {}</code></pre>'));
+    $this->assertSame('<pre><code class="language-javascript">let a;</code></pre>', $convert('<pre><code>js<br>let a;</code></pre>'));
+    // Unverändert: gewählte Sprache, unbekanntes Wort in Zeile 1, Block ohne Text danach, ganz ohne Block.
+    $keep = '<pre><code class="language-css">php' . "\n" . 'a{}</code></pre>';
+    $this->assertSame($keep, $convert($keep));
+    $plain = '<pre><code class="language-plaintext">hallo' . "\n" . 'welt</code></pre>';
+    $this->assertSame($plain, $convert($plain));
+    $this->assertSame('<pre><code>php</code></pre>', $convert('<pre><code>php</code></pre>'));
+    $this->assertSame('<p>Text mit `code`</p>', $convert('<p>Text mit `code`</p>'));
+    // Unbekannte Sprache im Zaun: Block ohne Klasse, kein Absturz.
+    $this->assertSame('<pre><code>x</code></pre>', $convert('<p>```klingonisch</p><p>x</p><p>```</p>'));
+    // Im echten Textformat: Klasse bleibt durch die HTML-Prüfung erhalten, Skript nicht.
+    $out = (string) check_markup('<p>```php</p><p>echo 1;</p><p>```</p><script>x</script>', 'forum_html');
+    $this->assertStringContainsString('<code class="language-php">echo 1;</code>', $out);
+    $this->assertStringNotContainsString('<script', $out);
+  }
+
 }

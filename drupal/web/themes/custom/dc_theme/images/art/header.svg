@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 480" preserveAspectRatio="xMaxYMid slice" role="img" aria-label="">
+<defs><clipPath id="c"><rect x="720" width="480" height="480"/></clipPath></defs>
+<g clip-path="url(#c)"><rect width="1200" height="480" fill="#12285F"/><polygon points="0,0 1040,0 1040,200 0,354" fill="#FFC423"/><polygon points="0,480 0,354 1040,200 1200,354 1200,480" fill="#F46351"/></g>
+<g transform="translate(1040 205)">
+<circle r="112" fill="none" stroke="#FFFFFF" stroke-opacity=".9" stroke-width="7"/>
+<circle r="90" fill="#FFFFFF"/>
+<path transform="scale(1.0)" d="M0,-62 C30,-28 46,-6 46,18 A46,46 0 0 1 -46,18 C-46,-6 -30,-28 0,-62 Z" fill="none" stroke="#12285F" stroke-width="10" stroke-linejoin="round"/>
+<path transform="translate(0 16) scale(.42)" d="M0,-62 C30,-28 46,-6 46,18 A46,46 0 0 1 -46,18 C-46,-6 -30,-28 0,-62 Z" fill="#12285F"/>
+</g>
+<path transform="translate(1110 70) rotate(18) scale(.7)" d="M0,-62 C30,-28 46,-6 46,18 A46,46 0 0 1 -46,18 C-46,-6 -30,-28 0,-62 Z" fill="#FFFFFF" fill-opacity=".35"/>
+<path transform="translate(640 400) rotate(-14) scale(.55)" d="M0,-62 C30,-28 46,-6 46,18 A46,46 0 0 1 -46,18 C-46,-6 -30,-28 0,-62 Z" fill="#FFFFFF" fill-opacity=".3"/>
+</svg>

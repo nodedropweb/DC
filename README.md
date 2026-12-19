@@ -86,6 +86,8 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-19 · Dev-Umgebung: Ursache der wiederkehrenden 502-Fehler gefunden (zweiter Docker-Dienst in einer anderen WSL-Distro überschreibt die gemeinsamen Firewall-Regeln), im README unter „Fehlersuche“ beschrieben.
 - [x] 2026-12-19 · Ausschreibungen (ADR-0042): Inhaltstyp mit Art, Version, Stack, Hoster, SSH, Panel, Budget und Kontakt, Seite `/ausschreibungen` und Liste in der rechten Spalte; Editor in Themefarben, Beitragsformulare im Frontend-Theme, Drupal-Tropfen im Logo.
 - [x] 2026-12-19 · Code-Hervorhebung ohne Fremdbibliothek, Kategorieübersicht `/kategorien`, auffälliger Kopfbereich, Tabellen und Antwort-Aktionen (ADR-0043).
+- [x] 2026-12-19 · Comment Mover (Antworten verschieben), eigene SVG-Grafiken für Kategorien und Kopfbereich (ADR-0044).
+- [x] 2026-12-19 · Codesprache wie in Obsidian: ```php oder Sprache in der ersten Zeile des Codeblocks (ADR-0045).
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
