@@ -24,6 +24,7 @@
         "drupal/core-recommended": "^11.5",
         "drupal/danse": "^2.3",
         "drupal/honeypot": "^2.2",
+        "drupal/klaro": "^3.1",
         "drupal/matrix_api": "^2.0",
         "drupal/push_framework": "^2.3",
         "drupal/redis": "^1.11",

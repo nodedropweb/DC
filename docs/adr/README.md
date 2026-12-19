@@ -58,3 +58,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0051](0051-abzeichen-nach-discourse-vorbild.md) | Abzeichen nach Discourse-Vorbild, drupal.org-Angaben, Mini-Profil | akzeptiert (Dev) |
 | [0052](0052-handbuch-pruefungen-und-beitragen.md) | Handbuch mit Medienlinks, Prüfungen und „Inhalt hinzufügen“ | akzeptiert (Dev) |
 | [0053](0053-termine-von-drupical.md) | Deutsche Termine von Drupical übernehmen | akzeptiert (Dev) |
+| [0054](0054-einwilligung-fuer-fremde-medien-mit-klaro.md) | Einwilligung für fremde Medien mit Klaro, ohne Better Embed | akzeptiert (Dev) |

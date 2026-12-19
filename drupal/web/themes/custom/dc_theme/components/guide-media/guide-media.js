@@ -41,9 +41,57 @@
     holder.replaceWith(el);
   }
 
+  // Einwilligung über Klaro: bereits Erlaubtes lädt von selbst, „Immer erlauben“ merkt sich die Wahl.
+  function manager() {
+    return (window.Drupal && Drupal.behaviors && Drupal.behaviors.klaro && Drupal.behaviors.klaro.manager) || null;
+  }
+
+  function granted(m, name) {
+    try { return m.getConsent(name) === true; } catch (err) { return false; }
+  }
+
+  function sync() {
+    var m = manager();
+    if (!m) { return false; }
+    document.documentElement.classList.add('has-klaro');
+    document.querySelectorAll('[data-guide-media]:not([data-loaded])').forEach(function (item) {
+      if (granted(m, item.getAttribute('data-service'))) { load(item); }
+    });
+    return true;
+  }
+
+  var tries = 0;
+  var watching = false;
+  function boot() {
+    var m = manager();
+    if (m) {
+      sync();
+      if (!watching && typeof m.watch === 'function') {
+        watching = true;
+        m.watch({ update: function (obj, type) { if (type === 'consents') { sync(); } } });
+      }
+      return;
+    }
+    if (tries++ < 40) { setTimeout(boot, 250); }
+  }
+  if (document.querySelector('[data-guide-media]')) {
+    if (document.readyState === 'loading') { document.addEventListener('DOMContentLoaded', boot); } else { boot(); }
+  }
+
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) { return; }
+    var always = t.closest('.guide-media__always');
+    if (always) {
+      var holderItem = always.closest('[data-guide-media]');
+      var m = manager();
+      if (m && holderItem) {
+        m.updateConsent(holderItem.getAttribute('data-service'), true);
+        m.saveAndApplyConsents();
+      }
+      load(holderItem);
+      return;
+    }
     var one = t.closest('.guide-media__load');
     if (one) { load(one.closest('[data-guide-media]')); return; }
     var all = t.closest('.guide-media__all');

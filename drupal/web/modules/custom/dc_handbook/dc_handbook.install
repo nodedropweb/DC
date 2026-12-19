@@ -14,6 +14,7 @@ use Drupal\user\Entity\Role;
  */
 function dc_handbook_install(): void {
   dc_handbook_grant_permissions();
+  dc_handbook_configure_klaro();
 }
 
 /**
@@ -55,4 +56,88 @@ function dc_handbook_update_10001(): string {
   }
   dc_handbook_grant_permissions();
   return 'Angelegt: ' . implode(', ', $done);
+}
+
+/**
+ * Deutsche Texte, Dienste und Rechte für den Einwilligungsmanager Klaro (ADR-0054).
+ *
+ * Es wird nur das gebraucht, was das Handbuch lädt: YouTube und Bilder von fremden Servern.
+ * Alles ist standardmäßig aus. Es erscheint kein Banner; Klaro meldet sich nur, wenn jemand
+ * die Datenschutz-Einstellungen öffnet oder bei einem Medium „Immer erlauben“ wählt.
+ */
+function dc_handbook_configure_klaro(): void {
+  $factory = \Drupal::configFactory();
+  $factory->getEditable('klaro.texts')->setData([
+    'langcode' => 'de',
+    'consentModal' => [
+      'title' => 'Datenschutz-Einstellungen',
+      'description' => 'Hier entscheiden Sie, welche externen Dienste Inhalte auf dieser Seite laden dürfen. Ohne Ihre Zustimmung wird nichts an Dritte übertragen.',
+      'privacyPolicy' => ['name' => 'Datenschutzerklärung', 'text' => 'Mehr dazu lesen Sie in unserer {privacyPolicy}.', 'url' => 'internal:/datenschutz'],
+    ],
+    'consentNotice' => [
+      'title' => 'Datenschutz',
+      'changeDescription' => 'Seit Ihrem letzten Besuch hat sich etwas geändert. Bitte prüfen Sie Ihre Auswahl.',
+      'description' => 'Externe Inhalte laden wir nur mit Ihrer Zustimmung: {purposes}.',
+      'learnMore' => 'Anpassen',
+    ],
+    'ok' => 'Akzeptieren',
+    'save' => 'Speichern',
+    'decline' => 'Ablehnen',
+    'close' => 'Schließen',
+    'acceptAll' => 'Alle akzeptieren',
+    'acceptSelected' => 'Auswahl akzeptieren',
+    'service' => [
+      'disableAll' => ['title' => 'Alle Dienste umschalten', 'description' => 'Mit diesem Schalter aktivieren oder deaktivieren Sie alle Dienste.'],
+      'optOut' => ['title' => '(Widerspruch möglich)', 'description' => 'Dieser Dienst ist standardmäßig aktiv, Sie können widersprechen.'],
+      'required' => ['title' => '(immer nötig)', 'description' => 'Dieser Dienst ist für die Seite notwendig.'],
+      'purposes' => 'Zwecke',
+      'purpose' => 'Zweck',
+    ],
+    'contextualConsent' => ['acceptAlways' => 'Immer', 'acceptOnce' => 'Ja (dieses Mal)', 'description' => '{title}: Externen Inhalt laden?'],
+    'poweredBy' => 'Mit Klaro!',
+  ])->save();
+
+  $set = static function (string $type, string $id, array $values) use ($factory): void {
+    $entity = \Drupal::entityTypeManager()->getStorage($type)->load($id);
+    if ($entity) {
+      foreach ($values + ['langcode' => 'de'] as $key => $value) {
+        $entity->set($key, $value);
+      }
+      $entity->save();
+    }
+  };
+  $set('klaro_purpose', 'external_content', ['label' => 'Eingebettete externe Inhalte']);
+  $set('klaro_purpose', 'cms', ['label' => 'Funktional']);
+  $set('klaro_app', 'cms', ['label' => 'Funktional', 'description' => 'Speichert Ihre Anmeldung im Browser (nötig, um die Seite zu nutzen).']);
+  $set('klaro_app', 'klaro', ['label' => 'Einwilligungs-Verwaltung', 'description' => 'Merkt sich Ihre Auswahl in diesem Browser.']);
+  $set('klaro_app', 'youtube', [
+    'label' => 'YouTube',
+    'description' => 'Videos von YouTube (Google). Wir binden sie über youtube-nocookie.com ein. Beim Laden erfährt YouTube Ihre IP-Adresse.',
+    'status' => TRUE, 'default' => FALSE, 'required' => FALSE, 'opt_out' => FALSE,
+  ]);
+  $set('klaro_app', 'vimeo', ['status' => FALSE]);
+  $storage = \Drupal::entityTypeManager()->getStorage('klaro_app');
+  if (!$storage->load('external_images')) {
+    $storage->create([
+      'langcode' => 'de', 'id' => 'external_images', 'label' => 'Bilder von fremden Servern',
+      'description' => 'Bilder, die Mitglieder im Handbuch von anderen Servern verlinken. Beim Laden erfährt der jeweilige Anbieter Ihre IP-Adresse.',
+      'status' => TRUE, 'default' => FALSE, 'purposes' => ['external_content'], 'cookies' => [], 'required' => FALSE, 'opt_out' => FALSE,
+      'only_once' => FALSE, 'info_url' => '', 'privacy_policy_url' => '', 'javascripts' => [], 'callback_code' => '',
+      'on_init' => '', 'on_accept' => '', 'on_decline' => '', 'wrapper_identifier' => [], 'attachments' => [], 'weight' => 5,
+    ])->save();
+  }
+  foreach (['anonymous', 'authenticated'] as $role) {
+    $entity = Role::load($role);
+    if ($entity && in_array('use klaro', array_keys(\Drupal::service('user.permissions')->getPermissions()), TRUE)) {
+      $entity->grantPermission('use klaro')->save();
+    }
+  }
+}
+
+/**
+ * Klaro einrichten (deutsche Texte, YouTube und Bilder, Recht „use klaro“).
+ */
+function dc_handbook_update_10002(): string {
+  dc_handbook_configure_klaro();
+  return 'Klaro eingerichtet.';
 }

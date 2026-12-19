@@ -6,6 +6,12 @@
 .guide-media__load, .guide-media__all { font: inherit; font-weight: 700; cursor: pointer; padding: .45rem 1.1rem; border-radius: var(--dc-radius-pill); border: 0; background: var(--dc-grad); color: var(--dc-brand-ink); }
 .guide-media__all { margin-inline-start: .5rem; padding-block: .2rem; }
 .guide-media__source { font-size: var(--dc-fs-sm); }
+.guide-media__always { font: inherit; font-weight: 600; cursor: pointer; padding: .4rem 1rem; border-radius: var(--dc-radius-pill); border: 1px solid var(--dc-line); background: transparent; color: var(--dc-ink); }
+.guide-media__always:hover { border-color: var(--dc-brand); }
+/* Nur sichtbar, wenn der Einwilligungsmanager Klaro auf der Seite läuft */
+[data-needs-klaro] { display: none; }
+.has-klaro [data-needs-klaro] { display: inline-block; }
+.has-klaro a[data-needs-klaro] { display: inline; margin-inline-start: .5rem; }
 .guide-media__frame { inline-size: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--dc-radius); background: #000; }
 .guide-media__image { display: block; max-inline-size: 100%; block-size: auto; border-radius: var(--dc-radius); border: 1px solid var(--dc-line); }
 .guide-media__error { color: var(--dc-ink-soft); }

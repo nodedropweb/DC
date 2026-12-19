@@ -96,6 +96,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-19 · Abzeichen nach Discourse-Vorbild mit Gold/Silber/Bronze, eigenen Bildern, Verwaltung, drupal.org-Projekten (Bestätigung durch Moderation) und Mini-Profil am Autorennamen (ADR-0051, ersetzt ADR-0047).
 - [x] 2026-12-19 · Handbuch mit Medienlinks (Laden erst auf Klick), eigenem Textformat mit Vollbild, Moderation vor Veröffentlichung, Prüfungs-Übersicht, Block „Inhalt hinzufügen“ und Projektfilter (ADR-0052).
 - [x] 2026-12-19 · Übersetzer-Profil von localize.drupal.org mit Stufen und deutsche Termine von Drupical (ADR-0051 Nachtrag, ADR-0053).
+- [x] 2026-12-19 · Einwilligungsmanager Klaro für fremde Medien im Handbuch (ohne Banner, Dienste standardmäßig aus), Better Embed bewusst nicht eingebaut (ADR-0054); fehlende Kategorien „Drupal Jobs“ und „Das Handbuch auf Drupal Center“ ergänzt.
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 

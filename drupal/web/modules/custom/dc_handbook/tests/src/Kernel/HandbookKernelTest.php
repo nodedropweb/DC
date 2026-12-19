@@ -20,7 +20,7 @@ final class HandbookKernelTest extends KernelTestBase {
 
   protected static $modules = [
     'system', 'user', 'field', 'text', 'filter', 'node', 'options', 'link', 'comment', 'block', 'path_alias', 'file', 'image',
-    'votingapi', 'editor', 'ckeditor5', 'ckeditor5_fullscreen', 'dc_community', 'dc_profile', 'dc_handbook',
+    'votingapi', 'editor', 'ckeditor5', 'ckeditor5_fullscreen', 'klaro', 'dc_community', 'dc_profile', 'dc_handbook',
   ];
 
   protected function setUp(): void {
@@ -37,9 +37,10 @@ final class HandbookKernelTest extends KernelTestBase {
     $this->installSchema('file', ['file_usage']);
     $this->installSchema('user', ['users_data']);
     $this->installSchema('dc_community', ['dc_badge_award', 'dc_user_project']);
-    $this->installConfig(['system', 'node', 'comment', 'votingapi', 'dc_community', 'dc_profile', 'dc_handbook']);
+    $this->installConfig(['system', 'node', 'comment', 'votingapi', 'klaro', 'dc_community', 'dc_profile', 'dc_handbook']);
     User::create(['name' => 'root', 'status' => 1])->save();
     Role::create(['id' => 'authenticated', 'label' => 'Angemeldet'])->save();
+    Role::create(['id' => 'anonymous', 'label' => 'Anonym'])->save();
     $this->container->get('module_handler')->loadInclude('dc_community', 'install');
     dc_community_ensure_moderator_role();
     $this->container->get('module_handler')->loadInclude('dc_handbook', 'install');
@@ -226,6 +227,41 @@ final class HandbookKernelTest extends KernelTestBase {
     $this->container->get(\Drupal\dc_handbook\Hook\GuideHooks::class)->formAlter($form, $state, 'node_guide_form');
     $this->assertSame(['handbook_html'], $form['field_guide_body']['widget'][0]['#allowed_formats']);
     $this->assertContains([self::class === '' ? '' : \Drupal\dc_handbook\Hook\GuideHooks::class, 'validateMedia'], $form['#validate']);
+  }
+
+  public function testKlaroIsConfiguredInGermanWithOnlyOurServices(): void {
+    $texts = $this->config('klaro.texts');
+    $this->assertSame('Datenschutz-Einstellungen', $texts->get('consentModal.title'));
+    $this->assertSame('Akzeptieren', $texts->get('ok'));
+    $storage = $this->container->get('entity_type.manager')->getStorage('klaro_app');
+    $youtube = $storage->load('youtube');
+    $this->assertTrue($youtube->status());
+    $this->assertFalse((bool) $youtube->get('default'), 'YouTube ist standardmäßig aus');
+    $this->assertFalse((bool) $youtube->get('required'));
+    $images = $storage->load('external_images');
+    $this->assertNotNull($images);
+    $this->assertFalse((bool) $images->get('default'));
+    $this->assertFalse($storage->load('vimeo')->status(), 'Vimeo wird nicht gebraucht');
+    foreach (['anonymous', 'authenticated'] as $role) {
+      $this->assertTrue(Role::load($role)->hasPermission('use klaro'), $role);
+    }
+    $again = dc_handbook_configure_klaro();
+    $this->assertCount(1, $storage->loadByProperties(['id' => 'external_images']), 'wiederholbar');
+  }
+
+  public function testMediaPlaceholdersNameTheKlaroServiceAndStayBlocked(): void {
+    $node = $this->guide($this->user('klaroautor'), 'Klaro', ['field_guide_media' => [
+      ['uri' => 'https://www.youtube.com/watch?v=dQw4w9WgXcQ', 'title' => 'V'],
+      ['uri' => 'https://bilder.example.org/a.png', 'title' => 'B'],
+    ]]);
+    $build = $this->container->get('entity_type.manager')->getViewBuilder('node')->view($node, 'full');
+    $html = (string) $this->container->get('renderer')->renderRoot($build);
+    $this->assertStringContainsString('data-service="youtube"', $html);
+    $this->assertStringContainsString('data-service="external_images"', $html);
+    $this->assertStringContainsString('guide-media__always', $html);
+    $this->assertStringContainsString('rel="open-consent-manager"', $html);
+    $this->assertStringNotContainsString('<iframe', $html);
+    $this->assertStringNotContainsString('<img', $html);
   }
 
 }

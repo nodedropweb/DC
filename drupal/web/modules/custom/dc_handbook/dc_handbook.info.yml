@@ -1,6 +1,6 @@
 name: 'Drupal Center Handbuch'
 type: module
-description: 'Handbuch mit Tipps und Tricks von Mitgliedern: Inhaltstyp, Seite /handbuch, Prüfung durch die Moderation, Videos und Bilder nur als Links mit Laden auf Klick. Siehe ADR-0052.'
+description: 'Handbuch mit Tipps und Tricks von Mitgliedern: Inhaltstyp, Seite /handbuch, Prüfung durch die Moderation, Videos und Bilder nur als Links mit Laden auf Klick. Fremde Medien laden nur nach Einwilligung über Klaro. Siehe ADR-0052 und ADR-0054.'
 package: Drupal Center
 core_version_requirement: ^11.3
 dependencies:
@@ -14,3 +14,4 @@ dependencies:
   - drupal:ckeditor5
   - ckeditor5_fullscreen:ckeditor5_fullscreen
   - dc_community:dc_community
+  - klaro:klaro

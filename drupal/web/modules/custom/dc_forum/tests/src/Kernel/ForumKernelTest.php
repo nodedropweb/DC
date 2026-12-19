@@ -259,6 +259,8 @@ final class ForumKernelTest extends KernelTestBase {
     }
     $this->assertSame((int) $by['Community']->id(), (int) $by['Marketing']->get('parent')->target_id);
     $this->assertSame(0, (int) $by['Anfängerfragen']->get('parent')->target_id);
+    $this->assertSame(0, (int) $by['Drupal Jobs']->get('parent')->target_id);
+    $this->assertSame((int) $by['Community']->id(), (int) $by['Das Handbuch auf Drupal Center']->get('parent')->target_id);
     $this->assertNotEmpty($by['Views']->getDescription());
 
     // Redaktionelle Änderung der Beschreibung bleibt beim nächsten Lauf erhalten; zweiter Lauf legt nichts neu an.

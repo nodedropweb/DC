@@ -20,6 +20,8 @@ categories:
     description: 'Übersetzung von Drupal-Core und Modulen.'
   - name: 'Tipps & Tricks'
     description: 'Anleitungen und Lösungen. Bitte hier keine Fragen stellen.'
+  - name: Drupal Jobs
+    description: 'Jobangebote, Freelancer- und Agentursuche und Dienstleistungen rund um Drupal.'
   - name: 'Events & Usergroups'
     description: 'Veranstaltungen, Konferenzen und lokale Usergroups.'
   - name: Off Topic
@@ -29,5 +31,7 @@ categories:
     children:
       - name: Marketing
         description: 'Ideen, um Drupal in Deutschland bekannter zu machen.'
+      - name: Das Handbuch auf Drupal Center
+        description: 'Diskussion, Vorschläge und Kritik zum Handbuch.'
       - name: Diskussionen rund ums Drupalcenter
         description: 'Rückmeldungen, Fragen und Anregungen zu dieser Seite.'

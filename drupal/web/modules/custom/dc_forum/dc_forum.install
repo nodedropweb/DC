@@ -304,3 +304,10 @@ function dc_forum_update_10007(): string {
 function dc_forum_update_10008(): string {
   return dc_forum_apply_editor_and_theme();
 }
+
+/**
+ * Fehlende Kategorien aus dem alten Drupalcenter: Drupal Jobs und Diskussion zum Handbuch.
+ */
+function dc_forum_update_10009(): string {
+  return 'Kategorien ergänzt, ' . dc_forum_sync_categories() . ' neu angelegt.';
+}
