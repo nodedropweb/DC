@@ -1,0 +1,18 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_event_kind, node.type.event]
+  module: [options]
+id: node.event.field_event_kind
+field_name: field_event_kind
+entity_type: node
+bundle: event
+label: 'Art der Veranstaltung'
+description: ''
+required: true
+translatable: false
+default_value:
+  - {value: meetup}
+default_value_callback: ''
+settings: {  }
+field_type: list_string

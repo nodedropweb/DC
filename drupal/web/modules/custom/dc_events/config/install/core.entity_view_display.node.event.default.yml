@@ -1,0 +1,26 @@
+langcode: de
+status: true
+dependencies:
+  config:
+    - field.field.node.event.field_event_when
+    - field.field.node.event.field_event_kind
+    - field.field.node.event.field_event_format
+    - field.field.node.event.field_event_place
+    - field.field.node.event.field_event_url
+    - field.field.node.event.field_event_group
+    - field.field.node.event.field_event_body
+    - node.type.event
+  module: [datetime_range, link, options, text]
+id: node.event.default
+targetEntityType: node
+bundle: event
+mode: default
+content:
+  field_event_when: {type: daterange_custom, label: inline, weight: 0, region: content, settings: {timezone_override: '', date_format: 'd.m.Y, H:i', separator: '–'}, third_party_settings: {  }}
+  field_event_kind: {type: list_default, label: inline, weight: 1, region: content, settings: {  }, third_party_settings: {  }}
+  field_event_format: {type: list_default, label: inline, weight: 2, region: content, settings: {  }, third_party_settings: {  }}
+  field_event_place: {type: string, label: inline, weight: 3, region: content, settings: {link_to_entity: false}, third_party_settings: {  }}
+  field_event_group: {type: entity_reference_label, label: inline, weight: 4, region: content, settings: {link: true}, third_party_settings: {  }}
+  field_event_url: {type: link, label: inline, weight: 5, region: content, settings: {trim_length: 60, url_only: false, url_plain: false, rel: nofollow, target: _blank}, third_party_settings: {  }}
+  field_event_body: {type: text_default, label: hidden, weight: 6, region: content, settings: {  }, third_party_settings: {  }}
+hidden: {  }

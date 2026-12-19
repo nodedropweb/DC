@@ -1,0 +1,7 @@
+dc_events.list:
+  path: '/veranstaltungen'
+  defaults:
+    _controller: 'Drupal\dc_events\Controller\EventsController::page'
+    _title: 'Veranstaltungen'
+  requirements:
+    _permission: 'access content'

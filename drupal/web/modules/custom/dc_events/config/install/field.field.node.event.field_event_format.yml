@@ -1,0 +1,18 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_event_format, node.type.event]
+  module: [options]
+id: node.event.field_event_format
+field_name: field_event_format
+entity_type: node
+bundle: event
+label: 'Wie findet sie statt?'
+description: ''
+required: true
+translatable: false
+default_value:
+  - {value: onsite}
+default_value_callback: ''
+settings: {  }
+field_type: list_string

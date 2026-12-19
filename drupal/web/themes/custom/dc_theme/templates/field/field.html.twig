@@ -1,0 +1,11 @@
+{#
+/**
+ * @file
+ * Feld mit Klassen für Name, Typ und Beschriftung (Grundlage für die Darstellung der Felder).
+ */
+#}
+{% set classes = ['field', 'field--name-' ~ field_name|clean_class, 'field--type-' ~ field_type|clean_class, 'field--label-' ~ label_display] %}
+<div{{ attributes.addClass(classes) }}>
+  {% if not label_hidden %}<div{{ title_attributes.addClass('field__label') }}>{{ label }}</div>{% endif %}
+  {% for item in items %}<div{{ item.attributes.addClass('field__item') }}>{{ item.content }}</div>{% endfor %}
+</div>

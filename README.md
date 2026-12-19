@@ -90,6 +90,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-19 · Codesprache wie in Obsidian: ```php oder Sprache in der ersten Zeile des Codeblocks (ADR-0045).
 - [x] 2026-12-19 · Umschalter für Modus und Farbschema (Dracula, Drupal e.V.), Kopfbereich ohne Überlappung (ADR-0046).
 - [x] 2026-12-19 · Erfolge mit Stufen Bronze, Silber, Gold und Übersicht `/erfolge` (ADR-0047).
+- [x] 2026-12-19 · Veranstaltungen: Inhaltstyp, Seite `/veranstaltungen` mit kommenden und vergangenen, Block (ADR-0048).
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 

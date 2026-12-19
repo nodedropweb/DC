@@ -76,3 +76,9 @@ input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focu
 .comment__actions a, .comment__actions button, .comment__actions input[type="submit"] { font: inherit; font-size: var(--dc-fs-sm); font-weight: 600; color: var(--dc-ink-soft); background: transparent; border: 1px solid var(--dc-line); border-radius: var(--dc-radius-pill); padding: .15rem .75rem; text-decoration: none; cursor: pointer; }
 .comment__actions a:hover, .comment__actions button:hover, .comment__actions input[type="submit"]:hover { color: var(--dc-ink); border-color: var(--dc-brand); }
 .comment__actions li.comment-delete a:hover, .comment__actions li.delete a:hover { border-color: var(--dc-del, #ff6e6e); }
+
+/* Felder mit Beschriftung in einer Zeile (Veranstaltungen, Ausschreibungen) */
+.field--label-inline { display: flex; flex-wrap: wrap; gap: .1rem .5rem; margin: .15rem 0; }
+.field--label-inline > .field__label { font-weight: 700; margin: 0; }
+.field--label-inline > .field__label::after { content: ""; }
+.field--label-inline .field__item { margin: 0; }

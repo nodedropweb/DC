@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_event_when, node.type.event]
+  module: [datetime_range]
+id: node.event.field_event_when
+field_name: field_event_when
+entity_type: node
+bundle: event
+label: 'Wann?'
+description: 'Beginn und Ende, in Ihrer Zeitzone.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: daterange

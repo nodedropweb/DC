@@ -1,0 +1,5 @@
+dc_events.list:
+  title: Veranstaltungen
+  route_name: dc_events.list
+  menu_name: main
+  weight: 55

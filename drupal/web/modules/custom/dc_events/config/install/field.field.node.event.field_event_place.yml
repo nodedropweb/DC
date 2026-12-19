@@ -1,0 +1,16 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_event_place, node.type.event]
+id: node.event.field_event_place
+field_name: field_event_place
+entity_type: node
+bundle: event
+label: 'Ort'
+description: 'Stadt und Adresse, zum Beispiel „Köln, Bürgerzentrum Ehrenfeld“. Bei reinen Online-Terminen leer lassen.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

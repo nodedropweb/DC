@@ -52,3 +52,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0045](0045-codesprache-wie-in-obsidian.md) | Codesprache wie in Obsidian (```php) | akzeptiert (Dev) |
 | [0046](0046-farbschemas-und-kopfbereich.md) | Farbschema und Modus wählbar, Kopfbereich ohne Überlappung | akzeptiert (Dev) |
 | [0047](0047-erfolge-mit-stufen.md) | Erfolge mit drei Stufen (Bronze, Silber, Gold) | akzeptiert (Dev) |
+| [0048](0048-veranstaltungen.md) | Veranstaltungen als eigener Inhaltstyp | akzeptiert (Dev) |

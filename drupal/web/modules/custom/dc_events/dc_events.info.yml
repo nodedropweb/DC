@@ -1,0 +1,15 @@
+name: 'Drupal Center Veranstaltungen'
+type: module
+description: 'Veranstaltungen rund um Drupal: Inhaltstyp, Seite /veranstaltungen (kommende und vergangene) und Liste in der rechten Spalte. Siehe ADR-0048.'
+package: Drupal Center
+core_version_requirement: ^11.3
+dependencies:
+  - drupal:node
+  - drupal:field
+  - drupal:options
+  - drupal:text
+  - drupal:link
+  - drupal:datetime
+  - drupal:datetime_range
+  - drupal:block
+  - dc_usergroups:dc_usergroups

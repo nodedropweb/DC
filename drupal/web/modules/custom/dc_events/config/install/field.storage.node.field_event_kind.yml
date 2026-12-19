@@ -1,0 +1,23 @@
+langcode: de
+status: true
+dependencies:
+  module: [node, options]
+id: node.field_event_kind
+field_name: field_event_kind
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    - {value: 'meetup', label: 'Treffen einer Usergroup'}
+    - {value: 'conference', label: 'Konferenz oder Camp'}
+    - {value: 'sprint', label: 'Sprint oder Contribution-Tag'}
+    - {value: 'training', label: 'Workshop oder Schulung'}
+    - {value: 'other', label: 'Etwas anderes'}
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

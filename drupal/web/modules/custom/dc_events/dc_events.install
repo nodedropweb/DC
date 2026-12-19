@@ -1,0 +1,59 @@
+<?php
+
+/**
+ * @file
+ * Installation von dc_events: Rechte und Block in der rechten Spalte.
+ */
+
+declare(strict_types=1);
+
+use Drupal\block\Entity\Block;
+
+/**
+ * Implements hook_install().
+ */
+function dc_events_install(): void {
+  dc_events_grant_permissions();
+  dc_events_place_block();
+}
+
+/**
+ * Angemeldete Mitglieder dürfen Veranstaltungen eintragen und eigene ändern.
+ */
+function dc_events_grant_permissions(): void {
+  if (\Drupal::entityTypeManager()->getStorage('user_role')->load('authenticated')) {
+    user_role_grant_permissions('authenticated', [
+      'create event content',
+      'edit own event content',
+      'delete own event content',
+    ]);
+  }
+}
+
+/**
+ * Legt den Block „Nächste Veranstaltungen“ in der rechten Spalte an (wiederholbar).
+ *
+ * @return bool
+ *   TRUE, wenn der Block neu angelegt wurde.
+ */
+function dc_events_place_block(): bool {
+  if (!\Drupal::service('theme_handler')->themeExists('dc_theme') || Block::load('dc_theme_upcoming_events')) {
+    return FALSE;
+  }
+  Block::create([
+    'id' => 'dc_theme_upcoming_events',
+    'theme' => 'dc_theme',
+    'region' => 'sidebar_second',
+    'weight' => 1,
+    'plugin' => 'dc_events_upcoming',
+    'settings' => ['id' => 'dc_events_upcoming', 'label' => 'Nächste Veranstaltungen', 'label_display' => 'visible', 'provider' => 'dc_events'],
+    'visibility' => [
+      'request_path' => [
+        'id' => 'request_path',
+        'negate' => TRUE,
+        'pages' => "/node/add/*\n/node/*/edit\n/node/*/delete\n/admin/*\n/user/login\n/user/register\n/user/password",
+      ],
+    ],
+  ])->save();
+  return TRUE;
+}

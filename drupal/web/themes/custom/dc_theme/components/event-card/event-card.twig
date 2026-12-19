@@ -1,0 +1,13 @@
+<article class="event-card{{ compact ? ' event-card--compact' : '' }}{{ past ? ' event-card--past' : '' }}">
+  <p class="event-card__date" aria-hidden="true"><span class="event-card__day">{{ day }}</span><span class="event-card__month">{{ month }}</span></p>
+  <div class="event-card__body">
+    <h3 class="event-card__title"><a href="{{ url }}">{{ title }}</a></h3>
+    {% if when %}<p class="event-card__when">{{ when }}</p>{% endif %}
+    <p class="event-card__tags">
+      {% if kind and not compact %}<span class="event-card__tag">{{ kind }}</span>{% endif %}
+      {% if format %}<span class="event-card__tag event-card__tag--format">{{ format }}</span>{% endif %}
+    </p>
+    {% if place %}<p class="event-card__line">{{ place }}</p>{% endif %}
+    {% if group and not compact %}<p class="event-card__line event-card__line--group">{{ 'Veranstaltet von'|t }} {{ group }}</p>{% endif %}
+  </div>
+</article>

@@ -1,0 +1,6 @@
+services:
+  dc_events.events:
+    class: Drupal\dc_events\Events
+    arguments: ['@entity_type.manager', '@date.formatter']
+  Drupal\dc_events\Hook\EventHooks:
+    class: Drupal\dc_events\Hook\EventHooks

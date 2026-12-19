@@ -1,0 +1,23 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Veranstaltungs-Karte
+status: stable
+description: 'Eine Veranstaltung mit Datumsschild, Zeit, Ort und Art; kompakt für die rechte Spalte.'
+props:
+  type: object
+  required: [title, url]
+  properties:
+    title: {type: string, title: Titel}
+    url: {type: string, title: Adresse}
+    day: {type: string, default: ''}
+    month: {type: string, default: ''}
+    when: {type: string, title: Zeit, default: ''}
+    kind: {type: string, default: ''}
+    format: {type: string, default: ''}
+    place: {type: string, default: ''}
+    group: {type: string, default: ''}
+    past: {type: boolean, default: false}
+    compact: {type: boolean, default: false}
+libraryOverrides:
+  css:
+    component:
+      event-card.css: {}

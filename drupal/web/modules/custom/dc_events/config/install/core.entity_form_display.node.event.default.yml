@@ -1,0 +1,27 @@
+langcode: de
+status: true
+dependencies:
+  config:
+    - field.field.node.event.field_event_when
+    - field.field.node.event.field_event_kind
+    - field.field.node.event.field_event_format
+    - field.field.node.event.field_event_place
+    - field.field.node.event.field_event_url
+    - field.field.node.event.field_event_group
+    - field.field.node.event.field_event_body
+    - node.type.event
+  module: [datetime_range, link, options, text]
+id: node.event.default
+targetEntityType: node
+bundle: event
+mode: default
+content:
+  title: {type: string_textfield, weight: 0, region: content, settings: {size: 80, placeholder: ''}, third_party_settings: {  }}
+  field_event_when: {type: daterange_default, weight: 1, region: content, settings: {  }, third_party_settings: {  }}
+  field_event_kind: {type: options_select, weight: 2, region: content, settings: {  }, third_party_settings: {  }}
+  field_event_format: {type: options_buttons, weight: 3, region: content, settings: {  }, third_party_settings: {  }}
+  field_event_place: {type: string_textfield, weight: 4, region: content, settings: {size: 60, placeholder: ''}, third_party_settings: {  }}
+  field_event_url: {type: link_default, weight: 5, region: content, settings: {placeholder_url: 'https://', placeholder_title: ''}, third_party_settings: {  }}
+  field_event_group: {type: entity_reference_autocomplete, weight: 6, region: content, settings: {match_operator: CONTAINS, match_limit: 10, size: 60, placeholder: ''}, third_party_settings: {  }}
+  field_event_body: {type: text_textarea, weight: 7, region: content, settings: {rows: 10, placeholder: ''}, third_party_settings: {  }}
+hidden: {  }
