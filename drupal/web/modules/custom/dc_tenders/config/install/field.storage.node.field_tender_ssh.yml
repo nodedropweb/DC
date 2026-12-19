@@ -1,0 +1,21 @@
+langcode: de
+status: true
+dependencies:
+  module: [node, options]
+id: node.field_tender_ssh
+field_name: field_tender_ssh
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    - {value: 'yes', label: 'Ja, SSH-Zugang vorhanden'}
+    - {value: 'no', label: 'Nein, kein SSH-Zugang'}
+    - {value: 'unknown', label: 'Weiß ich nicht'}
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

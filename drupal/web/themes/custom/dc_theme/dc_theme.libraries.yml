@@ -4,5 +4,7 @@ global:
       css/tokens.css: {}
       css/base.css: {}
       css/modern.css: {}
+      css/forms.css: {}
+      css/editor.css: {}
   js:
     js/theme-toggle.js: {attributes: {defer: false}, preprocess: true}

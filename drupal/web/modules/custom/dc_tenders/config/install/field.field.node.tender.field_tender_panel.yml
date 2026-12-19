@@ -1,0 +1,18 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_tender_panel, node.type.tender]
+  module: [options]
+id: node.tender.field_tender_panel
+field_name: field_tender_panel
+entity_type: node
+bundle: tender
+label: 'Verwaltungsoberfläche des Hosters'
+description: 'Nutzen Sie ein Panel wie Plesk oder cPanel?'
+required: true
+translatable: false
+default_value:
+  - {value: unknown}
+default_value_callback: ''
+settings: {  }
+field_type: list_string

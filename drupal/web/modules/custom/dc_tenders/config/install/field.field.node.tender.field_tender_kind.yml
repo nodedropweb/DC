@@ -1,0 +1,18 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_tender_kind, node.type.tender]
+  module: [options]
+id: node.tender.field_tender_kind
+field_name: field_tender_kind
+entity_type: node
+bundle: tender
+label: 'Was möchten Sie beauftragen?'
+description: 'Bei einer Migration ist das Ziel immer Drupal 12 oder neuer.'
+required: true
+translatable: false
+default_value:
+  - {value: migration}
+default_value_callback: ''
+settings: {  }
+field_type: list_string

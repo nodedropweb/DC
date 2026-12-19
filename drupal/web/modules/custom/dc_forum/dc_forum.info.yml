@@ -11,4 +11,5 @@ dependencies:
   - drupal:filter
   - drupal:block
   - drupal:field
+  - drupal:ckeditor5
   - dc_community:dc_community

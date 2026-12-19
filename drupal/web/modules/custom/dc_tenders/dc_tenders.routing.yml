@@ -1,0 +1,7 @@
+dc_tenders.list:
+  path: '/ausschreibungen'
+  defaults:
+    _controller: 'Drupal\dc_tenders\Controller\TendersController::page'
+    _title: 'Ausschreibungen'
+  requirements:
+    _permission: 'access content'

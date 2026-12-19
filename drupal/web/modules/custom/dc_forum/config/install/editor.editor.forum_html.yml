@@ -1,0 +1,29 @@
+langcode: de
+status: true
+dependencies:
+  config: [filter.format.forum_html]
+  module: [ckeditor5]
+format: forum_html
+editor: ckeditor5
+settings:
+  toolbar:
+    items: [heading, bold, italic, code, codeBlock, '|', link, '|', bulletedList, numberedList, blockQuote, '|', undo, redo]
+  plugins:
+    ckeditor5_heading:
+      enabled_headings: [heading3, heading4]
+    ckeditor5_list:
+      properties:
+        reversed: false
+        startIndex: true
+      multiBlock: true
+    ckeditor5_codeBlock:
+      languages:
+        - {label: 'Plain text', language: plaintext}
+        - {label: 'PHP', language: php}
+        - {label: 'JavaScript', language: javascript}
+        - {label: 'CSS', language: css}
+        - {label: 'HTML', language: html}
+        - {label: 'XML', language: xml}
+        - {label: 'Diff', language: diff}
+image_upload:
+  status: false

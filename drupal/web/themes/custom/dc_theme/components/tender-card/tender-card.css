@@ -1,0 +1,15 @@
+.tender-card { background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius); padding: .9rem 1rem; margin: 0 0 .75rem; transition: border-color .15s ease, box-shadow .15s ease; }
+.tender-card:hover { border-color: color-mix(in srgb, var(--dc-brand) 55%, var(--dc-line)); box-shadow: var(--dc-shadow); }
+.tender-card__title { margin: 0 0 .4rem; font-size: 1.05rem; line-height: 1.3; overflow-wrap: anywhere; }
+.tender-card__tags { display: flex; flex-wrap: wrap; gap: .35rem; margin: 0 0 .45rem; }
+.tender-card__tag { background: var(--dc-brand-tint); color: var(--dc-ink); border-radius: var(--dc-radius-pill); padding: .1rem .6rem; font-size: var(--dc-fs-sm); font-weight: 600; }
+.tender-card__tag--from { background: var(--dc-gold-tint); color: var(--dc-gold); }
+.tender-card__line { margin: .15rem 0; font-size: var(--dc-fs-sm); overflow-wrap: anywhere; }
+.tender-card__date { margin: .4rem 0 0; font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }
+.tender-card--compact { padding: .7rem .8rem; margin-bottom: .55rem; }
+.tender-card--compact .tender-card__title { font-size: .98rem; }
+.tenders__items { margin: 1.25rem 0; }
+.tenders__pager { margin: 1rem 0; }
+.tenders-aside__actions { display: grid; gap: .6rem; margin-top: .75rem; }
+.tenders-aside__actions .button { text-align: center; }
+.tenders-aside__empty { color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); }

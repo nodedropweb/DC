@@ -1,0 +1,3 @@
+view tender contact:
+  title: 'Kontaktangaben von Ausschreibungen sehen'
+  description: 'Die Kontaktmöglichkeiten einer Ausschreibung sind nur für angemeldete Mitglieder sichtbar.'

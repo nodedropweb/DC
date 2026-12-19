@@ -23,7 +23,7 @@ final class ForumKernelTest extends KernelTestBase {
 
   protected static $modules = [
     'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'taxonomy', 'block', 'path_alias',
-    'link', 'options', 'votingapi', 'dc_community', 'dc_forum',
+    'link', 'options', 'votingapi', 'editor', 'ckeditor5', 'dc_community', 'dc_forum',
   ];
 
   private array $cat = [];
@@ -534,6 +534,29 @@ final class ForumKernelTest extends KernelTestBase {
     $this->assertSame('Älter als Drupal 7 (Support beendet)', $all['older']);
     dc_forum_update_10004();
     $this->assertSame($all, $this->container->get('dc_forum.versions')->all(), 'Zweiter Lauf ändert nichts.');
+  }
+
+  public function testUpdateAddsEditorToForumFormatAndSwitchesFormsToFrontendTheme(): void {
+    $this->container->get('module_handler')->loadInclude('dc_forum', 'install');
+    $this->config('node.settings')->set('use_admin_theme', TRUE)->save();
+    $editor = \Drupal\editor\Entity\Editor::load('forum_html');
+    if ($editor) {
+      $editor->delete();
+    }
+    $format = \Drupal\filter\Entity\FilterFormat::load('forum_html');
+    $filters = $format->get('filters');
+    $filters['filter_html']['settings']['allowed_html'] = '<a href> <code> <pre> <p>';
+    $format->set('filters', $filters)->save();
+
+    $this->assertStringContainsString('Editor angelegt', dc_forum_apply_editor_and_theme());
+    $this->assertNotNull(\Drupal\editor\Entity\Editor::load('forum_html'));
+    $this->assertFalse((bool) $this->config('node.settings')->get('use_admin_theme'));
+    $allowed = \Drupal\filter\Entity\FilterFormat::load('forum_html')->get('filters')['filter_html']['settings']['allowed_html'];
+    $this->assertStringContainsString('<code class="language-*">', $allowed);
+    $this->assertSame('Nichts zu tun.', dc_forum_apply_editor_and_theme(), 'Wiederholbar.');
+    $items = \Drupal\editor\Entity\Editor::load('forum_html')->getSettings()['toolbar']['items'];
+    $this->assertContains('codeBlock', $items);
+    $this->assertContains('bold', $items);
   }
 
 }

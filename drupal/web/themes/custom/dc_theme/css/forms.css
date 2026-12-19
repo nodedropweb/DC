@@ -1,0 +1,23 @@
+/* Formulare im Frontend-Theme: Beiträge, Antworten, Ausschreibungen (ADR-0042) */
+.node-form, .comment-form { max-width: 52rem; }
+.layout-node-form { display: grid; gap: 1.25rem; }
+.layout-region-node-secondary { border: 1px solid var(--dc-line); border-radius: var(--dc-radius); background: var(--dc-surface); padding: .25rem 1rem; }
+.form-item { margin: 0 0 1.1rem; }
+.form-item .description, .form-item__description { color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); margin: .3rem 0 0; }
+.form-item__label.form-required::after, label.form-required::after { content: " *"; color: var(--dc-danger); }
+fieldset { border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); padding: .75rem 1rem 1rem; margin: 1rem 0; background: var(--dc-surface); min-width: 0; }
+fieldset legend, .fieldset__legend { font-weight: 700; padding: 0 .4rem; color: var(--dc-ink); }
+.form-radios .form-item, .form-checkboxes .form-item { margin: .35rem 0; }
+.form-radios label, .form-checkboxes label, .form-item__label.option { display: inline; font-weight: 500; margin: 0 0 0 .4rem; }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--dc-brand); width: 1.1rem; height: 1.1rem; vertical-align: -.15rem; }
+input[type="number"], input[type="url"], input[type="tel"], input[type="date"], input[type="file"] { width: 100%; max-width: 48rem; font: inherit; color: var(--dc-ink); background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); padding: .55rem .7rem; }
+select { padding: .55rem .7rem; }
+details { border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); background: var(--dc-surface); margin: 1rem 0; }
+details > summary { cursor: pointer; padding: .6rem 1rem; font-weight: 600; }
+details > :not(summary) { margin-left: 1rem; margin-right: 1rem; }
+.form-actions { display: flex; gap: .75rem; flex-wrap: wrap; margin-top: 1.25rem; }
+.form-actions .button--danger, .form-actions .button.button--danger { background: var(--dc-danger); color: #191a21; }
+input.error, textarea.error, select.error { border-color: var(--dc-danger); }
+.form-item--error-message, .form-item__error-message { color: var(--dc-danger); font-weight: 600; }
+.text-format-wrapper .filter-wrapper, .filter-help { font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }
+.filter-help a { color: var(--dc-link); }

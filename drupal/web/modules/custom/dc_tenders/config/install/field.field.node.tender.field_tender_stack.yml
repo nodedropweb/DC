@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_tender_stack, node.type.tender]
+  module: [core]
+id: node.tender.field_tender_stack
+field_name: field_tender_stack
+entity_type: node
+bundle: tender
+label: 'Aktueller Technik-Stack'
+description: 'Zum Beispiel PHP-Version, Datenbank, Webserver, wichtige Module und das Theme.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

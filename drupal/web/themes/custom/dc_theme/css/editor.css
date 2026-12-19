@@ -1,0 +1,61 @@
+/* CKEditor 5 in den Farben des Themes (dunkel und hell folgen den Tokens, ADR-0042) */
+html:root {
+  --ck-color-base-foreground: var(--dc-surface-2);
+  --ck-color-base-background: var(--dc-surface);
+  --ck-color-base-border: var(--dc-line);
+  --ck-color-base-action: var(--dc-brand);
+  --ck-color-base-focus: var(--dc-focus);
+  --ck-color-base-text: var(--dc-ink);
+  --ck-color-base-active: var(--dc-brand);
+  --ck-color-base-active-focus: color-mix(in srgb, var(--dc-brand) 85%, #fff);
+  --ck-color-base-error: var(--dc-danger);
+  --ck-color-focus-border: var(--dc-focus);
+  --ck-color-focus-outer-shadow: color-mix(in srgb, var(--dc-focus) 30%, transparent);
+  --ck-color-text: var(--dc-ink);
+  --ck-color-shadow-drop: rgb(0 0 0 / .35);
+  --ck-color-shadow-inner: rgb(0 0 0 / .15);
+  --ck-color-toolbar-background: var(--dc-surface-2);
+  --ck-color-toolbar-border: var(--dc-line);
+  --ck-color-button-default-hover-background: color-mix(in srgb, var(--dc-brand) 18%, var(--dc-surface-2));
+  --ck-color-button-default-active-background: color-mix(in srgb, var(--dc-brand) 28%, var(--dc-surface-2));
+  --ck-color-button-on-background: var(--dc-brand-tint);
+  --ck-color-button-on-hover-background: color-mix(in srgb, var(--dc-brand) 30%, var(--dc-surface-2));
+  --ck-color-button-on-active-background: color-mix(in srgb, var(--dc-brand) 35%, var(--dc-surface-2));
+  --ck-color-button-on-color: var(--dc-brand);
+  --ck-color-button-action-background: var(--dc-brand);
+  --ck-color-button-action-hover-background: color-mix(in srgb, var(--dc-brand) 85%, #fff);
+  --ck-color-button-action-text: var(--dc-brand-ink);
+  --ck-color-dropdown-panel-background: var(--dc-surface);
+  --ck-color-dropdown-panel-border: var(--dc-line);
+  --ck-color-panel-background: var(--dc-surface);
+  --ck-color-panel-border: var(--dc-line);
+  --ck-color-input-background: var(--dc-paper);
+  --ck-color-input-border: var(--dc-line);
+  --ck-color-input-text: var(--dc-ink);
+  --ck-color-input-disabled-background: var(--dc-surface-2);
+  --ck-color-list-background: var(--dc-surface);
+  --ck-color-list-button-hover-background: color-mix(in srgb, var(--dc-brand) 18%, var(--dc-surface));
+  --ck-color-list-button-on-background: var(--dc-brand-tint);
+  --ck-color-list-button-on-text: var(--dc-brand);
+  --ck-color-tooltip-background: var(--dc-ink);
+  --ck-color-tooltip-text: var(--dc-paper);
+  --ck-color-link-default: var(--dc-link);
+  --ck-border-radius: var(--dc-radius-s);
+  --ck-font-face: var(--dc-font);
+}
+.ck.ck-editor { max-width: 48rem; }
+.ck.ck-editor__main > .ck-editor__editable:not(.ck-focused) { border-color: var(--dc-line); }
+.ck.ck-editor__editable_inline {
+  min-height: 9rem; padding: .25rem 1rem; background: var(--dc-surface); color: var(--dc-ink);
+  font-family: var(--dc-font); font-size: var(--dc-fs-md); line-height: 1.6;
+}
+.ck.ck-editor__editable_inline.ck-focused { border-color: var(--dc-focus); box-shadow: 0 0 0 3px color-mix(in srgb, var(--dc-focus) 28%, transparent); }
+.ck-content a { color: var(--dc-link); }
+.ck-content h3, .ck-content h4 { font-family: var(--dc-display); color: var(--dc-ink); }
+.ck-content blockquote { border-left: 4px solid var(--dc-brand); background: var(--dc-surface-2); color: var(--dc-ink-soft); margin: 1rem 0; padding: .1rem 1rem; font-style: normal; }
+.ck-content code { background: var(--dc-surface-2); color: var(--dc-code); font-family: var(--dc-mono); border-radius: 4px; padding: .1em .35em; }
+.ck-content pre { background: var(--dc-paper); color: var(--dc-ink); border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); font-family: var(--dc-mono); padding: .8rem 1rem; }
+.ck-content pre code { background: none; color: inherit; padding: 0; }
+.ck.ck-toolbar { border-radius: var(--dc-radius-s) var(--dc-radius-s) 0 0; }
+.ck.ck-balloon-panel { box-shadow: var(--dc-shadow); }
+@media (forced-colors: active) { .ck.ck-editor__editable_inline.ck-focused { outline: 2px solid Highlight; } }

@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_tender_host, node.type.tender]
+  module: [core]
+id: node.tender.field_tender_host
+field_name: field_tender_host
+entity_type: node
+bundle: tender
+label: 'Hoster'
+description: 'Bei welchem Anbieter läuft die Seite? „Eigener Server“ ist auch eine Antwort.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

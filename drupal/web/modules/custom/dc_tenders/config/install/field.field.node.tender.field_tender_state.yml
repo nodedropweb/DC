@@ -1,0 +1,18 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_tender_state, node.type.tender]
+  module: [options]
+id: node.tender.field_tender_state
+field_name: field_tender_state
+entity_type: node
+bundle: tender
+label: 'Stand'
+description: 'Wenn die Stelle besetzt ist, auf „Vergeben“ stellen. Dann verschwindet die Ausschreibung aus der Liste.'
+required: true
+translatable: false
+default_value:
+  - {value: open}
+default_value_callback: ''
+settings: {  }
+field_type: list_string

@@ -1,0 +1,20 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Ausschreibungs-Karte
+status: stable
+description: 'Eine Ausschreibung mit Art, bisheriger Version, Budget und Datum; kompakt für die rechte Spalte.'
+props:
+  type: object
+  required: [title, url]
+  properties:
+    title: {type: string, title: Titel}
+    url: {type: string, title: Adresse}
+    kind: {type: string, title: Art, default: ''}
+    from: {type: string, title: 'Bisherige Version', default: ''}
+    budget: {type: string, title: Budget, default: ''}
+    host: {type: string, title: Hoster, default: ''}
+    date: {type: string, title: Datum, default: ''}
+    compact: {type: boolean, title: Kompakt, default: false}
+libraryOverrides:
+  css:
+    component:
+      tender-card.css: {}

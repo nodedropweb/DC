@@ -1,0 +1,6 @@
+services:
+  dc_tenders.tenders:
+    class: Drupal\dc_tenders\Tenders
+    arguments: ['@entity_type.manager', '@date.formatter']
+  Drupal\dc_tenders\Hook\TenderHooks:
+    class: Drupal\dc_tenders\Hook\TenderHooks

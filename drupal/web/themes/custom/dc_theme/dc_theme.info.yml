@@ -13,4 +13,5 @@ regions:
   header: 'Kopf des Inhalts'
   content: Inhalt
   sidebar: Kategorien
+  sidebar_second: 'Rechte Spalte'
   footer: Fußbereich

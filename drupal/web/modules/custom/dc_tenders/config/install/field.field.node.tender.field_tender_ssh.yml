@@ -1,0 +1,18 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_tender_ssh, node.type.tender]
+  module: [options]
+id: node.tender.field_tender_ssh
+field_name: field_tender_ssh
+entity_type: node
+bundle: tender
+label: 'SSH-Zugang'
+description: 'Haben die Entwickler Zugang per SSH auf den Server?'
+required: true
+translatable: false
+default_value:
+  - {value: unknown}
+default_value_callback: ''
+settings: {  }
+field_type: list_string

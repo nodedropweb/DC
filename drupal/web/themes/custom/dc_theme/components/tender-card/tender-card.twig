@@ -1,0 +1,10 @@
+<article class="tender-card{{ compact ? ' tender-card--compact' : '' }}">
+  <h3 class="tender-card__title"><a href="{{ url }}">{{ title }}</a></h3>
+  <p class="tender-card__tags">
+    {% if kind %}<span class="tender-card__tag">{{ kind }}</span>{% endif %}
+    {% if from %}<span class="tender-card__tag tender-card__tag--from">{{ from }} → 12+</span>{% endif %}
+  </p>
+  {% if budget %}<p class="tender-card__line"><strong>{{ 'Budget:'|t }}</strong> {{ budget }}</p>{% endif %}
+  {% if host and not compact %}<p class="tender-card__line"><strong>{{ 'Hoster:'|t }}</strong> {{ host }}</p>{% endif %}
+  {% if date %}<p class="tender-card__date">{{ date }}</p>{% endif %}
+</article>

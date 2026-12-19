@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_tender_body, node.type.tender]
+  module: [text]
+id: node.tender.field_tender_body
+field_name: field_tender_body
+entity_type: node
+bundle: tender
+label: 'Was soll gebaut werden?'
+description: 'Beschreiben Sie Ziel, Umfang und Wünsche. Je genauer, desto besser passen die Angebote.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: text_long

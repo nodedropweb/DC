@@ -17,6 +17,7 @@ use Drupal\taxonomy\Entity\Term;
  * vergibt Rechte und setzt die Startseite.
  */
 function dc_forum_install(): void {
+  dc_forum_apply_editor_and_theme();
   dc_forum_sync_categories();
   if (\Drupal\user\Entity\Role::load('authenticated')) {
     user_role_grant_permissions('authenticated', [
@@ -168,4 +169,47 @@ function dc_forum_update_10004(): string {
   $ordered = $supported + $legacy;
   $storage->setSetting('allowed_values', $ordered)->save();
   return 'Drupal-Versionen: ' . implode(', ', array_keys($ordered)) . '.';
+}
+
+/**
+ * Fragen und Antworten bekommen den Editor, und Beitragsformulare erscheinen im Frontend-Theme.
+ *
+ * Wiederholbar. Legt die Editor-Konfiguration an, wenn sie fehlt, ergänzt im Textformat
+ * den Codeblock und schaltet das Admin-Theme für Beitragsformulare ab.
+ *
+ * @return string
+ *   Kurzbericht.
+ */
+function dc_forum_apply_editor_and_theme(): string {
+  $notes = [];
+  $dir = \Drupal::service('extension.list.module')->getPath('dc_forum') . '/config/install';
+  $format = \Drupal\filter\Entity\FilterFormat::load('forum_html');
+  if ($format) {
+    $filters = $format->get('filters');
+    $allowed = (string) ($filters['filter_html']['settings']['allowed_html'] ?? '');
+    if ($allowed !== '' && !str_contains($allowed, 'language-*')) {
+      $filters['filter_html']['settings']['allowed_html'] = str_replace('<code>', '<code class="language-*">', $allowed);
+      $format->set('filters', $filters)->save();
+      $notes[] = 'Textformat: Codeblock erlaubt';
+    }
+  }
+  if ($format && \Drupal::moduleHandler()->moduleExists('ckeditor5') && !\Drupal\editor\Entity\Editor::load('forum_html')) {
+    $data = Yaml::decode((string) file_get_contents("$dir/editor.editor.forum_html.yml"));
+    \Drupal::entityTypeManager()->getStorage('editor')->createFromStorageRecord($data)->save();
+    $notes[] = 'Editor angelegt';
+  }
+  $settings = \Drupal::configFactory()->getEditable('node.settings');
+  if ($settings->get('use_admin_theme')) {
+    $settings->set('use_admin_theme', FALSE)->save();
+    $notes[] = 'Beitragsformulare im Frontend-Theme';
+  }
+  return $notes ? implode(', ', $notes) . '.' : 'Nichts zu tun.';
+}
+
+/**
+ * Editor für Fragen und Antworten, Beitragsformulare im Frontend-Theme (ADR-0042).
+ */
+function dc_forum_update_10005(): string {
+  \Drupal::service('module_installer')->install(['ckeditor5']);
+  return dc_forum_apply_editor_and_theme();
 }

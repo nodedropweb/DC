@@ -46,3 +46,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0039](0039-seite-uebersetzungsserver.md) | Seite zum Übersetzungsserver statt bloßem Link | akzeptiert (Dev) |
 | [0040](0040-nur-unterstuetzte-drupal-versionen.md) | Im Forum nur Drupal 11, 12 und neuer | akzeptiert (Dev) |
 | [0041](0041-anbindbare-messenger.md) | Anbindbare Messenger (Matrix-Brücken): Überblick, Einstufung, Voraussetzungen | vorgeschlagen |
+| [0042](0042-ausschreibungen-editor-formulare.md) | Ausschreibungen, Editor in Themefarben, Formulare im Frontend-Theme, Logo mit Tropfen | akzeptiert (Dev) |

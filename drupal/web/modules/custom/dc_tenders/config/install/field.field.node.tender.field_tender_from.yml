@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_tender_from, node.type.tender]
+  module: [options]
+id: node.tender.field_tender_from
+field_name: field_tender_from
+entity_type: node
+bundle: tender
+label: 'Aktuelle Drupal-Version'
+description: 'Nur bei einer Migration: Von welcher Version soll es losgehen?'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

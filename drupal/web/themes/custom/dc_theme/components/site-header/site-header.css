@@ -26,3 +26,12 @@
 .site-header__mode { font: inherit; font-size: var(--dc-fs-sm); font-weight: 600; color: var(--dc-ink-soft); background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius-pill); padding: .3rem .85rem; cursor: pointer; margin-inline-start: auto; }
 .site-header__mode:hover { color: var(--dc-ink); border-color: var(--dc-brand); }
 .site-header__mode + .site-header__account { margin-inline-start: 0; }
+
+/* Symbol im Logo: Datei vom Team geliefert (ADR-0042), hier nur eingebettet und animiert */
+.site-header__drop { flex: none; overflow: visible; transform-origin: 50% 85%; filter: drop-shadow(0 4px 10px var(--dc-glow)); animation: dc-drop-float 5s ease-in-out infinite; }
+.site-header__brand:hover .site-header__drop, .site-header__brand:focus-visible .site-header__drop { animation: dc-drop-wobble .7s ease-in-out 1; }
+.site-header__brand { gap: .45rem; }
+@keyframes dc-drop-float { 0%, 100% { transform: translateY(0) scale(1); } 50% { transform: translateY(-2px) scale(1.04); } }
+@keyframes dc-drop-wobble { 0% { transform: rotate(0) scale(1); } 25% { transform: rotate(-12deg) scale(1.1); } 55% { transform: rotate(9deg) scale(1.08); } 80% { transform: rotate(-4deg) scale(1.03); } 100% { transform: rotate(0) scale(1); } }
+@media (prefers-reduced-motion: reduce) { .site-header__drop, .site-header__brand:hover .site-header__drop { animation: none; } }
+@media (max-width: 40rem) { .site-header__drop { width: 24px; height: 24px; } }

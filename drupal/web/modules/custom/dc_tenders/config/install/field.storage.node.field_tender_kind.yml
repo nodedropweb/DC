@@ -1,0 +1,21 @@
+langcode: de
+status: true
+dependencies:
+  module: [node, options]
+id: node.field_tender_kind
+field_name: field_tender_kind
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    - {value: 'migration', label: 'Migration auf Drupal 12 oder neuer'}
+    - {value: 'build', label: 'Neu bauen oder erweitern'}
+    - {value: 'other', label: 'Etwas anderes (Wartung, Fehlersuche, Beratung)'}
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

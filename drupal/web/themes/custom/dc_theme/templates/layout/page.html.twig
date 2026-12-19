@@ -9,13 +9,14 @@
     {% block primary_nav %}{% if page.primary_menu %}<div class="site-header__nav"><div class="site-header__nav-inner">{{ page.primary_menu }}</div></div>{% endif %}{% endblock %}
     {% block secondary_nav %}{% if page.secondary_menu %}<div class="site-header__secondary">{{ page.secondary_menu }}</div>{% elseif login_url %}<a class="site-header__link" href="{{ login_url }}">{{ 'Anmelden'|t }}</a>{% endif %}{% endblock %}
   {% endembed %}
-  <div class="dc-body">
+  <div class="dc-body{% if dc_categories or page.sidebar %} dc-body--left{% endif %}{% if page.sidebar_second %} dc-body--right{% endif %}">
     {% if dc_categories or page.sidebar %}<aside class="dc-sidebar">{% if dc_categories %}{{ include('dc_theme:category-nav', dc_categories) }}{% endif %}{{ page.sidebar }}</aside>{% endif %}
     <main class="dc-main" id="main-content" tabindex="-1">
       {{ page.highlighted }}
       {{ page.header }}
       {{ page.content }}
     </main>
+    {% if page.sidebar_second %}<aside class="dc-aside" aria-label="{{ 'Ausschreibungen'|t }}">{{ page.sidebar_second }}</aside>{% endif %}
   </div>
   <footer class="dc-footer"><div class="dc-footer__inner">
     {% if dc_footer_links %}<nav class="dc-footer__nav" aria-label="{{ 'Fußbereich'|t }}"><ul>{% for l in dc_footer_links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}</ul></nav>{% endif %}

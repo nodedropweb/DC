@@ -1,0 +1,5 @@
+dc_tenders.list:
+  title: Ausschreibungen
+  route_name: dc_tenders.list
+  menu_name: main
+  weight: 60
