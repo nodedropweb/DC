@@ -31,7 +31,17 @@ table th { box-shadow: inset 0 -2px 0 #0678be; }
 .region-header .navigation-wrapper nav a { color: var(--dc-ink); font-weight: 500; text-decoration: none; padding: .35rem 0; border-bottom: 2px solid transparent; }
 .region-header .navigation-wrapper nav a:hover, .region-header .navigation-wrapper nav a.is-active { color: #0678be; border-bottom-color: #0678be; }
 .region-header .navigation-toggle { display: none; }
-@media (max-width: 47.99em) { .region-header .navigation-toggle { display: inline-block; } .region-header .navigation-wrapper:not(.is-active) { display: none; } }
+@media (max-width: 47.99em) {
+  .region-header .navigation-toggle { display: inline-block; margin-inline-start: auto; }
+  .region-header .navigation-wrapper:not(.is-active) { display: none; }
+  .region-header .navigation-wrapper.is-active { display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start; flex-wrap: nowrap; position: fixed; inset: 4.5rem 0 0 0; background: #fff; color: var(--dc-ink); padding: 1rem; overflow: auto; z-index: 20; }
+  .region-header .navigation-wrapper.is-active nav, .region-header .navigation-wrapper.is-active > :has(> nav) { order: 0; flex: 0 0 auto; border-top: 0; padding-top: 0; }
+  .region-header .navigation-wrapper.is-active nav ul { flex-direction: column; gap: .25rem; }
+  .region-header .navigation-wrapper.is-active nav a { display: block; padding: .6rem 0; font-size: 1.125rem; }
+  .region-header .navigation-wrapper.is-active .site-header__search { display: block; order: -1; margin-block-end: .5rem; }
+  .region-header .navigation-wrapper.is-active .site-header__search input { inline-size: 100%; min-inline-size: 0; }
+  .region-header .navigation-wrapper.is-active .site-header__account { flex-wrap: wrap; }
+}
 .region-footer-bottom .content--primary { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
 .region-footer-bottom .dc-eu-footer__nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
 .dc-body { max-inline-size: 84rem; margin-inline: auto; padding-inline: 1rem; }

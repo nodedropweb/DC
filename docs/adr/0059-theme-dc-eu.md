@@ -18,4 +18,5 @@ Die Seite soll auf Wunsch genauso aussehen wie drupal.de und dasselbe Theme nutz
 ## Folgen
 - Marke und Logos der Drupal Association/Local Association bleiben außen vor (ADR-0044/0046/0050); Kopf zeigt unsere Platzhalter-Marke.
 - Die Übernahme ist ein Stand von 2026-12-04; Änderungen an drupal.de ziehen wir bei Bedarf von Hand nach (Quelle und Stand stehen in `dc_eu/README.md`).
-- Noch nicht im Stil von drupal.de nachgebaut: Seiten für Mobil-Navigation mit Menü-Schaltfläche (nur grob), Glocke und Konto-Menü (Formen, nicht Aussehen), Handbuch- und Editor-Ansichten. Das ist Feinarbeit und kein Hindernis.
+- Im Browser geprüft (2026-12-19, Dev): Startseite, Frage mit Code, Bestenliste, Handbuch, Fragen-Editor (CKEditor), Konto-Bereich mit Abmelden, Glocke (Aufklappfeld), mobile Menü-Schaltfläche mit Vollbild-Menü (Navigation, Suche, Konto). Angemeldete Seiten wurden dafür mit geprüftem Zertifikat abgerufen und als Datei angesehen.
+- Bekannt und offen: Der Menüpunkt „My account“ im Konto-Menü ist noch nicht übersetzt (gilt auch für `dc_theme`); Glocke und Konto-Bereich übernehmen die Formen, aber nicht jede Einzelheit von drupal.de; Seiten für Profil, Moderation und Verwaltung wurden nicht einzeln gesichtet.

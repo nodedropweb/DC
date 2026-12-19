@@ -49,6 +49,7 @@
         </details>
       {% endif %}
       {% if review_url %}<a class="site-header__link site-header__review" href="{{ review_url }}">{{ 'Zu prüfen'|t }}{% if review_count %}<span class="site-header__count" aria-label="{{ review_count }} {{ 'offen'|t }}">{{ review_count }}</span>{% endif %}</a>{% endif %}
+      {% if page.secondary_menu and user_name %}<div class="site-header__secondary">{{ page.secondary_menu }}</div>{% endif %}
       {% if user_name %}
         <a class="site-header__me" href="{{ profile_url }}">{{ include('dc_theme:avatar', {name: user_name, hue: user_hue}) }}<span>{{ user_name }}</span></a>
       {% elseif register_url %}
