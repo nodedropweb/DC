@@ -45,4 +45,5 @@ Geprüfte Wege:
 - `dc_search` hängt deshalb von `dc_handbook` (sowie `dc_forum` und `dc_faq`, die der Index schon vorher brauchte) ab. Bestehende Seiten bekommen Index und Ansicht über `dc_search_update_10001` (setzt den Index zurück, der Wiederaufbau läuft über Cron oder `drush search-api:index`).
 - Kernel-Test `SearchKernelTest` (3 Tests): Index kennt Beitragsart und Felder, veröffentlichte Beiträge werden über Kurzfassung und Text gefunden, ein Entwurf nicht, das Update erweitert einen alten Index und die Ansicht. Auf Drupal 11.5 und 12.0.1 grün. Im Browser nicht angesehen, auf der Dev-Seite per Abruf von `/suche` mit einem Beitrag geprüft.
 - Nicht enthalten: Kennzeichnung der Trefferart („Handbuch“, „Frage“) in der Trefferliste.
+- Die Trefferliste zeigt über dem Titel die Art des Treffers (Inhaltstyp: Frage, FAQ, Handbuch-Beitrag) als kleine Marke, aus dem schon indizierten Feld `type`, ohne Link. Bestehende Seiten bekommen das Feld über `dc_search_update_10002`; zwei weitere Tests prüfen Reihenfolge und Update.
 

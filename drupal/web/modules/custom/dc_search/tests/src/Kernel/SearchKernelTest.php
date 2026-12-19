@@ -117,4 +117,21 @@ final class SearchKernelTest extends KernelTestBase {
     $this->assertContains('guide_summary', $fulltext);
   }
 
+  public function testResultListShowsTheKindOfHit(): void {
+    $display = \Drupal\views\Entity\View::load('dc_suche')->getDisplay('default')['display_options']['fields'];
+    $this->assertSame('dc-search__kind', $display['type']['element_class']);
+    $this->assertSame(['type', 'title', 'search_api_excerpt'], array_keys($display), 'Art steht vor dem Titel.');
+  }
+
+  public function testUpdateAddsTheKindToAnOldView(): void {
+    $view = \Drupal\views\Entity\View::load('dc_suche');
+    $display = $view->get('display');
+    unset($display['default']['display_options']['fields']['type']);
+    $view->set('display', $display)->save();
+    $this->container->get('module_handler')->loadInclude('dc_search', 'install');
+    $this->assertStringContainsString('ergänzt', dc_search_update_10002());
+    $this->assertArrayHasKey('type', \Drupal\views\Entity\View::load('dc_suche')->getDisplay('default')['display_options']['fields']);
+    $this->assertStringContainsString('schon eingerichtet', dc_search_update_10002());
+  }
+
 }

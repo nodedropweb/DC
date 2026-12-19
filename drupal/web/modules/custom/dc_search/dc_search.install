@@ -41,3 +41,24 @@ function dc_search_update_10001(): string {
   }
   return $done ? implode(' und ', $done) . ' um das Handbuch erweitert.' : 'Nichts zu tun, Suche nicht eingerichtet.';
 }
+
+/**
+ * Trefferliste zeigt die Art des Treffers (Frage, FAQ, Handbuch) über dem Titel.
+ */
+function dc_search_update_10002(): string {
+  $view = View::load('dc_suche');
+  if (!$view) {
+    return 'Suchansicht nicht vorhanden, nichts geändert.';
+  }
+  $dir = \Drupal::service('extension.list.module')->getPath('dc_search') . '/config/install';
+  $data = Yaml::decode((string) file_get_contents($dir . '/views.view.dc_suche.yml'));
+  $display = $view->get('display');
+  if (isset($display['default']['display_options']['fields']['type'])) {
+    return 'Trefferart war schon eingerichtet.';
+  }
+  $display['default']['display_options']['fields'] = $data['display']['default']['display_options']['fields'];
+  $view->set('display', $display);
+  $view->save();
+  return 'Trefferart in der Suchansicht ergänzt.';
+}
+
