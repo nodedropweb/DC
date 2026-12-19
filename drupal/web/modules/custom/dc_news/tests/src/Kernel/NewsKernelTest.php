@@ -56,6 +56,11 @@ final class NewsKernelTest extends KernelTestBase {
     $this->assertSame([], Feeds::parse('kein xml'));
   }
 
+  public function testSplitAdvisory(): void {
+    $this->assertSame(['title' => 'Key auth', 'detail' => 'Critical · Access bypass'], Feeds::splitAdvisory('Key auth - Critical - Access bypass - SA-CONTRIB-2026-0419'));
+    $this->assertSame(['title' => 'Upcoming release - PSA-2026-11-16', 'detail' => ''], Feeds::splitAdvisory('Upcoming release - PSA-2026-11-16'));
+  }
+
   public function testLatestStablePerBranch(): void {
     $items = Feeds::parse($this->rss(['drupal 11.2.1', 'drupal 12.0.0-rc1', 'drupal 11.3.0', 'drupal 11.3.2', 'drupal 10.6.4']));
     $this->assertSame(['11.3.2', '11.2.1', '10.6.4'], array_column(Feeds::latestStable($items), 'version'));

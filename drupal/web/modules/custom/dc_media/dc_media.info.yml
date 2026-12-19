@@ -1,0 +1,11 @@
+name: 'Drupal Center: Externe Medien in Beiträgen'
+type: module
+description: 'Knöpfe für YouTube-Videos und Bild-Links in Fragen und Kommentaren; geladen wird erst nach einem Klick.'
+package: 'Drupal Center'
+core_version_requirement: ^11 || ^12
+dependencies:
+  - drupal:ckeditor5
+  - drupal:editor
+  - drupal:filter
+  - dc_forum:dc_forum
+  - dc_handbook:dc_handbook

@@ -83,3 +83,8 @@
 .bell-list__item.is-new a { font-weight: 700; }
 .bell-list__item.is-seen a { color: var(--dc-ink-soft); }
 .bell-list__when { margin-inline-start: .6rem; font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }
+
+/* Suche in eigener, mittiger Zeile: neben Logo und Konto wurde sie zu schmal. */
+.site-header__inner { flex-wrap: wrap; row-gap: .6rem; }
+.site-header__search { order: 3; flex: 0 0 100%; max-width: 44rem; margin-inline: auto; }
+@media (max-width: 40rem) { .site-header__search { max-width: none; } }

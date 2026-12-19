@@ -1,0 +1,12 @@
+{
+  "edits": [
+    {
+      "old": "<h2>Externe Inhalte im Handbuch (nur mit deiner Zustimmung)</h2>",
+      "new": "<h2>Externe Inhalte in Handbuch, Fragen und Antworten (nur mit deiner Zustimmung)</h2>"
+    },
+    {
+      "old": "<p>Mitglieder können im Handbuch auf Videos und Bilder anderer Server verweisen.",
+      "new": "<p>Mitglieder können im Handbuch, in Fragen und in Antworten auf Videos und Bilder anderer Server verweisen."
+    }
+  ]
+}

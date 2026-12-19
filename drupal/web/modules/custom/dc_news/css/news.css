@@ -3,8 +3,5 @@
 .dc-news__versions li { margin: 0; }
 .dc-news__article { border-top: 1px solid color-mix(in srgb, currentColor 15%, transparent); margin-top: .75rem; padding-top: .5rem; }
 .dc-news__article h3 { margin: 0; font-size: 1.1rem; }
-.dc-news__date, .dc-news__kind { font-size: .85rem; opacity: .75; margin: 0; }
-.dc-news__kind { display: block; }
+.dc-news__date { font-size: .85rem; opacity: .75; margin: 0; }
 .dc-news__more { display: inline-block; margin: .75rem 1rem 0 0; }
-.dc-news-security ul { list-style: none; margin: 0; padding: 0; }
-.dc-news-security li { margin: 0 0 .6rem; overflow-wrap: anywhere; }

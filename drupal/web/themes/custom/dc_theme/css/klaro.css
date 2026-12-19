@@ -1,0 +1,28 @@
+/*
+ * Einwilligungs-Fenster (Klaro) in den Farben des Themes, hell und dunkel.
+ * Die ID hebt die Vorgaben der Klaro-Bibliothek auf.
+ */
+#klaro .klaro { font-family: var(--dc-font); }
+#klaro .klaro .cm-bg { background: rgb(0 0 0 / .65); }
+#klaro .klaro .cm-modal.cm-klaro,
+#klaro .klaro .cookie-notice { background: var(--dc-surface); color: var(--dc-ink); border: 1px solid var(--dc-line); border-radius: var(--dc-radius); box-shadow: var(--dc-shadow); }
+#klaro .klaro .cm-header,
+#klaro .klaro .cm-footer { border-color: var(--dc-line); background: transparent; }
+#klaro .klaro h1, #klaro .klaro h1.title { color: var(--dc-ink); font-family: var(--dc-display); }
+#klaro .klaro p, #klaro .klaro span, #klaro .klaro li, #klaro .klaro strong { color: var(--dc-ink); }
+#klaro .klaro .cm-list-description, #klaro .klaro .cm-list-description span,
+#klaro .klaro .purposes, #klaro .klaro .cm-required, #klaro .klaro .cm-powered-by a { color: var(--dc-ink-soft); }
+#klaro .klaro a { color: var(--dc-link); }
+#klaro .klaro hr, #klaro .klaro .cm-toggle-all { border-color: var(--dc-line); }
+#klaro .klaro .hide svg line { stroke: var(--dc-ink); }
+#klaro .klaro .cm-switch .slider { background-color: var(--dc-surface-2); border: 1px solid var(--dc-line); box-shadow: none; }
+#klaro .klaro .cm-switch .slider::before { background-color: var(--dc-ink-soft); }
+#klaro .klaro .cm-list-input:checked + .cm-list-label .slider,
+#klaro .klaro .cm-list-input.required + .cm-list-label .slider { background: var(--dc-brand); border-color: var(--dc-brand); }
+#klaro .klaro .cm-list-input:checked + .cm-list-label .slider::before,
+#klaro .klaro .cm-list-input.required + .cm-list-label .slider::before { background-color: var(--dc-brand-ink); }
+#klaro .klaro .cm-list-input.required + .cm-list-label .slider { opacity: .55; }
+#klaro .klaro .cm-list-input:focus-visible + .cm-list-label .slider { outline: 2px solid var(--dc-focus); outline-offset: 2px; }
+#klaro .klaro .cm-btn { background: var(--dc-surface-2); color: var(--dc-ink); border: 1px solid var(--dc-line); border-radius: var(--dc-radius-pill); font-weight: 700; }
+#klaro .klaro .cm-btn.cm-btn-success, #klaro .klaro .cm-btn.cm-btn-accept, #klaro .klaro .cm-btn.cm-btn-accept-all { background: var(--dc-grad); color: var(--dc-brand-ink); border-color: transparent; }
+#klaro .klaro .cm-btn:focus-visible, #klaro .klaro a:focus-visible, #klaro .klaro button:focus-visible { outline: 2px solid var(--dc-focus); outline-offset: 2px; }

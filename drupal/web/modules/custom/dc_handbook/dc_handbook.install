@@ -120,7 +120,7 @@ function dc_handbook_configure_klaro(): void {
   if (!$storage->load('external_images')) {
     $storage->create([
       'langcode' => 'de', 'id' => 'external_images', 'label' => 'Bilder von fremden Servern',
-      'description' => 'Bilder, die Mitglieder im Handbuch von anderen Servern verlinken. Beim Laden erfährt der jeweilige Anbieter Ihre IP-Adresse.',
+      'description' => 'Bilder, die Mitglieder im Handbuch, in Fragen und Antworten von anderen Servern verlinken. Beim Laden erfährt der jeweilige Anbieter Ihre IP-Adresse.',
       'status' => TRUE, 'default' => FALSE, 'purposes' => ['external_content'], 'cookies' => [], 'required' => FALSE, 'opt_out' => FALSE,
       'only_once' => FALSE, 'info_url' => '', 'privacy_policy_url' => '', 'javascripts' => [], 'callback_code' => '',
       'on_init' => '', 'on_accept' => '', 'on_decline' => '', 'wrapper_identifier' => [], 'attachments' => [], 'weight' => 5,

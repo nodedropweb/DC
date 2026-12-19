@@ -123,6 +123,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [x] 2026-12-19 · Neuigkeiten oben auf der Startseite: aktuelle Versionen, Sicherheitsmeldungen, Artikel der Redaktion (`dc_news`, ADR-0062); Systemanforderungen in `docs/systemanforderungen.md`
   - [x] 2026-12-19 · Synapse auf 1.167.1 aktualisiert, Verwaltung beschrieben (ADR-0063)
   - [x] 2026-12-19 · Eigene Chat-Oberfläche mit Anmeldung über Drupal Center, Knopf „Chat öffnen“ im Profil (ADR-0064)
+  - [x] 2026-12-19 · Videos und Bild-Links in Fragen und Antworten (Laden erst nach Klick), Suche in eigener Zeile, Sicherheitsmeldungen und Einwilligungs-Fenster im Design (ADR-0065)
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 

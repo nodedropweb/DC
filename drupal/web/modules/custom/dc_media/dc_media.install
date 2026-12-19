@@ -1,0 +1,46 @@
+<?php
+
+/**
+ * @file
+ * Richtet Knöpfe und Filter für das Textformat der Fragen und Antworten ein.
+ */
+
+declare(strict_types=1);
+
+use Drupal\editor\Entity\Editor;
+use Drupal\filter\Entity\FilterFormat;
+
+/**
+ * Implements hook_install().
+ */
+function dc_media_install(): void {
+  if ($format = FilterFormat::load('forum_html')) {
+    $format->setFilterConfig('dc_media_click_to_load', ['status' => TRUE, 'weight' => 30])->save();
+  }
+  // Dienstbeschreibung im Einwilligungs-Fenster: Bilder auch aus Beiträgen.
+  $app = \Drupal::configFactory()->getEditable('klaro.klaro_app.external_images');
+  if (!$app->isNew()) {
+    $app->set('description', str_replace('im Handbuch von', 'im Handbuch, in Fragen und Antworten von', (string) $app->get('description')))->save();
+  }
+  if ($editor = Editor::load('forum_html')) {
+    $settings = $editor->getSettings();
+    $items = $settings['toolbar']['items'] ?? [];
+    if (!in_array('dcVideo', $items, TRUE)) {
+      $at = array_search('link', $items, TRUE);
+      array_splice($items, $at === FALSE ? count($items) : $at + 1, 0, ['dcVideo', 'dcImage']);
+      $settings['toolbar']['items'] = $items;
+      $editor->setSettings($settings)->save();
+    }
+  }
+}
+
+/**
+ * Implements hook_uninstall().
+ */
+function dc_media_uninstall(): void {
+  if ($editor = Editor::load('forum_html')) {
+    $settings = $editor->getSettings();
+    $settings['toolbar']['items'] = array_values(array_diff($settings['toolbar']['items'] ?? [], ['dcVideo', 'dcImage']));
+    $editor->setSettings($settings)->save();
+  }
+}

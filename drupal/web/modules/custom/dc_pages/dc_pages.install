@@ -81,8 +81,22 @@ function dc_pages_update_10001(): string {
  * gemeldet. Ein zweiter Lauf ändert nichts.
  */
 function dc_pages_update_10002(): string {
+  return _dc_pages_apply_edits('datenschutz-nachtrag.yml', 'Klaro, externe Medien, Suche und Termine ergänzt (ADR-0056).');
+}
+
+/**
+ * Datenschutzerklärung: externe Medien auch in Fragen und Antworten (ADR-0065).
+ */
+function dc_pages_update_10003(): string {
+  return _dc_pages_apply_edits('datenschutz-medien.yml', 'Externe Medien in Fragen und Antworten ergänzt (ADR-0065).');
+}
+
+/**
+ * Ersetzt bekannte Sätze der Datenschutzerklärung; Handänderungen bleiben.
+ */
+function _dc_pages_apply_edits(string $file, string $log): string {
   $dir = \Drupal::service('extension.list.module')->getPath('dc_pages') . '/data';
-  $edits = Yaml::decode((string) file_get_contents($dir . '/datenschutz-nachtrag.yml'))['edits'] ?? [];
+  $edits = Yaml::decode((string) file_get_contents($dir . '/' . $file))['edits'] ?? [];
   $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'static_page', 'title' => 'Datenschutz']);
   $node = $nodes ? reset($nodes) : NULL;
   if (!$node) {
@@ -106,7 +120,7 @@ function dc_pages_update_10002(): string {
   if ($done) {
     $node->set('field_page_body', ['value' => $body, 'format' => $node->get('field_page_body')->format]);
     $node->setNewRevision(TRUE);
-    $node->setRevisionLogMessage('Klaro, externe Medien, Suche und Termine ergänzt (ADR-0056).');
+    $node->setRevisionLogMessage($log);
     $node->save();
   }
   return "Datenschutzerklärung: $done Stellen ergänzt, $skipped von Hand geändert und deshalb nicht angefasst.";

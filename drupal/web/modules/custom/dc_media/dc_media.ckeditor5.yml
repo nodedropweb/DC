@@ -1,0 +1,16 @@
+dc_media_buttons:
+  ckeditor5:
+    plugins:
+      - dcMedia.DcMedia
+  drupal:
+    label: Externe Medien
+    library: dc_media/editor
+    toolbar_items:
+      dcVideo:
+        label: YouTube-Video
+      dcImage:
+        label: Bild per Link
+    elements: false
+    conditions:
+      plugins:
+        - ckeditor5_link

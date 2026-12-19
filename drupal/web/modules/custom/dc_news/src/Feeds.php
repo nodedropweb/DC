@@ -91,6 +91,23 @@ final class Feeds {
   }
 
   /**
+   * Trennt „Projekt - Einstufung - Art - SA-Nummer“ in Überschrift und Zusatz.
+   *
+   * @return array{title:string,detail:string}
+   *   Andere Titel bleiben ganz die Überschrift.
+   */
+  public static function splitAdvisory(string $title): array {
+    $parts = explode(' - ', $title);
+    if (count($parts) < 4 || !str_starts_with((string) end($parts), 'SA-')) {
+      return ['title' => $title, 'detail' => ''];
+    }
+    array_pop($parts);
+    $type = array_pop($parts);
+    $risk = array_pop($parts);
+    return ['title' => implode(' - ', $parts), 'detail' => $risk . ' · ' . $type];
+  }
+
+  /**
    * Ruft alle Feeds ab. Bei einem Fehler bleibt der letzte Stand erhalten.
    */
   public function refresh(): void {

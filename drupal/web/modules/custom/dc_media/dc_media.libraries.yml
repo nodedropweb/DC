@@ -1,0 +1,5 @@
+editor:
+  js:
+    js/ckeditor5-dc-media.js: {}
+  dependencies:
+    - core/ckeditor5

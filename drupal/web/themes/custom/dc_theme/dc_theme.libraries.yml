@@ -7,6 +7,7 @@ global:
       css/forms.css: {}
       css/editor.css: {}
       css/tables.css: {}
+      css/klaro.css: {}
       css/hovercard.css: {}
       components/badge/badge.css: {}
       components/avatar/avatar.css: {}
