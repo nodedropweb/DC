@@ -11,6 +11,7 @@ declare(strict_types=1);
  * Implements hook_install().
  */
 function dc_profile_install(): void {
+  dc_profile_enable_self_cancel();
   $repository = \Drupal::service('entity_display.repository');
   $form = $repository->getFormDisplay('user', 'user');
   $form->setComponent('field_dc_role', ['type' => 'options_select', 'weight' => 60])
@@ -28,4 +29,22 @@ function dc_profile_install(): void {
       'settings' => ['trim_length' => 80, 'rel' => 'nofollow ugc noopener', 'target' => '_blank', 'url_only' => FALSE, 'url_plain' => FALSE],
     ])
     ->save();
+}
+
+/**
+ * Mitglieder dürfen ihr Konto selbst löschen; Beiträge bleiben anonym (ADR-0067).
+ *
+ * Die Bestätigung kommt per E-Mail. Die Methode ist fest, Mitglieder wählen
+ * nicht zwischen Sperren und Löschen.
+ */
+function dc_profile_enable_self_cancel(): void {
+  \Drupal::configFactory()->getEditable('user.settings')->set('cancel_method', 'user_cancel_reassign')->save();
+  \Drupal\user\Entity\Role::load('authenticated')?->grantPermission('cancel account')->save();
+}
+
+/**
+ * Selbst-Austritt auf bestehenden Installationen freischalten (ADR-0067).
+ */
+function dc_profile_update_10001(): void {
+  dc_profile_enable_self_cancel();
 }

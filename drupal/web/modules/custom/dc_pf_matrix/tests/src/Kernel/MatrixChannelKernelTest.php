@@ -72,6 +72,19 @@ final class MatrixChannelKernelTest extends KernelTestBase {
     $this->setSetting('dc_public_base_url', 'https://drupal.example.test');
   }
 
+  /**
+   * Beim Löschen eines Kontos wird die Matrix-Löschung vorgemerkt.
+   */
+  public function testDeletingAccountQueuesMatrixRemoval(): void {
+    $user = User::create(['name' => 'geht', 'status' => 1]);
+    $user->save();
+    $uid = (int) $user->id();
+    $this->container->get('user.data')->set('dc_pf_matrix', $uid, 'room_id', '!abc:example.test');
+    $user->delete();
+    $item = $this->container->get('queue')->get('dc_matrix_leave')->claimItem();
+    $this->assertSame(['uid' => $uid, 'room' => '!abc:example.test'], $item->data);
+  }
+
   private function channel(): DcMatrix {
     return $this->container->get('push_framework.channel.plugin.manager')->createInstance('dc_matrix');
   }

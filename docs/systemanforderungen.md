@@ -27,6 +27,7 @@ Das ist **kein Lasttest**. Unter Last und mit dem Altbestand steigt der Bedarf d
 - Drei Hostnamen mit DNS-Einträgen: Drupal, Matrix (`MATRIX_HOST`) und Chat (`CHAT_HOST`).
 - `MATRIX_SERVER_NAME` vor dem ersten Start festlegen; er lässt sich später nicht ändern.
 - SMTP-Zugang, Datensicherung für beide Datenbanken, Dateien und Synapse-Daten (`docs/backup.md`), dazu ein zweiter Speicherort.
+- Zeitplan für `scripts/matrix-austritt.sh` (alle 5 Minuten).
 - Föderation ist abgeschaltet (keine Verbindung zu fremden Matrix-Servern).
 
 ## Vor dem Live-Betrieb

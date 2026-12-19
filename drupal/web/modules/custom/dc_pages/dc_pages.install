@@ -92,6 +92,13 @@ function dc_pages_update_10003(): string {
 }
 
 /**
+ * Datenschutzerklärung: Konto selbst löschen (ADR-0067).
+ */
+function dc_pages_update_10004(): string {
+  return _dc_pages_apply_edits('datenschutz-austritt.yml', 'Selbst-Austritt ergänzt (ADR-0067).');
+}
+
+/**
  * Ersetzt bekannte Sätze der Datenschutzerklärung; Handänderungen bleiben.
  */
 function _dc_pages_apply_edits(string $file, string $log): string {

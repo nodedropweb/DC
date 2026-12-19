@@ -125,6 +125,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [x] 2026-12-19 · Eigene Chat-Oberfläche mit Anmeldung über Drupal Center, Knopf „Chat öffnen“ im Profil (ADR-0064)
   - [x] 2026-12-19 · Videos und Bild-Links in Fragen und Antworten (Laden erst nach Klick), Suche in eigener Zeile, Sicherheitsmeldungen und Einwilligungs-Fenster im Design (ADR-0065)
   - [x] 2026-12-19 · Verschlüsselte Sicherung mit Prüfskript (ADR-0066, docs/backup.md); offen: zweiter Speicherort, Ausfallmeldung
+  - [x] 2026-12-19 · Mitglieder können ihr Konto selbst löschen, Beiträge bleiben bei „Anonym“, Matrix-Konto wird mitgelöscht (ADR-0067)
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
