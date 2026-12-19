@@ -70,3 +70,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0063](0063-synapse-aktuell-und-verwaltung.md) | Synapse aktuell halten und verwalten | akzeptiert |
 | [0064](0064-eigene-chat-oberflaeche.md) | Eigene Chat-Oberfläche (Element Web) | akzeptiert |
 | [0065](0065-externe-medien-in-beitraegen.md) | Externe Videos und Bilder in Fragen und Antworten | akzeptiert |
+| [0066](0066-backup.md) | Verschlüsselte Sicherung | akzeptiert |
