@@ -23,3 +23,20 @@ input.error, textarea.error, select.error { border-color: var(--dc-danger); }
 .filter-help a { color: var(--dc-link); }
 .projects-filter { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: flex-end; margin-block: 1rem; }
 .projects-filter .form-item, .projects-filter .form-actions { margin: 0; }
+
+/* Anleitung über dem Formular für neue Fragen (ADR-0068) */
+.question-guide {
+  margin-bottom: 1.5rem;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--dc-line);
+  border-radius: var(--dc-radius-s);
+  background: var(--dc-surface);
+  font-size: var(--dc-fs-sm);
+}
+.question-guide h2 {
+  margin-top: 0;
+  font-size: 1.1rem;
+}
+.question-guide p {
+  max-width: none;
+}

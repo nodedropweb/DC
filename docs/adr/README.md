@@ -72,3 +72,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0065](0065-externe-medien-in-beitraegen.md) | Externe Videos und Bilder in Fragen und Antworten | akzeptiert |
 | [0066](0066-backup.md) | Verschlüsselte Sicherung | akzeptiert |
 | [0067](0067-selbst-austritt.md) | Mitglieder löschen ihr Konto selbst | akzeptiert |
+| [0068](0068-anleitung-beim-fragen.md) | Anleitung beim Stellen einer Frage | akzeptiert |

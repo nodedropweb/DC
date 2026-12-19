@@ -16,6 +16,14 @@ use Drupal\Core\Url;
  * Gravatar, kein externes Bild) und Links.
  */
 function dc_theme_preprocess_page(array &$variables): void {
+  // Frageseiten und Formulare brauchen Platz: dort ohne rechte Spalte.
+  $variables['#cache']['contexts'][] = 'route';
+  $match = \Drupal::routeMatch();
+  $node = $match->getParameter('node');
+  if (in_array($match->getRouteName(), ['node.add', 'entity.node.edit_form'], TRUE)
+    || ($match->getRouteName() === 'entity.node.canonical' && $node instanceof \Drupal\node\NodeInterface && $node->bundle() === 'question')) {
+    $variables['page']['sidebar_second'] = [];
+  }
   $account = \Drupal::currentUser();
   $header = [
     'home_url' => Url::fromRoute('<front>')->toString(),
