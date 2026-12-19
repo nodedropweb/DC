@@ -19,10 +19,10 @@ pre { background: var(--dc-surface); border: 1px solid var(--dc-line); border-ra
 
 /* Seitenaufbau: Kopf, Kategorien links, Inhalt */
 .dc-page { min-height: 100vh; display: flex; flex-direction: column; }
-.dc-body { display: grid; grid-template-columns: 15rem minmax(0, 1fr); gap: 2rem; width: 100%; max-width: 76rem; margin: 0 auto; padding: 1.5rem 1rem 3rem; flex: 1; }
+.dc-body { display: grid; grid-template-columns: var(--dc-side-left) minmax(0, 1fr); gap: var(--dc-space); width: 100%; max-width: var(--dc-page-max); margin: 0 auto; padding: 1.5rem 1rem 3rem; flex: 1; }
 .dc-main { min-width: 0; }
 .dc-footer { border-top: 1px solid var(--dc-line); padding: 1.5rem 1rem; color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); }
-.dc-footer__inner { max-width: 76rem; margin: 0 auto; }
+.dc-footer__inner { max-width: var(--dc-page-max); margin: 0 auto; }
 .dc-footer__nav ul { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; }
 .dc-footer__nav a { color: var(--dc-ink-soft); }
 .dc-footer__nav a:hover { color: var(--dc-ink); }
@@ -54,7 +54,7 @@ pre { background: var(--dc-surface); border: 1px solid var(--dc-line); border-ra
 /* Formulare (Frage stellen, Antworten) */
 form label { display: block; font-weight: 600; margin: 1rem 0 .25rem; }
 input[type="text"], input[type="password"], input[type="email"], select, textarea {
-  width: 100%; max-width: 48rem; font: inherit; color: var(--dc-ink); background: var(--dc-surface);
+  width: 100%; font: inherit; color: var(--dc-ink); background: var(--dc-surface);
   border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); padding: .55rem .75rem; }
 textarea { font-family: var(--dc-font); }
 .messages, [role="alert"], [data-drupal-messages] { background: var(--dc-brand-tint); border-radius: var(--dc-radius-s); padding: .5rem 1rem; margin-bottom: 1rem; }

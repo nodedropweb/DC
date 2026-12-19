@@ -1,0 +1,5 @@
+dc_news.list:
+  title: Neuigkeiten
+  route_name: dc_news.list
+  menu_name: main
+  weight: 45

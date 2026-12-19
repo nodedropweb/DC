@@ -36,6 +36,11 @@
 
   --dc-radius-s: 10px; --dc-radius: 14px; --dc-radius-pill: 999px;
   --dc-gap: 1rem;
+  /* Seitenraster: wächst mit dem Fenster, mit Unter- und Obergrenze. */
+  --dc-page-max: min(110rem, max(76rem, 92vw));
+  --dc-side-left: clamp(12rem, 16vw, 18rem);
+  --dc-side-right: clamp(14rem, 19vw, 22rem);
+  --dc-space: clamp(1rem, 2.5vw, 2.5rem);
 }
 
 /* Hell: nur auf Wunsch (Umschalter), eigene Abstimmung auf dasselbe Violett */

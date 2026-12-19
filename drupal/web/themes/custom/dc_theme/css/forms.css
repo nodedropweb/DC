@@ -1,5 +1,5 @@
 /* Formulare im Frontend-Theme: Beiträge, Antworten, Ausschreibungen (ADR-0042) */
-.node-form, .comment-form { max-width: 52rem; }
+.node-form, .comment-form { max-width: 72rem; }
 .layout-node-form { display: grid; gap: 1.25rem; }
 .layout-region-node-secondary { border: 1px solid var(--dc-line); border-radius: var(--dc-radius); background: var(--dc-surface); padding: .25rem 1rem; }
 .form-item { margin: 0 0 1.1rem; }
@@ -10,7 +10,7 @@ fieldset legend, .fieldset__legend { font-weight: 700; padding: 0 .4rem; color: 
 .form-radios .form-item, .form-checkboxes .form-item { margin: .35rem 0; }
 .form-radios label, .form-checkboxes label, .form-item__label.option { display: inline; font-weight: 500; margin: 0 0 0 .4rem; }
 input[type="checkbox"], input[type="radio"] { accent-color: var(--dc-brand); width: 1.1rem; height: 1.1rem; vertical-align: -.15rem; }
-input[type="number"], input[type="url"], input[type="tel"], input[type="date"], input[type="file"] { width: 100%; max-width: 48rem; font: inherit; color: var(--dc-ink); background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); padding: .55rem .7rem; }
+input[type="number"], input[type="url"], input[type="tel"], input[type="date"], input[type="file"] { width: 100%; font: inherit; color: var(--dc-ink); background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); padding: .55rem .7rem; }
 select { padding: .55rem .7rem; }
 details { border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); background: var(--dc-surface); margin: 1rem 0; }
 details > summary { cursor: pointer; padding: .6rem 1rem; font-weight: 600; }

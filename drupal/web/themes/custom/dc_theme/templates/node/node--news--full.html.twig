@@ -1,0 +1,10 @@
+{#
+  News-Artikel: Kopf wie bei den Fragen (Herkunft, Verfasser, Datum), dann Titel und Text.
+#}
+<article{{ attributes.addClass('question') }}>
+  <p class="question__meta"><a href="{{ path('dc_news.list') }}">{{ 'Neuigkeiten'|t }}</a> · {{ author_name }} · {{ date }}</p>
+  <h1 class="question__title">{{ label }}</h1>
+  <div{{ content_attributes.addClass('question__body') }}>
+    {{ content }}
+  </div>
+</article>

@@ -57,12 +57,12 @@ input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focu
 @media (max-width: 52rem) { .dc-body { grid-template-columns: minmax(0, 1fr); padding-top: 1rem; } .dc-sidebar { min-width: 0; } }
 
 /* Rechte Spalte: offene Ausschreibungen (ADR-0042) */
-.dc-body--right { grid-template-columns: minmax(0, 1fr) 17.5rem; max-width: 84rem; }
-.dc-body--left.dc-body--right { grid-template-columns: 15rem minmax(0, 1fr) 17.5rem; }
+.dc-body--right { grid-template-columns: minmax(0, 1fr) var(--dc-side-right); }
+.dc-body--left.dc-body--right { grid-template-columns: var(--dc-side-left) minmax(0, 1fr) var(--dc-side-right); }
 .dc-aside { min-width: 0; align-self: start; position: sticky; top: 1rem; }
 .dc-aside .block__title, .dc-aside h2 { font-family: var(--dc-display); font-size: var(--dc-fs-md); margin: 0 0 .75rem; letter-spacing: .02em; }
 @media (max-width: 64rem) {
-  .dc-body--left.dc-body--right { grid-template-columns: 15rem minmax(0, 1fr); }
+  .dc-body--left.dc-body--right { grid-template-columns: var(--dc-side-left) minmax(0, 1fr); }
   .dc-aside { grid-column: 1 / -1; position: static; }
 }
 @media (max-width: 52rem) {

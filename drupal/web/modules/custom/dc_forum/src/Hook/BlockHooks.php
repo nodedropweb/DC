@@ -12,7 +12,7 @@ use Drupal\Core\Session\AccountInterface;
 use Drupal\block\BlockInterface;
 
 /**
- * Auf Fragenseiten steht der Titel als H1 im Beitrag selbst (mit Kategorie davor),
+ * Auf Fragen- und Artikelseiten steht der Titel als H1 im Beitrag selbst (mit Angaben davor),
  * auf der Fragenliste im Kopfbereich (Komponente hero).
  *
  * Der Seitentitel-Block würde ihn doppeln. Überall sonst bleibt er sichtbar,
@@ -31,7 +31,7 @@ final class BlockHooks {
       return AccessResult::forbidden()->addCacheContexts(['route']);
     }
     $node = $this->routeMatch->getRouteName() === 'entity.node.canonical' ? $this->routeMatch->getParameter('node') : NULL;
-    $hide = is_object($node) && method_exists($node, 'bundle') && $node->bundle() === 'question';
+    $hide = is_object($node) && method_exists($node, 'bundle') && in_array($node->bundle(), ['question', 'news'], TRUE);
     return AccessResult::forbiddenIf($hide)->addCacheContexts(['route'])->addCacheTags($hide ? ['node:' . $node->id()] : []);
   }
 
