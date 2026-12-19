@@ -98,6 +98,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-19 · Übersetzer-Profil von localize.drupal.org mit Stufen und deutsche Termine von Drupical (ADR-0051 Nachtrag, ADR-0053).
 - [x] 2026-12-19 · Einwilligungsmanager Klaro für fremde Medien im Handbuch (ohne Banner, Dienste standardmäßig aus), Better Embed bewusst nicht eingebaut (ADR-0054); fehlende Kategorien „Drupal Jobs“ und „Das Handbuch auf Drupal Center“ ergänzt.
 - [x] 2026-12-19 · Drupal-12-Kompatibilität geprüft (Upgrade Status, Rector, Tests auf 12.0.1) und der eigene Code angepasst, Bericht mit offenen Punkten (ADR-0055); Link „Datenschutz-Einstellungen“ in der Fußzeile.
+- [x] 2026-12-19 · Docker-Images auf PHP 8.5 (`drupal:11-php8.5-fpm-alpine`), alle Tests und Seiten geprüft (ADR-0055, Nachtrag).
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 

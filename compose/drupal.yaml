@@ -31,7 +31,7 @@ services:
     build:
       context: ./docker/drupal
       args:
-        PHP_IMAGE: ${PHP_IMAGE:-drupal:11-php8.3-fpm-alpine}
+        PHP_IMAGE: ${PHP_IMAGE:-drupal:11-php8.5-fpm-alpine}
         INSTALL_PHPREDIS: ${INSTALL_PHPREDIS:-1}
     restart: unless-stopped
     depends_on:

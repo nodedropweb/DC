@@ -15,3 +15,9 @@ Drupal 12.0.1 ist erschienen (PHP 8.5, PHPUnit 12, Symfony 8). Vor weiteren Funk
 ## Folgen
 - Unser Code läuft auf Drupal 11.5.1 und 12.0.1. Tests: alle grün auf 11.5; auf 12 alle bis auf zwei OIDC-Tests, die an `consumers` scheitern.
 - Offene Punkte stehen im Bericht (fremde Module, PHP 8.5 in den Images, Drush-Befehl, Browser-Durchlauf unter 12, Update einer bestehenden Datenbank).
+
+## Nachtrag: PHP 8.5 in den Images (2026-12-19)
+- Basis-Image jetzt `drupal:11-php8.5-fpm-alpine` (Dockerfile, `.env.example`, `compose/drupal.yaml`); `Dockerfile.release` erbt es über `BASE_IMAGE`. Drupal 11.5.1 läuft darauf, phpredis lässt sich mit PHP 8.5 bauen und wird geladen.
+- Geprüft: Container neu gebaut und gestartet, Drush meldet Drupal 11.5.1 und „Bootstrap successful“, zehn Seiten antworten mit 200, alle Tests aller Module grün (wie zuvor).
+- Der Wechsel auf `drupal:12-php8.5-fpm-alpine` bleibt von den fremden Modulen abhängig (siehe Bericht).
+

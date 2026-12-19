@@ -1,4 +1,4 @@
-ARG PHP_IMAGE=drupal:11-php8.3-fpm-alpine
+ARG PHP_IMAGE=drupal:11-php8.5-fpm-alpine
 FROM ${PHP_IMAGE}
 # phpredis für den Redis-Cache-Backend (Standard: an). Ohne Erweiterung fällt settings.php
 # automatisch auf den Datenbank-Cache zurück. Abschalten: INSTALL_PHPREDIS=0 (z. B. ohne Alpine-Mirror).

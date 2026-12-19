@@ -8,7 +8,7 @@ Stand: 2026-12-19 · geprüft gegen Drupal 12.0.1 (PHP 8.5, PHPUnit 12) und Drup
 - **Alle Tests laufen unter Drupal 12.0.1 und Drupal 11.5.1**, außer den OIDC-Tests unter Drupal 12 (blockiert durch ein fremdes Modul, siehe „Was noch fehlt“).
 - **Eine frische Drupal-12-Instanz mit allen eigenen Modulen und dem Theme startet.** Alle geprüften Seiten antworten mit 200, das Fehlerprotokoll bleibt leer.
 - **Nicht bereit sind fremde Module:** `simple_oauth` (samt `consumers`), `votingapi`, `ckeditor5_fullscreen`, `honeypot`, `comment_mover`, `matrix_api` (aktuelle Version) und `redis` (stabile Version) haben noch keine Drupal-12-Version. Dazu kommt Drush 13: Für Drupal 12 gibt es nur `14.x-dev`. Das ist die Hauptlücke, und sie liegt außerhalb unseres Codes.
-- Drupal 12 braucht **PHP 8.5**. Unser Dev-Stack und die Docker-Images laufen mit PHP 8.3.
+- Drupal 12 braucht **PHP 8.5**. Unser Dev-Stack und die Docker-Images laufen seit dem 2026-12-19 darauf.
 
 ## Werkzeuge und Vorgehen
 
@@ -78,7 +78,7 @@ Schon Drupal-12-fähig: `search_api` 1.44, `smtp` 1.6, `danse` 2.3.8, `push_fram
 
 ### Eigener Code und Betrieb
 
-1. **PHP 8.5** im Dev-Stack und in den Docker-Images (`docker/drupal/Dockerfile`, `Dockerfile.release`). Das Basis-Image `drupal:12-php8.5-…` muss geprüft werden. Die Testumgebung dafür (`php:8.5-cli-alpine`) funktioniert mit allen verwendeten Erweiterungen (`gd`, `pdo_mysql`, `pdo_sqlite`, `intl`, `zip`, `bcmath`, `opcache`); `phpredis` mit PHP 8.5 wurde nicht geprüft.
+1. ~~**PHP 8.5** im Dev-Stack und in den Docker-Images~~ erledigt (ADR-0055, Nachtrag): Images laufen auf `drupal:11-php8.5-fpm-alpine`. Offen bleibt der Wechsel auf `drupal:12-php8.5-fpm-alpine`. Das Basis-Image `drupal:12-php8.5-…` muss geprüft werden. Die Testumgebung dafür (`php:8.5-cli-alpine`) funktioniert mit allen verwendeten Erweiterungen (`gd`, `pdo_mysql`, `pdo_sqlite`, `intl`, `zip`, `bcmath`, `opcache`); `phpredis` mit PHP 8.5 wurde nicht geprüft.
 2. **Composer-Anhebung** (`core-recommended`, `core-composer-scaffold`, `core-project-message`, `core-recipe-unpack` auf `^12.0`, `drush` auf 14, dazu `core-dev ^12` für Tests). In der Testkopie erprobt, in der Haupt-`composer.json` noch nicht geändert, weil die fremden Module oben es verhindern.
 3. **Drush-Befehl `dc:user-export`**: Upgrade Status rät, ihn auf die neue Konsole von Drupal 12 (`vendor/bin/dr`) umzustellen. Mit Drush 14 läuft er unverändert, deshalb zählt das nicht als Blocker. Das Umstellen bleibt eine Aufgabe für später.
 4. **Nach Drupal 12, Drupal 13:** Code in `dc_theme.theme` ist seit 11.5 veraltet; die Hooks sollen in Klassen mit `#[Hook]` umziehen (Upgrade Status, „After Drupal 12“). Rector wollte außerdem `FencedCode::tips($long = FALSE)` auf `tips()` kürzen. Das haben wir nicht übernommen: Die Core-Filter in Drupal 12 benutzen dieselbe Schreibweise.
