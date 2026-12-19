@@ -296,13 +296,14 @@ final class ForumKernelTest extends KernelTestBase {
 
   public function testVersionsComeFromFieldConfig(): void {
     $all = $this->container->get('dc_forum.versions')->all();
-    $this->assertSame(['11', '10', '9', '8', '7', 'older'], array_map('strval', array_keys($all)));
-    $this->assertSame('Drupal 10', $all['10']);
+    $this->assertSame(['12', '11', '10', '9', '8', '7', 'older'], array_map('strval', array_keys($all)));
+    $this->assertSame('Drupal 10 (Support beendet)', $all['10']);
     $v = $this->container->get('dc_forum.versions');
     $this->assertTrue($v->isValid('11'));
+    $this->assertTrue($v->isValid('12'));
     $this->assertFalse($v->isValid(''));
-    $this->assertFalse($v->isValid('12'));
-    $this->assertSame('', $v->label('12'));
+    $this->assertFalse($v->isValid('13'));
+    $this->assertSame('', $v->label('13'));
   }
 
   public function testVersionFilterCombinesWithCategoryAndFilter(): void {
@@ -333,13 +334,13 @@ final class ForumKernelTest extends KernelTestBase {
     $this->assertStringContainsString('Nach Drupal-Version filtern', $html);
     $this->assertStringContainsString('Alle Versionen', $html);
     // Versionsumschalter behält den Filter, Filterumschalter behält die Version.
-    $this->assertMatchesRegularExpression('~href="[^"]*f=unbeantwortet[^"]*v=9|href="[^"]*v=9[^"]*f=unbeantwortet~', $html);
+    $this->assertMatchesRegularExpression('~href="[^"]*f=unbeantwortet[^"]*v=12|href="[^"]*v=12[^"]*f=unbeantwortet~', $html);
     $this->assertMatchesRegularExpression('~href="[^"]*(f=geloest[^"]*v=10|v=10[^"]*f=geloest)~', $html);
   }
 
   public function testUnknownVersionParameterIsIgnored(): void {
     $this->versioned('Sichtbar', 'A', '10');
-    foreach (['abc', '12', "10' OR 1=1"] as $bad) {
+    foreach (['abc', '13', "10' OR 1=1"] as $bad) {
       $this->assertStringContainsString('Sichtbar', $this->listHtml('/fragen', ['v' => $bad]), $bad);
     }
     $this->assertStringContainsString('Sichtbar', $this->listHtml('/fragen', ['v' => ['x']]), 'Array als Parameter wird ignoriert.');
@@ -352,7 +353,7 @@ final class ForumKernelTest extends KernelTestBase {
     $render = fn (Node $n) => (string) $this->container->get('renderer')->renderRoot(
       $this->container->get('entity_type.manager')->getViewBuilder('node')->view($n, 'full')
     );
-    $this->assertStringContainsString('Drupal 9', $render($with));
+    $this->assertStringContainsString('Drupal 9 (Support beendet)', $render($with));
     $this->assertStringNotContainsString('Drupal 9', $render($without));
   }
 
@@ -366,13 +367,13 @@ final class ForumKernelTest extends KernelTestBase {
 
     dc_forum_update_10002();
     $this->assertNotNull(\Drupal\field\Entity\FieldConfig::loadByName('node', 'question', 'field_drupal_version'));
-    $this->assertCount(6, $this->container->get('dc_forum.versions')->all());
+    $this->assertCount(7, $this->container->get('dc_forum.versions')->all());
     $form = \Drupal\Core\Entity\Entity\EntityFormDisplay::load('node.question.default');
     $this->assertNotNull($form->getComponent('field_drupal_version'));
     $this->assertSame(3, $form->getComponent('field_question_body')['weight']);
     $this->assertNotNull(\Drupal\Core\Entity\Entity\EntityViewDisplay::load('node.question.default')->getComponent('field_drupal_version'));
     dc_forum_update_10002();
-    $this->assertCount(6, $this->container->get('dc_forum.versions')->all(), 'Zweiter Lauf ändert nichts.');
+    $this->assertCount(7, $this->container->get('dc_forum.versions')->all(), 'Zweiter Lauf ändert nichts.');
   }
 
   private function listAs(?User $user, array $query = []): string {
@@ -468,6 +469,71 @@ final class ForumKernelTest extends KernelTestBase {
     $this->assertSame('footer', \Drupal\block\Entity\Block::load('dc_theme_account_menu')->getRegion(), 'Vom Team verschobener Block bleibt.');
     dc_forum_update_10003();
     $this->assertCount(2, \Drupal\block\Entity\Block::loadMultiple(['dc_theme_main_menu', 'dc_theme_account_menu']));
+  }
+
+  public function testOnlySupportedVersionsAreOffered(): void {
+    $v = $this->container->get('dc_forum.versions');
+    $this->assertSame(['12', '11'], array_map('strval', array_keys($v->supported())));
+    $this->assertTrue($v->isSupported('11'));
+    $this->assertFalse($v->isSupported('10'));
+    $this->assertFalse($v->isSupported('older'));
+    $this->assertFalse($v->isSupported('13'), 'Unbekannt ist nicht unterstützt.');
+  }
+
+  private function versionTabs(string $html): string {
+    $this->assertSame(1, preg_match('~<nav class="topic-tabs" aria-label="Nach Drupal-Version filtern">(.*?)</nav>~s', $html, $m));
+    return $m[1];
+  }
+
+  public function testVersionTabsListOnlySupportedVersionsUnlessAnOlderOneIsChosen(): void {
+    $this->versioned('Alt', 'A', '10');
+    $this->versioned('Neu', 'A', '12');
+    $tabs = $this->versionTabs($this->listHtml('/fragen', []));
+    foreach (['Alle Versionen', 'Drupal 12', 'Drupal 11'] as $label) {
+      $this->assertStringContainsString($label, $tabs);
+    }
+    $this->assertStringNotContainsString('Drupal 10', $tabs);
+    $this->assertStringNotContainsString('Support beendet', $tabs);
+    $this->assertMatchesRegularExpression('~Drupal 11.*Drupal 12|Drupal 12.*Drupal 11~s', $tabs);
+    $this->assertLessThan(strpos($tabs, 'Drupal 11'), strpos($tabs, 'Drupal 12'), 'Neueste zuerst.');
+    $older = $this->versionTabs($this->listHtml('/fragen', ['v' => '10']));
+    $this->assertStringContainsString('Drupal 10 (Support beendet)', $older, 'Gewählter älterer Filter bleibt sichtbar.');
+    $this->assertMatchesRegularExpression('~is-active"[^>]*>Drupal 10~', $older);
+    $this->assertStringContainsString('Alt', $this->listHtml('/fragen', ['v' => '10']), 'Alte Fragen bleiben auffindbar.');
+  }
+
+  public function testFormOffersOnlySupportedVersionsButKeepsCurrentOlderValue(): void {
+    $hook = new \Drupal\dc_forum\Hook\VersionHooks($this->container->get('dc_forum.versions'));
+    $field = \Drupal\field\Entity\FieldConfig::loadByName('node', 'question', 'field_drupal_version');
+    $all = ['_none' => '- Keine -', '12' => 'Drupal 12', '11' => 'Drupal 11', '10' => 'Drupal 10 (Support beendet)', 'older' => 'Älter'];
+    $options = $all;
+    $hook->optionsListAlter($options, ['fieldDefinition' => $field, 'entity' => NULL]);
+    $this->assertSame(['_none', '12', '11'], array_map('strval', array_keys($options)), 'Neue Frage: nur 11, 12 und neuer; "keine Angabe" bleibt.');
+    $old = $this->versioned('Alte Frage', 'A', '10');
+    $options = $all;
+    $hook->optionsListAlter($options, ['fieldDefinition' => $field, 'entity' => $old]);
+    $this->assertArrayHasKey('10', $options, 'Bestehende Frage behält ihren Wert bearbeitbar.');
+    $this->assertArrayNotHasKey('older', $options);
+    $other = ['x' => 'y'];
+    $hook->optionsListAlter($other, ['fieldDefinition' => \Drupal\field\Entity\FieldConfig::loadByName('node', 'question', 'field_question_body'), 'entity' => NULL]);
+    $this->assertSame(['x' => 'y'], $other, 'Andere Felder bleiben unberührt.');
+  }
+
+  public function testUpdateAddsDrupal12AndMarksOlderVersionsAndIsRepeatable(): void {
+    $this->container->get('module_handler')->loadInclude('dc_forum', 'install');
+    $storage = \Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_drupal_version');
+    $storage->setSetting('allowed_values', [
+      '11' => 'Drupal 11', '10' => 'Drupal 10', '9' => 'Drupal 9', '8' => 'Drupal 8', '7' => 'Drupal 7', 'older' => 'Älter als Drupal 7',
+    ])->save();
+    dc_forum_update_10004();
+    $all = $this->container->get('dc_forum.versions')->all();
+    $this->assertSame(['12', '11', '10', '9', '8', '7', 'older'], array_map('strval', array_keys($all)));
+    $this->assertSame('Drupal 12', $all['12']);
+    $this->assertSame('Drupal 11', $all['11']);
+    $this->assertSame('Drupal 7 (Support beendet)', $all['7']);
+    $this->assertSame('Älter als Drupal 7 (Support beendet)', $all['older']);
+    dc_forum_update_10004();
+    $this->assertSame($all, $this->container->get('dc_forum.versions')->all(), 'Zweiter Lauf ändert nichts.');
   }
 
 }

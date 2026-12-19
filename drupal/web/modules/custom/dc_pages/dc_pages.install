@@ -26,15 +26,22 @@ function dc_pages_install(): void {
  * Entwicklungsstand funktionieren; `OpenItems` und die Statusseite melden, was
  * vor dem Livegang noch offen ist.
  *
+ * @param string[]|null $only
+ *   Nur diese Adressen (Slugs) anlegen; NULL = alle. Das Update für bestehende Seiten legt
+ *   so nur die neu hinzugekommene Seite an und bringt keine bewusst gelöschten zurück.
+ *
  * @return int
  *   Anzahl neu angelegter Seiten.
  */
-function dc_pages_seed(): int {
+function dc_pages_seed(?array $only = NULL): int {
   $dir = \Drupal::service('extension.list.module')->getPath('dc_pages') . '/data';
   $rows = Yaml::decode((string) file_get_contents($dir . '/pages.yml'))['pages'] ?? [];
   $storage = \Drupal::entityTypeManager()->getStorage('node');
   $created = 0;
   foreach ($rows as $row) {
+    if ($only !== NULL && !in_array($row['slug'], $only, TRUE)) {
+      continue;
+    }
     $exists = $storage->getQuery()->accessCheck(FALSE)
       ->condition('type', 'static_page')->condition('title', $row['title'])->range(0, 1)->execute();
     if ($exists) {
@@ -57,4 +64,11 @@ function dc_pages_seed(): int {
     $created++;
   }
   return $created;
+}
+
+/**
+ * Legt die Seite „Übersetzen“ (Übersetzungsserver und Mitmachen) auf bestehenden Seiten an (ADR-0039).
+ */
+function dc_pages_update_10001(): string {
+  return 'Seite Übersetzen: ' . dc_pages_seed(['uebersetzen']) . ' angelegt.';
 }

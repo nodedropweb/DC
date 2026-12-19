@@ -1,0 +1,115 @@
+# Ein "Slot" der Anwendung (blue oder green), ADR-0038. Wird von scripts/deploy.sh gestartet:
+#   RELEASE=<tag> SLOT=blue docker compose -p dc-blue -f compose/slot.yaml --project-directory . up -d
+# Zwei Slots können gleichzeitig laufen: der alte bleibt live, während der neue gebaut, migriert und geprüft wird.
+# Gemeinsam genutzt werden Datenbank, Redis, Dateien und Netzwerke des Haupt-Stacks (compose.yaml, Projekt "dc").
+# Je Slot eigen: das interne Netz "app" (nginx <-> php-fpm), der Cache-Namensraum und der PHP-Speicher.
+name: dc-slot
+
+x-php-env: &php-env
+  DRUPAL_DB_HOST: drupal-db
+  DRUPAL_DB_DRIVER: mysql
+  DRUPAL_DB_NAME: drupal
+  DRUPAL_DB_USER: drupal
+  DRUPAL_DB_PORT: "3306"
+  REDIS_HOST: redis
+  MATRIX_API_URL: http://synapse:8008
+  MATRIX_SERVER_NAME: ${MATRIX_SERVER_NAME}
+  DRUPAL_HOST: ${DRUPAL_HOST}
+  DC_SLOT: ${SLOT:?SLOT fehlt (blue oder green)}
+  DC_RELEASE: ${RELEASE:?RELEASE fehlt}
+
+services:
+  app-php:
+    image: dc-php-release:${RELEASE}
+    restart: unless-stopped
+    environment: *php-env
+    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_oidc_client_secret, synapse_as_token]
+    volumes:
+      - drupal_files:/opt/drupal/web/sites/default/files
+      - drupal_private:/opt/drupal/private
+    tmpfs: [/tmp]
+    networks:
+      app: { aliases: [php] }
+      data-drupal: {}
+      bridge-matrix: {}
+      egress: {}
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    deploy:
+      resources:
+        limits: { memory: 1g }
+    healthcheck:
+      test: ["CMD-SHELL", "php-fpm -t >/dev/null 2>&1 || exit 1"]
+      interval: 5s
+      retries: 12
+
+  app-web:
+    image: dc-web-release:${RELEASE}
+    restart: unless-stopped
+    depends_on:
+      app-php: { condition: service_healthy }
+    volumes:
+      - drupal_files:/opt/drupal/web/sites/default/files:ro
+    networks:
+      app: {}
+      edge: { aliases: ["web-${SLOT}"] }
+    cap_drop: [ALL]
+    cap_add: [CHOWN, SETGID, SETUID, NET_BIND_SERVICE]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1/health"]
+      interval: 5s
+      retries: 12
+
+  # Cron läuft nur im aktiven Slot; deploy.sh beendet den alten Slot nach dem Umschalten.
+  app-cron:
+    image: dc-php-release:${RELEASE}
+    restart: unless-stopped
+    depends_on:
+      app-php: { condition: service_healthy }
+    command: ["sh", "-c", "while true; do sleep 300; vendor/bin/drush cron >/dev/null 2>&1 || echo 'cron fehlgeschlagen'; done"]
+    environment: *php-env
+    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_as_token]
+    volumes:
+      - drupal_files:/opt/drupal/web/sites/default/files
+      - drupal_private:/opt/drupal/private
+    tmpfs: [/tmp]
+    networks: [data-drupal, bridge-matrix, egress]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
+networks:
+  app:
+    internal: true
+  edge:
+    external: true
+    name: ${DC_BASE:-dc}_edge
+  data-drupal:
+    external: true
+    name: ${DC_BASE:-dc}_data-drupal
+  bridge-matrix:
+    external: true
+    name: ${DC_BASE:-dc}_bridge-matrix
+  egress:
+    external: true
+    name: ${DC_BASE:-dc}_egress
+
+volumes:
+  drupal_files:
+    external: true
+    name: ${DC_BASE:-dc}_drupal_files
+  drupal_private:
+    external: true
+    name: ${DC_BASE:-dc}_drupal_private
+
+secrets:
+  drupal_db_password:
+    file: ./secrets/drupal_db_password
+  drupal_hash_salt:
+    file: ./secrets/drupal_hash_salt
+  redis_password:
+    file: ./secrets/redis_password
+  synapse_oidc_client_secret:
+    file: ./secrets/synapse_oidc_client_secret
+  synapse_as_token:
+    file: ./secrets/synapse_as_token

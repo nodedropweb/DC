@@ -1,3 +1,8 @@
+dc_pages.uebersetzen:
+  title: 'Übersetzen'
+  url: 'internal:/uebersetzen'
+  menu_name: main
+  weight: 70
 dc_pages.infos:
   title: 'Über Drupal Center'
   url: 'internal:/infos'

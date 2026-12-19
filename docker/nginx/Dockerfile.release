@@ -1,0 +1,11 @@
+# Web-Image zum Release (ADR-0038): nginx mit Konfiguration und den statischen Dateien (web/) aus dem
+# passenden PHP-Release-Image, damit Code und Assets immer zusammenpassen.
+#   docker build -f docker/nginx/Dockerfile.release --build-arg APP_IMAGE=dc-php-release:<tag> -t dc-web-release:<tag> .
+ARG APP_IMAGE
+ARG NGINX_IMAGE=nginx:1.27-alpine
+
+FROM ${APP_IMAGE} AS app
+
+FROM ${NGINX_IMAGE}
+COPY docker/nginx/default.conf /etc/nginx/conf.d/default.conf
+COPY --from=app /opt/drupal/web /opt/drupal/web

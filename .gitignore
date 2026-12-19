@@ -5,3 +5,5 @@ secrets/*
 !secrets/.gitkeep
 # Drupal-Laufzeitdaten
 /web/sites/*/files
+# Laufzeitzustand von scripts/deploy.sh (aktiver Slot, Datenbank-Sicherungen, Proxy-Ziel), ADR-0038
+/deploy/

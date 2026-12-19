@@ -8,12 +8,13 @@ entity_type: node
 type: list_string
 settings:
   allowed_values:
+    - {value: '12', label: 'Drupal 12'}
     - {value: '11', label: 'Drupal 11'}
-    - {value: '10', label: 'Drupal 10'}
-    - {value: '9', label: 'Drupal 9'}
-    - {value: '8', label: 'Drupal 8'}
-    - {value: '7', label: 'Drupal 7'}
-    - {value: older, label: 'Älter als Drupal 7'}
+    - {value: '10', label: 'Drupal 10 (Support beendet)'}
+    - {value: '9', label: 'Drupal 9 (Support beendet)'}
+    - {value: '8', label: 'Drupal 8 (Support beendet)'}
+    - {value: '7', label: 'Drupal 7 (Support beendet)'}
+    - {value: older, label: 'Älter als Drupal 7 (Support beendet)'}
   allowed_values_function: ''
 module: options
 locked: false

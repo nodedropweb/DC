@@ -42,3 +42,6 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0035](0035-modernes-erscheinungsbild.md) | Modernes Erscheinungsbild im Dracula-Stil (löst die Farben aus ADR-0018 ab) | akzeptiert (Dev) |
 | [0036](0036-kopfbereich-und-navigation.md) | Kopfbereich der Fragenliste, Hauptnavigation und Zweitnavigation | akzeptiert (Dev) |
 | [0037](0037-usergroups-raster-liste-logos.md) | Usergroups als Raster oder Liste, mit Logos | akzeptiert (Dev) |
+| [0038](0038-updates-ohne-ausfall.md) | Updates ohne Ausfall: Release-Images, Blau-Grün-Slots, sanftes Umschalten im Proxy | akzeptiert (Dev getestet) |
+| [0039](0039-seite-uebersetzungsserver.md) | Seite zum Übersetzungsserver statt bloßem Link | akzeptiert (Dev) |
+| [0040](0040-nur-unterstuetzte-drupal-versionen.md) | Im Forum nur Drupal 11, 12 und neuer | akzeptiert (Dev) |

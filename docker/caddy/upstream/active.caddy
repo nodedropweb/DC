@@ -1,0 +1,4 @@
+# Standard-Ziel des Reverse-Proxys (Entwicklung: ein einzelner Web-Container).
+# Im Betrieb schreibt scripts/deploy.sh nach deploy/caddy/active.caddy (ADR-0038) und lädt Caddy sanft neu;
+# dann zeigt dieser Eintrag auf den aktiven Slot (web-blue oder web-green).
+reverse_proxy web:80

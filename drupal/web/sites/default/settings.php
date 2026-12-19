@@ -67,3 +67,12 @@ if (extension_loaded('redis')
   $settings['container_yamls'][] = DRUPAL_ROOT . '/modules/contrib/redis/redis.services.yml';
   $class_loader->addPsr4('Drupal\\redis\\', DRUPAL_ROOT . '/modules/contrib/redis/src');
 }
+
+// Betrieb mit zwei Slots (ADR-0038): Alte und neue Version laufen kurz gleichzeitig auf derselben Datenbank.
+// Damit sie sich nicht gegenseitig den Cache (kompilierter Container, Plugin-Erkennung) oder die
+// kompilierten Vorlagen überschreiben, bekommt jedes Release einen eigenen Namensraum im Redis-Cache
+// und einen eigenen PHP-Speicher im Container (nicht auf dem gemeinsamen Dateien-Volume).
+if (($dc_release = getenv('DC_RELEASE')) !== FALSE && $dc_release !== '') {
+  $settings['cache_prefix'] = 'r' . preg_replace('/[^a-z0-9]/i', '', $dc_release);
+  $settings['php_storage']['default']['directory'] = '/tmp/dc-php-storage';
+}

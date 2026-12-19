@@ -45,10 +45,10 @@ final class PagesKernelTest extends KernelTestBase {
     return Node::load((int) reset($ids));
   }
 
-  public function testSeedCreatesSixPublishedPagesWithFixedAddresses(): void {
-    $this->assertSame(6, dc_pages_seed());
+  public function testSeedCreatesSevenPublishedPagesWithFixedAddresses(): void {
+    $this->assertSame(7, dc_pages_seed());
     $mgr = $this->container->get('path_alias.manager');
-    foreach (['impressum' => 'Impressum', 'datenschutz' => 'Datenschutz', 'kontakt' => 'Kontakt', 'team' => 'Team', 'verhaltensregeln' => 'Verhaltensregeln', 'infos' => 'Über Drupal Center'] as $slug => $title) {
+    foreach (['impressum' => 'Impressum', 'datenschutz' => 'Datenschutz', 'kontakt' => 'Kontakt', 'team' => 'Team', 'verhaltensregeln' => 'Verhaltensregeln', 'infos' => 'Über Drupal Center', 'uebersetzen' => 'Übersetzen'] as $slug => $title) {
       $node = $this->page($title);
       $this->assertTrue($node->isPublished(), $title);
       $this->assertSame('/node/' . $node->id(), $mgr->getPathByAlias('/' . $slug), $slug);
@@ -62,14 +62,14 @@ final class PagesKernelTest extends KernelTestBase {
     $imp->set('field_page_body', ['value' => '<p>Eigener Text</p>', 'format' => 'page_html'])->save();
     $this->assertSame(0, dc_pages_seed());
     $this->assertStringContainsString('Eigener Text', (string) $this->page('Impressum')->get('field_page_body')->value);
-    $this->assertCount(6, \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'static_page']));
-    $this->assertCount(6, \Drupal::entityTypeManager()->getStorage('path_alias')->loadMultiple());
+    $this->assertCount(7, \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'static_page']));
+    $this->assertCount(7, \Drupal::entityTypeManager()->getStorage('path_alias')->loadMultiple());
   }
 
   public function testFooterLinksFollowOrderAndHideUnpublished(): void {
     dc_pages_seed();
     $links = $this->container->get('dc_pages.links')->footer();
-    $this->assertSame(['Über Drupal Center', 'Verhaltensregeln', 'Team', 'Kontakt', 'Datenschutz', 'Impressum'], array_column($links, 'label'));
+    $this->assertSame(['Über Drupal Center', 'Übersetzen', 'Verhaltensregeln', 'Team', 'Kontakt', 'Datenschutz', 'Impressum'], array_column($links, 'label'));
     $this->assertSame('/impressum', end($links)['url']);
     $team = $this->page('Team');
     $team->setUnpublished()->save();
@@ -159,6 +159,32 @@ final class PagesKernelTest extends KernelTestBase {
     $this->assertStringNotContainsString('onclick', $out);
     $this->assertStringContainsString('<h2>T</h2>', $out);
     $this->assertStringNotContainsString('<h4>', $out, 'Überschrift 1 und 4 sind nicht erlaubt.');
+  }
+
+  public function testTranslationPageExplainsAndLinksOnlyToDrupalOrg(): void {
+    dc_pages_seed();
+    $body = (string) $this->page('Übersetzen')->get('field_page_body')->value;
+    foreach (['Was ist der Übersetzungsserver?', 'So machst du mit', 'Welche Rollen gibt es?', 'Direkt loslegen', 'GNU GPL v2'] as $needle) {
+      $this->assertStringContainsString($needle, $body);
+    }
+    $this->assertStringNotContainsString('PLATZHALTER', $body, 'Die Seite ist fertig, kein Platzhalter.');
+    $this->assertMatchesRegularExpression('~<h2>Direkt loslegen</h2>~', $body);
+    preg_match_all('~href="([^"]+)"~', $body, $m);
+    $this->assertGreaterThan(2, count($m[1]));
+    foreach ($m[1] as $url) {
+      $this->assertMatchesRegularExpression('~^(/fragen|https://localize\.drupal\.org(/|$))~', $url, 'Nur interne Links und der Übersetzungsserver.');
+    }
+    $this->assertNotContains('Übersetzen', array_keys(array_column($this->container->get('dc_pages.open_items')->all(), 'reason', 'title')), 'Keine offenen Punkte an dieser Seite.');
+  }
+
+  public function testUpdateAddsTranslationPageOnlyAndKeepsDeletedPagesDeleted(): void {
+    dc_pages_seed();
+    $this->page('Übersetzen')->delete();
+    $this->page('Team')->delete();
+    $this->assertSame('Seite Übersetzen: 1 angelegt.', dc_pages_update_10001());
+    $this->assertSame('Seite Übersetzen: 0 angelegt.', dc_pages_update_10001());
+    $this->assertNotNull($this->page('Übersetzen'));
+    $this->assertCount(0, \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'static_page', 'title' => 'Team']), 'Bewusst gelöschte Seiten kommen nicht zurück.');
   }
 
 }

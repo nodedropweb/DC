@@ -95,7 +95,12 @@ final class ForumController extends ControllerBase {
     if ($this->versions->all()) {
       $versionLink = fn (string $key): string => Url::fromRoute($route, $params, ['query' => array_filter(['f' => $filter === 'neu' ? NULL : $filter, 'v' => $key])])->toString();
       $versionTabs = [['label' => (string) $this->t('Alle Versionen'), 'url' => $versionLink(''), 'active' => $version === '']];
-      foreach ($this->versions->all() as $key => $label) {
+      $offered = $this->versions->supported();
+      if ($version !== '' && !isset($offered[$version])) {
+        // Aus einem Verweis auf eine ältere Version bleibt der Filter sichtbar und abschaltbar.
+        $offered[$version] = $this->versions->label($version);
+      }
+      foreach ($offered as $key => $label) {
         $versionTabs[] = ['label' => $label, 'url' => $versionLink((string) $key), 'active' => $version === (string) $key];
       }
       $build['version_tabs'] = ['#type' => 'component', '#component' => 'dc_theme:topic-tabs', '#props' => ['tabs' => $versionTabs, 'label' => (string) $this->t('Nach Drupal-Version filtern')]];

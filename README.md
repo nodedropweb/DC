@@ -73,6 +73,9 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-18 · Modernes Erscheinungsbild (ADR-0035): Dracula-Palette (freies Schema, MIT) in Dunkel, eigenes helles Gegenstück, Verlaufs-Akzent, Karten, halbtransparente Kopfzeile; alle Textfarben WCAG AA (`scripts/pruefe-kontraste.py`); im Dev-Stack in Dunkel, Hell und mobil angesehen; Browser-Tests (Safari, Firefox) und axe offen
 - [x] 2026-12-19 · Kopfbereich der Fragenliste und Navigation (ADR-0036): großer Kopfbereich mit Titel, Suche, „Frage stellen“/„Registrieren“ und Zahlen (Fragen, Antworten, gelöst); Theme-Regionen `primary_menu` und `secondary_menu` mit Menüblöcken (Hauptnavigation: Fragen, FAQ, Usergroups, Über Drupal Center; Zweitnavigation: Konto); 37 Kernel-Tests grün
 - [x] 2026-12-19 · Usergroups als Raster oder Liste (ADR-0037): Umschalter per Link ohne Cookie, Logo-Feld (nur PNG/JPG/WebP, lokal verkleinert, keine Fremdserver), Anfangsbuchstaben-Kachel als Ersatz; echte Logos nur mit Erlaubnis der Gruppen; 10 Kernel-Tests grün
+- [x] 2026-12-19 · Updates ohne Ausfall (ADR-0038): `scripts/deploy.sh` baut unveränderliche Release-Images im Hintergrund, startet sie im freien Slot (blau/grün), migriert, prüft und schaltet den Proxy sanft um; Rollback mit `--rollback`; im Dev-Stack unter Dauerabfrage ohne eine einzige Fehlerantwort getestet
+- [x] 2026-12-19 · Seite „Übersetzen“ (ADR-0039): erklärt den Übersetzungsserver und wie man mitmacht, mit Verweisen auf localize.drupal.org nur im Abschnitt „Direkt loslegen“; in Haupt- und Fußnavigation; Update legt sie auf bestehenden Seiten an.
+- [x] 2026-12-19 · Drupal-Versionen (ADR-0040): Auswahl und Filter nur noch Drupal 12 und 11; ältere Werte als „Support beendet“ gekennzeichnet und nur bei bestehenden Fragen behalten.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2

@@ -8,6 +8,8 @@ services:
       MATRIX_HOST: ${MATRIX_HOST}
     volumes:
       - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
+      # Verzeichnis statt Einzeldatei, damit ein Austausch der Datei im Container ankommt (ADR-0038)
+      - ${DC_UPSTREAM_DIR:-./docker/caddy/upstream}:/etc/caddy/upstream:ro
       - caddy_data:/data
       - caddy_config:/config
     networks:

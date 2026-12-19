@@ -6,7 +6,8 @@
     Referrer-Policy strict-origin-when-cross-origin
     -Server
   }
-  reverse_proxy web:80
+  # Ziel (web oder der aktive Slot) steht in einer Datei, die scripts/deploy.sh beim Umschalten ersetzt (ADR-0038)
+  import /etc/caddy/upstream/active.caddy
 }
 
 {$MATRIX_HOST} {

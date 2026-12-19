@@ -10,6 +10,9 @@ services:
   dc_forum.topics:
     class: Drupal\dc_forum\Topics
     arguments: ['@database', '@entity_type.manager', '@dc_forum.categories']
+  Drupal\dc_forum\Hook\VersionHooks:
+    class: Drupal\dc_forum\Hook\VersionHooks
+    arguments: ['@dc_forum.versions']
   Drupal\dc_forum\Hook\BlockHooks:
     class: Drupal\dc_forum\Hook\BlockHooks
     arguments: ['@current_route_match']

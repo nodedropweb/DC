@@ -135,3 +135,37 @@ function dc_forum_update_10003(): string {
   }
   return "Menü-Blöcke: $made angelegt.";
 }
+
+/**
+ * Drupal-Versionen: 12 ergänzen, Versionen vor 11 als „Support beendet“ kennzeichnen (ADR-0040).
+ *
+ * Vorhandene Werte und die Reihenfolge der älteren bleiben; bestehende Fragen ändern sich nicht.
+ */
+function dc_forum_update_10004(): string {
+  $storage = \Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_drupal_version');
+  if (!$storage) {
+    return 'Feld Drupal-Version fehlt, nichts zu tun.';
+  }
+  $labels = [];
+  foreach ((array) $storage->getSetting('allowed_values') as $key => $item) {
+    $value = is_array($item) ? (string) ($item['value'] ?? $key) : (string) $key;
+    $labels[$value] = is_array($item) ? (string) ($item['label'] ?? $value) : (string) $item;
+  }
+  $labels += ['12' => 'Drupal 12'];
+  $supported = [];
+  $legacy = [];
+  foreach ($labels as $value => $label) {
+    $value = (string) $value;
+    if (ctype_digit($value) && (int) $value >= \Drupal\dc_forum\Versions::MIN_SUPPORTED) {
+      $supported[$value] = $label;
+    }
+    else {
+      $legacy[$value] = str_contains($label, '(Support beendet)') ? $label : $label . ' (Support beendet)';
+    }
+  }
+  krsort($supported, SORT_NUMERIC);
+  // Das Feld gibt und erwartet die Werte als Schlüssel => Beschriftung; beim Speichern wird die Liste daraus gebaut.
+  $ordered = $supported + $legacy;
+  $storage->setSetting('allowed_values', $ordered)->save();
+  return 'Drupal-Versionen: ' . implode(', ', array_keys($ordered)) . '.';
+}

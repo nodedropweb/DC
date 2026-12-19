@@ -1,0 +1,21 @@
+# Unveränderliches Release-Image (ADR-0038): Code, Abhängigkeiten und Theme sind eingebacken,
+# zur Laufzeit wird nichts am Code geändert. Gebaut aus dem Repository-Wurzelverzeichnis:
+#   docker build -f docker/drupal/Dockerfile.release -t dc-php-release:<tag> .
+# BASE_IMAGE ist das normale PHP-Image (docker/drupal/Dockerfile, mit phpredis und php.ini).
+ARG BASE_IMAGE=dc-php:latest
+
+FROM ${BASE_IMAGE} AS build
+USER root
+WORKDIR /opt/drupal
+# Zuerst nur die Abhängigkeiten, damit diese Schicht zwischengespeichert bleibt, solange sich composer.lock nicht ändert.
+COPY drupal/composer.json drupal/composer.lock ./
+RUN composer install --no-dev --no-interaction --no-progress --prefer-dist --optimize-autoloader
+# Dann Code, Konfiguration und Theme (vendor, core und contrib kommen aus composer, siehe .dockerignore).
+COPY drupal/ ./
+
+FROM ${BASE_IMAGE}
+USER root
+RUN rm -rf /opt/drupal && mkdir -p /opt/drupal
+COPY --from=build --chown=82:82 /opt/drupal /opt/drupal
+WORKDIR /opt/drupal
+USER www-data

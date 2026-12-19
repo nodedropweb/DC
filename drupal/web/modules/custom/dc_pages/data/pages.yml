@@ -2,6 +2,7 @@
 # danach pflegt die Seitenredaktion sie in der Oberfläche. Platzhalter sind mit PLATZHALTER markiert.
 pages:
   - {slug: infos, title: 'Über Drupal Center', weight: -50}
+  - {slug: uebersetzen, title: Übersetzen, weight: 5}
   - {slug: verhaltensregeln, title: Verhaltensregeln, weight: 10}
   - {slug: team, title: Team, weight: 20}
   - {slug: kontakt, title: Kontakt, weight: 30}

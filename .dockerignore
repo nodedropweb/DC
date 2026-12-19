@@ -1,0 +1,17 @@
+# Release-Images (ADR-0038): nur Code und Konfiguration, keine Geheimnisse, keine Laufzeitdaten.
+.git
+.env
+secrets
+deploy
+docs
+drupal/vendor
+drupal/web/core
+drupal/web/modules/contrib
+drupal/web/themes/contrib
+drupal/web/profiles/contrib
+drupal/web/libraries
+drupal/drush/Commands/contrib
+drupal/web/sites/*/files
+drupal/web/sites/*/private
+drupal/private
+**/node_modules
