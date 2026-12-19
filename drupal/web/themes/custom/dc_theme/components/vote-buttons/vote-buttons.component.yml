@@ -33,6 +33,16 @@ props:
     accept_url:
       type: string
       default: ''
+    helpful:
+      type: boolean
+      title: Als hilfreich markiert
+      default: false
+    can_mark_helpful:
+      type: boolean
+      default: false
+    helpful_url:
+      type: string
+      default: ''
 libraryOverrides:
   css:
     component:

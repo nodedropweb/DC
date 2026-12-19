@@ -1,0 +1,18 @@
+.badges__intro { max-width: 46rem; color: var(--dc-ink-soft); }
+.badges__hint { color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); }
+.badges__group { margin-block: 2rem; }
+.badges__group-title { font-size: 1.25rem; margin: 0 0 .9rem; padding-block-end: .4rem; border-block-end: 1px solid var(--dc-line); }
+.badges__grid { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(18rem, 1fr)); gap: 1rem; }
+.badge-card { background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius); transition: border-color .15s ease, transform .15s ease; }
+.badge-card:hover { border-color: color-mix(in srgb, var(--dc-brand) 60%, var(--dc-line)); transform: translateY(-1px); }
+.badge-card__link { display: flex; gap: 1rem; align-items: flex-start; padding: 1rem; color: inherit; text-decoration: none; }
+.badge-card__text { display: grid; gap: .25rem; min-inline-size: 0; }
+.badge-card__name { font-family: var(--dc-display); font-weight: 700; font-size: 1.1rem; color: var(--dc-ink); }
+.badge-card__type { justify-self: start; font-size: .72rem; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; padding: .05rem .5rem; border-radius: var(--dc-radius-pill); border: 1px solid currentColor; }
+.badge-card__type--1 { color: #d9a40f; }
+.badge-card__type--2 { color: #8f9bb5; }
+.badge-card__type--3 { color: #c07a3a; }
+.badge-card__desc { color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); }
+.badge-card__meta { color: var(--dc-ink-soft); font-size: .8rem; }
+.badge-card__meta strong { color: var(--dc-solved); }
+.badge-card.is-locked .badge-card__name { color: var(--dc-ink-soft); }

@@ -1,0 +1,12 @@
+<article class="badge-detail">
+  {{ include('dc_theme:badge', {image: item.image, type: item.type, type_name: item.type_name, size: 'xl', locked: signed_in and not earned}) }}
+  <div class="badge-detail__body">
+    <p class="badge-detail__kind">{{ item.type_name }} · {{ item.group }}</p>
+    <p class="badge-detail__desc">{{ item.description }}</p>
+    <p class="badge-detail__how">{% if item.manual %}{{ 'Dieses Abzeichen verleiht die Moderation.'|t }}{% else %}{{ 'Du bekommst es automatisch, sobald du die Bedingung erfüllst.'|t }}{% endif %}</p>
+    <p class="badge-detail__count">{% trans %}{{ count }} Mal vergeben{% plural count %}{{ count }} Mal vergeben{% endtrans %}</p>
+    {% if earned %}<p class="badge-detail__earned">✔ {{ 'Du hast dieses Abzeichen seit dem'|t }} {{ earned }}.</p>
+    {% elseif signed_in %}<p class="badge-detail__open">{{ 'Du hast es noch nicht.'|t }}</p>{% endif %}
+    {% if overview_url %}<p><a href="{{ overview_url }}">{{ 'Alle Abzeichen'|t }}</a></p>{% endif %}
+  </div>
+</article>

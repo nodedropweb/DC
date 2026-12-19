@@ -9,13 +9,24 @@ declare(strict_types=1);
 
 use Drupal\Core\Field\BaseFieldDefinition;
 use Drupal\dc_community\AcceptedAnswer;
+use Drupal\user\Entity\Role;
 
 /**
  * Implements hook_install().
  */
 function dc_community_install(): void {
-  // Das Basisfeld per Hook zu definieren genügt für neue Installationen;
-  // bei bereits vorhandenem Node-Schema muss es explizit installiert werden.
+  dc_community_install_fields();
+  dc_community_grant_badge_permissions();
+  dc_community_ensure_moderator_role();
+}
+
+/**
+ * Installiert die Basisfelder (Akzeptierung, „gelöst“, „hilfreich“), soweit sie fehlen.
+ *
+ * Das Basisfeld per Hook zu definieren genügt für neue Installationen; bei
+ * bereits vorhandenem Schema müssen sie explizit installiert werden.
+ */
+function dc_community_install_fields(): void {
   $manager = \Drupal::entityDefinitionUpdateManager();
   if (!$manager->getFieldStorageDefinition(AcceptedAnswer::FIELD, 'node')) {
     $manager->installFieldStorageDefinition(
@@ -26,4 +37,108 @@ function dc_community_install(): void {
         ->setCardinality(1)
     );
   }
+  if (!$manager->getFieldStorageDefinition(AcceptedAnswer::SOLVED_FIELD, 'node')) {
+    $manager->installFieldStorageDefinition(AcceptedAnswer::SOLVED_FIELD, 'node', 'dc_community', AcceptedAnswer::solvedFieldDefinition());
+  }
+  if (!$manager->getFieldStorageDefinition(AcceptedAnswer::HELPFUL_FIELD, 'comment')) {
+    $manager->installFieldStorageDefinition(AcceptedAnswer::HELPFUL_FIELD, 'comment', 'dc_community', AcceptedAnswer::helpfulFieldDefinition());
+  }
+}
+
+/**
+ * Legt die Rolle „Moderation“ an, falls es noch keine gibt (wiederholbar).
+ *
+ * Sie bekommt nur die beiden Rechte für Lösung und „hilfreich“; weitere Rechte
+ * vergibt die Administration.
+ *
+ * @return bool
+ *   TRUE, wenn die Rolle neu angelegt wurde.
+ */
+function dc_community_ensure_moderator_role(): bool {
+  if (Role::load('moderator')) {
+    return FALSE;
+  }
+  $role = Role::create(['id' => 'moderator', 'label' => 'Moderation']);
+  $role->grantPermission(AcceptedAnswer::PERM_MODERATE)->grantPermission(AcceptedAnswer::PERM_HELPFUL)->grantPermission('grant badges')->save();
+  return TRUE;
+}
+
+/**
+ * „Gelöst“ ohne Antwort, „hilfreich“ und Rolle Moderation (ADR-0049).
+ */
+function dc_community_update_10001(): void {
+  dc_community_install_fields();
+  dc_community_ensure_moderator_role();
+}
+
+/**
+ * Tabelle der Abzeichen-Vergaben (ADR-0051).
+ */
+function dc_community_schema(): array {
+  return [
+    'dc_badge_award' => [
+      'description' => 'Vergebene Abzeichen: Konto, Abzeichen, Zeitpunkt.',
+      'fields' => [
+        'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'uid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+        'badge' => ['type' => 'varchar', 'length' => 64, 'not null' => TRUE],
+        'awarded' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+        'manual' => ['type' => 'int', 'size' => 'tiny', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+      'unique keys' => ['uid_badge' => ['uid', 'badge']],
+      'indexes' => ['badge' => ['badge']],
+    ],
+    'dc_user_project' => [
+      'description' => 'Von Mitgliedern angegebene drupal.org-Projekte (öffentliche Angaben).',
+      'fields' => [
+        'id' => ['type' => 'serial', 'unsigned' => TRUE, 'not null' => TRUE],
+        'uid' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE],
+        'title' => ['type' => 'varchar', 'length' => 120, 'not null' => TRUE],
+        'url' => ['type' => 'varchar', 'length' => 255, 'not null' => TRUE],
+        'kind' => ['type' => 'varchar', 'length' => 16, 'not null' => TRUE],
+        'role' => ['type' => 'varchar', 'length' => 16, 'not null' => TRUE],
+        'verified' => ['type' => 'int', 'size' => 'tiny', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+        'verified_at' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+      ],
+      'primary key' => ['id'],
+      'unique keys' => ['uid_url' => ['uid', 'url']],
+      'indexes' => ['verified' => ['verified']],
+    ],
+  ];
+}
+
+/**
+ * Das Recht zum Verleihen bekommt die Rolle Moderation.
+ */
+function dc_community_grant_badge_permissions(): void {
+  $role = \Drupal\user\Entity\Role::load('moderator');
+  if ($role) {
+    $role->grantPermission('grant badges')->save();
+  }
+}
+
+/**
+ * Abzeichen wie bei Discourse: Tabelle anlegen und bestehende Konten auswerten (ADR-0051).
+ */
+function dc_community_update_10002(array &$sandbox): string {
+  $schema = \Drupal::database()->schema();
+  if (!$schema->tableExists('dc_badge_award')) {
+    $schema->createTable('dc_badge_award', dc_community_schema()['dc_badge_award']);
+  }
+  dc_community_grant_badge_permissions();
+  // Der Abgleich läuft danach nach und nach per Cron.
+  \Drupal::state()->set('dc_community.badge_cursor', 0);
+  return 'Abzeichen-Tabelle angelegt; Konten werden per Cron ausgewertet.';
+}
+
+/**
+ * Tabelle für drupal.org-Projekte der Mitglieder (ADR-0051).
+ */
+function dc_community_update_10003(): string {
+  $schema = \Drupal::database()->schema();
+  if (!$schema->tableExists('dc_user_project')) {
+    $schema->createTable('dc_user_project', dc_community_schema()['dc_user_project']);
+  }
+  return 'Projekt-Tabelle angelegt.';
 }

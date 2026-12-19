@@ -21,7 +21,15 @@ class Reputation {
   ) {}
 
   public function forUser(int $uid): int {
-    $stats = $this->stats($uid);
+    return $this->score($this->stats($uid));
+  }
+
+  /**
+   * Punkte aus bereits berechneten Kennzahlen.
+   *
+   * @param array{up:int,down:int,accepted:int} $stats
+   */
+  public function score(array $stats): int {
     return $this->calculator->score($stats['up'], $stats['down'], $stats['accepted']);
   }
 

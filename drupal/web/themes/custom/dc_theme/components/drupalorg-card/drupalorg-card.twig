@@ -1,0 +1,15 @@
+<section class="drupalorg-card" aria-labelledby="dorg-title">
+  <h2 id="dorg-title" class="drupalorg-card__title">{{ 'Auf drupal.org'|t }}</h2>
+  {% if username %}<p class="drupalorg-card__profile"><a href="{{ profile_url }}" rel="me noopener noreferrer">{{ username }}</a> <span>{{ 'auf drupal.org'|t }}</span></p>{% endif %}
+  {% if projects %}
+    <ul class="drupalorg-card__projects">
+      {% for p in projects %}
+        <li class="drupalorg-card__project{{ p.verified ? ' is-verified' : '' }}">
+          <a href="{{ p.url }}" rel="noopener noreferrer">{{ p.title }}</a>
+          <span class="drupalorg-card__meta">{{ p.kind }} · {{ p.role }}</span>
+          {% if p.verified %}<span class="drupalorg-card__check" title="{{ 'Von der Moderation bestätigt'|t }}">✔ <span class="visually-hidden">{{ 'bestätigt'|t }}</span></span>{% endif %}
+        </li>
+      {% endfor %}
+    </ul>
+  {% endif %}
+</section>

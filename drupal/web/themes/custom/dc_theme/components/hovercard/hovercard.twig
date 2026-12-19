@@ -1,0 +1,16 @@
+<div class="hovercard__head">
+  {{ include('dc_theme:avatar', {name: name, hue: hue}) }}
+  <div class="hovercard__who">
+    <a class="hovercard__name" href="{{ url }}">{{ name }}</a>
+    {% if role %}<span class="hovercard__role">{{ role }}</span>{% endif %}
+  </div>
+</div>
+<p class="hovercard__stats"><strong>{{ reputation }}</strong> {{ 'Reputation'|t }} · {% trans %}{{ answers }} Antwort{% plural answers %}{{ answers }} Antworten{% endtrans %} · {% trans %}{{ accepted }} Lösung{% plural accepted %}{{ accepted }} Lösungen{% endtrans %}</p>
+{% if badges %}
+  <ul class="hovercard__badges" aria-label="{{ 'Abzeichen'|t }}">
+    {% for b in badges %}<li><a href="{{ b.url }}" title="{{ b.label }} ({{ b.type_name }}): {{ b.description }}">{{ include('dc_theme:badge', {image: b.image, type: b.type, type_name: b.type_name, size: 'sm'}) }}<span class="visually-hidden">{{ b.label }}</span></a></li>{% endfor %}
+    {% if badge_total > badges|length %}<li class="hovercard__more">+{{ badge_total - badges|length }}</li>{% endif %}
+  </ul>
+{% endif %}
+{% if drupalorg_url %}<p class="hovercard__dorg"><a href="{{ drupalorg_url }}" rel="me noopener noreferrer">drupal.org/{{ drupalorg_name }}</a>{% if projects_verified %} · {% trans %}{{ projects_verified }} bestätigtes Projekt{% plural projects_verified %}{{ projects_verified }} bestätigte Projekte{% endtrans %}{% endif %}</p>{% endif %}
+{% if since %}<p class="hovercard__since">{{ 'Mitglied seit'|t }} {{ since }}</p>{% endif %}

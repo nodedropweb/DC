@@ -1,0 +1,12 @@
+.badge { --size: 3.5rem; --ring-a: #cd7f32; --ring-b: #8a4f1c; --ring-c: #f0b27a; display: inline-block; inline-size: var(--size); block-size: var(--size); flex: none; filter: drop-shadow(0 .15rem .3rem rgb(0 0 0 / .35)); }
+.badge--sm { --size: 2.25rem; }
+.badge--md { --size: 3.5rem; }
+.badge--lg { --size: 5.5rem; }
+.badge--xl { --size: 9rem; }
+.badge--type-1 { --ring-a: #ffc423; --ring-b: #b9860b; --ring-c: #fff0a8; }
+.badge--type-2 { --ring-a: #c9d2e3; --ring-b: #7c88a3; --ring-c: #f4f7fd; }
+.badge--type-3 { --ring-a: #cd7f32; --ring-b: #8a4f1c; --ring-c: #f0b27a; }
+/* Rahmen: vom Theme vorgegeben, Bild rund eingepasst */
+.badge__ring { display: block; inline-size: 100%; block-size: 100%; box-sizing: border-box; padding: 7%; border-radius: 50%; background: conic-gradient(from 210deg, var(--ring-c), var(--ring-a) 25%, var(--ring-b) 55%, var(--ring-a) 80%, var(--ring-c)); }
+.badge__img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 50%; background: var(--dc-surface-2, #222); box-shadow: inset 0 0 0 2px rgb(0 0 0 / .25); }
+.badge.is-locked { filter: grayscale(1) opacity(.45); }

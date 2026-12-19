@@ -30,4 +30,14 @@
   {% elseif accepted %}
     <span class="vote-buttons__accepted"><span aria-hidden="true">✔</span><span class="visually-hidden">{{ 'Akzeptierte Antwort'|t }}</span></span>
   {% endif %}
+  {% if can_mark_helpful and helpful_url %}
+    <form method="post" action="{{ helpful_url }}">
+      <button type="submit" class="vote-buttons__btn vote-buttons__helpful" aria-pressed="{{ helpful ? 'true' : 'false' }}">
+        <span aria-hidden="true">★</span>
+        <span class="visually-hidden">{{ helpful ? 'Hilfreich-Markierung entfernen'|t : 'Als hilfreich markieren'|t }}</span>
+      </button>
+    </form>
+  {% elseif helpful %}
+    <span class="vote-buttons__helpful-mark"><span aria-hidden="true">★</span><span class="visually-hidden">{{ 'Als hilfreich markiert'|t }}</span></span>
+  {% endif %}
 </div>

@@ -7,8 +7,13 @@ global:
       css/forms.css: {}
       css/editor.css: {}
       css/tables.css: {}
+      css/hovercard.css: {}
+      components/badge/badge.css: {}
+      components/avatar/avatar.css: {}
+      css/print.css: {media: print}
   js:
     js/theme-toggle.js: {attributes: {defer: false}, preprocess: true}
+    js/hovercard.js: {attributes: {defer: true}, preprocess: true}
 
 code:
   css:

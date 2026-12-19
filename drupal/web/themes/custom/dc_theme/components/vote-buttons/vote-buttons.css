@@ -7,3 +7,5 @@
 .vote-buttons__btn[aria-pressed="true"] { background: var(--dc-brand); color: var(--dc-brand-ink); }
 .vote-buttons__accept[aria-pressed="true"], .vote-buttons__accepted { background: var(--dc-solved); color: var(--dc-brand-ink); }
 .vote-buttons__accepted { border-radius: 50%; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; }
+.vote-buttons__helpful[aria-pressed="true"], .vote-buttons__helpful-mark { background: var(--dc-gold-tint); color: var(--dc-gold); border-color: var(--dc-gold); }
+.vote-buttons__helpful-mark { border: 1px solid var(--dc-gold); border-radius: 50%; width: 2.5rem; height: 2.5rem; display: grid; place-items: center; }

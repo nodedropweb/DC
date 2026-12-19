@@ -32,7 +32,7 @@ class Topics {
     $query->innerJoin('users_field_data', 'u', 'u.uid = n.uid AND u.default_langcode = 1');
     $query->leftJoin('node__field_drupal_version', 'v', 'v.entity_id = n.nid AND v.deleted = 0 AND v.delta = 0');
     $query->condition('n.type', 'question')->condition('n.status', 1)->condition('n.default_langcode', 1);
-    $query->fields('n', ['nid', 'title', 'uid', AcceptedAnswer::FIELD]);
+    $query->fields('n', ['nid', 'title', 'uid', AcceptedAnswer::FIELD, AcceptedAnswer::SOLVED_FIELD]);
     $query->addField('n', 'created', 'created');
     $query->addField('c', 'field_category_target_id', 'tid');
     $query->addField('u', 'name', 'author');
@@ -52,7 +52,9 @@ class Topics {
         break;
 
       case 'geloest':
-        $query->isNotNull('n.' . AcceptedAnswer::FIELD);
+        $query->condition($query->orConditionGroup()
+          ->isNotNull('n.' . AcceptedAnswer::FIELD)
+          ->condition('n.' . AcceptedAnswer::SOLVED_FIELD, 1));
         break;
     }
     if ($filter === 'top') {
@@ -75,7 +77,7 @@ class Topics {
         'author' => (string) $r['author'],
         'tid' => (int) $r['tid'],
         'category' => $term ? (string) $term->label() : '',
-        'solved' => $r[AcceptedAnswer::FIELD] !== NULL,
+        'solved' => $r[AcceptedAnswer::FIELD] !== NULL || (int) ($r[AcceptedAnswer::SOLVED_FIELD] ?? 0) === 1,
         'replies' => (int) $r['replies'],
         'activity' => (int) $r['activity'],
         'version' => (string) ($r['version'] ?? ''),

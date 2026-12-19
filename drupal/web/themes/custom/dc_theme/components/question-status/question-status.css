@@ -1,0 +1,8 @@
+.question-status { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem .9rem; margin: 0 0 1rem; padding: .6rem .9rem; border: 1px solid var(--dc-line); border-radius: var(--dc-radius); background: var(--dc-surface); }
+.question-status--solved { border-color: var(--dc-solved); background: var(--dc-solved-tint); }
+.question-status__badge { font-weight: 800; color: var(--dc-solved); }
+.question-status__note { color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); }
+.question-status form { margin: 0; margin-inline-start: auto; }
+.question-status__btn { font: inherit; font-size: var(--dc-fs-sm); font-weight: 600; cursor: pointer; padding: .35rem .9rem; border-radius: var(--dc-radius-pill); border: 1px solid var(--dc-line); background: var(--dc-surface-2); color: var(--dc-ink); }
+.question-status__btn:hover { border-color: var(--dc-brand); }
+.question-status__btn:focus-visible { outline: 3px solid var(--dc-focus); outline-offset: 2px; }

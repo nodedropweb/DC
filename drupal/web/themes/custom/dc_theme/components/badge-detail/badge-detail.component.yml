@@ -1,0 +1,17 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Abzeichen-Seite
+status: stable
+description: 'Ein Abzeichen groß mit Beschreibung, Vergabezahl und eigenem Stand.'
+props:
+  type: object
+  required: [item]
+  properties:
+    item: {type: object}
+    count: {type: integer, default: 0}
+    earned: {type: string, default: ''}
+    signed_in: {type: boolean, default: false}
+    overview_url: {type: string, default: ''}
+libraryOverrides:
+  css:
+    component:
+      badge-detail.css: {}

@@ -1,0 +1,5 @@
+dc_community.drupalorg_tab:
+  title: 'Drupal.org und Abzeichen'
+  route_name: dc_community.drupalorg
+  base_route: entity.user.canonical
+  weight: 30

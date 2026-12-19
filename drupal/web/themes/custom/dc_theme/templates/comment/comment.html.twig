@@ -8,6 +8,8 @@
     {% if submitted or content.links %}
       <footer class="comment__meta">
         {% if submitted %}<span class="comment__by">{{ author }} · {{ created }}</span>{% endif %}
+        {% if dc_accepted %}<span class="comment__pill comment__pill--solution">✔ {{ 'Lösung'|t }}</span>{% endif %}
+        {% if dc_helpful %}<span class="comment__pill comment__pill--helpful">★ {{ 'Hilfreich'|t }}</span>{% endif %}
         {% if content.links %}<div class="comment__actions">{{ content.links }}</div>{% endif %}
       </footer>
     {% endif %}

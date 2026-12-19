@@ -1,5 +1,17 @@
-dc_community.achievements:
-  title: 'Erfolge'
-  route_name: dc_community.achievements
+dc_community.badges:
+  title: 'Abzeichen'
+  route_name: dc_community.badges
   menu_name: main
+  weight: 5
+dc_community.badges_admin:
+  title: 'Abzeichen'
+  description: 'Abzeichen aktivieren, mit eigenen Bildern versehen und Mitglieder auszeichnen.'
+  route_name: dc_community.badges_admin
+  parent: system.admin_config_people
+  weight: 20
+dc_community.projects_review:
+  title: 'Projekte bestätigen'
+  description: 'Von Mitgliedern angegebene drupal.org-Projekte prüfen.'
+  route_name: dc_community.projects_review
+  parent: dc_community.badges_admin
   weight: 5

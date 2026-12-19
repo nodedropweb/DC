@@ -82,3 +82,8 @@ input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focu
 .field--label-inline > .field__label { font-weight: 700; margin: 0; }
 .field--label-inline > .field__label::after { content: ""; }
 .field--label-inline .field__item { margin: 0; }
+
+/* Markierungen an Antworten */
+.comment__pill { display: inline-block; margin-inline-start: .5rem; padding: .05rem .6rem; border-radius: var(--dc-radius-pill); font-size: var(--dc-fs-sm); font-weight: 700; }
+.comment__pill--solution { background: var(--dc-solved-tint); color: var(--dc-solved); }
+.comment__pill--helpful { background: var(--dc-gold-tint); color: var(--dc-gold); }

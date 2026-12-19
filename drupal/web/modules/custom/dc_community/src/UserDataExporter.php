@@ -6,6 +6,8 @@ namespace Drupal\dc_community;
 
 use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
+use Drupal\dc_community\Badge\BadgeEngine;
+use Drupal\dc_community\Drupalorg\Projects;
 
 /**
  * Stellt alle zu einem Konto gespeicherten personenbezogenen Daten zusammen.
@@ -19,6 +21,8 @@ class UserDataExporter {
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly Connection $database,
     private readonly Reputation $reputation,
+    private readonly ?BadgeEngine $badges = NULL,
+    private readonly ?Projects $projects = NULL,
   ) {}
 
   /**
@@ -71,6 +75,8 @@ class UserDataExporter {
       'beitraege' => $posts,
       'stimmen' => $votes,
       'reputation' => ['punkte' => $this->reputation->forUser($uid)] + $this->reputation->stats($uid),
+      'drupalorg' => $this->projects ? $this->projects->exportForUser($uid) : [],
+      'abzeichen' => $this->badges ? $this->badges->exportForUser($uid) : [],
       'einstellungen_und_abos' => $settings,
     ];
   }

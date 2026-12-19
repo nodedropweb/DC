@@ -1,0 +1,24 @@
+<section class="badges">
+  <p class="badges__intro">{{ 'Abzeichen zeigen, wie du der Drupal-Community hilfst. Bronze, Silber und Gold stehen für wachsenden Einsatz. Die meisten bekommst du automatisch, einige verleiht die Moderation. Öffentlich siehst du nur, wie oft ein Abzeichen vergeben wurde, nie, wer dich bewertet hat.'|t }}</p>
+  {% if not signed_in %}<p class="badges__hint">{{ 'Melde dich an, um zu sehen, welche du schon hast.'|t }}</p>{% endif %}
+  {% for group in groups %}
+    <section class="badges__group" aria-labelledby="bg-{{ loop.index }}">
+      <h2 id="bg-{{ loop.index }}" class="badges__group-title">{{ group.label }}</h2>
+      <ul class="badges__grid">
+        {% for b in group.items %}
+          <li class="badge-card{{ signed_in and not b.earned ? ' is-locked' : '' }}">
+            <a class="badge-card__link" href="{{ b.url }}">
+              {{ include('dc_theme:badge', {image: b.image, type: b.type, type_name: b.type_name, size: 'lg', locked: signed_in and not b.earned}) }}
+              <span class="badge-card__text">
+                <span class="badge-card__name">{{ b.label }}</span>
+                <span class="badge-card__type badge-card__type--{{ b.type }}">{{ b.type_name }}</span>
+                <span class="badge-card__desc">{{ b.description }}</span>
+                <span class="badge-card__meta">{% if b.earned %}<strong>{{ 'Erhalten am'|t }} {{ b.earned }}</strong> · {% endif %}{% trans %}{{ b.count }} Mal vergeben{% plural b.count %}{{ b.count }} Mal vergeben{% endtrans %}</span>
+              </span>
+            </a>
+          </li>
+        {% endfor %}
+      </ul>
+    </section>
+  {% endfor %}
+</section>

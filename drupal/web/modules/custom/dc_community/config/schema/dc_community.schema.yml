@@ -1,0 +1,23 @@
+dc_community.badges:
+  type: config_object
+  label: 'Einstellungen der Abzeichen'
+  mapping:
+    badges:
+      type: sequence
+      label: 'Einstellungen je Abzeichen'
+      sequence:
+        type: mapping
+        label: 'Abzeichen'
+        mapping:
+          enabled:
+            type: boolean
+            label: 'Aktiv'
+          label:
+            type: label
+            label: 'Name'
+          description:
+            type: text
+            label: 'Beschreibung'
+          image_uri:
+            type: string
+            label: 'Bild'

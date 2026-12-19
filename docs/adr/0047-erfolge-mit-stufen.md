@@ -1,6 +1,6 @@
 # ADR-0047: Erfolge mit drei Stufen (Bronze, Silber, Gold)
 
-Status: akzeptiert (Dev) · Datum: 2026-12-19
+Status: ersetzt durch ADR-0051 · Datum: 2026-12-19
 
 ## Kontext
 Bisher gab es fünf einfache Badges ohne Stufen und ohne Übersicht. Gewünscht sind Erfolge wie bei Discourse: Stufen, eine Übersichtsseite und sichtbarer Fortschritt. Datenschutz bleibt Pflicht (ADR-0014): keine Einzelvotes sichtbar, kein zusätzlicher Datenbestand über Personen.

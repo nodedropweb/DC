@@ -1,0 +1,7 @@
+.badge-detail { display: flex; flex-wrap: wrap; gap: 2rem; align-items: center; background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius); padding: 1.5rem; }
+.badge-detail__body { flex: 1 1 18rem; display: grid; gap: .5rem; }
+.badge-detail__body p { margin: 0; max-width: none; }
+.badge-detail__kind { font-size: var(--dc-fs-sm); text-transform: uppercase; letter-spacing: .06em; color: var(--dc-ink-soft); }
+.badge-detail__desc { font-size: 1.2rem; }
+.badge-detail__how, .badge-detail__count, .badge-detail__open { color: var(--dc-ink-soft); }
+.badge-detail__earned { color: var(--dc-solved); font-weight: 700; }

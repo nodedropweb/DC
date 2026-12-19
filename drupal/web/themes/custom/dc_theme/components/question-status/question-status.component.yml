@@ -1,0 +1,14 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Frage-Status
+status: stable
+description: 'Zeigt, ob eine Frage gelöst ist, mit Knopf zum Markieren für Fragesteller und Moderation.'
+props:
+  type: object
+  properties:
+    solved: {type: boolean, default: false}
+    via_answer: {type: boolean, default: false}
+    toggle_url: {type: string, default: ''}
+libraryOverrides:
+  css:
+    component:
+      question-status.css: {}

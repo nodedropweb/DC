@@ -7,14 +7,27 @@ services:
   dc_community.accepted_answer:
     class: Drupal\dc_community\AcceptedAnswer
     arguments: ['@entity_type.manager']
+  dc_community.badge_stats:
+    class: Drupal\dc_community\Badge\BadgeStats
+    arguments: ['@database', '@dc_community.reputation', '@entity_type.manager']
   dc_community.badges:
-    class: Drupal\dc_community\BadgeCalculator
+    class: Drupal\dc_community\Badge\BadgeEngine
+    arguments: ['@database', '@config.factory', '@dc_community.badge_stats', '@file_url_generator', '@extension.list.module', '@user.data']
+  Drupal\dc_community\Hook\BadgeHooks:
+    class: Drupal\dc_community\Hook\BadgeHooks
+    arguments: ['@dc_community.badges']
   dc_community.reputation:
     class: Drupal\dc_community\Reputation
     arguments: ['@database', '@dc_community.reputation_calculator']
   Drupal\dc_community\Hook\CommunityHooks:
     class: Drupal\dc_community\Hook\CommunityHooks
-    arguments: ['@dc_community.voting', '@dc_community.accepted_answer', '@dc_community.reputation', '@dc_community.badges']
+    arguments: ['@dc_community.voting', '@dc_community.accepted_answer', '@dc_community.reputation', '@dc_community.badges', '@dc_community.projects']
   Drupal\dc_community\UserDataExporter:
     class: Drupal\dc_community\UserDataExporter
-    arguments: ['@entity_type.manager', '@database', '@dc_community.reputation']
+    arguments: ['@entity_type.manager', '@database', '@dc_community.reputation', '@dc_community.badges', '@dc_community.projects']
+  dc_community.projects:
+    class: Drupal\dc_community\Drupalorg\Projects
+    arguments: ['@database', '@user.data', '@dc_community.badges']
+  Drupal\dc_community\Hook\CardHooks:
+    class: Drupal\dc_community\Hook\CardHooks
+    arguments: ['@dc_community.projects']

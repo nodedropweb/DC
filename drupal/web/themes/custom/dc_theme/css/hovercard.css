@@ -1,0 +1,15 @@
+.dc-hovercard { position: absolute; z-index: 60; inline-size: min(20rem, calc(100vw - 1.5rem)); box-sizing: border-box; padding: .9rem 1rem; background: var(--dc-surface); color: var(--dc-ink); border: 1px solid var(--dc-line); border-radius: var(--dc-radius); box-shadow: 0 .6rem 1.8rem rgb(0 0 0 / .35); font-size: var(--dc-fs-sm); animation: dc-card-in .12s ease-out; }
+.dc-hovercard p { margin: .5rem 0 0; max-width: none; }
+.hovercard__head { display: flex; gap: .75rem; align-items: center; }
+.hovercard__who { display: grid; min-inline-size: 0; }
+.hovercard__name { font-family: var(--dc-display); font-weight: 700; font-size: 1.1rem; color: var(--dc-ink); text-decoration: none; overflow-wrap: anywhere; }
+.hovercard__name:hover { text-decoration: underline; }
+.hovercard__role, .hovercard__since { color: var(--dc-ink-soft); }
+.hovercard__stats strong { font-family: var(--dc-display); font-size: 1.15rem; }
+.hovercard__badges { list-style: none; margin: .6rem 0 0; padding: 0; display: flex; flex-wrap: wrap; gap: .4rem; align-items: center; }
+.hovercard__more { color: var(--dc-ink-soft); font-weight: 700; }
+.dc-hovercard__loading { color: var(--dc-ink-soft); }
+a[data-dc-card] { text-decoration-style: dotted; text-underline-offset: .2em; }
+@keyframes dc-card-in { from { opacity: 0; transform: translateY(.25rem); } to { opacity: 1; transform: none; } }
+@media (prefers-reduced-motion: reduce) { .dc-hovercard { animation: none; } }
+@media print { .dc-hovercard { display: none; } }

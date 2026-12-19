@@ -3,13 +3,13 @@
   <p class="reputation-card__score"><strong>{{ reputation }}</strong>
     <span class="reputation-card__stats">{% trans %}{{ answers }} Antwort{% plural answers %}{{ answers }} Antworten{% endtrans %} · {% trans %}{{ accepted }} akzeptiert{% plural accepted %}{{ accepted }} akzeptiert{% endtrans %}</span></p>
   {% if badges %}
-    <ul class="reputation-card__badges" aria-label="{{ 'Badges'|t }}">
+    <ul class="reputation-card__badges" aria-label="{{ 'Abzeichen'|t }}">
       {% for badge in badges %}
-        <li class="reputation-card__badge reputation-card__badge--{{ badge.id }} reputation-card__badge--tier-{{ badge.tier|default(1) }}" title="{{ badge.description }}">{{ badge.label }}</li>
+        <li class="reputation-card__badge"><a href="{{ badge.url }}" title="{{ badge.label }} ({{ badge.type_name }}): {{ badge.description }}">{{ include('dc_theme:badge', {image: badge.image, type: badge.type, type_name: badge.type_name, size: 'md'}) }}<span class="visually-hidden">{{ badge.label }}</span></a></li>
       {% endfor %}
     </ul>
   {% else %}
-    <p class="reputation-card__empty">{{ 'Noch keine Badges – beantworte Fragen, um welche zu verdienen.'|t }}</p>
+    <p class="reputation-card__empty">{{ 'Noch keine Abzeichen – beantworte Fragen, um welche zu verdienen.'|t }}</p>
   {% endif %}
-  {% if overview_url %}<p class="reputation-card__more"><a href="{{ overview_url }}">{{ 'Alle Erfolge ansehen'|t }}</a></p>{% endif %}
+  {% if overview_url %}<p class="reputation-card__more"><a href="{{ overview_url }}">{{ 'Alle Abzeichen ansehen'|t }}</a></p>{% endif %}
 </section>

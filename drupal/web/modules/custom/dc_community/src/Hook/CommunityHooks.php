@@ -11,7 +11,7 @@ use Drupal\Core\Render\BubbleableMetadata;
 use Drupal\Core\Hook\Attribute\Hook;
 use Drupal\Core\Url;
 use Drupal\dc_community\AcceptedAnswer;
-use Drupal\dc_community\BadgeCalculator;
+use Drupal\dc_community\Badge\BadgeEngine;
 use Drupal\dc_community\Reputation;
 use Drupal\Core\Entity\Display\EntityViewDisplayInterface;
 use Drupal\Core\Entity\EntityInterface;
@@ -27,7 +27,7 @@ final class CommunityHooks {
     private readonly VoteManager $votes,
     private readonly AcceptedAnswer $accepted,
     private readonly Reputation $reputation,
-    private readonly BadgeCalculator $badges,
+    private readonly BadgeEngine $badges,
   ) {}
 
   /**
@@ -49,7 +49,10 @@ final class CommunityHooks {
     $isAccepted = $this->accepted->get($question) === (int) $comment->id();
     $canVote = $account->hasPermission('vote on answers') && $account->isAuthenticated() && !$own;
     $isAsker = $account->isAuthenticated() && (int) $question->getOwnerId() === (int) $account->id();
-    $canAccept = $account->hasPermission('accept answers') && $isAsker && !$own;
+    $moderator = $account->isAuthenticated() && $account->hasPermission(AcceptedAnswer::PERM_MODERATE);
+    $canAccept = $account->isAuthenticated() && !$own && ($moderator || ($account->hasPermission('accept answers') && $isAsker));
+    $helpful = $this->accepted->isHelpful($comment);
+    $canMarkHelpful = $account->isAuthenticated() && !$own && ($account->hasPermission(AcceptedAnswer::PERM_HELPFUL) || ($account->hasPermission('accept answers') && $isAsker));
     $meta = new BubbleableMetadata();
     $url = static function (bool $allowed, string $route, array $params = []) use ($comment, $meta): string {
       if (!$allowed) {
@@ -69,11 +72,14 @@ final class CommunityHooks {
       'up_url' => $url($canVote, 'dc_community.vote', ['value' => $mine === 1 ? 'clear' : 'up']),
       'down_url' => $url($canVote, 'dc_community.vote', ['value' => $mine === -1 ? 'clear' : 'down']),
       'accept_url' => $url($canAccept, $isAccepted ? 'dc_community.unaccept' : 'dc_community.accept'),
+      'helpful' => $helpful,
+      'can_mark_helpful' => $canMarkHelpful,
+      'helpful_url' => $url($canMarkHelpful, 'dc_community.helpful', ['value' => $helpful ? 'off' : 'on']),
     ];
     // Wichtig: applyTo() ersetzt #cache komplett, daher gehören Kontext und
     // Tags VORHER in $meta (sonst bekäme jeder die Buttons des ersten Betrachters).
     $meta->addCacheContexts(['user']);
-    $meta->addCacheTags([self::cacheTag((int) $comment->id()), 'node:' . $question->id()]);
+    $meta->addCacheTags([self::cacheTag((int) $comment->id()), 'comment:' . $comment->id(), 'node:' . $question->id()]);
     $build = [
       '#type' => 'component',
       '#component' => 'dc_theme:vote-buttons',
@@ -81,8 +87,13 @@ final class CommunityHooks {
     ];
     $meta->applyTo($build);
     $variables['dc_votes'] = $build;
+    $variables['dc_accepted'] = $isAccepted;
+    $variables['dc_helpful'] = $helpful;
     if ($isAccepted) {
       $variables['attributes']['class'][] = 'comment--accepted';
+    }
+    if ($helpful) {
+      $variables['attributes']['class'][] = 'comment--helpful';
     }
   }
 
@@ -111,12 +122,13 @@ final class CommunityHooks {
       $cid = (int) $comment->id();
       $rows[$key] = [
         'accepted' => $cid === $acceptedId ? 0 : 1,
+        'helpful' => $this->accepted->isHelpful($comment) ? 0 : 1,
         'total' => -$this->votes->total($comment),
         'cid' => $cid,
       ];
       $build['#cache']['tags'][] = self::cacheTag($cid);
     }
-    uasort($rows, static fn (array $a, array $b): int => [$a['accepted'], $a['total'], $a['cid']] <=> [$b['accepted'], $b['total'], $b['cid']]);
+    uasort($rows, static fn (array $a, array $b): int => [$a['accepted'], $a['helpful'], $a['total'], $a['cid']] <=> [$b['accepted'], $b['helpful'], $b['total'], $b['cid']]);
     $weight = 0;
     foreach (array_keys($rows) as $key) {
       $list[$key]['#weight'] = $weight++;
@@ -138,12 +150,12 @@ final class CommunityHooks {
         'reputation' => $score,
         'answers' => $stats['answers'],
         'accepted' => $stats['accepted'],
-        'badges' => $this->badges->earned($stats, $score),
-        'overview_url' => Url::fromRoute('dc_community.achievements')->toString(),
+        'badges' => array_map(static fn (array $b): array => array_intersect_key($b, array_flip(['id', 'label', 'description', 'type', 'type_name', 'image', 'url'])), $this->badges->forUser((int) $user->id())),
+        'overview_url' => Url::fromRoute('dc_community.badges')->toString(),
       ],
       '#weight' => -10,
       '#cache' => [
-        'tags' => [self::ALL_VOTES_TAG, 'comment_list', 'node_list', 'user:' . $user->id()],
+        'tags' => [self::ALL_VOTES_TAG, 'comment_list', 'node_list', 'user:' . $user->id(), BadgeEngine::userTag((int) $user->id()), 'config:dc_community.badges'],
         'max-age' => 86400,
       ],
     ];
@@ -176,6 +188,9 @@ final class CommunityHooks {
 
   #[Hook('entity_base_field_info')]
   public function baseFields(EntityTypeInterface $entity_type): array {
+    if ($entity_type->id() === 'comment') {
+      return [AcceptedAnswer::HELPFUL_FIELD => AcceptedAnswer::helpfulFieldDefinition()];
+    }
     if ($entity_type->id() !== 'node') {
       return [];
     }
@@ -184,7 +199,40 @@ final class CommunityHooks {
         ->setLabel(t('Akzeptierte Antwort'))
         ->setSetting('target_type', 'comment')
         ->setCardinality(1),
+      AcceptedAnswer::SOLVED_FIELD => AcceptedAnswer::solvedFieldDefinition(),
     ];
+  }
+
+  /**
+   * Status „gelöst“ über der Frage, mit Knopf für Fragesteller und Moderation.
+   */
+  #[Hook('node_view')]
+  public function nodeView(array &$build, EntityInterface $entity, EntityViewDisplayInterface $display, string $view_mode): void {
+    if ($view_mode !== 'full' || $entity->bundle() !== 'question' || !$entity->hasField(AcceptedAnswer::SOLVED_FIELD)) {
+      return;
+    }
+    $account = \Drupal::currentUser();
+    $viaAnswer = $this->accepted->get($entity) !== NULL;
+    $manual = $this->accepted->isManuallySolved($entity);
+    $isAsker = $account->isAuthenticated() && (int) $entity->getOwnerId() === (int) $account->id();
+    $can = $account->isAuthenticated() && ($account->hasPermission(AcceptedAnswer::PERM_MODERATE) || ($isAsker && $account->hasPermission('accept answers')));
+    $meta = new BubbleableMetadata();
+    $url = '';
+    if ($can && !$viaAnswer) {
+      $generated = Url::fromRoute('dc_community.solved', ['node' => $entity->id(), 'value' => $manual ? 'open' : 'solved'])->toString(TRUE);
+      $meta->addCacheableDependency($generated);
+      $meta->merge(BubbleableMetadata::createFromObject($generated));
+      $url = $generated->getGeneratedUrl();
+    }
+    $meta->addCacheContexts(['user']);
+    $meta->addCacheTags(['node:' . $entity->id()]);
+    $build['dc_status'] = [
+      '#type' => 'component',
+      '#component' => 'dc_theme:question-status',
+      '#props' => ['solved' => $viaAnswer || $manual, 'via_answer' => $viaAnswer, 'toggle_url' => $url],
+      '#weight' => -20,
+    ];
+    $meta->applyTo($build['dc_status']);
   }
 
   /**

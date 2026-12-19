@@ -10,6 +10,9 @@
       {% for tag in tags %}<span class="topic-row__tag">{{ tag }}</span>{% endfor %}
     </p>
   </div>
-  <div class="topic-row__replies"><strong>{{ replies }}</strong><span>{% trans %}Antwort{% plural replies %}Antworten{% endtrans %}</span></div>
+  <div class="topic-row__replies{{ replies > 0 ? ' topic-row__replies--has' : '' }}">
+    <svg class="topic-row__bubble" viewBox="0 0 24 24" width="32" height="32" aria-hidden="true" focusable="false"><path d="M5 4.500h14a2 2 0 0 1 2 2v8.500a2 2 0 0 1-2 2h-7.500L7 20.500V17H5a2 2 0 0 1-2-2V6.500a2 2 0 0 1 2-2z"/><path class="topic-row__bubble-lines" d="M7.500 9h9M7.500 12.500h5.500"/></svg>
+    <strong>{{ replies }}</strong><span class="visually-hidden">{% trans %}Antwort{% plural replies %}Antworten{% endtrans %}</span>
+  </div>
   <div class="topic-row__activity">{{ activity }}</div>
 </article>

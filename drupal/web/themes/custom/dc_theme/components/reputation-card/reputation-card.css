@@ -2,10 +2,7 @@
 .reputation-card__title { margin: 0 0 .5rem; font-size: 1.125rem; }
 .reputation-card__score strong { font-family: var(--dc-display); font-size: 2.4rem; font-weight: 800; }
 .reputation-card__stats { color: var(--dc-ink-soft); margin-inline-start: .75rem; }
-.reputation-card__badges { list-style: none; padding: 0; margin: .5rem 0 0; display: flex; flex-wrap: wrap; gap: .5rem; }
-.reputation-card__badge { background: var(--dc-gold-tint); color: var(--dc-gold); border: 1px solid color-mix(in srgb, var(--dc-gold) 40%, transparent); border-radius: 1rem; padding: .125rem .75rem; font-size: .875rem; }
-.reputation-card__badge--tier-1 { --tier: #cd7f32; }
-.reputation-card__badge--tier-2 { --tier: #aeb7cc; }
-.reputation-card__badge--tier-3 { --tier: #ffc423; }
-.reputation-card__badge { background: var(--dc-surface-2); color: var(--dc-ink); border: 1px solid color-mix(in srgb, var(--tier, var(--dc-gold)) 70%, transparent); box-shadow: inset 3px 0 0 var(--tier, var(--dc-gold)); }
+.reputation-card__badges { list-style: none; padding: 0; margin: .75rem 0 0; display: flex; flex-wrap: wrap; gap: .6rem; }
+.reputation-card__badge a { display: block; border-radius: 50%; transition: transform .15s ease; }
+.reputation-card__badge a:hover, .reputation-card__badge a:focus-visible { transform: scale(1.08); }
 .reputation-card__more { margin: .75rem 0 0; font-size: var(--dc-fs-sm); }

@@ -11,7 +11,6 @@
     radial-gradient(14rem 9rem at 85% 0%, color-mix(in srgb, var(--cat) 55%, transparent), transparent 70%),
     radial-gradient(12rem 8rem at 0% 110%, color-mix(in srgb, var(--cat) 30%, transparent), transparent 70%),
     linear-gradient(135deg, color-mix(in srgb, var(--cat) 22%, var(--dc-surface-2)), var(--dc-surface-2)); }
-.category-card__art::before { content: ""; position: absolute; width: 8rem; aspect-ratio: 1; right: 8%; top: 14%; transform: rotate(-45deg); border-radius: 0 50% 50% 50%; background: radial-gradient(circle at 35% 35%, #fff 0, color-mix(in srgb, var(--cat) 80%, #fff) 30%, transparent 72%); opacity: .55; filter: blur(2px); }
 .category-card__art::after { content: ""; position: absolute; inset: 0; background-image: radial-gradient(color-mix(in srgb, var(--dc-ink) 16%, transparent) 1px, transparent 1px); background-size: 18px 18px; -webkit-mask-image: linear-gradient(135deg, transparent 30%, #000); mask-image: linear-gradient(135deg, transparent 30%, #000); }
 .category-card__initial { position: relative; z-index: 1; font-family: var(--dc-display); font-size: 5rem; font-weight: 800; line-height: 1; color: color-mix(in srgb, var(--dc-ink) 88%, var(--cat)); text-shadow: 0 6px 24px color-mix(in srgb, var(--cat) 70%, transparent); }
 .category-card__body { display: flex; flex-direction: column; gap: .4rem; padding: 1rem 1.1rem 1.15rem; flex: 1; }
@@ -29,8 +28,20 @@
 @media (prefers-reduced-motion: reduce) { .category-card, .category-card__media img { transition: none; } .category-card:hover { transform: none; } }
 @media (max-width: 40rem) { .dc-card-grid { grid-template-columns: 1fr; } }
 .category-card__media { text-decoration: none; }
-.category-card__art > img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
-.category-card__art:has(> img)::before, .category-card__art:has(> img)::after { display: none; }
-.category-card__art:has(> img) .category-card__initial { font-size: 3.2rem; opacity: .92; position: absolute; left: 1rem; bottom: .4rem; }
-.category-card__art:has(> img) { place-items: start; }
-.category-card__art:has(> img) .category-card__initial { color: #fff; text-shadow: 0 2px 14px rgba(18, 40, 95, .55); }
+
+/* Grafik im Stil der Vorlage des Drupal e.V.: Ring in drei Tönen der Kategoriefarbe, Drupal-Tropfen mit Gesicht. */
+.category-card--c1 { --rot: 0deg; } .category-card--c2 { --rot: 60deg; } .category-card--c3 { --rot: 120deg; }
+.category-card--c4 { --rot: 180deg; } .category-card--c5 { --rot: 240deg; } .category-card--c6 { --rot: 300deg; }
+.category-card__logo { position: absolute; right: -7%; top: 50%; height: 124%; aspect-ratio: 1; transform: translateY(-50%); overflow: visible; transition: transform .4s ease; }
+.category-card:hover .category-card__logo { transform: translateY(-50%) scale(1.04); }
+.category-card__ring { transform-box: fill-box; transform-origin: center; transform: rotate(var(--rot, 0deg)); }
+.category-card__ring .ring-a { stroke: var(--cat); }
+.category-card__ring .ring-b { stroke: color-mix(in srgb, var(--cat) 50%, #fff); }
+.category-card__ring .ring-c { stroke: color-mix(in srgb, var(--cat) 38%, var(--dc-surface-2)); }
+.category-card__drop { fill: var(--dc-ink); }
+.category-card__drop .outline { stroke: var(--dc-ink); }
+.category-card__drop .face { fill: var(--dc-surface-2); }
+.category-card__initial { position: absolute; left: 1.1rem; bottom: .55rem; z-index: 1; font-size: 3.4rem; }
+@media (prefers-reduced-motion: reduce) { .category-card__logo { transition: none; } .category-card:hover .category-card__logo { transform: translateY(-50%); } }
+@media (forced-colors: active) { .category-card__logo { display: none; } }
+

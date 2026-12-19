@@ -1,0 +1,21 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Mini-Profil
+status: stable
+description: 'Kleine Karte zu einem Mitglied: Name, Rolle, Reputation, wichtigste Abzeichen, drupal.org. Zeigt nur öffentliche Angaben.'
+props:
+  type: object
+  required: [name, url]
+  properties:
+    name: {type: string}
+    hue: {type: integer, default: 0}
+    url: {type: string}
+    role: {type: string, default: ''}
+    reputation: {type: integer, default: 0}
+    answers: {type: integer, default: 0}
+    accepted: {type: integer, default: 0}
+    since: {type: integer, default: 0}
+    badges: {type: array, default: []}
+    badge_total: {type: integer, default: 0}
+    drupalorg_url: {type: string, default: ''}
+    drupalorg_name: {type: string, default: ''}
+    projects_verified: {type: integer, default: 0}

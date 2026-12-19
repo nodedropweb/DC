@@ -8,12 +8,20 @@
 .topic-row__meta { margin: .3rem 0 0; display: flex; flex-wrap: wrap; gap: .3rem .75rem; align-items: center; font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); max-width: none; }
 .topic-row__cat { display: inline-flex; align-items: center; gap: .4rem; }
 .topic-row__tag { font-family: var(--dc-mono); font-size: .78rem; color: var(--dc-link); background: var(--dc-brand-tint); border-radius: var(--dc-radius-pill); padding: .05rem .65rem; }
-.topic-row__replies { display: flex; flex-direction: column; align-items: center; line-height: 1.2; font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }
-.topic-row__replies strong { font-family: var(--dc-display); font-size: 1.35rem; color: var(--dc-ink); font-variant-numeric: tabular-nums; }
 .topic-row--solved .topic-row__replies strong { color: var(--dc-solved); }
+/* Sprechblase mit Antwortzahl (eigene Zeichnung, Farben aus dem Farbschema) */
+.topic-row__replies { display: inline-flex; align-items: center; justify-content: flex-end; gap: .4rem; color: var(--dc-ink-soft); font-variant-numeric: tabular-nums; }
+.topic-row__replies strong { font-family: var(--dc-display); font-size: 1.4rem; font-weight: 600; color: var(--dc-ink); min-width: 1.4ch; text-align: end; }
+.topic-row__bubble { flex: none; fill: none; stroke: currentColor; stroke-width: 1.5; stroke-linecap: round; stroke-linejoin: round; transition: transform .2s ease, color .15s ease; }
+.topic-row__bubble-lines { opacity: .55; }
+.topic-row__replies--has .topic-row__bubble { color: var(--dc-brand); }
+.topic-row:hover .topic-row__bubble { transform: scale(1.1) rotate(-4deg); }
+.topic-row--solved .topic-row__bubble { color: var(--dc-solved); fill: color-mix(in srgb, var(--dc-solved) 18%, transparent); }
+.topic-row--solved .topic-row__replies strong { color: var(--dc-solved); }
+@media (prefers-reduced-motion: reduce) { .topic-row__bubble { transition: none; } .topic-row:hover .topic-row__bubble { transform: none; } }
 .topic-row__activity { font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); text-align: end; }
 @media (max-width: 40rem) {
   .topic-row { grid-template-columns: 2.5rem minmax(0, 1fr); }
-  .topic-row__replies { flex-direction: row; gap: .35rem; grid-column: 2; justify-content: flex-start; }
+  
   .topic-row__activity { display: none; }
 }

@@ -24,7 +24,9 @@ class Stats {
     $questions = $this->database->select('node_field_data', 'n')
       ->condition('n.type', 'question')->condition('n.status', 1)->condition('n.default_langcode', 1);
     $solved = clone $questions;
-    $solved->isNotNull('n.' . AcceptedAnswer::FIELD);
+    $solved->condition($solved->orConditionGroup()
+      ->isNotNull('n.' . AcceptedAnswer::FIELD)
+      ->condition('n.' . AcceptedAnswer::SOLVED_FIELD, 1));
 
     $answers = $this->database->select('comment_field_data', 'c');
     $answers->innerJoin('node_field_data', 'n', "n.nid = c.entity_id AND c.entity_type = 'node'");

@@ -1,0 +1,24 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Drupal.org-Karte
+status: stable
+description: 'Freiwillige Angaben zu drupal.org: Profil und Projekte, bestätigte mit Haken.'
+props:
+  type: object
+  properties:
+    username: {type: string, default: ''}
+    profile_url: {type: string, default: ''}
+    projects:
+      type: array
+      default: []
+      items:
+        type: object
+        properties:
+          title: {type: string}
+          url: {type: string}
+          kind: {type: string}
+          role: {type: string}
+          verified: {type: boolean}
+libraryOverrides:
+  css:
+    component:
+      drupalorg-card.css: {}

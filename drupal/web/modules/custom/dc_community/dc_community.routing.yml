@@ -17,7 +17,7 @@ dc_community.accept:
     _controller: 'Drupal\dc_community\Controller\VoteController::accept'
   methods: [POST]
   requirements:
-    _permission: 'accept answers'
+    _permission: 'accept answers+mark any answer as solution'
     _csrf_token: 'TRUE'
   options:
     parameters:
@@ -29,16 +29,103 @@ dc_community.unaccept:
     _controller: 'Drupal\dc_community\Controller\VoteController::unaccept'
   methods: [POST]
   requirements:
-    _permission: 'accept answers'
+    _permission: 'accept answers+mark any answer as solution'
     _csrf_token: 'TRUE'
   options:
     parameters:
       comment:
         type: entity:comment
-dc_community.achievements:
-  path: '/erfolge'
+dc_community.helpful:
+  path: '/dc/answer/{comment}/helpful/{value}'
   defaults:
-    _controller: 'Drupal\dc_community\Controller\AchievementsController::page'
-    _title: 'Erfolge'
+    _controller: 'Drupal\dc_community\Controller\VoteController::helpful'
+  methods: [POST]
+  requirements:
+    _permission: 'accept answers+mark answers as helpful'
+    _csrf_token: 'TRUE'
+    value: '^(on|off)$'
+  options:
+    parameters:
+      comment:
+        type: entity:comment
+dc_community.solved:
+  path: '/dc/question/{node}/solved/{value}'
+  defaults:
+    _controller: 'Drupal\dc_community\Controller\VoteController::solved'
+  methods: [POST]
+  requirements:
+    _permission: 'accept answers+mark any answer as solution'
+    _csrf_token: 'TRUE'
+    value: '^(solved|open)$'
+  options:
+    parameters:
+      node:
+        type: entity:node
+dc_community.badges:
+  path: '/abzeichen'
+  defaults:
+    _controller: 'Drupal\dc_community\Controller\BadgesController::overview'
+    _title: 'Abzeichen'
   requirements:
     _permission: 'access content'
+dc_community.badge:
+  path: '/abzeichen/{badge}'
+  defaults:
+    _controller: 'Drupal\dc_community\Controller\BadgesController::detail'
+    _title_callback: 'Drupal\dc_community\Controller\BadgesController::title'
+  requirements:
+    _permission: 'access content'
+    badge: '[a-z0-9_]+'
+dc_community.badges_admin:
+  path: '/admin/config/people/badges'
+  defaults:
+    _controller: 'Drupal\dc_community\Controller\BadgeAdminController::list'
+    _title: 'Abzeichen'
+  requirements:
+    _permission: 'administer badges'
+dc_community.badge_grant:
+  path: '/admin/config/people/badges/grant'
+  defaults:
+    _form: 'Drupal\dc_community\Form\BadgeGrantForm'
+    _title: 'Abzeichen verleihen'
+  requirements:
+    _permission: 'grant badges'
+dc_community.badge_edit:
+  path: '/admin/config/people/badges/{badge}/edit'
+  defaults:
+    _form: 'Drupal\dc_community\Form\BadgeEditForm'
+    _title: 'Abzeichen bearbeiten'
+  requirements:
+    _permission: 'administer badges'
+    badge: '[a-z0-9_]+'
+dc_community.card:
+  path: '/dc/karte/{user}'
+  defaults:
+    _controller: 'Drupal\dc_community\Controller\CardController::card'
+  methods: [GET]
+  requirements:
+    _permission: 'access user profiles'
+    user: '\d+'
+  options:
+    parameters:
+      user:
+        type: entity:user
+dc_community.drupalorg:
+  path: '/user/{user}/drupal-org'
+  defaults:
+    _form: 'Drupal\dc_community\Form\DrupalOrgForm'
+    _title: 'Drupal.org und Abzeichen'
+  requirements:
+    _custom_access: 'Drupal\dc_community\Form\DrupalOrgForm::access'
+    user: '\d+'
+  options:
+    parameters:
+      user:
+        type: entity:user
+dc_community.projects_review:
+  path: '/admin/config/people/badges/projects'
+  defaults:
+    _form: 'Drupal\dc_community\Form\ProjectReviewForm'
+    _title: 'Projekte bestätigen'
+  requirements:
+    _permission: 'grant badges'

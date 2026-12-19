@@ -1,0 +1,11 @@
+{% if solved or toggle_url %}
+  <div class="question-status{{ solved ? ' question-status--solved' : '' }}">
+    {% if solved %}
+      <span class="question-status__badge"><span aria-hidden="true">✔</span> {{ 'Gelöst'|t }}</span>
+      <span class="question-status__note">{{ via_answer ? 'Eine Antwort wurde als Lösung markiert.'|t : 'Als gelöst markiert.'|t }}</span>
+    {% endif %}
+    {% if toggle_url %}
+      <form method="post" action="{{ toggle_url }}"><button type="submit" class="question-status__btn">{{ solved ? 'Wieder öffnen'|t : 'Als gelöst markieren'|t }}</button></form>
+    {% endif %}
+  </div>
+{% endif %}

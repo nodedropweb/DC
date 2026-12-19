@@ -36,6 +36,8 @@ final class ProfileKernelTest extends KernelTestBase {
     $this->installEntitySchema('vote_result');
     $this->installSchema('comment', ['comment_entity_statistics']);
     $this->installSchema('node', ['node_access']);
+    $this->installSchema('dc_community', ['dc_badge_award']);
+    $this->installSchema('user', ['users_data']);
     $this->installConfig(['system', 'node', 'comment', 'votingapi', 'dc_community', 'dc_profile']);
     // Kernel-Tests führen hook_install nicht aus; Anzeige-Setup explizit laden.
     $this->container->get('module_handler')->loadInclude('dc_profile', 'install');
@@ -77,7 +79,7 @@ final class ProfileKernelTest extends KernelTestBase {
     $user->save();
     $html = $this->profile($user);
     $this->assertStringContainsString('reputation-card', $html);
-    $this->assertStringContainsString('Noch keine Badges', $html);
+    $this->assertStringContainsString('Noch keine Abzeichen', $html);
     $this->assertStringNotContainsString('Beispiel', $html);
   }
 
@@ -95,14 +97,14 @@ final class ProfileKernelTest extends KernelTestBase {
     $answer->save();
 
     $html = $this->profile($author);
-    $this->assertStringContainsString('Antwortgeber · Bronze', $html);
-    $this->assertStringNotContainsString('Problemlöser · Bronze', $html);
+    $this->assertStringContainsString('Erste Antwort (Bronze)', $html);
+    $this->assertStringNotContainsString('Gelöst! (Bronze)', $html);
 
     $this->container->get('dc_community.voting')->cast($answer, $voter, 1);
     $this->assertMatchesRegularExpression('/<strong>10<\/strong>/', $this->profile($author), 'Ein Vote allein erhöht die angezeigte Reputation.');
     $this->container->get('dc_community.accepted_answer')->accept($question, $answer, $asker);
     $html = $this->profile($author);
-    $this->assertStringContainsString('Problemlöser · Bronze', $html, 'Badge nach Akzeptierung (Cache wurde invalidiert).');
+    $this->assertStringContainsString('Gelöst! (Bronze)', $html, 'Abzeichen nach Akzeptierung (Cache wurde invalidiert).');
     $this->assertMatchesRegularExpression('/<strong>25<\/strong>/', $html, '10 (Upvote) + 15 (akzeptiert).');
   }
 

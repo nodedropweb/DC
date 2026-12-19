@@ -10,6 +10,7 @@
     {{ author_name }} · {{ date }}
   </p>
   <h1 class="question__title">{{ label }}</h1>
+  {{ content.dc_status }}
   <div{{ content_attributes.addClass('question__body') }}>
     {{ content.field_question_body }}
   </div>

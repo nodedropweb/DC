@@ -1,0 +1,16 @@
+/* Druckansicht: nur der Inhalt, schwarz auf weiß, Linkadressen sichtbar (ADR-0050). */
+@media print {
+  :root, :root[data-theme], :root[data-palette] { color-scheme: light; --dc-ink: #000; --dc-ink-soft: #333; --dc-paper: #fff; --dc-surface: #fff; --dc-surface-2: #fff; --dc-line: #999; --dc-link: #000; }
+  body { background: #fff !important; color: #000 !important; font-size: 11pt; line-height: 1.4; }
+  .skip-link, .site-header, .dc-footer, .site-header__look, .category-nav, .dc-sidebar, .dc-aside, aside, nav, .vote-buttons form, .comment__actions, .question-status form,
+  .hero__art, .hero__search, form, button, .topic-tabs, .events__tabs, .pager { display: none !important; }
+  .hero { background: none !important; color: #000 !important; border: 0 !important; padding: 0 !important; min-height: 0 !important; }
+  .dc-main, main { max-width: none !important; margin: 0 !important; padding: 0 !important; }
+  a { color: #000; text-decoration: underline; }
+  .comment__content a[href^="http"]::after, .question__body a[href^="http"]::after { content: " (" attr(href) ")"; font-size: 9pt; word-break: break-all; }
+  pre, .dc-code, .comment, .question__body table, .achievement, .event-card { break-inside: avoid; }
+  .dc-code__bar, .dc-code__copy { display: none !important; }
+  pre { white-space: pre-wrap; border: 1px solid #999; background: #fff !important; color: #000 !important; }
+  pre * { color: #000 !important; }
+  h1, h2, h3 { break-after: avoid; }
+}

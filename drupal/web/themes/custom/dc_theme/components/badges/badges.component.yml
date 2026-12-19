@@ -1,0 +1,14 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Abzeichen-Übersicht
+status: stable
+description: 'Alle Abzeichen nach Gruppen, mit Rahmen und Vergabezahl; für angemeldete Mitglieder mit eigenem Stand.'
+props:
+  type: object
+  required: [groups]
+  properties:
+    signed_in: {type: boolean, default: false}
+    groups: {type: array}
+libraryOverrides:
+  css:
+    component:
+      badges.css: {}

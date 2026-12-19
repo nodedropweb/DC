@@ -98,7 +98,6 @@ final class ForumController extends ControllerBase {
           'count' => (int) ($counts[$tid] ?? 0),
           'image' => $image,
           'color' => Categories::colorFor($tid),
-          'art' => Url::fromUri('base:' . \Drupal::service('extension.list.theme')->getPath('dc_theme') . '/images/art/cat-' . Categories::colorFor($tid) . '.svg')->toString(),
           'children' => $subs,
         ],
       ];

@@ -2,7 +2,7 @@
 :root {
   --hero-bg:
     radial-gradient(50rem 24rem at 82% -10%, color-mix(in srgb, var(--dc-brand) 36%, transparent), transparent 68%),
-    radial-gradient(34rem 20rem at 8% 120%, color-mix(in srgb, #ff79c6 22%, transparent), transparent 70%),
+    radial-gradient(34rem 20rem at 8% 120%, color-mix(in srgb, var(--dc-cat-2) 22%, transparent), transparent 70%),
     linear-gradient(180deg, color-mix(in srgb, var(--dc-surface) 86%, #1a1040), var(--dc-surface));
   --hero-ink: var(--dc-ink); --hero-lead: var(--dc-ink-soft); --hero-border: color-mix(in srgb, var(--dc-brand) 30%, var(--dc-line));
   --hero-dot: color-mix(in srgb, var(--dc-ink) 14%, transparent);
@@ -71,4 +71,9 @@
 .hero__search input[type="search"] { text-overflow: ellipsis; }
 @media (max-width: 52rem) {
   .hero:not(.hero--compact) .hero__head, .hero:not(.hero--compact) .hero__lead, .hero:not(.hero--compact) .hero__search, .hero:not(.hero--compact) .hero__stats { grid-column: 1; }
+}
+
+/* Ring und Knöpfe der weiteren Farbschemas aus deren Farben */
+:root[data-palette="meer"], :root[data-palette="wald"], :root[data-palette="glut"], :root[data-palette="schiefer"], :root[data-palette="meer"][data-theme="light"], :root[data-palette="wald"][data-theme="light"], :root[data-palette="glut"][data-theme="light"], :root[data-palette="schiefer"][data-theme="light"] {
+  --hero-ring-a: var(--dc-cat-1); --hero-ring-b: var(--dc-cat-3); --hero-ring-c: var(--dc-cat-2);
 }

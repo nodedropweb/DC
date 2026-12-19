@@ -8,6 +8,7 @@ use Drupal\comment\CommentInterface;
 use Drupal\Core\Controller\ControllerBase;
 use Drupal\dc_community\AcceptedAnswer;
 use Drupal\dc_community\VoteManager;
+use Drupal\node\NodeInterface;
 use Symfony\Component\DependencyInjection\ContainerInterface;
 use Symfony\Component\HttpFoundation\RedirectResponse;
 use Symfony\Component\HttpKernel\Exception\AccessDeniedHttpException;
@@ -54,6 +55,32 @@ final class VoteController extends ControllerBase {
   public function unaccept(CommentInterface $comment): RedirectResponse {
     $this->assertVisible($comment);
     return $this->change($comment, FALSE);
+  }
+
+  public function helpful(CommentInterface $comment, string $value): RedirectResponse {
+    $this->assertVisible($comment);
+    $user = $this->entityTypeManager()->getStorage('user')->load($this->currentUser()->id());
+    try {
+      $this->accepted->setHelpful($comment, $value === 'on', $user);
+    }
+    catch (\InvalidArgumentException $e) {
+      $this->messenger()->addWarning($e->getMessage());
+    }
+    return $this->back($comment);
+  }
+
+  public function solved(NodeInterface $node, string $value): RedirectResponse {
+    if ($node->bundle() !== 'question' || !$node->isPublished() || !$node->access('view')) {
+      throw new AccessDeniedHttpException();
+    }
+    $user = $this->entityTypeManager()->getStorage('user')->load($this->currentUser()->id());
+    try {
+      $this->accepted->setSolved($node, $value === 'solved', $user);
+    }
+    catch (\InvalidArgumentException $e) {
+      $this->messenger()->addWarning($e->getMessage());
+    }
+    return new RedirectResponse($node->toUrl()->setAbsolute(FALSE)->toString());
   }
 
   private function change(CommentInterface $comment, bool $accept): RedirectResponse {

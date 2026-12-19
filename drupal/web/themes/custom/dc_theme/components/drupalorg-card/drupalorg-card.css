@@ -1,0 +1,8 @@
+.drupalorg-card { background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius); padding: 1rem; margin-block: 1rem; }
+.drupalorg-card__title { margin: 0 0 .5rem; font-size: 1.125rem; }
+.drupalorg-card__profile { margin: 0 0 .5rem; }
+.drupalorg-card__profile span { color: var(--dc-ink-soft); }
+.drupalorg-card__projects { list-style: none; margin: 0; padding: 0; display: grid; gap: .4rem; }
+.drupalorg-card__project { display: flex; flex-wrap: wrap; gap: .25rem .75rem; align-items: baseline; }
+.drupalorg-card__meta { color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); }
+.drupalorg-card__check { color: var(--dc-solved); font-weight: 700; }

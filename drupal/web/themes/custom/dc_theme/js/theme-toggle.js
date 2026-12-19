@@ -1,37 +1,60 @@
 /**
- * Darstellung: Modus (Dunkel, Hell) und Farbschema (Dracula, Drupal e.V.). Dunkel und Dracula sind der Standard.
- * Die Wahl wird nur lokal im Browser (localStorage) gespeichert: kein Cookie, keine Übertragung an den Server.
- * Das Skript steht im Kopf der Seite und setzt die Attribute vor dem ersten Zeichnen (kein Aufblitzen).
+ * Darstellung: Modus (Dunkel, Hell, Automatisch), Farbschema, Kontrast, Schriftgröße, Dichte und Bewegung.
+ * Standard: Dunkel, Dracula, normal. Die Wahl wird nur lokal im Browser (localStorage) gespeichert:
+ * kein Cookie, keine Übertragung an den Server. Das Skript steht im Kopf der Seite und setzt die Attribute
+ * vor dem ersten Zeichnen (kein Aufblitzen). Ohne JavaScript bleibt der Standard.
  */
 (function () {
   'use strict';
-  var KEYS = {theme: 'dc-theme', palette: 'dc-palette'};
-  var PALETTES = ['dracula', 'drupalde'];
   var root = document.documentElement;
+  var SETTINGS = {
+    'dc-theme': {attr: 'data-theme', def: 'dark', values: ['dark', 'light', 'auto']},
+    'dc-palette': {attr: 'data-palette', def: 'dracula', values: ['dracula', 'drupalde', 'meer', 'wald', 'glut', 'schiefer']},
+    'dc-contrast': {attr: 'data-contrast', def: 'normal', values: ['normal', 'high']},
+    'dc-size': {attr: 'data-size', def: 'normal', values: ['normal', 'large', 'xlarge']},
+    'dc-density': {attr: 'data-density', def: 'normal', values: ['normal', 'compact']},
+    'dc-motion': {attr: 'data-motion', def: 'normal', values: ['normal', 'reduce']}
+  };
+  var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
-  function write(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* Speicher gesperrt */ }}
-  function applyTheme(value) { if (value === 'light') { root.setAttribute('data-theme', 'light'); } else { root.removeAttribute('data-theme'); } }
-  function applyPalette(value) {
-    if (value && value !== 'dracula' && PALETTES.indexOf(value) > -1) { root.setAttribute('data-palette', value); } else { root.removeAttribute('data-palette'); }
+  function write(key, value) { try { localStorage.setItem(key, value); } catch (e) { /* Speicher gesperrt */ } }
+  function valid(key, value) { return SETTINGS[key].values.indexOf(value) > -1 ? value : SETTINGS[key].def; }
+
+  function apply(key, value) {
+    var s = SETTINGS[key];
+    value = valid(key, value);
+    if (key === 'dc-theme') {
+      var light = value === 'light' || (value === 'auto' && media && media.matches);
+      if (light) { root.setAttribute('data-theme', 'light'); } else { root.removeAttribute('data-theme'); }
+      return;
+    }
+    if (value === s.def) { root.removeAttribute(s.attr); } else { root.setAttribute(s.attr, value); }
   }
-  applyTheme(read(KEYS.theme));
-  applyPalette(read(KEYS.palette));
+  Object.keys(SETTINGS).forEach(function (key) { apply(key, read(key)); });
+  if (media && media.addEventListener) {
+    media.addEventListener('change', function () { if (valid('dc-theme', read('dc-theme')) === 'auto') { apply('dc-theme', 'auto'); } });
+  }
 
   document.addEventListener('DOMContentLoaded', function () {
     var look = document.querySelector('[data-look]');
     if (!look) { return; }
     function sync() {
-      var theme = root.getAttribute('data-theme') === 'light' ? 'light' : 'dark';
-      var palette = root.getAttribute('data-palette') || 'dracula';
-      [['dc-theme', theme], ['dc-palette', palette]].forEach(function (pair) {
-        look.querySelectorAll('input[name="' + pair[0] + '"]').forEach(function (input) { input.checked = input.value === pair[1]; });
+      Object.keys(SETTINGS).forEach(function (key) {
+        var current = valid(key, read(key));
+        look.querySelectorAll('input[name="' + key + '"]').forEach(function (input) { input.checked = input.value === current; });
       });
     }
     look.addEventListener('change', function (event) {
       var input = event.target;
-      if (input.name === 'dc-theme') { applyTheme(input.value); write(KEYS.theme, input.value); }
-      if (input.name === 'dc-palette') { applyPalette(input.value); write(KEYS.palette, input.value); }
+      if (SETTINGS[input.name]) { apply(input.name, input.value); write(input.name, input.value); }
     });
+    var reset = look.querySelector('[data-look-reset]');
+    if (reset) {
+      reset.addEventListener('click', function () {
+        Object.keys(SETTINGS).forEach(function (key) { try { localStorage.removeItem(key); } catch (e) { /* ignorieren */ } apply(key, null); });
+        sync();
+      });
+    }
     document.addEventListener('click', function (event) { if (look.open && !look.contains(event.target)) { look.open = false; } });
     document.addEventListener('keydown', function (event) { if (event.key === 'Escape' && look.open) { look.open = false; look.querySelector('summary').focus(); } });
     sync();

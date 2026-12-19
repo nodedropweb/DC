@@ -3,3 +3,17 @@ vote on answers:
   description: 'Antworten mit +1 oder -1 bewerten.'
 accept answers:
   title: 'Antworten auf eigene Fragen akzeptieren'
+administer badges:
+  title: 'Abzeichen verwalten'
+  description: 'Abzeichen aktivieren, umbenennen und mit eigenen Bildern versehen.'
+  restrict access: true
+grant badges:
+  title: 'Abzeichen verleihen und entziehen'
+  description: 'Für die Moderation: Mitglieder von Hand auszeichnen.'
+mark any answer as solution:
+  title: 'Antworten aller Fragen als Lösung markieren und Fragen als gelöst markieren'
+  description: 'Für die Moderation: gilt für jede Frage, nicht nur für eigene.'
+  restrict access: true
+mark answers as helpful:
+  title: 'Antworten als hilfreich markieren'
+  description: 'Für die Moderation: Antworten anderer Fragen als hilfreich hervorheben. Fragesteller dürfen es auf eigenen Fragen mit dem Recht „Antworten auf eigene Fragen akzeptieren“.'
