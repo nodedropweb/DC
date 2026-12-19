@@ -31,3 +31,32 @@
 .hero--compact::before { display: none; }
 .hero--compact .hero__title { font-size: clamp(1.7rem, 2.6vw, var(--dc-fs-2xl)); max-width: none; }
 @media (max-width: 40rem) { .hero__search-btn { padding-inline: 1rem; } .hero__stats dd { font-size: 1.6rem; } }
+
+/* Auffälliger Kopfbereich: Aurora, Tropfen aus Licht und Lichtsäule (reines CSS, ADR-0043) */
+.hero:not(.hero--compact) { min-height: clamp(21rem, 42vw, 27rem); display: flex; flex-direction: column; justify-content: flex-end; border-color: color-mix(in srgb, var(--dc-brand) 28%, var(--dc-line));
+  background:
+    radial-gradient(50rem 24rem at 82% -10%, color-mix(in srgb, var(--dc-brand) 42%, transparent), transparent 68%),
+    radial-gradient(34rem 20rem at 8% 120%, color-mix(in srgb, #ff79c6 26%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in srgb, var(--dc-surface) 85%, #1a1040), var(--dc-surface)); }
+.hero:not(.hero--compact) .hero__title { font-size: clamp(2.2rem, 5.2vw, 4.1rem); letter-spacing: -.035em; line-height: 1.04; max-width: 19ch; }
+.hero:not(.hero--compact) .hero__lead { max-width: 40ch; }
+.hero__glow { position: absolute; inset: 0; z-index: -1; overflow: hidden; pointer-events: none; }
+.hero__drop { position: absolute; right: clamp(-3rem, 4vw, 5rem); top: 8%; width: clamp(10rem, 24vw, 17rem); aspect-ratio: 1; transform: rotate(-45deg); border-radius: 0 50% 50% 50%;
+  background: radial-gradient(circle at 35% 35%, #fff 0, color-mix(in srgb, #ff79c6 70%, #fff) 14%, color-mix(in srgb, var(--dc-brand) 80%, transparent) 42%, transparent 72%);
+  filter: blur(6px); opacity: .85; box-shadow: 0 0 6rem 1rem color-mix(in srgb, var(--dc-brand) 55%, transparent); animation: dc-hero-drop 9s ease-in-out infinite; }
+.hero__beam { position: absolute; right: clamp(4rem, 14vw, 13rem); bottom: -4rem; width: 6rem; height: 80%; transform-origin: 50% 100%;
+  background: linear-gradient(0deg, color-mix(in srgb, #fff 80%, var(--dc-brand)), color-mix(in srgb, var(--dc-brand) 45%, transparent) 40%, transparent);
+  filter: blur(18px); opacity: .55; animation: dc-hero-beam 7s ease-in-out infinite; }
+.hero__pixels { position: absolute; left: 0; bottom: 0; width: 5.5rem; height: 5.5rem;
+  background:
+    linear-gradient(var(--dc-paper), var(--dc-paper)) 0 100% / 2rem 2rem no-repeat,
+    linear-gradient(var(--dc-paper), var(--dc-paper)) 2rem 100% / 1.25rem 1.25rem no-repeat,
+    linear-gradient(var(--dc-paper), var(--dc-paper)) 0 2rem / 1.25rem 1.25rem no-repeat; opacity: .9; }
+:root[data-theme="light"] .hero:not(.hero--compact) { background:
+    radial-gradient(50rem 24rem at 82% -10%, color-mix(in srgb, var(--dc-brand) 30%, transparent), transparent 68%),
+    radial-gradient(34rem 20rem at 8% 120%, color-mix(in srgb, #ff79c6 22%, transparent), transparent 70%), var(--dc-surface); }
+:root[data-theme="light"] .hero__drop { opacity: .6; }
+@keyframes dc-hero-drop { 0%, 100% { transform: rotate(-45deg) translate(0, 0) scale(1); } 50% { transform: rotate(-45deg) translate(-.6rem, .8rem) scale(1.05); } }
+@keyframes dc-hero-beam { 0%, 100% { opacity: .4; transform: scaleY(.92); } 50% { opacity: .7; transform: scaleY(1.04); } }
+@media (prefers-reduced-motion: reduce) { .hero__drop, .hero__beam { animation: none; } }
+@media (max-width: 40rem) { .hero:not(.hero--compact) { min-height: 0; } .hero__beam { display: none; } .hero__pixels { display: none; } }

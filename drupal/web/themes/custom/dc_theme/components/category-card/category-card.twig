@@ -1,0 +1,19 @@
+<article class="category-card category-card--c{{ color|default(6) }}">
+  <a class="category-card__media" href="{{ url }}" tabindex="-1" aria-hidden="true">
+    {%- if image -%}
+      <img src="{{ image }}" alt="" width="640" height="360" loading="lazy" decoding="async">
+    {%- else -%}
+      <span class="category-card__art"><span class="category-card__initial">{{ title|first|upper }}</span></span>
+    {%- endif -%}
+  </a>
+  <div class="category-card__body">
+    <h2 class="category-card__title"><a href="{{ url }}">{{ title }}</a></h2>
+    <p class="category-card__count">{{ count == 1 ? '1 Frage'|t : '@count Fragen'|t({'@count': count}) }}</p>
+    {% if description %}<p class="category-card__text">{{ description }}</p>{% endif %}
+    {% if children %}
+      <ul class="category-card__subs" aria-label="{{ 'Unterkategorien'|t }}">
+        {% for child in children %}<li><a href="{{ child.url }}">{{ child.label }}</a></li>{% endfor %}
+      </ul>
+    {% endif %}
+  </div>
+</article>

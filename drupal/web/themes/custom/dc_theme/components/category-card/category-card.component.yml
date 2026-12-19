@@ -1,0 +1,27 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Kategoriekarte
+status: stable
+description: 'Eine Kategorie als Karte mit Bild (oder farbiger Grafik), Beschreibung, Fragenanzahl und Unterkategorien.'
+props:
+  type: object
+  required: [title, url]
+  properties:
+    title: {type: string, title: Name}
+    url: {type: string, title: Adresse}
+    description: {type: string, title: Beschreibung, default: ''}
+    count: {type: integer, title: 'Anzahl Fragen', default: 0}
+    image: {type: string, title: 'Bild (lokale URL)', default: ''}
+    color: {type: integer, title: Farbindex, default: 6}
+    children:
+      type: array
+      title: Unterkategorien
+      items:
+        type: object
+        properties:
+          label: {type: string}
+          url: {type: string}
+      default: []
+libraryOverrides:
+  css:
+    component:
+      category-card.css: {}

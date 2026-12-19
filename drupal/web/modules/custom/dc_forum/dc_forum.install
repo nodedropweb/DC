@@ -18,6 +18,7 @@ use Drupal\taxonomy\Entity\Term;
  */
 function dc_forum_install(): void {
   dc_forum_apply_editor_and_theme();
+  dc_forum_apply_category_image();
   dc_forum_sync_categories();
   if (\Drupal\user\Entity\Role::load('authenticated')) {
     user_role_grant_permissions('authenticated', [
@@ -198,6 +199,16 @@ function dc_forum_apply_editor_and_theme(): string {
     \Drupal::entityTypeManager()->getStorage('editor')->createFromStorageRecord($data)->save();
     $notes[] = 'Editor angelegt';
   }
+  $editor = \Drupal\editor\Entity\Editor::load('forum_html');
+  if ($editor) {
+    $want = Yaml::decode((string) file_get_contents("$dir/editor.editor.forum_html.yml"))['settings']['plugins']['ckeditor5_codeBlock']['languages'] ?? [];
+    $settings_now = $editor->getSettings();
+    if (($settings_now['plugins']['ckeditor5_codeBlock']['languages'] ?? []) !== $want) {
+      $settings_now['plugins']['ckeditor5_codeBlock']['languages'] = $want;
+      $editor->setSettings($settings_now)->save();
+      $notes[] = 'Codesprachen aktualisiert';
+    }
+  }
   $settings = \Drupal::configFactory()->getEditable('node.settings');
   if ($settings->get('use_admin_theme')) {
     $settings->set('use_admin_theme', FALSE)->save();
@@ -212,4 +223,61 @@ function dc_forum_apply_editor_and_theme(): string {
 function dc_forum_update_10005(): string {
   \Drupal::service('module_installer')->install(['ckeditor5']);
   return dc_forum_apply_editor_and_theme();
+}
+
+/**
+ * Mehr Codesprachen im Editor (Twig, YAML, JSON, Bash, SQL, Apache, Nginx), ADR-0043.
+ */
+function dc_forum_update_10006(): string {
+  return dc_forum_apply_editor_and_theme();
+}
+
+/**
+ * Legt das optionale Bild je Kategorie samt Bildstil und Formularfeld an (idempotent, ADR-0043).
+ *
+ * @return string
+ *   Kurzbericht.
+ */
+function dc_forum_apply_category_image(): string {
+  $notes = [];
+  if (!\Drupal\field\Entity\FieldStorageConfig::loadByName('taxonomy_term', 'field_category_image')) {
+    \Drupal\field\Entity\FieldStorageConfig::create([
+      'field_name' => 'field_category_image', 'entity_type' => 'taxonomy_term', 'type' => 'image',
+      'cardinality' => 1, 'settings' => ['uri_scheme' => 'public'],
+    ])->save();
+    $notes[] = 'Feld angelegt';
+  }
+  if (!\Drupal\field\Entity\FieldConfig::loadByName('taxonomy_term', 'categories', 'field_category_image')) {
+    \Drupal\field\Entity\FieldConfig::create([
+      'field_name' => 'field_category_image', 'entity_type' => 'taxonomy_term', 'bundle' => 'categories',
+      'label' => 'Bild', 'required' => FALSE,
+      'description' => 'Optional. Querformat, mindestens 640 × 360 Pixel (PNG, JPG oder WebP, bis 1 MB). Ohne Bild zeigt die Karte eine farbige Grafik.',
+      'settings' => [
+        'file_directory' => 'categories', 'file_extensions' => 'png jpg jpeg webp', 'max_filesize' => '1 MB',
+        'max_resolution' => '2400x2400', 'min_resolution' => '', 'alt_field' => TRUE, 'alt_field_required' => FALSE,
+        'title_field' => FALSE, 'default_image' => ['uuid' => NULL, 'alt' => '', 'title' => '', 'width' => NULL, 'height' => NULL],
+      ],
+    ])->save();
+  }
+  if (!\Drupal\image\Entity\ImageStyle::load('dc_category_card')) {
+    \Drupal\image\Entity\ImageStyle::create([
+      'name' => 'dc_category_card', 'label' => 'Kategoriekarte (640 × 360)',
+      'effects' => [\Drupal::service('uuid')->generate() => ['id' => 'image_scale_and_crop', 'weight' => 1, 'data' => ['width' => 640, 'height' => 360]]],
+    ])->save();
+    $notes[] = 'Bildstil angelegt';
+  }
+  $display = \Drupal::service('entity_display.repository')->getFormDisplay('taxonomy_term', 'categories');
+  if (!$display->getComponent('field_category_image')) {
+    $display->setComponent('field_category_image', ['type' => 'image_image', 'weight' => 5, 'settings' => ['progress_indicator' => 'throbber', 'preview_image_style' => 'thumbnail']])->save();
+    $notes[] = 'Formularfeld gesetzt';
+  }
+  return $notes ? implode(', ', $notes) . '.' : 'Nichts zu tun.';
+}
+
+/**
+ * Bild je Kategorie und Kategorieübersicht (ADR-0043).
+ */
+function dc_forum_update_10007(): string {
+  \Drupal::service('module_installer')->install(['image', 'file']);
+  return dc_forum_apply_category_image();
 }

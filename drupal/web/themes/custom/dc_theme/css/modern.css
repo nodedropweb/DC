@@ -68,3 +68,11 @@ input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focu
 @media (max-width: 52rem) {
   .dc-body--right, .dc-body--left.dc-body--right { grid-template-columns: minmax(0, 1fr); }
 }
+
+/* Antworten: Aktionen (Bearbeiten, Löschen, Antworten) rechts in der Kopfzeile der Karte, inline */
+.comment__meta { display: flex; align-items: center; justify-content: space-between; gap: .5rem 1rem; flex-wrap: wrap; }
+.comment__actions ul, .comment__actions .links { display: flex; flex-wrap: wrap; gap: .4rem; list-style: none; margin: 0; padding: 0; }
+.comment__actions li { margin: 0; padding: 0; list-style: none; display: inline; }
+.comment__actions a, .comment__actions button, .comment__actions input[type="submit"] { font: inherit; font-size: var(--dc-fs-sm); font-weight: 600; color: var(--dc-ink-soft); background: transparent; border: 1px solid var(--dc-line); border-radius: var(--dc-radius-pill); padding: .15rem .75rem; text-decoration: none; cursor: pointer; }
+.comment__actions a:hover, .comment__actions button:hover, .comment__actions input[type="submit"]:hover { color: var(--dc-ink); border-color: var(--dc-brand); }
+.comment__actions li.comment-delete a:hover, .comment__actions li.delete a:hover { border-color: var(--dc-del, #ff6e6e); }

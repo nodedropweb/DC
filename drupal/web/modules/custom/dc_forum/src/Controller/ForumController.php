@@ -44,6 +44,67 @@ final class ForumController extends ControllerBase {
     return $this->build($taxonomy_term);
   }
 
+  /**
+   * Übersicht aller Kategorien als Karten mit Bild, Beschreibung, Fragenanzahl und Unterkategorien.
+   */
+  public function categories(): array {
+    $storage = $this->entityTypeManager()->getStorage('taxonomy_term');
+    $tree = $storage->loadTree('categories', 0, NULL, FALSE);
+    $tree = array_values(array_filter($tree, static fn ($r) => (int) ($r->status ?? 1) === 1));
+    $terms = $storage->loadMultiple(array_map(static fn ($r) => (int) $r->tid, $tree));
+    $counts = [];
+    foreach (\Drupal::service('dc_forum.categories')->all() as $c) {
+      $counts[$c['tid']] = $c['count'];
+    }
+    $children = [];
+    foreach ($tree as $r) {
+      if ((int) ($r->parents[0] ?? 0) > 0) {
+        $children[(int) $r->parents[0]][] = (int) $r->tid;
+      }
+    }
+    $style = \Drupal\image\Entity\ImageStyle::load('dc_category_card');
+    $urls = \Drupal::service('file_url_generator');
+    $build = [
+      '#cache' => ['tags' => ['taxonomy_term_list:categories', 'node_list:question', 'config:image.style.dc_category_card']],
+      'lead' => ['#type' => 'html_tag', '#tag' => 'p', '#attributes' => ['class' => ['dc-lead']], '#plain_text' => (string) $this->t('Hier findest du die Themen, zu denen Fragen gestellt werden. Wähle eine Kategorie oder stöbere in den Unterkategorien.')],
+      'grid' => ['#type' => 'container', '#attributes' => ['class' => ['dc-card-grid']]],
+    ];
+    foreach ($tree as $r) {
+      $tid = (int) $r->tid;
+      if ((int) ($r->parents[0] ?? 0) > 0 || !isset($terms[$tid])) {
+        continue;
+      }
+      $term = $terms[$tid];
+      $image = '';
+      if ($style && $term->hasField('field_category_image') && !$term->get('field_category_image')->isEmpty()) {
+        $file = $term->get('field_category_image')->entity;
+        if ($file) {
+          $image = $urls->transformRelative($style->buildUrl($file->getFileUri()));
+          $build['#cache']['tags'] = array_merge($build['#cache']['tags'], $file->getCacheTags());
+        }
+      }
+      $subs = [];
+      foreach ($children[$tid] ?? [] as $child) {
+        if (isset($terms[$child])) {
+          $subs[] = ['label' => (string) $terms[$child]->label(), 'url' => Url::fromRoute('dc_forum.category', ['taxonomy_term' => $child])->toString()];
+        }
+      }
+      $build['grid'][$tid] = [
+        '#type' => 'component', '#component' => 'dc_theme:category-card',
+        '#props' => [
+          'title' => (string) $term->label(),
+          'url' => Url::fromRoute('dc_forum.category', ['taxonomy_term' => $tid])->toString(),
+          'description' => trim((string) $term->getDescription()),
+          'count' => (int) ($counts[$tid] ?? 0),
+          'image' => $image,
+          'color' => Categories::colorFor($tid),
+          'children' => $subs,
+        ],
+      ];
+    }
+    return $build;
+  }
+
   public function categoryTitle(TermInterface $taxonomy_term): string {
     return (string) $taxonomy_term->label();
   }

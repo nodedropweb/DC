@@ -23,7 +23,7 @@ final class ForumKernelTest extends KernelTestBase {
 
   protected static $modules = [
     'system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'taxonomy', 'block', 'path_alias',
-    'link', 'options', 'votingapi', 'editor', 'ckeditor5', 'dc_community', 'dc_forum',
+    'link', 'options', 'votingapi', 'editor', 'ckeditor5', 'image', 'file', 'dc_community', 'dc_forum',
   ];
 
   private array $cat = [];
@@ -556,7 +556,35 @@ final class ForumKernelTest extends KernelTestBase {
     $this->assertSame('Nichts zu tun.', dc_forum_apply_editor_and_theme(), 'Wiederholbar.');
     $items = \Drupal\editor\Entity\Editor::load('forum_html')->getSettings()['toolbar']['items'];
     $this->assertContains('codeBlock', $items);
+    $languages = array_column(\Drupal\editor\Entity\Editor::load('forum_html')->getSettings()['plugins']['ckeditor5_codeBlock']['languages'], 'language');
+    foreach (['php', 'twig', 'yaml', 'bash', 'sql', 'apache', 'nginx', 'diff'] as $language) {
+      $this->assertContains($language, $languages, $language);
+    }
     $this->assertContains('bold', $items);
+  }
+
+  public function testCategoryOverviewShowsCardsWithSubcategoriesCountsAndImageField(): void {
+    $this->container->get('module_handler')->loadInclude('dc_forum', 'install');
+    $this->assertStringContainsString('Feld angelegt', dc_forum_apply_category_image());
+    $this->assertSame('Nichts zu tun.', dc_forum_apply_category_image(), 'Wiederholbar.');
+    $this->assertNotNull(\Drupal\image\Entity\ImageStyle::load('dc_category_card'));
+    $this->assertNotNull(\Drupal\field\Entity\FieldConfig::loadByName('taxonomy_term', 'categories', 'field_category_image'));
+    $parent = Term::load($this->cat['A']);
+    $parent->set('description', ['value' => 'Alles zu Modulen', 'format' => 'plain_text'])->save();
+    $child = Term::create(['vid' => 'categories', 'name' => 'Unterthema', 'parent' => [$this->cat['A']]]);
+    $child->save();
+    $this->question('Eine Frage', 'A');
+    $this->container->get('current_user')->setAccount(User::getAnonymousUser());
+    $html = (string) $this->container->get('renderer')->renderRoot(ForumController::create($this->container)->categories());
+    $this->assertStringContainsString('Kat A', $html);
+    $this->assertStringContainsString('Kat B', $html);
+    $this->assertStringContainsString('Alles zu Modulen', $html);
+    $this->assertStringContainsString('1 Frage', $html);
+    $this->assertStringContainsString('0 Fragen', $html);
+    $this->assertStringContainsString('Unterthema', $html);
+    $this->assertSame(2, substr_count($html, 'class="category-card '), 'Nur Hauptkategorien als Karten, Unterkategorien als Links.');
+    $this->assertStringContainsString('category-card__initial', $html, 'Ohne Bild: farbige Grafik mit Anfangsbuchstabe.');
+    $this->assertStringContainsString('/kategorie/' . $this->cat['A'], $html);
   }
 
 }

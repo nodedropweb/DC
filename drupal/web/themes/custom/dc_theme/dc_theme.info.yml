@@ -6,6 +6,7 @@ base theme: stable9
 core_version_requirement: ^11.3
 libraries:
   - dc_theme/global
+  - dc_theme/code
 regions:
   primary_menu: Hauptnavigation
   secondary_menu: Zweitnavigation

@@ -1,0 +1,19 @@
+/* Tabellen im Frontend-Theme, auch Revisionen und Verwaltungslisten, die Core ausliefert (ADR-0043). */
+table { width: 100%; border-collapse: separate; border-spacing: 0; background: var(--dc-surface); color: var(--dc-ink); border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); overflow: hidden; margin: 1rem 0; }
+th, td { padding: .75rem 1rem; text-align: left; vertical-align: middle; border: 0; border-bottom: 1px solid var(--dc-line); background: transparent; color: var(--dc-ink); }
+thead th { font-size: .78rem; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--dc-ink-soft); background: var(--dc-surface-2); }
+tbody tr:last-child > td, tbody tr:last-child > th { border-bottom: 0; }
+tbody tr:hover > td { background: color-mix(in srgb, var(--dc-brand) 7%, transparent); }
+td a { font-weight: 600; }
+td .revision-log, td .revision__log, .revision-log { color: var(--dc-ink-soft); font-size: .9em; }
+/* Aktuelle Revision: Core färbt sie gelb, hier Markenton */
+tr.revision-current, tr.revision-current > td, td.revision-current, .revision-current { background: var(--dc-brand-tint) !important; color: var(--dc-ink) !important; }
+.node-revision-table, .revision-table { table-layout: auto; }
+.revision-current .placeholder, .revision-current em { color: var(--dc-ink-soft); }
+/* Aktionsliste (Core-Dropbutton ohne seine Skripte) */
+td .dropbutton-wrapper, td .dropbutton-widget { background: transparent; border: 0; box-shadow: none; position: static; }
+td .dropbutton, td .dropbutton li { list-style: none; margin: 0; padding: 0; display: inline-flex; gap: .5rem; flex-wrap: wrap; }
+td .dropbutton a, td .dropbutton input.form-submit, td .dropbutton button { font: inherit; font-size: .85rem; color: var(--dc-ink); background: transparent; border: 1px solid var(--dc-line); border-radius: var(--dc-radius-pill); padding: .2rem .8rem; text-decoration: none; cursor: pointer; }
+td .dropbutton a:hover, td .dropbutton input.form-submit:hover, td .dropbutton button:hover { border-color: var(--dc-brand); }
+td .dropbutton-toggle { display: none; }
+@media (max-width: 40rem) { table { display: block; overflow-x: auto; } }

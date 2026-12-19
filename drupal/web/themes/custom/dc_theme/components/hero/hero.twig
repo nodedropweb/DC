@@ -1,4 +1,5 @@
 <section class="hero{{ compact ? ' hero--compact' : '' }}">
+  {% if not compact %}<div class="hero__glow" aria-hidden="true"><span class="hero__drop"></span><span class="hero__beam"></span><span class="hero__pixels"></span></div>{% endif %}
   <div class="hero__head">
     <h1 class="hero__title">{{ title }}</h1>
     {% if actions %}<p class="hero__actions">{% for a in actions %}<a class="{{ a.primary ? 'dc-button' : 'hero__link' }}" href="{{ a.url }}">{{ a.label }}</a>{% endfor %}</p>{% endif %}

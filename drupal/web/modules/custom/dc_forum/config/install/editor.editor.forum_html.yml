@@ -24,6 +24,13 @@ settings:
         - {label: 'CSS', language: css}
         - {label: 'HTML', language: html}
         - {label: 'XML', language: xml}
+        - {label: 'Twig', language: twig}
+        - {label: 'YAML', language: yaml}
+        - {label: 'JSON', language: json}
+        - {label: 'Bash', language: bash}
+        - {label: 'SQL', language: sql}
+        - {label: 'Apache', language: apache}
+        - {label: 'Nginx', language: nginx}
         - {label: 'Diff', language: diff}
 image_upload:
   status: false

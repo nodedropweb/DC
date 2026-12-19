@@ -3,3 +3,8 @@ dc_forum.list:
   route_name: dc_forum.list
   menu_name: main
   weight: 0
+dc_forum.categories:
+  title: Kategorien
+  route_name: dc_forum.categories
+  menu_name: main
+  weight: 1

@@ -16,3 +16,10 @@ dc_forum.category:
     parameters:
       taxonomy_term:
         type: entity:taxonomy_term
+dc_forum.categories:
+  path: '/kategorien'
+  defaults:
+    _controller: 'Drupal\dc_forum\Controller\ForumController::categories'
+    _title: 'Kategorien'
+  requirements:
+    _permission: 'access content'
