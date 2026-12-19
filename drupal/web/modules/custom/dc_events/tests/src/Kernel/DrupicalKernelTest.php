@@ -86,6 +86,21 @@ final class DrupicalKernelTest extends KernelTestBase {
     $this->assertSame('Drupalcamp Munich 2027', Node::load($node->id())->label());
   }
 
+  public function testArchiveImportTakesPastGermanEventsOnlyWhenAsked(): void {
+    $now = 1790000000;
+    $past = ['title' => 'Drupal Camp Hamburg 2019', 'link' => 'https://www.drupal.org/community/events/hh-2019', 'country' => 'Germany', 'city' => 'Hamburg', 'from' => $now - 86400 * 900, 'to' => $now - 86400 * 899, 'type' => 'drupalcamp', 'format' => 'hybrid'];
+    $service = $this->service([]);
+    $this->assertSame(['created' => 0, 'updated' => 0, 'skipped' => 1], $service->importRecords([$past], FALSE, $now));
+    $this->assertSame(['created' => 1, 'updated' => 0, 'skipped' => 1], $service->importRecords([$past, ['country' => 'Austria'] + $past], TRUE, $now));
+    $nodes = Node::loadMultiple();
+    $this->assertCount(1, $nodes);
+    $node = reset($nodes);
+    $this->assertSame('hybrid', $node->get('field_event_format')->value);
+    $this->assertSame('Hamburg', $node->get('field_event_place')->value);
+    $this->assertSame(['created' => 0, 'updated' => 1, 'skipped' => 1], $service->importRecords([$past, ['country' => 'Austria'] + $past], TRUE, $now));
+    $this->assertCount(1, Node::loadMultiple());
+  }
+
   public function testMemberEventsAreNeverOverwrittenAndFailuresAreHarmless(): void {
     $member = User::create(['name' => 'mitglied', 'status' => 1]);
     $member->save();

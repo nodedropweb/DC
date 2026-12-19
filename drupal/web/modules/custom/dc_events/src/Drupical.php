@@ -20,7 +20,8 @@ use GuzzleHttp\ClientInterface;
 final class Drupical {
 
   public const FEED = 'https://api.drupical.com/data/events.json';
-  public const KINDS = ['drupalcamp' => 'conference', 'drupalcon' => 'conference', 'external' => 'conference', 'localmeetup' => 'meetup', 'contribution' => 'sprint', 'training' => 'training'];
+  public const KINDS = ['drupalcamp' => 'conference', 'drupalcon' => 'conference', 'external' => 'conference', 'localmeetup' => 'meetup', 'meetup' => 'meetup', 'contribution' => 'sprint', 'sprint' => 'sprint', 'training' => 'training'];
+  public const FORMATS = ['in_person' => 'onsite', 'onsite' => 'onsite', 'online' => 'online', 'hybrid' => 'hybrid'];
 
   public function __construct(
     private readonly ClientInterface $http,
@@ -34,7 +35,7 @@ final class Drupical {
    *
    * @param array<string,mixed> $e
    *
-   * @return array{title:string,link:string,from:int,to:int,city:string,kind:string}|null
+   * @return array{title:string,link:string,from:int,to:int,city:string,kind:string,format:string}|null
    */
   public static function normalize(array $e): ?array {
     $link = (string) ($e['link'] ?? $e['source'] ?? '');
@@ -55,6 +56,7 @@ final class Drupical {
       'to' => $to >= $from ? $to : $from,
       'city' => mb_substr(trim(strip_tags((string) ($e['city'] ?? ''))), 0, 255),
       'kind' => self::KINDS[(string) ($e['type'] ?? '')] ?? 'other',
+      'format' => self::FORMATS[(string) ($e['format'] ?? '')] ?? 'onsite',
     ];
   }
 
@@ -75,11 +77,26 @@ final class Drupical {
       $this->logger->warning('Drupical-Abruf fehlgeschlagen: @m', ['@m' => $e->getMessage()]);
       return NULL;
     }
+    return $this->importRecords((array) $data, FALSE, $now);
+  }
+
+  /**
+   * Legt Termine an oder aktualisiert sie (Länderfilter wie in dc_events.settings).
+   *
+   * @param iterable<mixed> $records
+   *   Einträge im Drupical-Format (title, link, from, to, city, type, country, format).
+   * @param bool $includePast
+   *   TRUE nimmt auch vergangene Termine mit (einmaliger Archiv-Import).
+   *
+   * @return array{created:int,updated:int,skipped:int}
+   */
+  public function importRecords(iterable $records, bool $includePast = FALSE, ?int $now = NULL): array {
+    $countries = array_map('strval', (array) $this->configFactory->get('dc_events.settings')->get('countries'));
     $stats = ['created' => 0, 'updated' => 0, 'skipped' => 0];
     $storage = $this->entityTypeManager->getStorage('node');
     $now ??= time();
-    foreach ((array) $data as $raw) {
-      if (!is_array($raw) || !in_array((string) ($raw['country'] ?? ''), $countries, TRUE) || !($e = self::normalize($raw)) || $e['to'] < $now - 86400) {
+    foreach ($records as $raw) {
+      if (!is_array($raw) || !in_array((string) ($raw['country'] ?? ''), $countries, TRUE) || !($e = self::normalize($raw)) || (!$includePast && $e['to'] < $now - 86400)) {
         $stats['skipped']++;
         continue;
       }
@@ -93,7 +110,7 @@ final class Drupical {
       }
       $values = [
         'title' => $e['title'], 'field_event_when' => $when, 'field_event_kind' => $e['kind'],
-        'field_event_format' => 'onsite', 'field_event_place' => $e['city'],
+        'field_event_format' => $e['format'], 'field_event_place' => $e['city'],
         'field_event_url' => ['uri' => $e['link'], 'title' => 'Zur Terminseite'],
       ];
       if ($node) {
