@@ -1,0 +1,13 @@
+# Auf der Seite „Personen“ (/admin/people): Schaltflächen zu den Abzeichen.
+dc_community.badges_manage_action:
+  route_name: dc_community.badges_admin
+  title: 'Abzeichen verwalten'
+  appears_on:
+    - entity.user.collection
+  weight: 10
+dc_community.badge_grant_action:
+  route_name: dc_community.badge_grant
+  title: 'Abzeichen verleihen'
+  appears_on:
+    - entity.user.collection
+  weight: 11

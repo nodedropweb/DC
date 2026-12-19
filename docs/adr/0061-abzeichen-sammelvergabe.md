@@ -18,3 +18,9 @@ Bisher gab es unter `/admin/config/people/badges/grant` ein Formular für **ein*
 - Wer die Verwaltung außerhalb von Konto 1 übernehmen soll, braucht eine Rolle mit „Abzeichen verwalten“ (Entscheidung des Teams, es gibt noch keine Administrator-Rolle).
 - Nicht gebaut: Export/Import der Vergabe als Datei, Verleihen mit Ablaufdatum.
 - Tests: Verleihen/Entziehen aller Katalog-Abzeichen, Suche (Name, Rolle, hat/hat nicht, gesperrt), Formular und Routenrecht. Im Browser auf dem Dev-Stack mit Testkonten durchgespielt (Suchen, Verleihen, Filter „hat“, Rückfrage beim Entziehen); die Testkonten sind gelöscht.
+
+## Nachtrag: Einträge im Verwaltungsmenü und Links im Frontend (2026-12-19)
+- **Ursache für den fehlenden Eintrag:** Der Menüpunkt „Abzeichen“ hing an der Eltern-ID `system.admin_config_people`, die es nicht gibt; er landete deshalb in keinem Bereich. Richtig sind `user.admin_index` (Konfiguration → Personen) und `entity.user.collection` (Personen, `/admin/people`).
+- **Verwaltung:** „Abzeichen“ steht jetzt unter „Personen“ (mit „Projekte bestätigen und bearbeiten“ und „Abzeichen verleihen und entziehen“ darunter) und zusätzlich unter „Konfiguration → Personen“. Auf der Seite „Personen“ gibt es die Schaltflächen „Abzeichen verwalten“ und „Abzeichen verleihen“.
+- **Frontend:** Im Konto-Menü der Kopfzeile erscheinen „Verwaltung“ (Link zur Verwaltung; Drupal zeigt ihn nur, wenn mindestens ein Unterpunkt erlaubt ist) und „Abzeichen vergeben“ (für die Moderation, die den Verwaltungsbereich nicht sieht). Wer die Rechte nicht hat, sieht beides nicht.
+- Ein Test prüft die Eltern der Menüpunkte, die Schaltflächen und die Sichtbarkeit je Rechte.

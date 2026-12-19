@@ -217,5 +217,42 @@ final class BadgeKernelTest extends KernelTestBase {
     $this->assertSame('grant badges+administer badges', $routes->getRequirement('_permission'));
   }
 
+  public function testAdminMenuEntriesAndFrontendLinksAppearOnlyForPermittedAccounts(): void {
+    $manager = $this->container->get('plugin.manager.menu.link');
+    $manager->rebuild();
+    $this->assertSame('entity.user.collection', $manager->getDefinition('dc_community.badges_admin')['parent']);
+    $this->assertSame('user.admin_index', $manager->getDefinition('dc_community.badges_config')['parent']);
+    $this->assertSame('dc_community.badges_admin', $manager->getDefinition('dc_community.badge_grant')['parent']);
+    $this->assertSame('dc_community.badges_admin', $manager->getDefinition('dc_community.projects_review')['parent']);
+    $titles = function (array $permissions): array {
+      $role = \Drupal\user\Entity\Role::create(['id' => 'r' . count($permissions) . random_int(1, 99999), 'label' => 'R']);
+      foreach ($permissions as $p) {
+        $role->grantPermission($p);
+      }
+      $role->save();
+      $user = $this->user('m' . random_int(1, 99999));
+      $user->addRole($role->id());
+      $user->save();
+      $this->container->get('current_user')->setAccount($user);
+      $tree = $this->container->get('menu.link_tree');
+      $loaded = $tree->transform($tree->load('account', new \Drupal\Core\Menu\MenuTreeParameters()), [['callable' => 'menu.default_tree_manipulators:checkAccess']]);
+      // Die Baumverarbeitung markiert nur; angezeigt werden Einträge mit erlaubtem Zugriff.
+      return array_values(array_map(static fn ($e) => $e->link->getPluginId(), array_filter($loaded, static fn ($e) => $e->access && $e->access->isAllowed())));
+    };
+    $actions = $this->container->get('plugin.manager.menu.local_action')->getDefinitions();
+    $this->assertSame(['entity.user.collection'], $actions['dc_community.badges_manage_action']['appears_on']);
+    $this->assertSame(['entity.user.collection'], $actions['dc_community.badge_grant_action']['appears_on']);
+    // „Verwaltung“ (system.admin) erscheint nur, wenn mindestens ein Unterpunkt erlaubt ist.
+    $admin = $titles(['access administration pages', 'administer badges']);
+    $this->assertContains('dc_community.account_admin', $admin);
+    $this->assertContains('dc_community.account_badges', $admin);
+    $mod = $titles(['grant badges']);
+    $this->assertContains('dc_community.account_badges', $mod);
+    $this->assertNotContains('dc_community.account_admin', $mod);
+    $plain = $titles(['access content']);
+    $this->assertNotContains('dc_community.account_badges', $plain);
+    $this->assertNotContains('dc_community.account_admin', $plain);
+  }
+
 }
 
