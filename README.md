@@ -40,7 +40,16 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 | `compose.yaml` | Wurzel: `include`, Netze, Secrets, Volumes |
 | `compose/proxy.yaml` · `drupal.yaml` · `database.yaml` · `cache.yaml` · `matrix.yaml` | je ein Verantwortungsbereich |
 | `docker/` | Dockerfile, nginx-, Caddy- und Synapse-Konfiguration |
-| `docs/adr/` | Architekturentscheidungen (ADR-0001 bis -0018) |
+| `docs/adr/` | Entscheidungsprotokolle (ADRs, siehe unten), fortlaufend nummeriert, Index in `docs/adr/README.md` |
+
+### Was ist ein ADR?
+**ADR** steht für *Architecture Decision Record*, auf Deutsch „Entscheidungsprotokoll“. Es ist eine kurze Textdatei, die **eine** wichtige Entscheidung festhält, damit man später nachlesen kann, *warum* etwas so gebaut wurde und nicht anders.
+
+- **Wann:** bei Entscheidungen, die man später sonst nicht mehr versteht oder bei denen es echte Alternativen gab (z. B. welches Modul, welche Datenschutz-Lösung, welcher Aufbau). Kleine Korrekturen und reine Fehlerbehebungen brauchen keinen.
+- **Aufbau:** drei Teile: *Kontext* (was war das Problem?), *Entscheidung* (was gilt jetzt?), *Folgen* (was ist danach zu beachten?). Oben stehen Status und Datum.
+- **Ablage:** `docs/adr/NNNN-kurztitel.md`, die nächste freie Nummer nehmen und die Datei im Index `docs/adr/README.md` eintragen. Der Status ist `vorgeschlagen`, `akzeptiert` oder `ersetzt`.
+- **Ändern:** Eine Entscheidung wird nicht umgeschrieben, sondern mit einem Nachtrag ergänzt oder durch ein neues ADR ersetzt. So bleibt die Geschichte lesbar.
+- **Beispiele:** ADR-0054 (warum Klaro und nicht Better Embed), ADR-0055 (Drupal-12-Kompatibilität), ADR-0056 (Datenschutzerklärung nach Klaro).
 
 ## Fortschritt
 - [x] 2026-12-17 · Schritt 1: Modulare Compose-Struktur, Netzsegmentierung, Secrets, Privacy-Defaults, ADR-0001–0007 (`docker compose config` validiert; Container noch **nicht** gestartet/getestet)
@@ -101,6 +110,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-19 · Docker-Images auf PHP 8.5 (`drupal:11-php8.5-fpm-alpine`), alle Tests und Seiten geprüft (ADR-0055, Nachtrag).
 - [x] 2026-12-19 · Handbuch-Beiträge in der Suche (Titel, Kurzfassung, Text; Entwürfe bleiben draußen), Update für bestehende Seiten, Kernel-Test (ADR-0030, Nachtrag).
 - [x] 2026-12-19 · Datenschutzerklärung nach Klaro, Handbuch und Suche überarbeitet (Entwurf mit Platzhaltern), Update für bestehende Seiten (ADR-0056).
+- [x] 2026-12-19 · Erklärung „Was ist ein ADR?“ in die README aufgenommen.
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 

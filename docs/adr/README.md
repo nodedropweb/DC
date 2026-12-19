@@ -1,6 +1,6 @@
 # Architecture Decision Records
 
-Kurze Entscheidungsprotokolle (Format: Kontext · Entscheidung · Folgen). Status: `vorgeschlagen`, `akzeptiert`, `ersetzt`.
+Kurze Entscheidungsprotokolle (ADR = *Architecture Decision Record*; Format: Kontext · Entscheidung · Folgen). Was das ist und wann man eines schreibt, steht im Abschnitt „Was ist ein ADR?“ der Haupt-README. Status: `vorgeschlagen`, `akzeptiert`, `ersetzt`.
 Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 
 | Nr. | Titel | Status |
