@@ -21,6 +21,13 @@ docker compose --profile matrix up -d    # zusätzlich Synapse
 ```
 Codebase: `drupal/` (Composer-Root, Docroot `drupal/web`). Falls `vendor/` fehlt, holt das Install-Skript es per `composer install` im `php`-Container.
 
+## Fehlersuche (Entwicklung unter WSL 2)
+**Seite zeigt 502, PHP erreicht Datenbank oder Redis nicht („Operation timed out“).** Ursache war zweimal derselbe Konflikt: Alle WSL-Distros teilen sich ein Netzwerk samt Firewall-Regeln. Läuft in einer zweiten Distro ebenfalls ein Docker-Dienst, schreibt dieser beim Start seine Regeln über die der Compose-Netze, und die Container verlieren sich. Erkennbar daran, dass `iptables-save` für die aktiven `br-…`-Brücken keine Regeln mehr enthält, dafür aber für ungenutzte Brücken einer anderen Docker-Installation.
+
+- **Abhilfe:** Docker nur in einer Distro betreiben. In jeder anderen `sudo systemctl disable --now docker.service docker.socket`.
+- **Sofort reparieren:** In der Docker-Distro `sudo systemctl restart docker`, warten bis alle Container „healthy“ sind, dann `docker compose exec php vendor/bin/drush cr`.
+- **Zustand sichern, bevor man neu startet:** `iptables-save`, `ip -br addr`, `docker network ls` und ein TCP-Test von `php` zu `drupal-db:3306` genügen, um einen Fall mit der gesunden Lage zu vergleichen.
+
 ## Architektur im Überblick
 ```
 Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► drupal-db (MariaDB)
@@ -76,6 +83,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-19 · Updates ohne Ausfall (ADR-0038): `scripts/deploy.sh` baut unveränderliche Release-Images im Hintergrund, startet sie im freien Slot (blau/grün), migriert, prüft und schaltet den Proxy sanft um; Rollback mit `--rollback`; im Dev-Stack unter Dauerabfrage ohne eine einzige Fehlerantwort getestet
 - [x] 2026-12-19 · Seite „Übersetzen“ (ADR-0039): erklärt den Übersetzungsserver und wie man mitmacht, mit Verweisen auf localize.drupal.org nur im Abschnitt „Direkt loslegen“; in Haupt- und Fußnavigation; Update legt sie auf bestehenden Seiten an.
 - [x] 2026-12-19 · Drupal-Versionen (ADR-0040): Auswahl und Filter nur noch Drupal 12 und 11; ältere Werte als „Support beendet“ gekennzeichnet und nur bei bestehenden Fragen behalten.
+- [x] 2026-12-19 · Dev-Umgebung: Ursache der wiederkehrenden 502-Fehler gefunden (zweiter Docker-Dienst in einer anderen WSL-Distro überschreibt die gemeinsamen Firewall-Regeln), im README unter „Fehlersuche“ beschrieben.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2
