@@ -76,6 +76,13 @@ dc_community.badge:
   requirements:
     _permission: 'access content'
     badge: '[a-z0-9_]+'
+dc_community.leaderboard:
+  path: '/bestenliste'
+  defaults:
+    _controller: 'Drupal\dc_community\Controller\LeaderboardController::page'
+    _title: 'Bestenliste'
+  requirements:
+    _permission: 'access content'
 dc_community.badges_admin:
   path: '/admin/config/people/badges'
   defaults:

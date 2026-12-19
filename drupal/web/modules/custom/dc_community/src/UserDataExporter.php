@@ -76,6 +76,7 @@ class UserDataExporter {
       'stimmen' => $votes,
       'reputation' => ['punkte' => $this->reputation->forUser($uid)] + $this->reputation->stats($uid),
       'drupalorg' => $this->projects ? $this->projects->exportForUser($uid) : [],
+      'bestenliste_ausgeblendet' => \Drupal::service('dc_community.leaderboard')->isHidden($uid),
       'abzeichen' => $this->badges ? $this->badges->exportForUser($uid) : [],
       'einstellungen_und_abos' => $settings,
     ];

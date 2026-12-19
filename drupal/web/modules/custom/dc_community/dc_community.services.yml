@@ -16,6 +16,12 @@ services:
   Drupal\dc_community\Hook\BadgeHooks:
     class: Drupal\dc_community\Hook\BadgeHooks
     arguments: ['@dc_community.badges']
+  dc_community.leaderboard:
+    class: Drupal\dc_community\Leaderboard
+    arguments: ['@database', '@dc_community.reputation_calculator', '@user.data']
+  Drupal\dc_community\Hook\LeaderboardHooks:
+    class: Drupal\dc_community\Hook\LeaderboardHooks
+    arguments: ['@dc_community.leaderboard']
   dc_community.reputation:
     class: Drupal\dc_community\Reputation
     arguments: ['@database', '@dc_community.reputation_calculator']

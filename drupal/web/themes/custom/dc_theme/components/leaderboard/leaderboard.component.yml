@@ -1,0 +1,15 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Bestenliste
+status: stable
+description: 'Rangliste der Mitglieder nach Reputation, mit Reitern für den Zeitraum.'
+props:
+  type: object
+  required: [tabs, rows]
+  properties:
+    period: {type: string, default: gesamt}
+    tabs: {type: array}
+    rows: {type: array}
+libraryOverrides:
+  css:
+    component:
+      leaderboard.css: {}

@@ -1,0 +1,18 @@
+.leaderboard__intro { color: var(--dc-ink-soft); max-width: 60ch; margin: 0 0 1rem; }
+.leaderboard__tabs { display: flex; flex-wrap: wrap; gap: .5rem; margin: 0 0 1rem; }
+.leaderboard__tab { padding: .35rem .9rem; border: 1px solid var(--dc-line); border-radius: var(--dc-radius-pill); color: var(--dc-ink); text-decoration: none; }
+.leaderboard__tab:hover { border-color: var(--dc-brand); }
+.leaderboard__tab.is-active { background: var(--dc-brand); color: var(--dc-brand-ink); border-color: var(--dc-brand); }
+.leaderboard__table { width: 100%; border-collapse: collapse; background: var(--dc-surface); border-radius: var(--dc-radius); overflow: hidden; }
+.leaderboard__table th, .leaderboard__table td { padding: .6rem .8rem; text-align: left; border-bottom: 1px solid var(--dc-line); }
+.leaderboard__table thead th { color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); font-weight: 600; }
+.leaderboard__table .leaderboard__num { text-align: right; font-variant-numeric: tabular-nums; }
+.leaderboard__rank { width: 3.5rem; font-variant-numeric: tabular-nums; color: var(--dc-ink-soft); }
+.leaderboard__who { display: flex; align-items: center; gap: .6rem; }
+.leaderboard__who a { color: var(--dc-link); text-decoration: none; }
+.leaderboard__who a:hover { text-decoration: underline; }
+.leaderboard__table tbody tr:nth-child(-n+3) .leaderboard__rank { color: var(--dc-gold); font-weight: 700; }
+.leaderboard__empty { color: var(--dc-ink-soft); }
+@media (max-width: 40rem) {
+  .leaderboard__table th:nth-child(3), .leaderboard__table td:nth-child(3), .leaderboard__table th:nth-child(4), .leaderboard__table td:nth-child(4) { display: none; }
+}

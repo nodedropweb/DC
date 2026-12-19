@@ -1,0 +1,33 @@
+<section class="leaderboard">
+  <p class="leaderboard__intro">{{ 'Die Reputation entsteht aus hilfreichen Stimmen und akzeptierten Antworten. Stimmen auf eigene Beiträge zählen nie. In den Zeiträumen zählen die Stimmen aus dieser Zeit und akzeptierte Antworten, die in dieser Zeit geschrieben wurden. Wer nicht erscheinen möchte, schaltet das im eigenen Profil ab.'|t }}</p>
+  <nav class="leaderboard__tabs" aria-label="{{ 'Zeitraum'|t }}">
+    {% for tab in tabs %}
+      <a class="leaderboard__tab{{ tab.active ? ' is-active' : '' }}" href="{{ tab.url }}"{% if tab.active %} aria-current="page"{% endif %}>{{ tab.label }}</a>
+    {% endfor %}
+  </nav>
+  {% if rows %}
+    <table class="leaderboard__table">
+      <caption class="visually-hidden">{{ 'Bestenliste'|t }}</caption>
+      <thead><tr>
+        <th scope="col">{{ 'Rang'|t }}</th>
+        <th scope="col">{{ 'Mitglied'|t }}</th>
+        <th scope="col" class="leaderboard__num">{{ 'Hilfreiche Stimmen'|t }}</th>
+        <th scope="col" class="leaderboard__num">{{ 'Akzeptierte Antworten'|t }}</th>
+        <th scope="col" class="leaderboard__num">{{ 'Reputation'|t }}</th>
+      </tr></thead>
+      <tbody>
+        {% for r in rows %}
+          <tr>
+            <td class="leaderboard__rank">{{ r.rank }}</td>
+            <td class="leaderboard__who">{{ include('dc_theme:avatar', {name: r.name, hue: r.hue}) }}{% if r.url %}<a href="{{ r.url }}">{{ r.name }}</a>{% else %}<span>{{ r.name }}</span>{% endif %}</td>
+            <td class="leaderboard__num">{{ r.up }}</td>
+            <td class="leaderboard__num">{{ r.accepted }}</td>
+            <td class="leaderboard__num"><strong>{{ r.score }}</strong></td>
+          </tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  {% else %}
+    <p class="leaderboard__empty">{{ 'In diesem Zeitraum gibt es noch keine Punkte.'|t }}</p>
+  {% endif %}
+</section>
