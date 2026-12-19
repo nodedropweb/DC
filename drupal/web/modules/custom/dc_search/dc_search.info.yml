@@ -1,6 +1,6 @@
 name: 'Drupal Center Suche'
 type: module
-description: 'Volltextsuche über Fragen, Antworten und FAQ mit Search API und Datenbank-Backend, ohne externen Dienst. Siehe ADR-0030.'
+description: 'Volltextsuche über Fragen, Antworten, FAQ und Handbuch mit Search API und Datenbank-Backend, ohne externen Dienst. Siehe ADR-0030.'
 package: Drupal Center
 core_version_requirement: ^11.5 || ^12
 dependencies:
@@ -9,3 +9,6 @@ dependencies:
   - drupal:views
   - drupal:node
   - drupal:comment
+  - dc_forum:dc_forum
+  - dc_faq:dc_faq
+  - dc_handbook:dc_handbook

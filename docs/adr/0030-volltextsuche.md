@@ -38,3 +38,11 @@ Geprüfte Wege:
 - Mehr Relevanz-Feintuning, Filter nach Kategorie, Vorschläge beim Tippen (Search API kann das; hier noch nicht eingerichtet).
 - Wird eine Antwort **nachträglich** zurückgezogen (Status auf „unveröffentlicht“), markiert der Hook `comment_update` die Frage zur Neuindizierung; dieser Weg ist nicht gesondert getestet (getestet ist: Antwort von Anfang an unveröffentlicht).
 - Messung von Antwortzeit und Indexgröße mit dem Archivbestand.
+
+## Nachtrag: Handbuch in der Suche (2026-12-19)
+- Der Index `dc_content` nimmt jetzt auch Handbuch-Beiträge (`guide`) auf: Titel (wie bisher am stärksten gewichtet), Kurzfassung (Gewicht 2) und Text. Die Suchansicht durchsucht beide Felder zusätzlich; ihr Eingabefeld heißt „Fragen, Antworten, FAQ und Handbuch durchsuchen“.
+- Unveröffentlichte Beiträge (neu oder nach Änderung durch ein Mitglied in der Prüfung, ADR-0052) bleiben draußen: Statusfilter und Zugriffsprüfung des Index greifen wie bei Fragen.
+- `dc_search` hängt deshalb von `dc_handbook` (sowie `dc_forum` und `dc_faq`, die der Index schon vorher brauchte) ab. Bestehende Seiten bekommen Index und Ansicht über `dc_search_update_10001` (setzt den Index zurück, der Wiederaufbau läuft über Cron oder `drush search-api:index`).
+- Kernel-Test `SearchKernelTest` (3 Tests): Index kennt Beitragsart und Felder, veröffentlichte Beiträge werden über Kurzfassung und Text gefunden, ein Entwurf nicht, das Update erweitert einen alten Index und die Ansicht. Auf Drupal 11.5 und 12.0.1 grün. Im Browser nicht angesehen, auf der Dev-Seite per Abruf von `/suche` mit einem Beitrag geprüft.
+- Nicht enthalten: Kennzeichnung der Trefferart („Handbuch“, „Frage“) in der Trefferliste.
+

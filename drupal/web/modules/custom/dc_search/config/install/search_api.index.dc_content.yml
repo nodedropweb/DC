@@ -4,13 +4,15 @@ dependencies:
   config:
     - field.storage.node.field_category
     - field.storage.node.field_faq_answer
+    - field.storage.node.field_guide_body
+    - field.storage.node.field_guide_summary
     - field.storage.node.field_question_body
     - search_api.server.dc_db
   module:
     - dc_search
     - node
 id: dc_content
-name: 'Fragen, Antworten und FAQ'
+name: 'Fragen, Antworten, FAQ und Handbuch'
 description: null
 read_only: false
 field_settings:
@@ -44,6 +46,23 @@ field_settings:
     dependencies:
       config:
         - field.storage.node.field_faq_answer
+  guide_body:
+    label: guide_body
+    datasource_id: 'entity:node'
+    property_path: field_guide_body
+    type: text
+    dependencies:
+      config:
+        - field.storage.node.field_guide_body
+  guide_summary:
+    label: guide_summary
+    datasource_id: 'entity:node'
+    property_path: field_guide_summary
+    type: text
+    boost: 2.0
+    dependencies:
+      config:
+        - field.storage.node.field_guide_summary
   node_grants:
     label: 'Zugriffsinformationen für Inhalte'
     property_path: search_api_node_grants
@@ -102,6 +121,7 @@ datasource_settings:
       default: false
       selected:
         - faq
+        - guide
         - question
     languages:
       default: true
@@ -138,6 +158,8 @@ processor_settings:
     fields:
       - answers
       - faq_answer
+      - guide_body
+      - guide_summary
       - question_body
       - title
       - type
@@ -157,6 +179,8 @@ processor_settings:
     fields:
       - answers
       - faq_answer
+      - guide_body
+      - guide_summary
       - question_body
       - title
       - type
@@ -170,6 +194,8 @@ processor_settings:
     fields:
       - answers
       - faq_answer
+      - guide_body
+      - guide_summary
       - question_body
       - title
     spaces: ''
@@ -184,6 +210,8 @@ processor_settings:
     fields:
       - answers
       - faq_answer
+      - guide_body
+      - guide_summary
       - question_body
       - title
       - type

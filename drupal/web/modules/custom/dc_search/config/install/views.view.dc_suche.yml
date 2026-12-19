@@ -8,7 +8,7 @@ dependencies:
 id: dc_suche
 label: Suche
 module: views
-description: 'Volltextsuche in Fragen, Antworten und FAQ (Search API, Datenbank-Backend).'
+description: 'Volltextsuche in Fragen, Antworten, FAQ und Handbuch (Search API, Datenbank-Backend).'
 tag: ''
 base_table: search_api_index_dc_content
 base_field: search_api_id
@@ -157,7 +157,7 @@ display:
           exposed: true
           expose:
             operator_id: search_api_fulltext_op
-            label: 'Fragen, Antworten und FAQ durchsuchen'
+            label: 'Fragen, Antworten, FAQ und Handbuch durchsuchen'
             description: ''
             use_operator: false
             operator: search_api_fulltext_op
@@ -175,6 +175,8 @@ display:
           fields:
             - answers
             - faq_answer
+            - guide_body
+            - guide_summary
             - question_body
             - title
       style:

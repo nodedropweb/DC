@@ -1,0 +1,43 @@
+<?php
+
+/**
+ * @file
+ * Installation und Aktualisierung der Suche.
+ */
+
+declare(strict_types=1);
+
+use Drupal\Component\Serialization\Yaml;
+use Drupal\search_api\Entity\Index;
+use Drupal\views\Entity\View;
+
+/**
+ * Handbuch-Beiträge in den Suchindex und in die Suche aufnehmen (ADR-0052).
+ *
+ * Index und Ansicht werden aus der mitgelieferten Konfiguration übernommen, weil
+ * `config/install` bei bestehenden Seiten nicht erneut läuft. Danach wird der
+ * Index neu aufgebaut (beim nächsten Cron-Lauf).
+ */
+function dc_search_update_10001(): string {
+  $dir = \Drupal::service('extension.list.module')->getPath('dc_search') . '/config/install';
+  $done = [];
+  $index = Index::load('dc_content');
+  if ($index) {
+    $data = Yaml::decode((string) file_get_contents($dir . '/search_api.index.dc_content.yml'));
+    foreach (['name', 'dependencies', 'field_settings', 'datasource_settings', 'processor_settings'] as $key) {
+      $index->set($key, $data[$key]);
+    }
+    $index->save();
+    $index->reindex();
+    $done[] = 'Index';
+  }
+  $view = View::load('dc_suche');
+  if ($view) {
+    $data = Yaml::decode((string) file_get_contents($dir . '/views.view.dc_suche.yml'));
+    $view->set('description', $data['description']);
+    $view->set('display', $data['display']);
+    $view->save();
+    $done[] = 'Ansicht';
+  }
+  return $done ? implode(' und ', $done) . ' um das Handbuch erweitert.' : 'Nichts zu tun, Suche nicht eingerichtet.';
+}

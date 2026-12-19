@@ -52,7 +52,8 @@ Hinweis: Drupal 12.0.0 ist wegen SA-CORE-2026-020 für Composer gesperrt, es gil
 | dc_pf_matrix | 22, ok | 22, ok |
 | dc_tenders | 8, ok | 8, ok |
 | dc_usergroups | 12, ok | 12, ok |
-| dc_profile, dc_search | keine Tests | keine Tests |
+| dc_search | 3, ok | 3, ok |
+| dc_profile | keine Tests | keine Tests |
 
 Unter Drupal 12 liefen `votingapi`, `ckeditor5_fullscreen` und `simple_oauth` nur über eine **Test-Kopie mit angepasster Info-Datei** (`^12` ergänzt). Das zeigt, dass sie praktisch funktionieren, ersetzt aber keine offizielle Freigabe.
 
@@ -82,7 +83,7 @@ Schon Drupal-12-fähig: `search_api` 1.44, `smtp` 1.6, `danse` 2.3.8, `push_fram
 2. **Composer-Anhebung** (`core-recommended`, `core-composer-scaffold`, `core-project-message`, `core-recipe-unpack` auf `^12.0`, `drush` auf 14, dazu `core-dev ^12` für Tests). In der Testkopie erprobt, in der Haupt-`composer.json` noch nicht geändert, weil die fremden Module oben es verhindern.
 3. **Drush-Befehl `dc:user-export`**: Upgrade Status rät, ihn auf die neue Konsole von Drupal 12 (`vendor/bin/dr`) umzustellen. Mit Drush 14 läuft er unverändert, deshalb zählt das nicht als Blocker. Das Umstellen bleibt eine Aufgabe für später.
 4. **Nach Drupal 12, Drupal 13:** Code in `dc_theme.theme` ist seit 11.5 veraltet; die Hooks sollen in Klassen mit `#[Hook]` umziehen (Upgrade Status, „After Drupal 12“). Rector wollte außerdem `FencedCode::tips($long = FALSE)` auf `tips()` kürzen. Das haben wir nicht übernommen: Die Core-Filter in Drupal 12 benutzen dieselbe Schreibweise.
-5. **Prüflücken:** `dc_profile` und `dc_search` haben keine Tests. Die Oberfläche wurde unter Drupal 12 im Browser durchgegangen (siehe unten), aber nur mit dem Konto 1 und mit wenig Inhalt; Rollen, Rechte und Abläufe wie Moderation oder Abzeichen wurden dort nicht durchgespielt.
+5. **Prüflücken:** `dc_profile` hat keine Tests (`dc_search` seit dem Handbuch-Nachtrag zu ADR-0030 schon). Die Oberfläche wurde unter Drupal 12 im Browser durchgegangen (siehe unten), aber nur mit dem Konto 1 und mit wenig Inhalt; Rollen, Rechte und Abläufe wie Moderation oder Abzeichen wurden dort nicht durchgespielt.
 6. **Konfiguration der Instanz:** Die Drupal-12-Instanz war eine neue Installation, kein Update einer bestehenden Dev-Datenbank. Ein Aktualisierungstest (`updatedb` über die vorhandene MariaDB-Datenbank) steht aus.
 
 ## Empfohlene Reihenfolge
