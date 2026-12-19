@@ -8,6 +8,7 @@ Mitglieder wollen Videos und Bilder in Beiträge einfügen. Hochladen soll es ni
 ## Entscheidung
 - Modul `dc_media`: zwei Editor-Knöpfe („YouTube-Video“, „Bild per Link“) im Format `forum_html`.
 - Gespeichert wird nur ein Link in eigener Zeile, kein neues HTML. Ein Filter zeigt ihn als Klick-zum-Laden-Anzeige des Handbuchs. Auch von Hand eingefügte Links wirken so; benannte Links und Links im Fließtext bleiben Links.
+- „Video laden“ / „Bild laden“ lädt einmalig. „Immer erlauben …“ öffnet das Einwilligungs-Fenster; geladen wird erst nach dem Speichern dort (gilt auch im Handbuch).
 - Das Einwilligungs-Fenster (Klaro) nutzt die Farben des Themes.
 
 ## Folgen

@@ -68,7 +68,7 @@
       sync();
       if (!watching && typeof m.watch === 'function') {
         watching = true;
-        m.watch({ update: function (obj, type) { if (type === 'consents') { sync(); } } });
+        m.watch({ update: function (obj, type) { if (type === 'saveConsents') { sync(); } } });
       }
       return;
     }
@@ -81,15 +81,12 @@
   document.addEventListener('click', function (e) {
     var t = e.target;
     if (!t || !t.closest) { return; }
+    // „Immer erlauben“ öffnet das Einwilligungs-Fenster: Man sieht, was man
+    // erlaubt, und stimmt dort selbst zu. Geladen wird nach dem Speichern.
     var always = t.closest('.guide-media__always');
     if (always) {
-      var holderItem = always.closest('[data-guide-media]');
-      var m = manager();
-      if (m && holderItem) {
-        m.updateConsent(holderItem.getAttribute('data-service'), true);
-        m.saveAndApplyConsents();
-      }
-      load(holderItem);
+      var link = always.closest('.guide-media').querySelector('.guide-media__settings');
+      if (link) { link.click(); }
       return;
     }
     var one = t.closest('.guide-media__load');

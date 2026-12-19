@@ -8,7 +8,7 @@
         <div class="guide-media__placeholder">
           <p class="guide-media__what">{% if m.type == 'video' %}{{ 'Video von'|t }} {{ m.host }}{% else %}{{ 'Bild von'|t }} {{ m.host }}{% endif %}{% if m.title %}: {{ m.title }}{% endif %}</p>
           <button type="button" class="guide-media__load">{% if m.type == 'video' %}{{ 'Video laden'|t }}{% else %}{{ 'Bild laden'|t }}{% endif %}</button>
-          <button type="button" class="guide-media__always" data-needs-klaro>{{ 'Immer erlauben'|t }}</button>
+          <button type="button" class="guide-media__always" data-needs-klaro>{{ 'Immer erlauben …'|t }}</button>
           <a class="guide-media__source" href="{{ m.source }}" rel="noopener noreferrer nofollow ugc" target="_blank">{{ 'Quelle öffnen'|t }}</a>
         </div>
       </li>
