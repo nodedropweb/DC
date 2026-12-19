@@ -4,7 +4,7 @@
 # Abos: dc_pf_matrix lässt Fragende und Antwortende ihrem Thread automatisch folgen (ADR-0022).
 set -euo pipefail
 cd "$(dirname "$0")/.."
-docker compose exec -T php vendor/bin/drush en danse danse_content push_framework dc_pf_matrix -y
+docker compose exec -T php vendor/bin/drush en danse danse_content push_framework dc_pf_matrix dc_bell -y
 docker compose exec -T php vendor/bin/drush php:eval '
   // Kommentartyp des Forums heißt "answer" (dc_forum); "comment" bleibt für andere Seiten.
   foreach (["answer", "comment"] as $bundle) {

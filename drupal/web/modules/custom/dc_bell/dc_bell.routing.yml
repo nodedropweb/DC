@@ -1,0 +1,21 @@
+dc_bell.all:
+  path: '/benachrichtigungen'
+  defaults:
+    _controller: 'Drupal\dc_bell\Controller\BellController::all'
+    _title: 'Benachrichtigungen'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+dc_bell.open:
+  path: '/benachrichtigungen/{id}/oeffnen'
+  defaults:
+    _controller: 'Drupal\dc_bell\Controller\BellController::open'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+    id: '\d+'
+dc_bell.mark_all:
+  path: '/benachrichtigungen/gelesen'
+  defaults:
+    _form: 'Drupal\dc_bell\Form\MarkAllForm'
+    _title: 'Alle als gelesen markieren'
+  requirements:
+    _user_is_logged_in: 'TRUE'

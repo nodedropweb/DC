@@ -62,3 +62,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0055](0055-drupal-12-kompatibilitaet.md) | Kompatibilität mit Drupal 12 (und 11.5) | akzeptiert (Dev) |
 | [0056](0056-datenschutzerklaerung-nach-klaro.md) | Datenschutzerklärung nach Klaro, Handbuch und Suche | akzeptiert (Dev) |
 | [0057](0057-bestenliste-ohne-userpoints.md) | Bestenliste aus der berechneten Reputation, ohne Userpoints und Gamification | akzeptiert (Dev) |
+| [0058](0058-benachrichtigungs-glocke.md) | Benachrichtigungs-Glocke aus den Danse-Meldungen | akzeptiert (Dev) |

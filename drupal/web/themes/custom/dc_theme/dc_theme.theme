@@ -47,6 +47,19 @@ function dc_theme_preprocess_page(array &$variables): void {
     $variables['#cache']['tags'][] = 'node_list:guide';
     $variables['#cache']['contexts'][] = 'user.permissions';
   }
+  if ($account->isAuthenticated() && \Drupal::hasService('dc_bell.bell')) {
+    $bell = \Drupal::service('dc_bell.bell');
+    $recent = [];
+    $unread = 0;
+    foreach ($bell->items($account) as $item) {
+      $unread += $item['seen'] ? 0 : 1;
+      if (count($recent) < 6) {
+        $recent[] = ['text' => $item['text'], 'seen' => $item['seen'], 'url' => Url::fromRoute('dc_bell.open', ['id' => $item['id']])->toString()];
+      }
+    }
+    $header['bell'] = ['count' => $unread, 'items' => $recent, 'all_url' => Url::fromRoute('dc_bell.all')->toString()];
+    $variables['#cache']['tags'][] = \Drupal\dc_bell\Bell::cacheTag((int) $account->id());
+  }
   $variables['dc_header'] = $header;
 
   // Kategorien-Leiste aus dem Forum-Modul (falls aktiv).

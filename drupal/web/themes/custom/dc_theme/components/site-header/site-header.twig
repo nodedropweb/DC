@@ -51,6 +51,24 @@
     </details>
     <div class="site-header__account">
       {% block secondary_nav %}{% if login_url %}<a class="site-header__link" href="{{ login_url }}">{{ 'Anmelden'|t }}</a>{% endif %}{% endblock %}
+      {% if bell %}
+        <details class="site-header__bell">
+          <summary class="site-header__bell-button" aria-label="{{ bell.count ? 'Benachrichtigungen, @count ungelesen'|t({'@count': bell.count}) : 'Benachrichtigungen'|t }}">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 22a2.4 2.4 0 0 0 2.4-2.4h-4.8A2.4 2.4 0 0 0 12 22Zm7-6.2V11a7 7 0 0 0-5.2-6.8V3.4a1.8 1.8 0 0 0-3.6 0v.8A7 7 0 0 0 5 11v4.8l-1.7 1.7v.8h17.4v-.8L19 15.8Z"/></svg>
+            {% if bell.count %}<span class="site-header__count">{{ bell.count }}</span>{% endif %}
+          </summary>
+          <div class="site-header__bell-panel">
+            {% if bell.items %}
+              <ul class="site-header__bell-list">
+                {% for n in bell.items %}<li class="{{ n.seen ? 'is-seen' : 'is-new' }}"><a href="{{ n.url }}">{{ n.text }}</a></li>{% endfor %}
+              </ul>
+            {% else %}
+              <p class="site-header__bell-empty">{{ 'Keine Benachrichtigungen.'|t }}</p>
+            {% endif %}
+            <a class="site-header__bell-all" href="{{ bell.all_url }}">{{ 'Alle ansehen'|t }}</a>
+          </div>
+        </details>
+      {% endif %}
       {% if review_url %}<a class="site-header__link site-header__review" href="{{ review_url }}">{{ 'Zu prüfen'|t }}{% if review_count %}<span class="site-header__count" aria-label="{{ review_count }} {{ 'offen'|t }}">{{ review_count }}</span>{% endif %}</a>{% endif %}
       {% if user_name %}
         <a class="site-header__me" href="{{ profile_url }}">{{ include('dc_theme:avatar', {name: user_name, hue: user_hue}) }}<span>{{ user_name }}</span></a>

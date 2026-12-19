@@ -60,3 +60,24 @@
 .site-header__look-panel fieldset.is-inline legend { grid-column: 1 / -1; }
 .site-header__look-reset { font: inherit; font-size: var(--dc-fs-sm); background: none; border: 0; padding: 0; margin-inline-start: .5rem; color: var(--dc-link); text-decoration: underline; cursor: pointer; }
 .site-header__count { display: inline-block; margin-inline-start: .35rem; min-inline-size: 1.4rem; padding: 0 .4rem; border-radius: var(--dc-radius-pill); background: var(--dc-grad); color: var(--dc-brand-ink); font-size: .78rem; font-weight: 800; line-height: 1.4rem; text-align: center; }
+
+/* Glocke: aufklappbare Liste ohne Skript (details), Zähler wie bei „Zu prüfen“ */
+.site-header__bell { position: relative; }
+.site-header__bell-button { list-style: none; display: inline-flex; align-items: center; gap: .15rem; cursor: pointer; padding: .3rem .6rem; border: 1px solid var(--dc-line); border-radius: var(--dc-radius-pill); background: var(--dc-surface); color: var(--dc-ink-soft); }
+.site-header__bell-button::-webkit-details-marker { display: none; }
+.site-header__bell-button:hover, .site-header__bell[open] .site-header__bell-button { color: var(--dc-ink); border-color: var(--dc-brand); }
+.site-header__bell-button .site-header__count { margin-inline-start: .15rem; }
+.site-header__bell-panel { position: absolute; inset-inline-end: 0; inset-block-start: calc(100% + .4rem); z-index: 30; inline-size: min(22rem, 90vw); padding: .75rem; background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius); box-shadow: var(--dc-shadow); }
+.site-header__bell-list { list-style: none; margin: 0 0 .5rem; padding: 0; }
+.site-header__bell-list li { border-bottom: 1px solid var(--dc-line); }
+.site-header__bell-list a { display: block; padding: .5rem .25rem; color: var(--dc-ink); text-decoration: none; }
+.site-header__bell-list a:hover { background: var(--dc-surface-2); }
+.site-header__bell-list .is-new a { font-weight: 700; }
+.site-header__bell-list .is-seen a { color: var(--dc-ink-soft); }
+.site-header__bell-empty { margin: 0 0 .5rem; color: var(--dc-ink-soft); }
+.site-header__bell-all { font-size: var(--dc-fs-sm); color: var(--dc-link); }
+.bell-list { list-style: none; padding: 0; }
+.bell-list__item { padding: .55rem 0; border-bottom: 1px solid var(--dc-line); }
+.bell-list__item.is-new a { font-weight: 700; }
+.bell-list__item.is-seen a { color: var(--dc-ink-soft); }
+.bell-list__when { margin-inline-start: .6rem; font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }

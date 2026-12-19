@@ -1,0 +1,6 @@
+services:
+  dc_bell.bell:
+    class: Drupal\dc_bell\Bell
+    arguments: ['@database', '@entity_type.manager', '@datetime.time']
+  Drupal\dc_bell\Hook\BellHooks:
+    class: Drupal\dc_bell\Hook\BellHooks

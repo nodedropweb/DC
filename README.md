@@ -113,6 +113,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-19 · Erklärung „Was ist ein ADR?“ in die README aufgenommen.
 - [x] 2026-12-19 · Suche zeigt die Art des Treffers (Frage, FAQ, Handbuch) in der Trefferliste (ADR-0030, Nachtrag).
 - [x] 2026-12-19 · Bestenliste `/bestenliste` (Gesamt, 30 und 7 Tage) aus der berechneten Reputation, im Profil ausblendbar; Userpoints und Gamification geprüft und nicht eingesetzt (ADR-0057).
+- [x] 2026-12-19 · Benachrichtigungs-Glocke in der Kopfzeile (`dc_bell`) aus den Danse-Meldungen, Seite `/benachrichtigungen`, nichts zusätzlich gespeichert (ADR-0058).
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 

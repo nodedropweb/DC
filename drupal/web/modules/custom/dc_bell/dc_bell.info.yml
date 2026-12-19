@@ -1,0 +1,9 @@
+name: 'Drupal Center Glocke'
+type: module
+description: 'Benachrichtigungs-Glocke in der Kopfzeile: zeigt neue Antworten auf gefolgte Fragen aus Danse auf der Seite selbst. Speichert nichts zusätzlich. Siehe ADR-0058.'
+package: Drupal Center
+core_version_requirement: ^11.5 || ^12
+dependencies:
+  - danse:danse
+  - danse:danse_content
+  - drupal:comment
