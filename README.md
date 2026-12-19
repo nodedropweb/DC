@@ -84,6 +84,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-19 · Seite „Übersetzen“ (ADR-0039): erklärt den Übersetzungsserver und wie man mitmacht, mit Verweisen auf localize.drupal.org nur im Abschnitt „Direkt loslegen“; in Haupt- und Fußnavigation; Update legt sie auf bestehenden Seiten an.
 - [x] 2026-12-19 · Drupal-Versionen (ADR-0040): Auswahl und Filter nur noch Drupal 12 und 11; ältere Werte als „Support beendet“ gekennzeichnet und nur bei bestehenden Fragen behalten.
 - [x] 2026-12-19 · Dev-Umgebung: Ursache der wiederkehrenden 502-Fehler gefunden (zweiter Docker-Dienst in einer anderen WSL-Distro überschreibt die gemeinsamen Firewall-Regeln), im README unter „Fehlersuche“ beschrieben.
+- [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2

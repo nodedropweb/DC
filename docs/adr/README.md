@@ -45,3 +45,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0038](0038-updates-ohne-ausfall.md) | Updates ohne Ausfall: Release-Images, Blau-Grün-Slots, sanftes Umschalten im Proxy | akzeptiert (Dev getestet) |
 | [0039](0039-seite-uebersetzungsserver.md) | Seite zum Übersetzungsserver statt bloßem Link | akzeptiert (Dev) |
 | [0040](0040-nur-unterstuetzte-drupal-versionen.md) | Im Forum nur Drupal 11, 12 und neuer | akzeptiert (Dev) |
+| [0041](0041-anbindbare-messenger.md) | Anbindbare Messenger (Matrix-Brücken): Überblick, Einstufung, Voraussetzungen | vorgeschlagen |
