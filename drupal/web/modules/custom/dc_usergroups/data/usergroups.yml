@@ -87,7 +87,6 @@ usergroups:
     status: dormant
     source: 'Ticket #2982080 (ältere Liste, als derzeit nicht aktiv markiert)'
     links:
-      - {url: 'http://drupal-mv.de/', title: 'Webseite'}
       - {url: 'https://groups.drupal.org/rostock', title: 'groups.drupal.org'}
   - title: Rhein-Neckar
     country: de

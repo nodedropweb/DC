@@ -79,3 +79,26 @@ function dc_usergroups_update_10001(): string {
   }
   return 'Logo-Feld: ' . (count($made) ?: 'nichts') . ' Konfigurationen angelegt.';
 }
+
+/**
+ * Entfernt den Verweis auf drupal-mv.de bei „Mecklenburg-Vorpommern / Rostock“ (zeigt nicht auf die Gruppe).
+ */
+function dc_usergroups_update_10002(): string {
+  $removed = 0;
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  foreach ($storage->loadByProperties(['type' => 'usergroup']) as $node) {
+    $keep = [];
+    foreach ($node->get('field_ug_links') as $item) {
+      $host = strtolower((string) parse_url((string) $item->uri, PHP_URL_HOST));
+      if ($host === 'drupal-mv.de' || $host === 'www.drupal-mv.de') {
+        $removed++;
+        continue;
+      }
+      $keep[] = ['uri' => $item->uri, 'title' => $item->title];
+    }
+    if (count($keep) !== $node->get('field_ug_links')->count()) {
+      $node->set('field_ug_links', $keep)->save();
+    }
+  }
+  return "Verweise auf drupal-mv.de entfernt: $removed.";
+}

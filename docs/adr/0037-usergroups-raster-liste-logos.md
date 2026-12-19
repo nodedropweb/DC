@@ -27,3 +27,5 @@ Die Seite `/usergroups` (ADR-0031) zeigte nur eine einspaltige Textliste. Gewün
 
 ## Nachtrag 2026-12-19: Einleitung
 Die Einleitung über der Liste ist an die Beschreibung der User Groups auf drupal.org angelehnt und auf unsere Seite zugeschnitten: Warum Gruppen helfen, Gruppe in der Nähe finden, Termine bei Drupical (externer Link mit `rel="noopener noreferrer"`), Hinweis auf Fachgruppen und Modulgruppen bei drupal.org, und wie eine Gruppe gemeldet wird (Kontaktseite, mit dem einen besten Erreichbarkeitsweg). Die Anmeldung über den Slack-Kontakt von drupal.org übernehmen wir nicht. Test ergänzt (11 Tests, 248 Assertions grün).
+
+Der Verweis auf `drupal-mv.de` bei „Mecklenburg-Vorpommern / Rostock“ ist entfernt, weil die Adresse nicht auf die Gruppe führt (Rückmeldung 2026-12-19). `dc_usergroups_update_10002` entfernt ihn auf bestehenden Seiten; die Gruppe bleibt über groups.drupal.org erreichbar.

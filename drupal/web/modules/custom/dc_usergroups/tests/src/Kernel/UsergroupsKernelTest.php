@@ -187,4 +187,18 @@ final class UsergroupsKernelTest extends KernelTestBase {
     $this->assertStringContainsString('href="/kontakt"', $html);
   }
 
+  public function testUpdateRemovesBrokenWebsiteLinkAndKeepsOthers(): void {
+    $this->container->get('module_handler')->loadInclude('dc_usergroups', 'install');
+    $node = $this->group('Rostock', 'de', 'dormant', [
+      ['uri' => 'http://drupal-mv.de/', 'title' => 'Webseite'],
+      ['uri' => 'https://groups.drupal.org/rostock', 'title' => 'groups.drupal.org'],
+    ]);
+    $this->assertSame('Verweise auf drupal-mv.de entfernt: 1.', dc_usergroups_update_10002());
+    $links = Node::load($node->id())->get('field_ug_links')->getValue();
+    $this->assertCount(1, $links);
+    $this->assertSame('https://groups.drupal.org/rostock', $links[0]['uri']);
+    $this->assertSame('Verweise auf drupal-mv.de entfernt: 0.', dc_usergroups_update_10002(), 'Wiederholbar.');
+    $this->assertStringNotContainsString('drupal-mv.de', (string) file_get_contents(\Drupal::service('extension.list.module')->getPath('dc_usergroups') . '/data/usergroups.yml'));
+  }
+
 }
