@@ -4,6 +4,7 @@ global:
       css/tokens.css: {}
       css/base.css: {}
       css/modern.css: {}
+      css/la-eu.css: {}
       css/forms.css: {}
       css/editor.css: {}
       css/tables.css: {}

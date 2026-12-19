@@ -32,13 +32,14 @@ final class BellController extends ControllerBase {
       ];
       $items[] = [
         '#wrapper_attributes' => ['class' => ['bell-list__item', $item['seen'] ? 'is-seen' : 'is-new']],
+        'icon' => $item['icon'] === '' ? [] : ['#type' => 'html_tag', '#tag' => 'img', '#attributes' => ['src' => $item['icon'], 'alt' => '', 'width' => 28, 'height' => 28, 'loading' => 'lazy', 'class' => ['bell-list__icon']]],
         'link' => $link,
         'when' => ['#markup' => ' <time class="bell-list__when">' . $this->dates->format($item['created'], 'custom', 'd.m.Y H:i') . '</time>'],
       ];
     }
     $build = [
       '#cache' => ['tags' => [Bell::cacheTag((int) $account->id())], 'contexts' => ['user']],
-      'intro' => ['#markup' => '<p class="bell-list__intro">' . $this->t('Hier siehst du neue Antworten auf Fragen, denen du folgst. Gespeichert wird dazu nichts Zusätzliches; Matrix-Nachrichten (optional) stellst du in deinem Profil ein.') . '</p>'],
+      'intro' => ['#markup' => '<p class="bell-list__intro">' . $this->t('Hier siehst du neue Antworten auf Fragen, denen du folgst, neue Abzeichen und wenn deine Antworten angenommen oder hilfreich bewertet wurden. Gespeichert wird dazu nichts Zusätzliches; Matrix-Nachrichten (optional) stellst du in deinem Profil ein.') . '</p>'],
     ];
     if ($items) {
       $build['list'] = ['#theme' => 'item_list', '#items' => $items, '#attributes' => ['class' => ['bell-list']]];
@@ -53,13 +54,12 @@ final class BellController extends ControllerBase {
   }
 
   public function open(int $id): RedirectResponse {
-    $cid = $this->bell->open($this->currentUser(), $id);
-    if ($cid === NULL) {
+    $target = $this->bell->open($this->currentUser(), $id);
+    if ($target === NULL) {
       $this->messenger()->addStatus($this->t('Diese Benachrichtigung gibt es nicht mehr.'));
       return new RedirectResponse(Url::fromRoute('dc_bell.all')->toString());
     }
-    $comment = $this->entityTypeManager()->getStorage('comment')->load($cid);
-    return new RedirectResponse($comment->permalink()->toString());
+    return new RedirectResponse($target);
   }
 
 }

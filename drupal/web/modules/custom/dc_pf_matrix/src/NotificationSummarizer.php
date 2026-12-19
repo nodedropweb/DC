@@ -8,6 +8,7 @@ use Drupal\comment\CommentInterface;
 use Drupal\Core\Entity\ContentEntityInterface;
 use Drupal\Core\Site\Settings;
 use Drupal\Core\Url;
+use Drupal\user\UserInterface;
 use Drupal\danse\Entity\NotificationInterface;
 
 /**
@@ -22,6 +23,10 @@ class NotificationSummarizer {
     try {
       if ($entity instanceof NotificationInterface) {
         $entity = $entity->event()->getPayload()?->getEntity() ?? $entity;
+      }
+      if ($entity instanceof UserInterface) {
+        // Meldungen „Abzeichen“ und „Anerkennung“ (Nutzlast-Entität ist das Konto): Link zur Liste der Meldungen.
+        return NotificationText::personal($this->publicUrl(Url::fromRoute('dc_bell.all')));
       }
       if ($entity instanceof CommentInterface && ($parent = $entity->getCommentedEntity())) {
         return NotificationText::reply((string) $parent->label(), $this->publicUrl($parent->toUrl('canonical')));

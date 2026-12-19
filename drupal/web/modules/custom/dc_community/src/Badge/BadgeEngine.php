@@ -157,6 +157,8 @@ class BadgeEngine {
       return FALSE;
     }
     Cache::invalidateTags([self::TAG_ALL, self::userTag($uid)]);
+    // Andere Module (Glocke, Matrix) erfahren so von der Vergabe, ohne dass dieses Modul sie kennt.
+    \Drupal::moduleHandler()->invokeAll('dc_badge_awarded', [$uid, $badge, $manual]);
     return TRUE;
   }
 

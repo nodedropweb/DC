@@ -9,7 +9,7 @@
   var root = document.documentElement;
   var SETTINGS = {
     'dc-theme': {attr: 'data-theme', def: 'dark', values: ['dark', 'light', 'auto']},
-    'dc-palette': {attr: 'data-palette', def: 'dracula', values: ['dracula', 'drupalde', 'meer', 'wald', 'glut', 'schiefer']},
+    'dc-palette': {attr: 'data-palette', def: 'dracula', values: ['dracula', 'drupalde', 'drupaleu', 'meer', 'wald', 'glut', 'schiefer']},
     'dc-contrast': {attr: 'data-contrast', def: 'normal', values: ['normal', 'high']},
     'dc-size': {attr: 'data-size', def: 'normal', values: ['normal', 'large', 'xlarge']},
     'dc-density': {attr: 'data-density', def: 'normal', values: ['normal', 'compact']},

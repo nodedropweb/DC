@@ -63,3 +63,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0056](0056-datenschutzerklaerung-nach-klaro.md) | Datenschutzerklärung nach Klaro, Handbuch und Suche | akzeptiert (Dev) |
 | [0057](0057-bestenliste-ohne-userpoints.md) | Bestenliste aus der berechneten Reputation, ohne Userpoints und Gamification | akzeptiert (Dev) |
 | [0058](0058-benachrichtigungs-glocke.md) | Benachrichtigungs-Glocke aus den Danse-Meldungen | akzeptiert (Dev) |
+| [0059](0059-farbschema-drupal-eu.md) | Farbschema „Drupal EU“ nach dem Theme la_eu | akzeptiert (Dev) |

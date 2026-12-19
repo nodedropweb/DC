@@ -54,7 +54,7 @@ function dc_theme_preprocess_page(array &$variables): void {
     foreach ($bell->items($account) as $item) {
       $unread += $item['seen'] ? 0 : 1;
       if (count($recent) < 6) {
-        $recent[] = ['text' => $item['text'], 'seen' => $item['seen'], 'url' => Url::fromRoute('dc_bell.open', ['id' => $item['id']])->toString()];
+        $recent[] = ['text' => $item['text'], 'icon' => $item['icon'], 'seen' => $item['seen'], 'url' => Url::fromRoute('dc_bell.open', ['id' => $item['id']])->toString()];
       }
     }
     $header['bell'] = ['count' => $unread, 'items' => $recent, 'all_url' => Url::fromRoute('dc_bell.all')->toString()];

@@ -37,6 +37,7 @@ final class BellKernelTest extends KernelTestBase {
     $this->installSchema('comment', ['comment_entity_statistics']);
     $this->installSchema('node', ['node_access']);
     $this->installSchema('user', ['users_data']);
+    $this->installSchema('dc_community', ['dc_badge_award', 'dc_user_project']);
     $this->container->get('state')->set('comment.maintain_entity_statistics', TRUE);
     $this->installConfig(['system', 'node', 'filter', 'comment', 'taxonomy', 'votingapi', 'danse', 'dc_community', 'dc_forum']);
     Role::create(['id' => 'anonymous', 'label' => 'anon'])->save();
@@ -82,10 +83,11 @@ final class BellKernelTest extends KernelTestBase {
     $items = $bell->items($asker);
     $this->assertCount(2, $items);
     $this->assertSame('Neue Antwort auf „Zweite Frage“', $items[0]['text'], 'Neueste zuerst, Zeilenumbruch im Titel entfernt.');
+    $this->assertSame('reply', $items[0]['kind']);
     $this->assertSame(2, $bell->unreadCount($asker));
     $this->assertSame(1, $bell->unreadCount($other));
 
-    $this->assertSame((int) $c1->id(), $bell->open($asker, (int) $n1->id()));
+    $this->assertSame('/comment/' . $c1->id(), explode('#', (string) $bell->open($asker, (int) $n1->id()))[0]);
     $this->assertSame(1, $bell->unreadCount($asker));
     $this->assertNull($bell->open($other, (int) $n1->id()), 'Fremde Benachrichtigung lässt sich nicht öffnen.');
     $this->assertSame(1, $bell->unreadCount($asker));
@@ -116,6 +118,93 @@ final class BellKernelTest extends KernelTestBase {
     $this->assertNotFalse($cache->get('probe'));
     $this->notify($asker, $c);
     $this->assertFalse($cache->get('probe'), 'Neue Benachrichtigung leert den Zwischenspeicher dieses Nutzers.');
+  }
+
+  public function testTextsTellWhoRepliedToWhat(): void {
+    $asker = $this->user('frager');
+    $third = $this->user('dritter');
+    [$q, $answer] = $this->reply('Wer antwortet?', $asker);
+    $reply = Comment::create(['entity_type' => 'node', 'entity_id' => $q->id(), 'field_name' => 'comments', 'comment_type' => 'answer', 'uid' => $third->id(), 'status' => 1, 'subject' => 'R', 'pid' => $answer->id()]);
+    $reply->save();
+    // Der Fragende hat die erste Antwort selbst geschrieben (Hilfsfunktion) und bekommt Meldungen zu beiden.
+    $this->notify($asker, $answer);
+    $this->notify($asker, $reply);
+    $bell = $this->container->get('dc_bell.bell');
+    $this->assertSame('Jemand hat auf deine Antwort geantwortet in „Wer antwortet?“', $bell->items($asker)[0]['text']);
+    $this->assertSame('Neue Antwort auf deine Frage „Wer antwortet?“', $bell->items($asker)[1]['text']);
+    $this->notify($third, $answer);
+    $this->assertSame('Neue Antwort auf „Wer antwortet?“', $bell->items($third)[0]['text'], 'Wer nur folgt, bekommt die allgemeine Fassung.');
+  }
+
+  public function testAwardingABadgeNotifiesOnlyTheRecipientThroughDanse(): void {
+    $ann = $this->user('ann');
+    $ben = $this->user('ben');
+    $badge = (string) array_key_first(\Drupal\dc_community\Badge\BadgeCatalog::all());
+    $this->assertTrue($this->container->get('dc_community.badges')->award((int) $ann->id(), $badge, TRUE));
+    $this->container->get('danse.service')->createNotifications();
+    $bell = $this->container->get('dc_bell.bell');
+    $items = $bell->items($ann);
+    $this->assertCount(1, $items);
+    $this->assertSame('badge', $items[0]['kind']);
+    $this->assertStringStartsWith('Das Team hat dir das Abzeichen „', $items[0]['text'], 'Von Hand vergeben: Hinweis auf das Team.');
+    $this->assertStringContainsString('/abzeichen/' . $badge, $items[0]['url']);
+    $this->assertSame([], $bell->items($ben), 'Andere Mitglieder erfahren nichts.');
+    $this->assertSame('/abzeichen/' . $badge, $bell->open($ann, $items[0]['id']));
+    $this->assertSame(0, $bell->unreadCount($ann));
+    // Zweiter Aufruf vergibt nicht erneut und meldet nichts Neues.
+    $this->assertFalse($this->container->get('dc_community.badges')->award((int) $ann->id(), $badge, TRUE));
+    $this->container->get('danse.service')->createNotifications();
+    $this->assertCount(1, $bell->items($ann));
+  }
+
+  public function testAutomaticBadgeCongratulatesWithReasonAndPicture(): void {
+    $ann = $this->user('ann');
+    $this->assertTrue($this->container->get('dc_community.badges')->award((int) $ann->id(), 'erste_frage', FALSE));
+    $this->container->get('danse.service')->createNotifications();
+    $item = $this->container->get('dc_bell.bell')->items($ann)[0];
+    $this->assertSame('Herzlichen Glückwunsch! Du hast das Abzeichen „Erste Frage“ erhalten, weil du die erste Frage gestellt hast.', $item['text']);
+    $this->assertStringEndsWith('/badges/art/erste_frage.svg', $item['icon']);
+  }
+
+  public function testReasonOnlyForSimpleDescriptions(): void {
+    $this->assertSame('weil du die erste Frage gestellt hast', \Drupal\dc_bell\Bell::reason('Hat die erste Frage gestellt.'));
+    $this->assertSame('weil du das Profil ausgefüllt hast', \Drupal\dc_bell\Bell::reason('Hat das Profil ausgefüllt (mindestens zwei Angaben oder ein Bild).'));
+    $this->assertSame('', \Drupal\dc_bell\Bell::reason('Gold-Stufe der Reputation.'));
+    $this->assertSame('', \Drupal\dc_bell\Bell::reason(''));
+    $this->assertSame('', \Drupal\dc_bell\Bell::reason('Hat ein Konto und darf mitmachen.'), 'Kein Grund, wenn der Satz nicht zur einfachen Form passt.');
+    $this->assertSame('weil du die erste positive Bewertung erhalten hast', \Drupal\dc_bell\Bell::reason('Hat die erste positive Bewertung erhalten.'));
+  }
+
+  public function testAcceptedAnswerAndHelpfulVotesNotifyTheAuthorOnly(): void {
+    $asker = $this->user('frager');
+    $author = $this->user('antworter');
+    $voter = $this->user('waehler');
+    $q = Node::create(['type' => 'question', 'title' => 'Lösung gesucht', 'uid' => $asker->id(), 'status' => 1]);
+    $q->save();
+    $answer = Comment::create(['entity_type' => 'node', 'entity_id' => $q->id(), 'field_name' => 'comments', 'comment_type' => 'answer', 'uid' => $author->id(), 'status' => 1, 'subject' => 'A']);
+    $answer->save();
+    $this->container->get('dc_community.accepted_answer')->accept($q, $answer, $asker);
+    $voting = $this->container->get('dc_community.voting');
+    $voting->cast($answer, $voter, 1);
+    $voting->cast($answer, $this->user('zweiter'), 1);
+    $this->container->get('danse.service')->createNotifications();
+    $bell = $this->container->get('dc_bell.bell');
+    $texts = array_column(array_filter($bell->items($author), static fn (array $i): bool => $i['kind'] !== 'badge'), 'text');
+    sort($texts);
+    $this->assertSame([
+      'Deine Antwort auf „Lösung gesucht“ wurde hilfreich bewertet.',
+      'Gute Nachrichten: Deine Antwort auf „Lösung gesucht“ wurde als Lösung angenommen.',
+    ], $texts, 'Angenommen und erste Stimme werden gemeldet, die zweite Stimme (Summe 2) nicht.');
+    $notBadges = static fn (array $items): array => array_values(array_filter($items, static fn (array $i): bool => $i['kind'] !== 'badge'));
+    $this->assertSame([], $notBadges($bell->items($asker)), 'Wer annimmt, bekommt keine Anerkennung.');
+    $this->assertSame([], $notBadges($bell->items($voter)));
+    // Selbst angenommen: keine Meldung an sich selbst.
+    [$q2, $own] = $this->reply('Eigene Lösung', $author);
+    $this->container->get('dc_community.accepted_answer')->accept($q2, $own, $author);
+    $this->container->get('danse.service')->createNotifications();
+    $this->assertCount(2, array_filter($bell->items($author), static fn (array $i): bool => $i['kind'] !== 'badge'));
+    // Die Anerkennung geschieht nebenbei auch mit automatisch vergebenen Abzeichen (Anwärter, Erste Antwort …).
+    $this->assertNotEmpty(array_filter($bell->items($author), static fn (array $i): bool => $i['kind'] === 'badge'));
   }
 
 }

@@ -36,6 +36,7 @@ final class NotificationTextTest extends UnitTestCase {
 
   public function testGenericText(): void {
     $this->assertSame('Neue Benachrichtigung bei Drupal Center: https://x/', NotificationText::generic('https://x/'));
+    $this->assertSame('Neues für dich bei Drupal Center (Abzeichen oder Anerkennung): https://x/abzeichen', NotificationText::personal('https://x/abzeichen'));
   }
 
 }

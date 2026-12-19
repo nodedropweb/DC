@@ -20,6 +20,11 @@ final class NotificationText {
       : 'Neue Antwort auf „' . $title . '“: ' . $url;
   }
 
+  /** Abzeichen oder Anerkennung: ohne Einzelheiten, die stehen in der Glocke auf der Seite. */
+  public static function personal(string $url): string {
+    return 'Neues für dich bei Drupal Center (Abzeichen oder Anerkennung): ' . $url;
+  }
+
   public static function generic(string $url): string {
     return 'Neue Benachrichtigung bei Drupal Center: ' . $url;
   }

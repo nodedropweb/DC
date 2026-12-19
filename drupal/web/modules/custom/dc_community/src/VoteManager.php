@@ -49,6 +49,8 @@ class VoteManager {
       'user_id' => $voter->id(),
       'vote_source' => self::SOURCE,
     ])->save();
+    // Meldung an den Verfasser (dc_bell): Wert und neue Summe, ohne Angabe, wer abgestimmt hat.
+    \Drupal::moduleHandler()->invokeAll('dc_answer_voted', [(int) $comment->getOwnerId(), (int) $comment->id(), $value, $this->total($comment)]);
   }
 
   /**

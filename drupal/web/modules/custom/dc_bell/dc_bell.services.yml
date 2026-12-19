@@ -1,6 +1,12 @@
 services:
   dc_bell.bell:
     class: Drupal\dc_bell\Bell
-    arguments: ['@database', '@entity_type.manager', '@datetime.time']
+    arguments: ['@database', '@entity_type.manager', '@datetime.time', '@?dc_community.badges']
   Drupal\dc_bell\Hook\BellHooks:
     class: Drupal\dc_bell\Hook\BellHooks
+  Drupal\dc_bell\Hook\BadgeNotificationHooks:
+    class: Drupal\dc_bell\Hook\BadgeNotificationHooks
+    arguments: ['@danse.service', '@user.data', '@?dc_community.badges']
+  Drupal\dc_bell\Hook\NoteNotificationHooks:
+    class: Drupal\dc_bell\Hook\NoteNotificationHooks
+    arguments: ['@danse.service', '@user.data']

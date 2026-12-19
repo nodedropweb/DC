@@ -64,7 +64,12 @@ class AcceptedAnswer {
     if ((int) $answer->getCommentedEntityId() !== (int) $question->id() || $answer->getCommentedEntityTypeId() !== 'node') {
       throw new \InvalidArgumentException('Die Antwort gehört nicht zu dieser Frage.');
     }
+    $before = $this->get($question);
     $question->set(self::FIELD, $answer->id())->save();
+    if ($before !== (int) $answer->id()) {
+      // Meldung an den Verfasser der Antwort (dc_bell); nicht, wenn er sie selbst angenommen hat.
+      \Drupal::moduleHandler()->invokeAll('dc_answer_accepted', [(int) $answer->getOwnerId(), (int) $answer->id(), (int) $actor->id()]);
+    }
   }
 
   /**
