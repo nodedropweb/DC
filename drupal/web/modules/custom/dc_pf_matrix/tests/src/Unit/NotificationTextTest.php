@@ -39,4 +39,10 @@ final class NotificationTextTest extends UnitTestCase {
     $this->assertSame('Neues für dich bei Drupal Center (Abzeichen oder Anerkennung): https://x/abzeichen', NotificationText::personal('https://x/abzeichen'));
   }
 
+  public function testQuestionTextHasTitleAndLinkButNoName(): void {
+    $text = NotificationText::question("Wie\ngeht das?", 'https://example.invalid/node/1');
+    $this->assertSame('Neue Frage bei Drupal Center: „Wie geht das?“. Magst du antworten? https://example.invalid/node/1', $text);
+    $this->assertSame('Neue Frage bei Drupal Center, magst du antworten? https://example.invalid/node/1', NotificationText::question('', 'https://example.invalid/node/1'));
+  }
+
 }

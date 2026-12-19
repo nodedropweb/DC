@@ -10,3 +10,12 @@ services:
   Drupal\dc_bell\Hook\NoteNotificationHooks:
     class: Drupal\dc_bell\Hook\NoteNotificationHooks
     arguments: ['@danse.service', '@user.data']
+  dc_bell.follow:
+    class: Drupal\dc_bell\QuestionFollow
+    arguments: ['@user.data', '@entity_type.manager']
+  Drupal\dc_bell\Hook\QuestionNotificationHooks:
+    class: Drupal\dc_bell\Hook\QuestionNotificationHooks
+    arguments: ['@danse.service', '@dc_bell.follow']
+  Drupal\dc_bell\Hook\FollowUiHooks:
+    class: Drupal\dc_bell\Hook\FollowUiHooks
+    arguments: ['@dc_bell.follow', '@current_user']

@@ -25,6 +25,14 @@ final class NotificationText {
     return 'Neues für dich bei Drupal Center (Abzeichen oder Anerkennung): ' . $url;
   }
 
+  /** Neue Frage: Titel und Link, ohne den Namen des Fragestellers (ADR-0012). */
+  public static function question(string $title, string $url): string {
+    $title = self::clean($title);
+    return $title === ''
+      ? 'Neue Frage bei Drupal Center, magst du antworten? ' . $url
+      : 'Neue Frage bei Drupal Center: „' . $title . '“. Magst du antworten? ' . $url;
+  }
+
   public static function generic(string $url): string {
     return 'Neue Benachrichtigung bei Drupal Center: ' . $url;
   }

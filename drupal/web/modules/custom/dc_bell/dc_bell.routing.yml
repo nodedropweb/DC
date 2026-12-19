@@ -19,3 +19,15 @@ dc_bell.mark_all:
     _title: 'Alle als gelesen markieren'
   requirements:
     _user_is_logged_in: 'TRUE'
+dc_bell.follow:
+  path: '/kategorie/{taxonomy_term}/folgen'
+  defaults:
+    _controller: 'Drupal\dc_bell\Controller\FollowController::toggle'
+    _title: 'Kategorie folgen'
+  requirements:
+    _user_is_logged_in: 'TRUE'
+    _csrf_token: 'TRUE'
+  options:
+    parameters:
+      taxonomy_term:
+        type: entity:taxonomy_term

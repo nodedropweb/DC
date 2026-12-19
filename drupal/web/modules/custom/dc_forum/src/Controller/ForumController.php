@@ -41,7 +41,10 @@ final class ForumController extends ControllerBase {
     if ($taxonomy_term->bundle() !== 'categories' || !$taxonomy_term->isPublished()) {
       throw new NotFoundHttpException();
     }
-    return $this->build($taxonomy_term);
+    $build = $this->build($taxonomy_term);
+    // Andere Module (dc_bell: „Kategorie folgen“) dürfen die Seite ergänzen.
+    $this->moduleHandler()->alter('dc_forum_category_page', $build, $taxonomy_term);
+    return $build;
   }
 
   /**

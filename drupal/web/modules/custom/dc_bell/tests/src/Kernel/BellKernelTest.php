@@ -207,4 +207,74 @@ final class BellKernelTest extends KernelTestBase {
     $this->assertNotEmpty(array_filter($bell->items($author), static fn (array $i): bool => $i['kind'] === 'badge'));
   }
 
+  private function category(string $name, int $parent = 0): \Drupal\taxonomy\Entity\Term {
+    $t = \Drupal\taxonomy\Entity\Term::create(['vid' => 'categories', 'name' => $name, 'parent' => $parent ? [$parent] : [], 'status' => 1]);
+    $t->save();
+    return $t;
+  }
+
+  private function question(string $title, User $author, int $tid, bool $published = TRUE): Node {
+    $q = Node::create(['type' => 'question', 'title' => $title, 'uid' => $author->id(), 'status' => $published ? 1 : 0, 'field_category' => $tid]);
+    $q->save();
+    return $q;
+  }
+
+  public function testNewQuestionIsReportedToFollowersOfItsCategoryWithAuthorTitleAndInvitation(): void {
+    $module = $this->category('Module');
+    $views = $this->category('Views', (int) $module->id());
+    $follower = $this->user('folger');
+    $parentFollower = $this->user('oberfolger');
+    $nobody = $this->user('keiner');
+    $asker = $this->user('Fragesteller');
+    $follow = $this->container->get('dc_bell.follow');
+    $follow->setCategory((int) $follower->id(), (int) $views->id(), TRUE);
+    $follow->setCategory((int) $parentFollower->id(), (int) $module->id(), TRUE);
+    $follow->setCategory((int) $asker->id(), (int) $views->id(), TRUE);
+    $this->question('Wie filtere ich in Views?', $asker, (int) $views->id());
+    $this->container->get('danse.service')->createNotifications();
+    $bell = $this->container->get('dc_bell.bell');
+    $this->assertSame('Neue Frage von Fragesteller in Views: „Wie filtere ich in Views?“. Magst du antworten?', $bell->items($follower)[0]['text']);
+    $this->assertSame('question', $bell->items($follower)[0]['kind']);
+    $this->assertCount(1, $bell->items($parentFollower), 'Wer der Oberkategorie folgt, bekommt auch Fragen der Unterkategorie.');
+    $this->assertSame([], $bell->items($nobody), 'Ohne Folgen keine Meldung.');
+    $this->assertSame([], array_filter($bell->items($asker), static fn (array $i): bool => $i['kind'] === 'question'), 'Der Fragesteller bekommt nichts zur eigenen Frage.');
+    $this->assertStringStartsWith('/node/', $bell->open($follower, $bell->items($follower)[0]['id']));
+  }
+
+  public function testAllQuestionsSwitchAndUnfollow(): void {
+    $cat = $this->category('Themes');
+    $all = $this->user('alle');
+    $one = $this->user('einer');
+    $follow = $this->container->get('dc_bell.follow');
+    $follow->setAll((int) $all->id(), TRUE);
+    $follow->setCategory((int) $one->id(), (int) $cat->id(), TRUE);
+    $follow->setCategory((int) $one->id(), (int) $cat->id(), FALSE);
+    $this->assertTrue($follow->wantsAll((int) $all->id()));
+    $this->assertSame([], $follow->followedCategories((int) $one->id()));
+    $this->question('Beliebige Frage', $this->user('fragt'), (int) $cat->id());
+    $this->container->get('danse.service')->createNotifications();
+    $bell = $this->container->get('dc_bell.bell');
+    $this->assertCount(1, $bell->items($all));
+    $this->assertSame([], $bell->items($one));
+    $follow->setAll((int) $all->id(), FALSE);
+    $this->assertFalse($follow->wantsAll((int) $all->id()));
+  }
+
+  public function testQuestionIsReportedOnlyWhenPublishedAndOnlyOnce(): void {
+    $cat = $this->category('Events');
+    $follower = $this->user('folger');
+    $this->container->get('dc_bell.follow')->setCategory((int) $follower->id(), (int) $cat->id(), TRUE);
+    $q = $this->question('Erst zu prüfen', $this->user('fragt'), (int) $cat->id(), FALSE);
+    $this->container->get('danse.service')->createNotifications();
+    $bell = $this->container->get('dc_bell.bell');
+    $this->assertSame([], $bell->items($follower), 'Unveröffentlichte Fragen werden nicht gemeldet.');
+    $q->setPublished()->save();
+    $this->container->get('danse.service')->createNotifications();
+    $this->assertCount(1, $bell->items($follower), 'Nach der Freigabe kommt die Meldung.');
+    $q->setTitle('Geänderter Titel')->save();
+    $this->container->get('danse.service')->createNotifications();
+    $this->assertCount(1, $bell->items($follower), 'Spätere Änderungen melden nicht erneut.');
+  }
+
 }
+

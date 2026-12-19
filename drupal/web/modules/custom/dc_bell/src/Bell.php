@@ -10,6 +10,7 @@ use Drupal\Core\Database\Connection;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Session\AccountInterface;
 use Drupal\Core\Url;
+use Drupal\node\NodeInterface;
 use Drupal\Component\Datetime\TimeInterface;
 
 /**
@@ -50,7 +51,8 @@ class Bell {
     $or = $query->orConditionGroup()
       ->condition($query->andConditionGroup()->condition('e.plugin', 'content')->condition('e.reference', 'comment-%', 'LIKE'))
       ->condition($query->andConditionGroup()->condition('e.plugin', 'dc_badge')->condition('e.reference', 'dcbadge-' . $uid . '-%', 'LIKE'))
-      ->condition($query->andConditionGroup()->condition('e.plugin', 'dc_note')->condition('e.reference', 'dcnote-' . $uid . '-%', 'LIKE'));
+      ->condition($query->andConditionGroup()->condition('e.plugin', 'dc_note')->condition('e.reference', 'dcnote-' . $uid . '-%', 'LIKE'))
+      ->condition($query->andConditionGroup()->condition('e.plugin', 'dc_question')->condition('e.reference', 'dcq-%', 'LIKE'));
     $rows = $query->fields('n', ['id', 'seen', 'created'])->fields('e', ['reference', 'plugin', 'label'])
       ->condition('n.uid', $uid)->condition($or)
       ->orderBy('n.id', 'DESC')->range(0, self::WINDOW)->execute()->fetchAll();
@@ -59,6 +61,7 @@ class Bell {
       $item = match ($row->plugin) {
         'dc_badge' => $this->badgeItem($row),
         'dc_note' => $this->noteItem($row, $account),
+        'dc_question' => $this->questionItem($row, $account),
         default => $this->replyItem($row, $account),
       };
       if ($item !== NULL) {
@@ -113,6 +116,32 @@ class Bell {
       return 'weil du ' . $m[1] . ' ' . $m[2] . ' hast';
     }
     return '';
+  }
+
+  /**
+   * Neue Frage in einer gefolgten Kategorie: Wer, wo, worum es geht, mit Einladung zu antworten.
+   *
+   * Der Name steht nur hier auf der Seite (er ist dort ohnehin öffentlich), nie im Matrix-Text.
+   *
+   * @return array{kind:string,title:string,text:string,icon:string,url:string}|null
+   */
+  private function questionItem(object $row, AccountInterface $account): ?array {
+    $nid = (int) substr((string) $row->reference, strlen('dcq-'));
+    $node = $nid > 0 ? $this->entityTypeManager->getStorage('node')->load($nid) : NULL;
+    if (!$node instanceof NodeInterface || $node->bundle() !== 'question' || !$node->isPublished() || !$node->access('view', $account)
+      || (int) $node->getOwnerId() === (int) $account->id()) {
+      return NULL;
+    }
+    $clean = static fn (string $s): string => trim((string) preg_replace('/[\p{C}\s]+/u', ' ', $s));
+    $title = $clean((string) $node->label());
+    $short = mb_strlen($title) > 110 ? mb_substr($title, 0, 109) . '…' : $title;
+    $who = $clean((string) $node->getOwner()?->getDisplayName());
+    $category = '';
+    if ($node->hasField('field_category') && !$node->get('field_category')->isEmpty()) {
+      $category = $clean((string) $node->get('field_category')->entity?->label());
+    }
+    $text = 'Neue Frage' . ($who === '' ? '' : ' von ' . $who) . ($category === '' ? '' : ' in ' . $category) . ': „' . $short . '“. Magst du antworten?';
+    return ['kind' => 'question', 'title' => $title, 'text' => $text, 'icon' => '', 'url' => $node->toUrl('canonical')->toString()];
   }
 
   /**
