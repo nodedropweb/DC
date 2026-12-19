@@ -204,8 +204,14 @@ final class PagesKernelTest extends KernelTestBase {
     dc_pages_seed(['datenschutz']);
     $node = $this->page('Datenschutz');
     $edits = \Drupal\Component\Serialization\Yaml::decode((string) file_get_contents(\Drupal::service('extension.list.module')->getPath('dc_pages') . '/data/datenschutz-nachtrag.yml'))['edits'];
+    // Spätere Änderungen zuerst zurücknehmen, sonst passen die älteren nicht.
+    $data = \Drupal::service('extension.list.module')->getPath('dc_pages') . '/data/';
+    $later = [];
+    foreach (['datenschutz-knoepfe.yml', 'datenschutz-medien.yml'] as $file) {
+      $later = array_merge($later, \Drupal\Component\Serialization\Yaml::decode((string) file_get_contents($data . $file))['edits']);
+    }
     $old = (string) $node->get('field_page_body')->value;
-    foreach ($edits as $e) {
+    foreach (array_merge($later, $edits) as $e) {
       $old = str_replace($e['new'], $e['old'], $old);
     }
     $this->assertStringNotContainsString('Externe Inhalte im Handbuch', $old);
@@ -217,6 +223,12 @@ final class PagesKernelTest extends KernelTestBase {
     $this->assertStringContainsString('Externe Inhalte im Handbuch', $body);
     $this->assertStringContainsString('Unser eigener Text.', $body);
     $this->assertStringContainsString('0 Stellen ergänzt', dc_pages_update_10002());
+    dc_pages_update_10003();
+    dc_pages_update_10005();
+    $body = (string) $this->page('Datenschutz')->get('field_page_body')->value;
+    $this->assertStringContainsString('„Bild laden“, „Video laden“ oder „Alle laden“', $body);
+    $this->assertStringContainsString('„Immer erlauben …“', $body);
+    $this->assertStringNotContainsString('Ja (dieses Mal)', $body);
   }
 
 }

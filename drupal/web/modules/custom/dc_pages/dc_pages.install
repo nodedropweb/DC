@@ -99,6 +99,13 @@ function dc_pages_update_10004(): string {
 }
 
 /**
+ * Datenschutzerklärung: Knopfbeschriftungen bei externen Medien.
+ */
+function dc_pages_update_10005(): string {
+  return _dc_pages_apply_edits('datenschutz-knoepfe.yml', 'Knopfbeschriftungen angeglichen.');
+}
+
+/**
  * Ersetzt bekannte Sätze der Datenschutzerklärung; Handänderungen bleiben.
  */
 function _dc_pages_apply_edits(string $file, string $log): string {

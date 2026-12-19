@@ -1,0 +1,16 @@
+{
+  "edits": [
+    {
+      "old": "Erst wenn du bei einem Medium auf „Ja (dieses Mal)“ oder „Immer“ klickst, lädt dein Browser es vom fremden Anbieter,",
+      "new": "Erst wenn du auf „Bild laden“, „Video laden“ oder „Alle laden“ klickst, lädt dein Browser das Medium vom fremden Anbieter,"
+    },
+    {
+      "old": "Nur wenn du im Handbuch ein externes Medium erlaubst oder in den Datenschutz-Einstellungen etwas speicherst,",
+      "new": "Nur wenn du in den Datenschutz-Einstellungen etwas speicherst,"
+    },
+    {
+      "old": "und technische Angaben deines Browsers.</p>",
+      "new": "und technische Angaben deines Browsers. Willst du, dass Videos oder Bilder künftig von selbst laden, öffnet „Immer erlauben …“ die Datenschutz-Einstellungen; erst wenn du dort zustimmst und speicherst, gilt das.</p>"
+    }
+  ]
+}
