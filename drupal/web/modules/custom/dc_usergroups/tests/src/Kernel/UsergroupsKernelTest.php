@@ -178,4 +178,13 @@ final class UsergroupsKernelTest extends KernelTestBase {
     dc_usergroups_update_10001();
   }
 
+  public function testIntroExplainsGroupsAndHowToGetListed(): void {
+    $html = $this->page();
+    foreach (['Gruppe in deiner Nähe', 'Drupical', 'Fachgruppen', 'Kontaktseite', 'besten Weg'] as $needle) {
+      $this->assertStringContainsString($needle, $html);
+    }
+    $this->assertMatchesRegularExpression('~<a href="https://www\.drupical\.com/"[^>]*noopener~', $html, 'Externer Link mit noopener.');
+    $this->assertStringContainsString('href="/kontakt"', $html);
+  }
+
 }

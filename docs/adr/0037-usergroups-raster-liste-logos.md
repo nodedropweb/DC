@@ -24,3 +24,6 @@ Die Seite `/usergroups` (ADR-0031) zeigte nur eine einspaltige Textliste. Gewün
 - Echte Logos einholen und eintragen (Erlaubnis der Gruppen, am besten mit Quellenangabe im Feld „Quelle und Stand“).
 - Optional: Filter nach Land oder Aktivität, Ansicht merken (nur falls gewünscht und dann ohne Cookie, etwa über die Adresse), Karte der Standorte (nur mit selbst gehosteten Kacheln, sonst Datenabfluss).
 - Usergroups sind noch nicht im Suchindex (ADR-0030).
+
+## Nachtrag 2026-12-19: Einleitung
+Die Einleitung über der Liste ist an die Beschreibung der User Groups auf drupal.org angelehnt und auf unsere Seite zugeschnitten: Warum Gruppen helfen, Gruppe in der Nähe finden, Termine bei Drupical (externer Link mit `rel="noopener noreferrer"`), Hinweis auf Fachgruppen und Modulgruppen bei drupal.org, und wie eine Gruppe gemeldet wird (Kontaktseite, mit dem einen besten Erreichbarkeitsweg). Die Anmeldung über den Slack-Kontakt von drupal.org übernehmen wir nicht. Test ergänzt (11 Tests, 248 Assertions grün).

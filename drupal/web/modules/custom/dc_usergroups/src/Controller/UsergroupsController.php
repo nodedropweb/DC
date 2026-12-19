@@ -76,7 +76,13 @@ final class UsergroupsController extends ControllerBase {
     $build = [
       '#cache' => ['tags' => ['node_list:usergroup', 'config:image.style.usergroup_logo'], 'contexts' => ['url.query_args:ansicht']],
       'intro' => [
-        '#markup' => '<p>' . $this->t('Treffpunkte der Drupal-Community in Deutschland, Österreich und der Schweiz. Die Liste wird von Hand gepflegt. Wo die Aktivität nicht bestätigt ist, steht das dabei. Die offizielle Übersicht von drupal.org heißt „Find an event to attend“.') . '</p>',
+        '#type' => 'container',
+        '#attributes' => ['class' => ['usergroups__intro']],
+        'lead' => ['#markup' => '<p>' . $this->t('Der beste Weg, Drupal besser kennenzulernen und Spaß daran zu haben, sind lokale und Online-Gruppen und Treffen vor Ort. Drupal-Profis, Mitwirkende und Interessierte kommen dort zusammen, tauschen Ideen aus, lernen voneinander und investieren Zeit, um die Drupal-Gemeinschaft, die Dokumentation und die Software zu verbessern.') . '</p>'],
+        'list' => ['#markup' => '<ul><li>' . $this->t('Finde eine <strong>Gruppe in deiner Nähe</strong> in der Liste unten. Sie umfasst Deutschland, Österreich und die Schweiz.') . '</li><li>'
+          . $this->t('Termine in deiner Nähe findest du bei <a href="@drupical" rel="noopener noreferrer">Drupical</a>, einer Übersicht über Drupal-Veranstaltungen weltweit (externe Seite).', ['@drupical' => 'https://www.drupical.com/']) . '</li><li>'
+          . $this->t('Fachgruppen, etwa zu SEO oder zu „Women in Drupal“, und Gruppen zu einzelnen Modulen findest du in der Übersicht auf drupal.org.') . '</li></ul>'],
+        'note' => ['#markup' => '<p>' . $this->t('Die Liste wird von Hand gepflegt, und wir geben pro Gruppe den einen besten Weg an, sie zu erreichen. Wo die Aktivität nicht bestätigt ist, steht das dabei. Fehlt deine Gruppe oder hat sich etwas geändert? Schreib uns über die <a href="@kontakt">Kontaktseite</a> mit dem Namen der Gruppe und dem besten Weg, sie zu erreichen (Matrix-Raum, Meetup, Chat, Webseite).', ['@kontakt' => '/kontakt']) . '</p>'],
       ],
       'switch' => ['#type' => 'component', '#component' => 'dc_theme:topic-tabs', '#props' => ['tabs' => $switch, 'label' => (string) $this->t('Ansicht der Usergroups')]],
     ];

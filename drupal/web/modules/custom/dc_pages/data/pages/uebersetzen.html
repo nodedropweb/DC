@@ -1,36 +1,48 @@
-<p>Dass Drupal auf Deutsch benutzbar ist, ist Gemeinschaftsarbeit: Die deutschen Texte der Oberfläche von Drupal und von tausenden Modulen schreiben Freiwillige. Die gemeinsame Werkstatt dafür ist der Übersetzungsserver <strong>localize.drupal.org</strong>. Hier steht, was er ist und wie du mitmachen kannst. Programmieren musst du dafür nicht.</p>
+<p>Dass Drupal auf Deutsch benutzbar ist, ist Gemeinschaftsarbeit: Die deutschen Texte der Oberfläche von Drupal und von tausenden Modulen schreiben Freiwillige. Die gemeinsame Werkstatt dafür ist der Übersetzungsserver <strong>localize.drupal.org</strong>, die Regeln des deutschen Teams stehen auf <strong>localize.drupal.de</strong>. Hier steht, was das ist und wie du mitmachen kannst. Programmieren musst du dafür nicht, und jeder Beitrag zählt, egal wie klein.</p>
 <h2>Was ist der Übersetzungsserver?</h2>
-<p>Der Übersetzungsserver ist die Plattform der Drupal-Gemeinschaft, auf der die Texte der Benutzeroberfläche und die eingebaute Hilfe übersetzt werden: für Drupal selbst („Core“) und für die Module und Themes aus der Community. Jede Sprache hat dort ein eigenes Team. Die Handbücher (zum Beispiel das User Guide) werden an anderer Stelle übersetzt, nicht dort.</p>
+<p>Der Übersetzungsserver ist die Plattform der Drupal-Gemeinschaft, auf der die Texte der Benutzeroberfläche und die eingebaute Hilfe übersetzt werden: für Drupal selbst („Core“) und für die Module und Themes aus der Community. Jede Sprache hat dort ein eigenes Team. Die Handbücher (zum Beispiel das User Guide) werden an anderer Stelle übersetzt.</p>
 <p>Übersetzungen werden unter der GNU GPL v2 veröffentlicht, wie Drupal selbst. Was du beiträgst, steht also allen frei zur Verfügung.</p>
-<h2>Wie kommen die Übersetzungen auf eine Drupal-Seite?</h2>
-<p>Freigegebene Übersetzungen werden regelmäßig als Übersetzungsdateien (.po) bereitgestellt, getrennt nach Projekt und Drupal-Version, auch für Drupal 11 und 12. Das Core-Modul „Interface Translation“ (Locale) holt sie auf Wunsch automatisch auf deine Seite. Wenn du also einen Vorschlag einreichst und er freigegeben wird, taucht er nach kurzer Zeit in den Updates für alle Seiten auf.</p>
+<p>Freigegebene Übersetzungen werden regelmäßig als Übersetzungsdateien (.po) bereitgestellt. Das Core-Modul „Interface Translation“ holt sie auf Wunsch automatisch auf deine Seite. Ein freigegebener Vorschlag taucht also nach kurzer Zeit in den Updates für alle Seiten auf.</p>
+<h2>Für wen wir übersetzen</h2>
+<p>Die deutsche Übersetzung richtet sich an Redakteurinnen, Content-Manager, Marketing-Teams und Sitebuilder, nicht an Entwickler. Die Oberfläche soll wenig Kopfzerbrechen machen und deutsche Begriffe statt Anglizismen verwenden, zum Beispiel „Verwaltung“ statt „Administration“. Agenturen und Entwickler können Drupal weiterhin auf Englisch nutzen.</p>
 <h2>So machst du mit</h2>
 <ol>
-<li><strong>Konto:</strong> Melde dich auf localize.drupal.org an (mit deinem Drupal-Konto oder über „Create account“). Wichtig: einmal dort selbst anmelden, damit dein Benutzer auf dem Übersetzungsserver angelegt wird.</li>
-<li><strong>Team beitreten:</strong> Öffne die Seite der deutschen Sprache und wähle „Gruppe beitreten“.</li>
-<li><strong>Richtlinien lesen:</strong> Das deutsche Team hat Richtlinien und ein Glossar, damit Begriffe überall gleich übersetzt werden. Bitte vor den ersten Vorschlägen kurz hineinschauen.</li>
-<li><strong>Übersetzen:</strong> Suche nicht übersetzte Texte (nach Projekt oder Version) und reiche Vorschläge ein.</li>
-<li><strong>Prüfen lassen:</strong> Moderatorinnen und Moderatoren des Teams prüfen die Vorschläge und geben sie frei oder lehnen sie ab. Erst freigegebene Texte gelangen in die Dateien für alle Seiten.</li>
+<li><strong>Konto und Team:</strong> Melde dich mit deinem drupal.org-Konto auf localize.drupal.org an und tritt der deutschen Übersetzungsgruppe bei. Lies vorher kurz die Stilregeln des Teams (siehe unten) und halte das Glossar des Teams griffbereit, damit Begriffe überall gleich übersetzt werden.</li>
+<li><strong>Übersetzen:</strong> Öffne die Übersetzungsoberfläche der deutschen Sprache und filtere nach Texten ohne Übersetzung, am besten auch ohne vorhandenen Vorschlag. Wichtig ist zuerst die neueste Drupal-Hauptversion. Trage deine Vorschläge ein und speichere sie.</li>
+<li><strong>Kontext prüfen:</strong> Sieh dir bei Unsicherheit an, wo der Text in Drupal auftaucht. Zusammengehörige Texte bearbeitest du am besten zusammen. Was du nicht sicher übersetzen kannst, lässt du lieber aus.</li>
+<li><strong>Prüfen lassen:</strong> Moderatorinnen und Moderatoren prüfen die Vorschläge auf Kontext, Stil und Rechtschreibung, geben Rückmeldung und schalten die Übersetzungen frei. Erst freigegebene Texte gelangen in die Dateien für alle Seiten.</li>
+<li><strong>Größere Mengen melden:</strong> Nach einer größeren Menge Vorschläge legst du in der Issue-Queue des Projekts „de“ auf drupal.org ein kurzes Issue an und verlinkst deine Arbeit, damit sie zügig geprüft wird.</li>
 </ol>
+<p>Wer lieber offline arbeitet, kann die nicht übersetzten Texte als .po-Datei exportieren, in einem Gettext-Editor wie Poedit bearbeiten und auf localize.drupal.org wieder hochladen.</p>
+<h2>Die wichtigsten Stilregeln</h2>
+<ul>
+<li><strong>Anrede:</strong> Wo eine direkte Anrede nötig ist, steht in der Drupal-Oberfläche das großgeschriebene „Sie“. Am besten wird die Anrede ganz vermieden.</li>
+<li><strong>Kurz und klar:</strong> Lange englische Sätze werden in kurze deutsche Sätze geteilt. Ähnliche Beschreibungen beginnen gleich, zum Beispiel „Ermöglicht …“ bei Modulen.</li>
+<li><strong>Typografie:</strong> deutsche Anführungszeichen („…“), Umlaute und ß direkt tippen, keine HTML-Entitäten.</li>
+<li><strong>Wortbildung:</strong> lieber einen Bindestrich zu viel als zu wenig („Online-Dokumentation“); im Zweifel gilt der Duden.</li>
+<li><strong>Geschlechtergerecht:</strong> wo möglich neutral formulieren.</li>
+<li><strong>Technik:</strong> Platzhalter wie <code>%name</code>, <code>@name</code> und <code>!name</code> übernimmst du unverändert, ebenso erlaubte HTML-Tags im Text.</li>
+</ul>
+<p>Maschinelle Übersetzung und KI dürfen eine Vorlage liefern, du prüfst das Ergebnis aber immer von Hand: Kontext, unveränderte Platzhalter, Satzbau und die Begriffe des Glossars.</p>
 <h2>Welche Rollen gibt es?</h2>
 <ul>
-<li><strong>Übersetzer/in:</strong> schreibt Vorschläge für die deutschen Texte. Schon eine halbe Stunde hilft.</li>
-<li><strong>Moderator/in:</strong> prüft neue und geänderte Übersetzungen und gibt sie frei. Das ist eine Aufgabe von etwa 20 Minuten pro Runde und für Neulinge besonders wertvoll, weil dein Blick auf die Vorschläge anderer sie schneller ans Ziel bringt.</li>
-<li><strong>Team-Leitung:</strong> betreut Übersetzer und Moderatoren der Sprache.</li>
+<li><strong>Übersetzer/in:</strong> schreibt Vorschläge für die deutschen Texte und ist die Basis des Projekts.</li>
+<li><strong>Moderator/in:</strong> prüft Vorschläge nach den Richtlinien, gibt Rückmeldung und schaltet Übersetzungen frei. Als Meilenstein nennt das Team etwa 500 zugelassene Übersetzungen, sicheren Umgang mit HTML und Platzhaltern, die Stilregeln und Freude an Rückmeldungen.</li>
+<li><strong>Projektbetreuung:</strong> behält den Überblick, pflegt das Regelwerk und begleitet neue Mitglieder.</li>
+<li><strong>Gruppenverwaltung:</strong> ist das Bindeglied zu den Modulentwicklern auf drupal.org und sorgt dafür, dass fehlerhafte Originaltexte an der Quelle korrigiert werden.</li>
 </ul>
 <h2>Wo es gerade hilft</h2>
 <p>Nach den Zahlen auf der deutschen Teamseite (Stand 18. Dezember 2026) haben mehr als 600 Menschen am deutschen Team mitgewirkt, und rund 20.000 Vorschläge warten noch auf eine Prüfung. Besonders willkommen ist also, wer Vorschläge anderer prüft und Rückmeldung gibt.</p>
 <h2>Hilfe und Austausch</h2>
 <ul>
-<li>Der Teamkanal <strong>#localize-german</strong> auf DrupalChat (drupalchat.me) und der IRC-Kanal #drupal.de</li>
-<li>Die Teamseite „Board“ mit Hinweisen zu Begriffen und Ablauf</li>
-<li>Fragen zu Übersetzungen kannst du auch hier im <a href="/fragen">Forum</a> in der Kategorie „Übersetzungen“ stellen</li>
+<li>Die Issue-Queue des Projekts „de“ auf drupal.org für Fragen zu Vorschlägen und Regeln. Einen Chatkanal des Teams nennen wir hier bewusst nicht mehr, weil die früheren Dienste nicht mehr erreichbar sind.</li>
+<li>Fragen zu Übersetzungen kannst du auch hier im <a href="/fragen">Forum</a> stellen</li>
 </ul>
 <h2>Direkt loslegen</h2>
-<p>Diese Links führen auf Seiten von drupal.org; dabei verlässt du Drupal Center, und nur die Herkunftsadresse dieser Seite wird übermittelt.</p>
+<p>Diese Links führen auf Seiten der Drupal-Gemeinschaft (drupal.org und das deutsche Team); dabei verlässt du Drupal Center, und nur die Herkunftsadresse dieser Seite wird übermittelt.</p>
 <ul>
-<li><a href="https://localize.drupal.org/translate/languages/de">Deutsche Übersetzung auf localize.drupal.org</a> (Teamseite mit „Gruppe beitreten“)</li>
-<li><a href="https://localize.drupal.org/node/1183">Bei der deutschen Übersetzung mithelfen – wie geht das?</a></li>
-<li><a href="https://localize.drupal.org/node/1148">Richtlinien für Übersetzungen</a></li>
-<li><a href="https://localize.drupal.org/">Übersetzungsserver, Startseite</a></li>
+<li><a href="https://localize.drupal.de">Richtlinie der deutschen Übersetzung von Drupal (localize.drupal.de)</a></li>
+<li><a href="https://localize.drupal.de/02%20-%20So%20wirst%20du%20%C3%9Cbersetzer/">Dein Start im Team: So checkst du ein</a></li>
+<li><a href="https://localize.drupal.de/04%20-%20Stilistische%20Hinweise/">Unsere Spielregeln für eine makellose Oberfläche (Stilregeln)</a></li>
+<li><a href="https://localize.drupal.org/translate/languages/de">Deutsche Übersetzung auf localize.drupal.org</a></li>
 </ul>

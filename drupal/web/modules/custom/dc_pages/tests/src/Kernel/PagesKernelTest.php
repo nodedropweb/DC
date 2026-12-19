@@ -164,7 +164,7 @@ final class PagesKernelTest extends KernelTestBase {
   public function testTranslationPageExplainsAndLinksOnlyToDrupalOrg(): void {
     dc_pages_seed();
     $body = (string) $this->page('Übersetzen')->get('field_page_body')->value;
-    foreach (['Was ist der Übersetzungsserver?', 'So machst du mit', 'Welche Rollen gibt es?', 'Direkt loslegen', 'GNU GPL v2'] as $needle) {
+    foreach (['Was ist der Übersetzungsserver?', 'So machst du mit', 'Welche Rollen gibt es?', 'Die wichtigsten Stilregeln', 'Für wen wir übersetzen', 'Direkt loslegen', 'GNU GPL v2', 'localize.drupal.de'] as $needle) {
       $this->assertStringContainsString($needle, $body);
     }
     $this->assertStringNotContainsString('PLATZHALTER', $body, 'Die Seite ist fertig, kein Platzhalter.');
@@ -172,7 +172,7 @@ final class PagesKernelTest extends KernelTestBase {
     preg_match_all('~href="([^"]+)"~', $body, $m);
     $this->assertGreaterThan(2, count($m[1]));
     foreach ($m[1] as $url) {
-      $this->assertMatchesRegularExpression('~^(/fragen|https://localize\.drupal\.org(/|$))~', $url, 'Nur interne Links und der Übersetzungsserver.');
+      $this->assertMatchesRegularExpression('~^(/fragen|https://localize\.drupal\.(org|de)(/|$))~', $url, 'Nur interne Links, der Übersetzungsserver und das deutsche Team.');
     }
     $this->assertNotContains('Übersetzen', array_keys(array_column($this->container->get('dc_pages.open_items')->all(), 'reason', 'title')), 'Keine offenen Punkte an dieser Seite.');
   }
