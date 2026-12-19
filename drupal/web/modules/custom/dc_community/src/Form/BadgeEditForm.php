@@ -25,11 +25,11 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
 final class BadgeEditForm extends FormBase {
 
   public function __construct(
-    private readonly BadgeEngine $engine,
-    private readonly ConfigFactoryInterface $badgeConfig,
-    private readonly EntityTypeManagerInterface $entityTypeManager,
-    private readonly FileUsageInterface $fileUsage,
-    private readonly FileUrlGeneratorInterface $fileUrl,
+    protected BadgeEngine $engine,
+    protected ConfigFactoryInterface $badgeConfig,
+    protected EntityTypeManagerInterface $entityTypeManager,
+    protected FileUsageInterface $fileUsage,
+    protected FileUrlGeneratorInterface $fileUrl,
   ) {}
 
   public static function create(ContainerInterface $container): self {

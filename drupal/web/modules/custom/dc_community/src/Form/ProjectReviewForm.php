@@ -14,7 +14,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 final class ProjectReviewForm extends FormBase {
 
-  public function __construct(private readonly Projects $projects) {}
+  public function __construct(protected Projects $projects) {}
 
   public static function create(ContainerInterface $container): self {
     return new self($container->get('dc_community.projects'));

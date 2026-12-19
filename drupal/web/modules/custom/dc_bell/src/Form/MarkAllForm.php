@@ -15,7 +15,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 final class MarkAllForm extends FormBase {
 
-  public function __construct(private readonly Bell $bell) {}
+  public function __construct(protected Bell $bell) {}
 
   public static function create(ContainerInterface $container): self {
     return new self($container->get('dc_bell.bell'));

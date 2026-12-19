@@ -60,6 +60,20 @@ final class BadgeKernelTest extends KernelTestBase {
     $this->engine = $this->container->get('dc_community.badges');
   }
 
+  /**
+   * Nach der Rückfrage kommt das Formular aus dem Cache: Dienste müssen wieder da sein.
+   */
+  public function testFormsSurviveSerialization(): void {
+    foreach ([\Drupal\dc_community\Form\BadgeGrantForm::class, \Drupal\dc_community\Form\BadgeEditForm::class] as $class) {
+      $copy = unserialize(serialize($class::create($this->container)));
+      foreach ((new \ReflectionClass($class))->getProperties() as $property) {
+        if ($property->class === $class && !$property->isStatic()) {
+          $this->assertTrue($property->isInitialized($copy), $class . '::$' . $property->name);
+        }
+      }
+    }
+  }
+
   private function user(string $name): User {
     $user = User::create(['name' => $name, 'status' => 1, 'mail' => $name . '@example.invalid']);
     $user->save();

@@ -18,7 +18,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 final class DrupalOrgForm extends FormBase {
 
-  public function __construct(private readonly Projects $projects, private readonly BadgeEngine $badges) {}
+  public function __construct(protected Projects $projects, protected BadgeEngine $badges) {}
 
   public static function create(ContainerInterface $container): self {
     return new self($container->get('dc_community.projects'), $container->get('dc_community.badges'));

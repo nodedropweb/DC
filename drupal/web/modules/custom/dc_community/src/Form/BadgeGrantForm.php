@@ -29,11 +29,11 @@ final class BadgeGrantForm extends FormBase {
   private const CONFIRM_FROM = 10;
 
   public function __construct(
-    private readonly BadgeEngine $engine,
-    private readonly BadgeBulk $bulk,
-    private readonly PagerManagerInterface $pagerManager,
+    protected BadgeEngine $engine,
+    protected BadgeBulk $bulk,
+    protected PagerManagerInterface $pagerManager,
     RequestStack $requestStack,
-    private readonly EntityTypeManagerInterface $entityTypeManager,
+    protected EntityTypeManagerInterface $entityTypeManager,
   ) {
     $this->requestStack = $requestStack;
   }

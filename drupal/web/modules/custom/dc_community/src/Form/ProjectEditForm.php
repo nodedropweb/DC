@@ -17,7 +17,7 @@ use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
  */
 final class ProjectEditForm extends FormBase {
 
-  public function __construct(private readonly Projects $projects, private readonly EntityTypeManagerInterface $entityTypeManager) {}
+  public function __construct(protected Projects $projects, protected EntityTypeManagerInterface $entityTypeManager) {}
 
   public static function create(ContainerInterface $container): self {
     return new self($container->get('dc_community.projects'), $container->get('entity_type.manager'));

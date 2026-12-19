@@ -17,7 +17,7 @@ use Symfony\Component\DependencyInjection\ContainerInterface;
  */
 final class GuideReviewForm extends FormBase {
 
-  public function __construct(private readonly Guides $guides, private readonly DateFormatterInterface $dates) {}
+  public function __construct(protected Guides $guides, protected DateFormatterInterface $dates) {}
 
   public static function create(ContainerInterface $container): self {
     return new self($container->get('dc_handbook.guides'), $container->get('date.formatter'));

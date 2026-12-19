@@ -54,13 +54,13 @@ final class CommunityHooks {
     $helpful = $this->accepted->isHelpful($comment);
     $canMarkHelpful = $account->isAuthenticated() && !$own && ($account->hasPermission(AcceptedAnswer::PERM_HELPFUL) || ($account->hasPermission('accept answers') && $isAsker));
     $meta = new BubbleableMetadata();
-    $url = static function (bool $allowed, string $route, array $params = []) use ($comment, $meta): string {
+    $url = static function (bool $allowed, string $route, array $params = []) use ($comment, &$meta): string {
       if (!$allowed) {
         return '';
       }
       $generated = Url::fromRoute($route, ['comment' => $comment->id()] + $params)->toString(TRUE);
       $meta->addCacheableDependency($generated);
-      $meta->merge(BubbleableMetadata::createFromObject($generated));
+      $meta = $meta->merge(BubbleableMetadata::createFromObject($generated));
       return $generated->getGeneratedUrl();
     };
     $props = [
@@ -221,7 +221,7 @@ final class CommunityHooks {
     if ($can && !$viaAnswer) {
       $generated = Url::fromRoute('dc_community.solved', ['node' => $entity->id(), 'value' => $manual ? 'open' : 'solved'])->toString(TRUE);
       $meta->addCacheableDependency($generated);
-      $meta->merge(BubbleableMetadata::createFromObject($generated));
+      $meta = $meta->merge(BubbleableMetadata::createFromObject($generated));
       $url = $generated->getGeneratedUrl();
     }
     $meta->addCacheContexts(['user']);
