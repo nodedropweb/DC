@@ -1,0 +1,92 @@
+# Bericht: Kompatibilität mit Drupal 12
+
+Stand: 2026-12-19 · geprüft gegen Drupal 12.0.1 (PHP 8.5, PHPUnit 12) und Drupal 11.5.1 (PHP 8.3). Entscheidung dazu: [ADR-0055](adr/0055-drupal-12-kompatibilitaet.md).
+
+## Kurzfassung
+
+- **Unser eigener Code ist für Drupal 12 bereit.** Alle 13 Module und das Theme sind von Upgrade Status ohne Fehler und ohne Warnung zu Drupal 12 durchgelaufen (ein Hinweis zum Drush-Befehl bleibt, siehe unten). Drupal Rector findet für Drupal 12 nichts mehr zu ändern.
+- **Alle Tests laufen unter Drupal 12.0.1 und Drupal 11.5.1**, außer den OIDC-Tests unter Drupal 12 (blockiert durch ein fremdes Modul, siehe „Was noch fehlt“).
+- **Eine frische Drupal-12-Instanz mit allen eigenen Modulen und dem Theme startet.** Alle geprüften Seiten antworten mit 200, das Fehlerprotokoll bleibt leer.
+- **Nicht bereit sind fremde Module:** `simple_oauth` (samt `consumers`), `votingapi`, `ckeditor5_fullscreen`, `honeypot`, `comment_mover`, `matrix_api` (aktuelle Version) und `redis` (stabile Version) haben noch keine Drupal-12-Version. Dazu kommt Drush 13: Für Drupal 12 gibt es nur `14.x-dev`. Das ist die Hauptlücke, und sie liegt außerhalb unseres Codes.
+- Drupal 12 braucht **PHP 8.5**. Unser Dev-Stack und die Docker-Images laufen mit PHP 8.3.
+
+## Werkzeuge und Vorgehen
+
+Alles lief in getrennten Kopien (`/root/d12` im WSL), der Dev-Stack blieb unberührt, bis die Korrekturen feststanden.
+
+| Werkzeug | Version | Wofür |
+|---|---|---|
+| Upgrade Status (`drupal/upgrade_status`) | 5.1.0 | Prüfung auf Drupal 12 (Fehler, Info-Dateien, Veraltetes) |
+| PHPStan, phpstan-drupal, phpstan-deprecation-rules | 2.4.0, 2.5.0, 2.0.7 | Von Upgrade Status benutzt |
+| Drupal Rector (`palantirnet/drupal-rector`) | 1.3 | Rector-Satz „Drupal 12.0“ und „nach installiertem Core“, Probelauf |
+| Drupal 12.0.1 mit `core-dev` | 12.0.1 | Echte Tests, echte Instanz (SQLite) |
+
+Hinweis: Drupal 12.0.0 ist wegen SA-CORE-2026-020 für Composer gesperrt, es gilt mindestens 12.0.1.
+
+## Was wir geändert haben
+
+| Befund | Änderung | Gilt auch für Drupal 11 |
+|---|---|---|
+| `core_version_requirement` zu eng (`^11.3`, `^11`) in 13 Modulen und im Theme | Jetzt `^11.5 \|\| ^12` | ja (11.5 ist die Dev-Version, ersetzte APIs gibt es ab 11.4/11.5) |
+| Theme `dc_theme` hatte `base theme: stable9`, das es in Drupal 12 nicht mehr gibt (Theme ließ sich nicht installieren) | `base theme: false`. Die Startseite sieht im Dunkel-Design unverändert aus | ja |
+| `$node->original` ist in Drupal 12 weg (`dc_handbook`: Änderungen von Mitgliedern gingen ohne Prüfung durch, ein Test schlug fehl) | `$node->getOriginal()` | ja (ab 11.2) |
+| `\PDO::FETCH_ASSOC` in `dc_forum/src/Topics.php` | `FetchAs::Associative` | ja (ab 11.2) |
+| PHPUnit 12 kennt keine Kommentar-Annotationen (`@group`, `@coversDefaultClass`) mehr, und Kernel-Tests brauchen `#[RunTestsInSeparateProcesses]` | Auf Attribute umgestellt in 22 Testdateien | ja (PHPUnit 11 versteht beides) |
+| `user_role_grant_permissions()` (in `.install` und Tests) | `Role::load(…)?->grantPermissions(…)->save()` | ja |
+| `CommentItemInterface::OPEN` | `CommentingStatus::Open->value` | ja (ab 11.4) |
+| `check_markup()` in Tests (3), `field_purge_batch()` (1), `LOCALE_CUSTOMIZED` (1) | Renderer mit `processed_text`, `FieldPurger::purgeBatch()`, `LocaleDefaultOptions::CUSTOMIZED` | ja |
+| `$again = dc_handbook_configure_klaro();` (Funktion ohne Rückgabewert) | Zuweisung entfernt | ja |
+
+## Testergebnisse
+
+| Modul | Drupal 11.5.1 | Drupal 12.0.1 |
+|---|---|---|
+| dc_community | 45 Tests, ok | 45, ok |
+| dc_de | 2, ok | 2, ok |
+| dc_events | 12, ok | 12, ok |
+| dc_faq | 6, ok | 6, ok |
+| dc_forum | 44, ok | 44, ok |
+| dc_handbook | 12, ok | 12, ok |
+| dc_oidc | 7, ok | **2 von 7 blockiert** (siehe unten) |
+| dc_pages | 11, ok | 11, ok |
+| dc_pf_matrix | 22, ok | 22, ok |
+| dc_tenders | 8, ok | 8, ok |
+| dc_usergroups | 12, ok | 12, ok |
+| dc_profile, dc_search | keine Tests | keine Tests |
+
+Unter Drupal 12 liefen `votingapi`, `ckeditor5_fullscreen` und `simple_oauth` nur über eine **Test-Kopie mit angepasster Info-Datei** (`^12` ergänzt). Das zeigt, dass sie praktisch funktionieren, ersetzt aber keine offizielle Freigabe.
+
+Drupal-12-Instanz: Installation (Minimalprofil, SQLite), alle 12 Module aktiviert (ohne `dc_oidc`), Theme installiert, `/`, `/fragen`, `/kategorien`, `/handbuch`, `/veranstaltungen`, `/ausschreibungen`, `/faq`, `/usergroups`, `/suche` und `/user/login` liefern 200, keine Fehler im Protokoll.
+
+## Was für Drupal 12 noch fehlt
+
+### Fremde Module (Composer löst Drupal 12 derzeit nicht auf)
+
+| Modul | Stand | Quelle des Fehlens | Drupal-12-Arbeit |
+|---|---|---|---|
+| `drupal/simple_oauth` 6.1.5 (`dc_oidc`) | `^10.3 \|\| ^11` | Fehler beim Laden von `consumers`: `ConsumerListBuilder::getOperations()` passt nicht zur neuen Signatur im Core | [#3603030](https://git.drupalcode.org/project/simple_oauth/-/work_items/3603030) (automatische Korrekturen), [#3611031](https://git.drupalcode.org/project/simple_oauth/-/work_items/3611031) |
+| `drupal/consumers` | wie oben | Fehler siehe oben | im Projekt von `consumers` nicht geprüft |
+| `drupal/votingapi` 4.0.0-alpha | `^10.3 \|\| ^11` | | [#3604908](https://git.drupalcode.org/project/votingapi/-/work_items/3604908) |
+| `drupal/ckeditor5_fullscreen` 1.0.0 | `^10 \|\| ^11` | | [#3576749](https://git.drupalcode.org/project/ckeditor5_fullscreen/-/work_items/3576749) |
+| `drupal/honeypot` 2.2.2 | `^10.3 \|\| ^11` | | [#3598930](https://git.drupalcode.org/project/honeypot/-/work_items/3598930) |
+| `drupal/comment_mover` 2.0.x-dev | nur `^9 \|\| ^10` freigegeben | | [#3594950](https://git.drupalcode.org/project/comment_mover/-/work_items/3594950) |
+| `drupal/matrix_api` 2.0.6 | `^8` bis `^11` | `3.0.0-beta4` unterstützt `^11.1 \|\| ^12` | Wechsel auf 3.x prüfen (wird vom eigenen Code nicht benutzt) |
+| `drupal/redis` 1.11.0 | keine Drupal-12-Angabe | `2.0.0-beta1` unterstützt Drupal 12 | Wechsel auf 2.x, wenn stabil |
+| `drush/drush` 13.8 | verträgt Symfony 8 nicht | Core 12 verlangt `symfony/yaml` ~8.2 | `14.x-dev` funktioniert (geprüft, Drush meldet sich mit „14.x-dev“), nur ohne stabile Version |
+
+Schon Drupal-12-fähig: `search_api` 1.44, `smtp` 1.6, `danse` 2.3.8, `push_framework` 2.3.8 und `klaro` (ab `3.2.0-rc2`; die jetzt eingesetzte 3.1.2 noch nicht).
+
+### Eigener Code und Betrieb
+
+1. **PHP 8.5** im Dev-Stack und in den Docker-Images (`docker/drupal/Dockerfile`, `Dockerfile.release`). Das Basis-Image `drupal:12-php8.5-…` muss geprüft werden. Die Testumgebung dafür (`php:8.5-cli-alpine`) funktioniert mit allen verwendeten Erweiterungen (`gd`, `pdo_mysql`, `pdo_sqlite`, `intl`, `zip`, `bcmath`, `opcache`); `phpredis` mit PHP 8.5 wurde nicht geprüft.
+2. **Composer-Anhebung** (`core-recommended`, `core-composer-scaffold`, `core-project-message`, `core-recipe-unpack` auf `^12.0`, `drush` auf 14, dazu `core-dev ^12` für Tests). In der Testkopie erprobt, in der Haupt-`composer.json` noch nicht geändert, weil die fremden Module oben es verhindern.
+3. **Drush-Befehl `dc:user-export`**: Upgrade Status rät, ihn auf die neue Konsole von Drupal 12 (`vendor/bin/dr`) umzustellen. Mit Drush 14 läuft er unverändert, deshalb zählt das nicht als Blocker. Das Umstellen bleibt eine Aufgabe für später.
+4. **Nach Drupal 12, Drupal 13:** Code in `dc_theme.theme` ist seit 11.5 veraltet; die Hooks sollen in Klassen mit `#[Hook]` umziehen (Upgrade Status, „After Drupal 12“). Rector wollte außerdem `FencedCode::tips($long = FALSE)` auf `tips()` kürzen. Das haben wir nicht übernommen: Die Core-Filter in Drupal 12 benutzen dieselbe Schreibweise.
+5. **Prüflücken:** `dc_profile` und `dc_search` haben keine Tests. Die Oberfläche (Anmeldung, Formulare, Bearbeitung, Klaro-Dialog, Editor im Vollbild) wurde unter Drupal 12 nicht im Browser angesehen, nur die Seiten abgerufen. Das neue Theme ohne Stable9 wurde nur auf der Startseite im Dunkel-Design im Browser verglichen.
+6. **Konfiguration der Instanz:** Die Drupal-12-Instanz war eine neue Installation, kein Update einer bestehenden Dev-Datenbank. Ein Aktualisierungstest (`updatedb` über die vorhandene MariaDB-Datenbank) steht aus.
+
+## Empfohlene Reihenfolge
+
+1. Diese Änderungen (Code und Tests) einspielen; sie laufen unter 11.5 und 12.
+2. Für `simple_oauth`/`consumers`, `votingapi`, `ckeditor5_fullscreen`, `honeypot`, `comment_mover` regelmäßig die verlinkten Tickets und `composer why-not drupal/core 12.0.1` ansehen; ein Release mit `^12` abwarten.
+3. Sobald die fremden Module freigegeben sind: Docker-Images auf PHP 8.5, Composer-Anhebung, `updatedb` auf einer Kopie der Dev-Datenbank, dann Browser-Durchlauf.

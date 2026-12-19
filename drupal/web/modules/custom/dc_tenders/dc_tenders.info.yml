@@ -2,7 +2,7 @@ name: 'Drupal Center Ausschreibungen'
 type: module
 description: 'Ausschreibungen für Drupal-Projekte: Inhaltstyp, Seite /ausschreibungen und Liste in der rechten Spalte. Siehe ADR-0042.'
 package: Drupal Center
-core_version_requirement: ^11.3
+core_version_requirement: ^11.5 || ^12
 dependencies:
   - drupal:node
   - drupal:field

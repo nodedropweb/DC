@@ -25,12 +25,16 @@ use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test für Kanal, Opt-in, Nachrichteninhalt und Datenlöschung.
  *
- * @group dc_pf_matrix
  */
+
+#[Group('dc_pf_matrix')]
+#[RunTestsInSeparateProcesses]
 final class MatrixChannelKernelTest extends KernelTestBase {
 
   protected static $modules = [
@@ -96,7 +100,7 @@ final class MatrixChannelKernelTest extends KernelTestBase {
     $this->container->get('comment.manager')->addBodyField('comment');
     $author = User::create(['name' => 'frager', 'mail' => 'f@example.invalid', 'status' => 1]);
     $author->save();
-    $node = Node::create(['type' => 'article', 'title' => $title, 'uid' => $author->id(), 'comment' => ['status' => CommentItemInterface::OPEN]]);
+    $node = Node::create(['type' => 'article', 'title' => $title, 'uid' => $author->id(), 'comment' => ['status' => \Drupal\comment\CommentingStatus::Open->value]]);
     $node->save();
     $comment = Comment::create([
       'entity_type' => 'node', 'entity_id' => $node->id(), 'field_name' => 'comment', 'comment_type' => 'comment',

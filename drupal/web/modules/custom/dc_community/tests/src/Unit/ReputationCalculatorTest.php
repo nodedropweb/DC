@@ -6,10 +6,9 @@ namespace Drupal\Tests\dc_community\Unit;
 
 use Drupal\dc_community\ReputationCalculator;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\Group;
 
-/**
- * @group dc_community
- */
+#[Group('dc_community')]
 final class ReputationCalculatorTest extends TestCase {
 
   public function testWeights(): void {

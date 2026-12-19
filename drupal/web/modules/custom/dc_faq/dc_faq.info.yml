@@ -2,7 +2,7 @@ name: 'Drupal Center FAQ'
 type: module
 description: 'FAQ als normaler Inhaltstyp (redaktionell bearbeitbar) mit Seite /faq und aufklappbaren Einträgen. Siehe ADR-0016.'
 package: Drupal Center
-core_version_requirement: ^11.3
+core_version_requirement: ^11.5 || ^12
 dependencies:
   - drupal:node
   - drupal:text

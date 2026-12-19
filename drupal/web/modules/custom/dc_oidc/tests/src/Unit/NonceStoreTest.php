@@ -10,10 +10,9 @@ use Drupal\dc_oidc\NonceStore;
 use Drupal\Tests\UnitTestCase;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\RequestStack;
+use PHPUnit\Framework\Attributes\Group;
 
-/**
- * @group dc_oidc
- */
+#[Group('dc_oidc')]
 final class NonceStoreTest extends UnitTestCase {
 
   private function store(Request $request, array &$data): NonceStore {

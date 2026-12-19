@@ -2,8 +2,8 @@ name: 'Drupal Center'
 type: theme
 description: 'Frontend-Theme des Drupal-Center-Relaunchs: Single Directory Components, keine externen Ressourcen (Schriften, CDNs, Tracker), Hauptnavigation und Zweitnavigation als Regionen. Siehe ADR-0015 und ADR-0036.'
 package: Drupal Center
-base theme: stable9
-core_version_requirement: ^11.3
+base theme: false
+core_version_requirement: ^11.5 || ^12
 libraries:
   - dc_theme/global
   - dc_theme/code

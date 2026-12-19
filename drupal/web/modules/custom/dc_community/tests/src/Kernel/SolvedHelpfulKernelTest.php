@@ -15,12 +15,16 @@ use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: Moderation setzt Lösung, „gelöst“ ohne Antwort und „hilfreich“ (ADR-0049).
  *
- * @group dc_community
  */
+
+#[Group('dc_community')]
+#[RunTestsInSeparateProcesses]
 final class SolvedHelpfulKernelTest extends KernelTestBase {
 
   protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'node', 'comment', 'votingapi', 'dc_community'];
@@ -47,10 +51,10 @@ final class SolvedHelpfulKernelTest extends KernelTestBase {
     NodeType::create(['type' => 'question', 'name' => 'Frage'])->save();
     CommentType::create(['id' => 'answer', 'label' => 'Antwort', 'target_entity_type_id' => 'node'])->save();
     FieldStorageConfig::create(['field_name' => 'comments', 'entity_type' => 'node', 'type' => 'comment', 'settings' => ['comment_type' => 'answer']])->save();
-    FieldConfig::create(['field_name' => 'comments', 'entity_type' => 'node', 'bundle' => 'question', 'label' => 'Antworten', 'default_value' => [['status' => CommentItemInterface::OPEN]]])->save();
+    FieldConfig::create(['field_name' => 'comments', 'entity_type' => 'node', 'bundle' => 'question', 'label' => 'Antworten', 'default_value' => [['status' => \Drupal\comment\CommentingStatus::Open->value]]])->save();
     User::create(['name' => 'anon-placeholder', 'status' => 0])->save();
     Role::create(['id' => 'authenticated', 'label' => 'auth'])->save();
-    user_role_grant_permissions('authenticated', ['accept answers']);
+    \Drupal\user\Entity\Role::load('authenticated')?->grantPermissions(['accept answers'])->save();
     $this->container->get('module_handler')->loadInclude('dc_community', 'install');
     $this->asker = $this->user('asker');
     $this->author = $this->user('author');

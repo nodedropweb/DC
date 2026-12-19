@@ -15,12 +15,16 @@ use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: Theme-Rendering der Vote-Komponente und Controller-Logik.
  *
- * @group dc_community
  */
+
+#[Group('dc_community')]
+#[RunTestsInSeparateProcesses]
 final class VoteUiKernelTest extends KernelTestBase {
 
   protected static $modules = [
@@ -58,14 +62,14 @@ final class VoteUiKernelTest extends KernelTestBase {
     FieldStorageConfig::create(['field_name' => 'comments', 'entity_type' => 'node', 'type' => 'comment', 'settings' => ['comment_type' => 'answer']])->save();
     FieldConfig::create([
       'field_name' => 'comments', 'entity_type' => 'node', 'bundle' => 'question', 'label' => 'Antworten',
-      'default_value' => [['status' => CommentItemInterface::OPEN]],
+      'default_value' => [['status' => \Drupal\comment\CommentingStatus::Open->value]],
     ])->save();
 
     foreach (['authenticated'] as $rid) {
       Role::create(['id' => $rid, 'label' => $rid])->save();
     }
-    user_role_grant_permissions('authenticated', ['vote on answers', 'accept answers', 'access comments', 'access content']);
-    user_role_grant_permissions('anonymous', ['access comments', 'access content']);
+    \Drupal\user\Entity\Role::load('authenticated')?->grantPermissions(['vote on answers', 'accept answers', 'access comments', 'access content'])->save();
+    \Drupal\user\Entity\Role::load('anonymous')?->grantPermissions(['access comments', 'access content'])->save();
 
     User::create(['name' => 'anon', 'status' => 0])->save();
     $this->asker = $this->makeUser('asker');

@@ -20,4 +20,5 @@ Wer die Vorschau trotzdem will, kann später einen eigenen Betterembed-Server (`
 ## Folgen und Tests
 - Kernel-Tests dc_handbook (12): Klaro-Texte und -Dienste, Standard „aus“, Vimeo aus, Rechte, Wiederholbarkeit, Platzhalter mit Dienstnamen ohne iframe oder img.
 - Im Browser geprüft (Dev, Gast, Klaro-JavaScript läuft): kein Dritt-Aufruf und kein iframe ohne Einwilligung. „Immer erlauben“ setzt nur den Dienst der Bilder (YouTube bleibt gesperrt), speichert das Cookie und lädt das Bild. **Nicht geprüft:** echtes Video von YouTube, Darstellung des Klaro-Dialogs, Widerruf im Dialog, Handy.
-- Offen: Link „Datenschutz-Einstellungen“ in der Fußzeile, Hinweis in der Datenschutzerklärung (Platzhalter bis zur Rechtsprüfung).
+- Der Link „Datenschutz-Einstellungen“ steht in der Fußzeile jeder Seite (nur wenn Klaro aktiv ist und die Besucherin es nutzen darf) und öffnet den Dialog; im Browser geprüft.
+- Offen: Hinweis in der Datenschutzerklärung (Platzhalter bis zur Rechtsprüfung).

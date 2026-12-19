@@ -10,12 +10,16 @@ use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: Handbuch mit Medienlinks, Prüfung und Block „Inhalt hinzufügen“ (ADR-0052).
  *
- * @group dc_handbook
  */
+
+#[Group('dc_handbook')]
+#[RunTestsInSeparateProcesses]
 final class HandbookKernelTest extends KernelTestBase {
 
   protected static $modules = [
@@ -198,7 +202,8 @@ final class HandbookKernelTest extends KernelTestBase {
       . '<img src="https://t.example/a.png"><iframe src="https://t.example"></iframe><script>alert(1)</script><p style="color:red">s</p>'
       . '<table><thead><tr><th>A</th></tr></thead><tbody><tr><td>1</td></tr></tbody></table>'
       . '<pre><code class="language-php">echo 1;</code></pre><ul><li>a</li></ul><blockquote>q</blockquote><hr>';
-    $out = (string) check_markup($html, 'handbook_html');
+    $build = ['#type' => 'processed_text', '#text' => $html, '#format' => 'handbook_html'];
+    $out = (string) \Drupal::service('renderer')->renderRoot($build);
     foreach (['<h2>', '<strong>', '<table>', '<th>', 'language-php', '<blockquote>', '<hr>', '<li>'] as $keep) {
       $this->assertStringContainsString($keep, $out, $keep);
     }
@@ -245,7 +250,7 @@ final class HandbookKernelTest extends KernelTestBase {
     foreach (['anonymous', 'authenticated'] as $role) {
       $this->assertTrue(Role::load($role)->hasPermission('use klaro'), $role);
     }
-    $again = dc_handbook_configure_klaro();
+    dc_handbook_configure_klaro();
     $this->assertCount(1, $storage->loadByProperties(['id' => 'external_images']), 'wiederholbar');
   }
 

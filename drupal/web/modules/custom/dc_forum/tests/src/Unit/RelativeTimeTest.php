@@ -8,10 +8,9 @@ use Drupal\dc_forum\RelativeTime;
 use Drupal\dc_forum\Categories;
 use PHPUnit\Framework\Attributes\DataProvider;
 use PHPUnit\Framework\TestCase;
+use PHPUnit\Framework\Attributes\Group;
 
-/**
- * @group dc_forum
- */
+#[Group('dc_forum')]
 final class RelativeTimeTest extends TestCase {
 
   public static function cases(): array {

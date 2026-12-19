@@ -52,7 +52,7 @@ function dc_de_import_translations(): void {
   $writer->setOptions([
     'langcode' => 'de',
     'overwrite_options' => ['not_customized' => TRUE, 'customized' => TRUE],
-    'customized' => LOCALE_CUSTOMIZED,
+    'customized' => \Drupal\locale\LocaleDefaultOptions::CUSTOMIZED,
   ]);
   $writer->setHeader($reader->getHeader());
   $writer->writeItems($reader);

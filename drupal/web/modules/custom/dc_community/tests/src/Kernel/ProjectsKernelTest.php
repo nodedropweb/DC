@@ -10,12 +10,16 @@ use Drupal\KernelTests\KernelTestBase;
 use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: drupal.org-Angaben, Bestätigung durch die Moderation, Mini-Profil (ADR-0051).
  *
- * @group dc_community
  */
+
+#[Group('dc_community')]
+#[RunTestsInSeparateProcesses]
 final class ProjectsKernelTest extends KernelTestBase {
 
   protected static $modules = [

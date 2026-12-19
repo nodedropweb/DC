@@ -16,12 +16,16 @@ use Drupal\user\Entity\User;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: Veranstaltungen (Inhaltstyp, kommend/vergangen, Block, Formularprüfung).
  *
- * @group dc_events
  */
+
+#[Group('dc_events')]
+#[RunTestsInSeparateProcesses]
 final class EventsKernelTest extends KernelTestBase {
 
   protected static $modules = [
@@ -44,8 +48,8 @@ final class EventsKernelTest extends KernelTestBase {
     $this->container->get('module_handler')->loadInclude('dc_events', 'install');
     Role::create(['id' => 'anonymous', 'label' => 'anon'])->save();
     Role::create(['id' => 'authenticated', 'label' => 'auth'])->save();
-    user_role_grant_permissions('anonymous', ['access content']);
-    user_role_grant_permissions('authenticated', ['access content']);
+    \Drupal\user\Entity\Role::load('anonymous')?->grantPermissions(['access content'])->save();
+    \Drupal\user\Entity\Role::load('authenticated')?->grantPermissions(['access content'])->save();
     User::create(['name' => 'anon', 'status' => 0])->save();
     $this->container->get('current_user')->setAccount(User::getAnonymousUser());
   }

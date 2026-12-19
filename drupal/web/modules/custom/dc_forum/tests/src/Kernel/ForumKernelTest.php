@@ -13,12 +13,16 @@ use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpKernel\Exception\NotFoundHttpException;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: Kategorien, Themenliste, Filter, Rechte, Ausgabe.
  *
- * @group dc_forum
  */
+
+#[Group('dc_forum')]
+#[RunTestsInSeparateProcesses]
 final class ForumKernelTest extends KernelTestBase {
 
   protected static $modules = [
@@ -46,8 +50,8 @@ final class ForumKernelTest extends KernelTestBase {
     $this->container->get('router.builder')->rebuild();
     Role::create(['id' => 'authenticated', 'label' => 'a'])->save();
     Role::create(['id' => 'anonymous', 'label' => 'anon'])->save();
-    user_role_grant_permissions('anonymous', ['access content', 'access comments']);
-    user_role_grant_permissions('authenticated', ['access content', 'access comments', 'create question content']);
+    \Drupal\user\Entity\Role::load('anonymous')?->grantPermissions(['access content', 'access comments'])->save();
+    \Drupal\user\Entity\Role::load('authenticated')?->grantPermissions(['access content', 'access comments', 'create question content'])->save();
     User::create(['name' => 'anon', 'status' => 0])->save();
     $this->alice = User::create(['name' => 'alice', 'status' => 1]);
     $this->alice->save();
@@ -363,7 +367,7 @@ final class ForumKernelTest extends KernelTestBase {
     $this->container->get('module_handler')->loadInclude('dc_forum', 'install');
     \Drupal\field\Entity\FieldConfig::loadByName('node', 'question', 'field_drupal_version')->delete();
     // Das letzte Feld zu löschen entfernt auch den Speicher.
-    field_purge_batch(10);
+    \Drupal::service(\Drupal\Core\Field\FieldPurger::class)->purgeBatch(10);
     $this->assertNull(\Drupal\field\Entity\FieldStorageConfig::loadByName('node', 'field_drupal_version'));
     $this->assertSame([], $this->container->get('dc_forum.versions')->all());
 
@@ -608,7 +612,8 @@ final class ForumKernelTest extends KernelTestBase {
     // Unbekannte Sprache im Zaun: Block ohne Klasse, kein Absturz.
     $this->assertSame('<pre><code>x</code></pre>', $convert('<p>```klingonisch</p><p>x</p><p>```</p>'));
     // Im echten Textformat: Klasse bleibt durch die HTML-Prüfung erhalten, Skript nicht.
-    $out = (string) check_markup('<p>```php</p><p>echo 1;</p><p>```</p><script>x</script>', 'forum_html');
+    $build = ['#type' => 'processed_text', '#text' => '<p>```php</p><p>echo 1;</p><p>```</p><script>x</script>', '#format' => 'forum_html'];
+    $out = (string) \Drupal::service('renderer')->renderRoot($build);
     $this->assertStringContainsString('<code class="language-php">echo 1;</code>', $out);
     $this->assertStringNotContainsString('<script', $out);
   }

@@ -2,7 +2,7 @@ name: 'Drupal Center Profil'
 type: module
 description: 'Freiwillige Profilangaben: Rolle (Selbstauskunft), Firma, soziale Netzwerke. Siehe ADR-0016.'
 package: Drupal Center
-core_version_requirement: ^11.3
+core_version_requirement: ^11.5 || ^12
 dependencies:
   - drupal:user
   - drupal:link

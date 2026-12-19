@@ -10,12 +10,16 @@ use Drupal\KernelTests\KernelTestBase;
 use Drupal\node\Entity\Node;
 use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: feste Seiten (Inhaltstyp, Startseiten, Adressen, Fußzeile, offene Punkte).
  *
- * @group dc_pages
  */
+
+#[Group('dc_pages')]
+#[RunTestsInSeparateProcesses]
 final class PagesKernelTest extends KernelTestBase {
 
   protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'editor', 'ckeditor5', 'node', 'block', 'path_alias', 'dc_pages'];
@@ -32,7 +36,7 @@ final class PagesKernelTest extends KernelTestBase {
     $this->container->get('theme.manager')->setActiveTheme($this->container->get('theme.initialization')->initTheme('dc_theme'));
     $this->container->get('router.builder')->rebuild();
     Role::create(['id' => 'anonymous', 'label' => 'anon'])->save();
-    user_role_grant_permissions('anonymous', ['access content']);
+    \Drupal\user\Entity\Role::load('anonymous')?->grantPermissions(['access content'])->save();
     User::create(['name' => 'anon', 'status' => 0])->save();
     $this->container->get('current_user')->setAccount(User::getAnonymousUser());
     $this->container->get('module_handler')->loadInclude('dc_pages', 'install');
@@ -154,7 +158,8 @@ final class PagesKernelTest extends KernelTestBase {
     $this->assertFalse($role->hasPermission('delete any static_page content'), 'Löschen bleibt der Administration.');
     $this->assertFalse($role->isAdmin());
     $this->assertSame(['page_html'], \Drupal\field\Entity\FieldConfig::loadByName('node', 'static_page', 'field_page_body')->getSetting('allowed_formats'), 'Seiten nur im Seitenformat.');
-    $out = (string) check_markup('<script>alert(1)</script><p onclick="x()">ok</p><h2>T</h2><h4>nein</h4>', 'page_html');
+    $build = ['#type' => 'processed_text', '#text' => '<script>alert(1)</script><p onclick="x()">ok</p><h2>T</h2><h4>nein</h4>', '#format' => 'page_html'];
+    $out = (string) \Drupal::service('renderer')->renderRoot($build);
     $this->assertStringNotContainsString('<script', $out);
     $this->assertStringNotContainsString('onclick', $out);
     $this->assertStringContainsString('<h2>T</h2>', $out);

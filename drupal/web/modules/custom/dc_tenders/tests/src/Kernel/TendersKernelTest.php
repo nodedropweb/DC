@@ -15,12 +15,16 @@ use Drupal\user\Entity\User;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: Ausschreibungen (Inhaltstyp, Liste, Block, Kontaktschutz, Formularprüfung).
  *
- * @group dc_tenders
  */
+
+#[Group('dc_tenders')]
+#[RunTestsInSeparateProcesses]
 final class TendersKernelTest extends KernelTestBase {
 
   protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'options', 'node', 'block', 'path_alias', 'dc_tenders'];
@@ -39,8 +43,8 @@ final class TendersKernelTest extends KernelTestBase {
     $this->container->get('module_handler')->loadInclude('dc_tenders', 'install');
     Role::create(['id' => 'anonymous', 'label' => 'anon'])->save();
     Role::create(['id' => 'authenticated', 'label' => 'auth'])->save();
-    user_role_grant_permissions('anonymous', ['access content']);
-    user_role_grant_permissions('authenticated', ['access content']);
+    \Drupal\user\Entity\Role::load('anonymous')?->grantPermissions(['access content'])->save();
+    \Drupal\user\Entity\Role::load('authenticated')?->grantPermissions(['access content'])->save();
     User::create(['name' => 'anon', 'status' => 0])->save();
   }
 
@@ -121,7 +125,7 @@ final class TendersKernelTest extends KernelTestBase {
   }
 
   public function testContactIsHiddenFromAnonymousAndShownToMembersWithPermission(): void {
-    user_role_grant_permissions('authenticated', ['view tender contact']);
+    \Drupal\user\Entity\Role::load('authenticated')?->grantPermissions(['view tender contact'])->save();
     $node = $this->tender('Mit Kontakt');
     $view = fn () => $this->html($this->container->get('entity_type.manager')->getViewBuilder('node')->view($node, 'full'));
     $this->login('anon');
@@ -145,7 +149,7 @@ final class TendersKernelTest extends KernelTestBase {
     $this->assertStringContainsString('Anmelden und ausschreiben', $html);
     $this->assertStringContainsString('Alle Ausschreibungen', $html);
     $this->assertStringNotContainsString('Hoster:', $html, 'Kompakte Karte.');
-    user_role_grant_permissions('authenticated', ['create tender content']);
+    \Drupal\user\Entity\Role::load('authenticated')?->grantPermissions(['create tender content'])->save();
     $this->login('member');
     $this->assertStringContainsString('Ausschreibung einstellen', $this->html($manager->createInstance('dc_tenders_open')->build()));
   }

@@ -9,12 +9,16 @@ use Drupal\node\Entity\Node;
 use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
 use Drupal\dc_faq\Controller\FaqController;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: FAQ als bearbeitbarer Inhaltstyp mit Seite /faq.
  *
- * @group dc_faq
  */
+
+#[Group('dc_faq')]
+#[RunTestsInSeparateProcesses]
 final class FaqKernelTest extends KernelTestBase {
 
   protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'editor', 'ckeditor5', 'node', 'block', 'path_alias', 'dc_faq'];
@@ -29,7 +33,7 @@ final class FaqKernelTest extends KernelTestBase {
     $this->container->get('theme_installer')->install(['dc_theme']);
     $this->config('system.theme')->set('default', 'dc_theme')->save();
     $this->container->get('theme.manager')->setActiveTheme($this->container->get('theme.initialization')->initTheme('dc_theme'));
-    user_role_grant_permissions('anonymous', ['access content']);
+    \Drupal\user\Entity\Role::load('anonymous')?->grantPermissions(['access content'])->save();
     $this->container->get('router.builder')->rebuild();
     User::create(['name' => 'anon', 'status' => 0])->save();
   }

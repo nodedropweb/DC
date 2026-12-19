@@ -14,12 +14,16 @@ use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\user\Entity\User;
 use Drupal\votingapi\Entity\Vote;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: Votes, Akzeptierung, Reputation und Datenschutz-Verhalten.
  *
- * @group dc_community
  */
+
+#[Group('dc_community')]
+#[RunTestsInSeparateProcesses]
 final class CommunityKernelTest extends KernelTestBase {
 
   protected static $modules = [
@@ -52,7 +56,7 @@ final class CommunityKernelTest extends KernelTestBase {
     ])->save();
     FieldConfig::create([
       'field_name' => 'comments', 'entity_type' => 'node', 'bundle' => 'question',
-      'label' => 'Antworten', 'default_value' => [['status' => CommentItemInterface::OPEN]],
+      'label' => 'Antworten', 'default_value' => [['status' => \Drupal\comment\CommentingStatus::Open->value]],
     ])->save();
 
     User::create(['name' => 'anon-placeholder', 'status' => 0])->save();

@@ -20,12 +20,16 @@ use League\OAuth2\Server\Repositories\AuthCodeRepositoryInterface;
 use Symfony\Component\HttpFoundation\Request;
 use Symfony\Component\HttpFoundation\Session\Session;
 use Symfony\Component\HttpFoundation\Session\Storage\MockArraySessionStorage;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Prüft den nonce-Fluss von dc_oidc gegen die echte simple_oauth-Verdrahtung.
  *
- * @group dc_oidc
  */
+
+#[Group('dc_oidc')]
+#[RunTestsInSeparateProcesses]
 final class NonceFlowKernelTest extends KernelTestBase {
 
   protected static $modules = ['system', 'user', 'file', 'serialization', 'consumers', 'simple_oauth', 'dc_oidc'];

@@ -15,11 +15,11 @@ use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Middleware;
 use GuzzleHttp\Psr7\Response;
 use Psr\Log\LoggerInterface;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
-/**
- * @coversDefaultClass \Drupal\dc_pf_matrix\MatrixBot
- * @group dc_pf_matrix
- */
+#[Group('dc_pf_matrix')]
+#[CoversClass(\Drupal\dc_pf_matrix\MatrixBot::class)]
 final class MatrixBotTest extends UnitTestCase {
 
   private array $history = [];

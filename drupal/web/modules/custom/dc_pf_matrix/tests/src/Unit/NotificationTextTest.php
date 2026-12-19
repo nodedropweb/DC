@@ -6,11 +6,11 @@ namespace Drupal\Tests\dc_pf_matrix\Unit;
 
 use Drupal\dc_pf_matrix\NotificationText;
 use Drupal\Tests\UnitTestCase;
+use PHPUnit\Framework\Attributes\CoversClass;
+use PHPUnit\Framework\Attributes\Group;
 
-/**
- * @coversDefaultClass \Drupal\dc_pf_matrix\NotificationText
- * @group dc_pf_matrix
- */
+#[Group('dc_pf_matrix')]
+#[CoversClass(\Drupal\dc_pf_matrix\NotificationText::class)]
 final class NotificationTextTest extends UnitTestCase {
 
   public function testReplyContainsOnlyTitleAndLink(): void {

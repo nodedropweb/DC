@@ -21,14 +21,14 @@ function dc_forum_install(): void {
   dc_forum_apply_category_image();
   dc_forum_sync_categories();
   if (\Drupal\user\Entity\Role::load('authenticated')) {
-    user_role_grant_permissions('authenticated', [
+    \Drupal\user\Entity\Role::load('authenticated')?->grantPermissions([
       'access content', 'access comments', 'post comments', 'skip comment approval',
       'create question content', 'edit own question content', 'edit own comments',
       'use text format forum_html', 'vote on answers', 'accept answers',
-    ]);
+    ])->save();
   }
   if (\Drupal\user\Entity\Role::load('anonymous')) {
-    user_role_grant_permissions('anonymous', ['access content', 'access comments']);
+    \Drupal\user\Entity\Role::load('anonymous')?->grantPermissions(['access content', 'access comments'])->save();
   }
   \Drupal::configFactory()->getEditable('system.site')->set('page.front', '/fragen')->save();
 }

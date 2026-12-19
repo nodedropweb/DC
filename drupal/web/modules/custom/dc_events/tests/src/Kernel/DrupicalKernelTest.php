@@ -12,12 +12,16 @@ use GuzzleHttp\Client;
 use GuzzleHttp\Handler\MockHandler;
 use GuzzleHttp\HandlerStack;
 use GuzzleHttp\Psr7\Response;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: Übernahme deutscher Termine von Drupical (ADR-0052).
  *
- * @group dc_events
  */
+
+#[Group('dc_events')]
+#[RunTestsInSeparateProcesses]
 final class DrupicalKernelTest extends KernelTestBase {
 
   protected static $modules = [

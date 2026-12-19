@@ -82,7 +82,7 @@ final class GuideHooks {
     if (!$node instanceof NodeInterface || $node->bundle() !== 'guide' || $node->isNew() || !$node->isPublished()) {
       return;
     }
-    $original = $node->original ?? NULL;
+    $original = $node->getOriginal();
     if (!$original instanceof NodeInterface || !$original->isPublished() || $this->currentUser->hasPermission('review guides')) {
       return;
     }

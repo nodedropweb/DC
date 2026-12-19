@@ -74,6 +74,8 @@ function dc_theme_preprocess_page(array &$variables): void {
     $variables['#cache']['tags'][] = 'node_list:question';
     $variables['#cache']['contexts'][] = 'route';
   }
+  // Link zum Einwilligungsmanager (Klaro), nur wenn das Modul aktiv ist und die Besucherin es nutzen darf.
+  $variables['dc_consent_link'] = \Drupal::moduleHandler()->moduleExists('klaro') && \Drupal::currentUser()->hasPermission('use klaro');
   // Fußzeile: feste Seiten (Impressum, Datenschutz …), falls das Modul aktiv ist.
   $variables['dc_footer_links'] = \Drupal::hasService('dc_pages.links') ? \Drupal::service('dc_pages.links')->footer() : [];
   $variables['#cache']['tags'][] = 'node_list:static_page';

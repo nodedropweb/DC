@@ -11,12 +11,16 @@ use Drupal\node\Entity\Node;
 use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
 use Drupal\dc_usergroups\Controller\UsergroupsController;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: Usergroup-Liste (Inhaltstyp, Seite, Startdaten, Redaktionsrolle).
  *
- * @group dc_usergroups
  */
+
+#[Group('dc_usergroups')]
+#[RunTestsInSeparateProcesses]
 final class UsergroupsKernelTest extends KernelTestBase {
 
   protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'options', 'link', 'node', 'block', 'path_alias', 'file', 'image', 'dc_usergroups'];
@@ -33,7 +37,7 @@ final class UsergroupsKernelTest extends KernelTestBase {
     $this->container->get('theme_installer')->install(['dc_theme']);
     $this->config('system.theme')->set('default', 'dc_theme')->save();
     $this->container->get('theme.manager')->setActiveTheme($this->container->get('theme.initialization')->initTheme('dc_theme'));
-    user_role_grant_permissions('anonymous', ['access content']);
+    \Drupal\user\Entity\Role::load('anonymous')?->grantPermissions(['access content'])->save();
     $this->container->get('router.builder')->rebuild();
     User::create(['name' => 'anon', 'status' => 0])->save();
   }

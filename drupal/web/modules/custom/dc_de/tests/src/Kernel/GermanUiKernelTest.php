@@ -5,12 +5,16 @@ declare(strict_types=1);
 namespace Drupal\Tests\dc_de\Kernel;
 
 use Drupal\KernelTests\KernelTestBase;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Deutsch ist Standardsprache, Kernbegriffe sind ohne Netzabruf übersetzt.
  *
- * @group dc_de
  */
+
+#[Group('dc_de')]
+#[RunTestsInSeparateProcesses]
 class GermanUiKernelTest extends KernelTestBase {
 
   protected static $modules = ['system', 'user', 'language', 'locale'];

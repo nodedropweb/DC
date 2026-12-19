@@ -15,12 +15,16 @@ use Drupal\KernelTests\KernelTestBase;
 use Drupal\node\Entity\Node;
 use Drupal\node\Entity\NodeType;
 use Drupal\user\Entity\User;
+use PHPUnit\Framework\Attributes\Group;
+use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Kernel-Test: Abzeichen nach Discourse-Vorbild (ADR-0051).
  *
- * @group dc_community
  */
+
+#[Group('dc_community')]
+#[RunTestsInSeparateProcesses]
 final class BadgeKernelTest extends KernelTestBase {
 
   protected static $modules = [
@@ -51,7 +55,7 @@ final class BadgeKernelTest extends KernelTestBase {
     CommentType::create(['id' => 'answer', 'label' => 'Antwort', 'target_entity_type_id' => 'node'])->save();
     FieldStorageConfig::create(['field_name' => 'comments', 'entity_type' => 'node', 'type' => 'comment', 'settings' => ['comment_type' => 'answer']])->save();
     FieldConfig::create(['field_name' => 'comments', 'entity_type' => 'node', 'bundle' => 'question', 'label' => 'A',
-      'default_value' => [['status' => CommentItemInterface::OPEN]]])->save();
+      'default_value' => [['status' => \Drupal\comment\CommentingStatus::Open->value]]])->save();
     User::create(['name' => 'anon', 'status' => 0])->save();
     $this->engine = $this->container->get('dc_community.badges');
   }

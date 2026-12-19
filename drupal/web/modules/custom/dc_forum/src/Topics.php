@@ -62,7 +62,7 @@ class Topics {
     }
     $query->orderBy('activity', 'DESC')->orderBy('n.nid', 'DESC');
     $query->range($page * $perPage, $perPage + 1);
-    $found = $query->execute()->fetchAll(\PDO::FETCH_ASSOC);
+    $found = $query->execute()->fetchAll(\Drupal\Core\Database\Statement\FetchAs::Associative);
     $hasMore = count($found) > $perPage;
     $found = array_slice($found, 0, $perPage);
 
