@@ -92,34 +92,6 @@
   --dc-cat-1: #b07d00; --dc-cat-2: #d8432f; --dc-cat-3: #1b5fd0; --dc-cat-4: #b4570f; --dc-cat-5: #0d7a3a; --dc-cat-6: #5a6a96;
 }
 
-/* Farbschema „Drupal EU“ nach dem Theme la_eu (Local Association, EU-Sites): Blau #0678be, Violett #8017b3, Grün #098147;
-   auf drupal.de gemessen: flache Farben, Text #1b1c1e, Linien #e2e2e2, keine Verläufe. Nur Farbwerte; Logos, Schrift (Ubuntu vom Google-Server) und Bilder werden nicht übernommen (ADR-0059).
-   Hell ist die Vorlage selbst, die dunkle Fassung ist eine eigene Ableitung. */
-:root[data-palette="drupaleu"] {
-  --dc-ink: #f2f6fa; --dc-ink-soft: #a9bccd;
-  --dc-paper: #0b1722; --dc-surface: #112331; --dc-surface-2: #17303f; --dc-line: #27455a;
-  --dc-brand: #53b0eb; --dc-brand-ink: #04202f; --dc-brand-tint: #123a52;
-  --dc-grad: #53b0eb;
-  --dc-link: #7cc4f2; --dc-drupal-blue: #53b0eb;
-  --dc-solved: #6fe06b; --dc-solved-tint: #12361f;
-  --dc-gold: #ffd479; --dc-gold-tint: #3a3418; --dc-focus: #7cc4f2;
-  --dc-danger: #ff7a77; --dc-code: #e0a0f0;
-  --dc-glow: rgb(83 176 235 / .16);
-  --dc-cat-1: #53b0eb; --dc-cat-2: #c58be0; --dc-cat-3: #7be07a; --dc-cat-4: #ffb86c; --dc-cat-5: #ff8a87; --dc-cat-6: #8fa7bb;
-}
-:root[data-palette="drupaleu"][data-theme="light"] {
-  --dc-ink: #1b1c1e; --dc-ink-soft: #54585f;
-  --dc-paper: #f8f8f8; --dc-surface: #ffffff; --dc-surface-2: #eeeeee; --dc-line: #e2e2e2;
-  --dc-brand: #0678be; --dc-brand-ink: #ffffff; --dc-brand-tint: #e3f1fa;
-  --dc-grad: #0678be;
-  --dc-link: #126699; --dc-drupal-blue: #0678be;
-  --dc-solved: #098147; --dc-solved-tint: #e1f5e8;
-  --dc-gold: #6b5200; --dc-gold-tint: #fbf2c4; --dc-focus: #0678be;
-  --dc-danger: #c62a26; --dc-code: #8017b3;
-  --dc-glow: rgb(6 120 190 / .12);
-  --dc-cat-1: #0678be; --dc-cat-2: #8017b3; --dc-cat-3: #098147; --dc-cat-4: #b4570f; --dc-cat-5: #c62a26; --dc-cat-6: #5a6672;
-}
-
 /* Weitere Farbschemas (eigene Abstimmung, ADR-0050): Meer, Wald, Glut, Schiefer, je dunkel und hell. */
 :root[data-palette="meer"] {
   --dc-ink: #eaf6fb; --dc-ink-soft: #9fc1d1;

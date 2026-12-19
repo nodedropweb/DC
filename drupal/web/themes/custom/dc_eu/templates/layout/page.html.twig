@@ -1,0 +1,82 @@
+{#
+  Seitenaufbau im Stil von drupal.de (Theme themekit aus la_eu): Kopfzeile mit Marke, Navigation und Konto,
+  darunter dieselben Bereiche wie bei dc_theme (Kategorien, Inhalt, rechte Spalte), unten die Fußzeile.
+  Die Daten für Konto, Suche und Glocke liefert dc_theme_preprocess_page() (dc_header).
+#}
+{% set h = dc_header %}
+{% set login_url = h.login_url|default(null) %}
+{% set search_url = h.search_url|default(null) %}
+{% set bell = h.bell|default(null) %}
+{% set review_url = h.review_url|default(null) %}
+{% set review_count = h.review_count|default(0) %}
+{% set user_name = h.user_name|default(null) %}
+{% set user_hue = h.user_hue|default(0) %}
+{% set profile_url = h.profile_url|default(null) %}
+{% set register_url = h.register_url|default(null) %}
+{% set home_url = h.home_url|default('/') %}
+<div class="layout-container">
+  <a class="skip-link" href="#main-content">{{ 'Zum Inhalt springen'|t }}</a>
+  <header role="banner">
+    <div class="region-header">
+      <div class="content">
+        <a class="site-header__brand" href="{{ home_url }}" aria-label="{{ 'drupalcenter.de, Startseite'|t }}"><svg class="site-header__drop" viewBox="0 0 512 512" width="30" height="30" aria-hidden="true" focusable="false"><path fill="#00598e" d="M383 152a175 175 0 1 1-281 203"/><path fill="#0073ba" d="M243 97v-49c26 31 40 47 84 65c21 9 40 21 56 38c19 25 27 97-91 166s-155 72-190 38c-44-79-8-159 9-181"/><path fill="#93c5e4" d="M122 161c-71 102 146-28 115-59 24-16 6-52 6-52V86"/><path d="M221 104c42 7-104 105-105 75 0-15 23-38 40-50s87-29 86-79C242 50 266 88 221 104m1 171c-70 0-100 106-10 106 36 0 86-47 110-47s45 45 62 45c32 0 58-97 12-97-19 0-59 40-75 38C292 316 265 275 222 275m20 142c25 19 79 14 103-4 6-5 3-14-3-9-17 14-74 18-92 2C245 401 231 409 242 417m42-32c6-5 11-13 26-13s20 11 23 14 9-2 6-8-6-17-28-17-30 14-34 17S275 392 284 385"/><path stroke="#004975" fill="none" stroke-width="4" d="M186 113c31-15 53-24 57-65 26 31 40 47 84 65a175 175 0 1 1-141 0"/></svg><span class="site-header__word">drupalcenter</span><span class="site-header__tld">.de</span></a>
+        <div class="navigation-wrapper">
+          {% if page.primary_menu %}{{ page.primary_menu }}{% endif %}
+          {% if search_url %}
+      <form class="site-header__search" role="search" action="{{ search_url }}" method="get">
+        <label class="visually-hidden" for="dc-search">{{ 'Fragen, Handbuch und FAQ durchsuchen'|t }}</label>
+        <input id="dc-search" name="keys" type="search" placeholder="{{ 'Fragen, Handbuch und FAQ durchsuchen'|t }}" autocomplete="off">
+      </form>
+    {% endif %}
+          <div class="site-header__account">
+      {% if login_url %}<a class="site-header__link" href="{{ login_url }}">{{ 'Anmelden'|t }}</a>{% endif %}
+      {% if bell %}
+        <details class="site-header__bell">
+          <summary class="site-header__bell-button" aria-label="{{ bell.count ? 'Benachrichtigungen, @count ungelesen'|t({'@count': bell.count}) : 'Benachrichtigungen'|t }}">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><path fill="currentColor" d="M12 22a2.4 2.4 0 0 0 2.4-2.4h-4.8A2.4 2.4 0 0 0 12 22Zm7-6.2V11a7 7 0 0 0-5.2-6.8V3.4a1.8 1.8 0 0 0-3.6 0v.8A7 7 0 0 0 5 11v4.8l-1.7 1.7v.8h17.4v-.8L19 15.8Z"/></svg>
+            {% if bell.count %}<span class="site-header__count">{{ bell.count }}</span>{% endif %}
+          </summary>
+          <div class="site-header__bell-panel">
+            {% if bell.items %}
+              <ul class="site-header__bell-list">
+                {% for n in bell.items %}<li class="{{ n.seen ? 'is-seen' : 'is-new' }}"><a href="{{ n.url }}">{% if n.icon %}<img class="site-header__bell-icon" src="{{ n.icon }}" alt="" width="28" height="28" loading="lazy">{% endif %}<span>{{ n.text }}</span></a></li>{% endfor %}
+              </ul>
+            {% else %}
+              <p class="site-header__bell-empty">{{ 'Keine Benachrichtigungen.'|t }}</p>
+            {% endif %}
+            <a class="site-header__bell-all" href="{{ bell.all_url }}">{{ 'Alle ansehen'|t }}</a>
+          </div>
+        </details>
+      {% endif %}
+      {% if review_url %}<a class="site-header__link site-header__review" href="{{ review_url }}">{{ 'Zu prüfen'|t }}{% if review_count %}<span class="site-header__count" aria-label="{{ review_count }} {{ 'offen'|t }}">{{ review_count }}</span>{% endif %}</a>{% endif %}
+      {% if user_name %}
+        <a class="site-header__me" href="{{ profile_url }}">{{ include('dc_theme:avatar', {name: user_name, hue: user_hue}) }}<span>{{ user_name }}</span></a>
+      {% elseif register_url %}
+        <a class="site-header__cta" href="{{ register_url }}">{{ 'Registrieren'|t }}</a>
+      {% endif %}
+    </div>
+        </div>
+        <button class="navigation-toggle" aria-expanded="false">{{ 'Menü'|t }}</button>
+      </div>
+    </div>
+  </header>
+  <div class="dc-body{% if dc_categories or page.sidebar %} dc-body--left{% endif %}{% if page.sidebar_second %} dc-body--right{% endif %}">
+    {% if dc_categories or page.sidebar %}<aside class="dc-sidebar">{% if dc_categories %}{{ include('dc_theme:category-nav', dc_categories) }}{% endif %}{{ page.sidebar }}</aside>{% endif %}
+    <main class="dc-main" id="main-content" tabindex="-1">
+      {{ page.highlighted }}
+      {{ page.header }}
+      {{ page.content }}
+    </main>
+    {% if page.sidebar_second %}<aside class="dc-aside" aria-label="{{ 'Ausschreibungen'|t }}">{{ page.sidebar_second }}</aside>{% endif %}
+  </div>
+  <footer role="contentinfo">
+    <div class="region-footer-bottom">
+      <div class="content">
+        <div class="content--primary">
+          <nav class="dc-eu-footer__nav" aria-label="{{ 'Fußbereich'|t }}"><ul>{% for l in dc_footer_links %}<li><a href="{{ l.url }}">{{ l.label }}</a></li>{% endfor %}{% if dc_consent_link %}<li><a href="#klaro" rel="open-consent-manager">{{ 'Datenschutz-Einstellungen'|t }}</a></li>{% endif %}</ul></nav>
+          {{ page.footer }}
+        </div>
+      </div>
+    </div>
+  </footer>
+</div>

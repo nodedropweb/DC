@@ -1,0 +1,38 @@
+/* Forum-Bausteine in der Formensprache von drupal.de: eckig, flach, Knöpfe in Großbuchstaben, Karten mit Schatten. */
+::selection { background: #0678be; color: #fff; }
+body { font-family: var(--dc-font); color: var(--dc-ink); background: #fefefe; }
+h1, h2, h3, h4, h5, h6 { font-family: var(--dc-font); font-weight: 700; }
+.hero { border-radius: 0; background: #0678be; color: #fff; border-color: #0678be; --hero-bg: #0678be; --hero-ink: #fff; --hero-lead: rgb(255 255 255 / .9); --hero-border: #0678be; --hero-dot: rgb(255 255 255 / .16);
+  --hero-ring-a: #fff; --hero-ring-b: #53b0eb; --hero-ring-c: #15be11; --hero-drop: #fff; --hero-face: #0678be; --hero-accent: #fff; --hero-btn-bg: #fff; --hero-btn-ink: #0678be; }
+:is(.dc-button, .button, .site-header__cta) {
+  border-radius: 0; text-transform: uppercase; letter-spacing: .14em; font-size: .8125rem; font-weight: 500; box-shadow: none;
+  background: #0678be; color: #fff; transition: background-color .25s ease-out, color .25s ease-out;
+}
+:is(.dc-button, .button, .site-header__cta):hover { transform: none; filter: none; box-shadow: none; background: #055f97; color: #fff; }
+.hero :is(.dc-button, .button) { background: #fff; color: #0678be; }
+:is(.dc-kicker, .kicker, .topic-row__meta, .category-card__kind) { text-transform: uppercase; letter-spacing: .2em; font-size: .75rem; font-weight: 500; }
+:is(.dc-card, .topic-row, .category-card, .guide-card, .event-card, .faq-item, .tender-card, .usergroup-card) { box-shadow: 0 2px 14px rgb(0 0 0 / .09); }
+table th { box-shadow: inset 0 -2px 0 #0678be; }
+:is(.text-formatted, .field--name-body, .dc-prose) ul { list-style: none; }
+:is(.text-formatted, .field--name-body, .dc-prose) ul > li { position: relative; padding-inline-start: 1.5rem; }
+:is(.text-formatted, .field--name-body, .dc-prose) ul > li::before { content: ""; position: absolute; inset-inline-start: 0; top: .8em; width: .5rem; height: .5rem; border-radius: 50%; transform: translateY(-50%); background: #0678be; }
+:is(.text-formatted, .field--name-body, .dc-prose) ul > li:nth-child(3n+1)::before { background: #0da40c; }
+:is(.text-formatted, .field--name-body, .dc-prose) ul > li:nth-child(3n+2)::before { background: #8017b3; }
+/* Kopfzeile: Konto, Suche und Glocke innerhalb des Navigationsbereichs von themekit */
+.region-header .content { display: flex; align-items: center; gap: 1rem 2rem; flex-wrap: wrap; }
+.region-header .navigation-wrapper { display: flex; align-items: center; gap: 1rem 1.5rem; flex: 1 1 auto; justify-content: flex-end; flex-wrap: wrap; }
+.region-header .site-header__brand { display: inline-flex; align-items: center; gap: .5rem; text-decoration: none; color: var(--dc-ink); font-weight: 700; }
+.region-header .site-header__search input { border: 1px solid #e2e2e2; border-radius: 0; padding: .55rem .8rem; min-inline-size: 15rem; font: inherit; }
+.region-header .site-header__account { display: flex; align-items: center; gap: .75rem; }
+.region-header .site-header__drop { inline-size: 2rem; block-size: 2rem; flex: none; }
+.region-header .navigation-wrapper > nav, .region-header .navigation-wrapper > :has(> nav) { order: 3; flex: 1 0 100%; border-top: 1px solid #e2e2e2; padding-top: .5rem; }
+.region-header .navigation-wrapper nav > h2 { display: none; }
+.region-header .navigation-wrapper nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.5rem; list-style: none; margin: 0; padding: 0; }
+.region-header .navigation-wrapper nav a { color: var(--dc-ink); font-weight: 500; text-decoration: none; padding: .35rem 0; border-bottom: 2px solid transparent; }
+.region-header .navigation-wrapper nav a:hover, .region-header .navigation-wrapper nav a.is-active { color: #0678be; border-bottom-color: #0678be; }
+.region-header .navigation-toggle { display: none; }
+@media (max-width: 47.99em) { .region-header .navigation-toggle { display: inline-block; } .region-header .navigation-wrapper:not(.is-active) { display: none; } }
+.region-footer-bottom .content--primary { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1.5rem; }
+.region-footer-bottom .dc-eu-footer__nav ul { display: flex; flex-wrap: wrap; gap: .25rem 1.25rem; list-style: none; margin: 0; padding: 0; }
+.dc-body { max-inline-size: 84rem; margin-inline: auto; padding-inline: 1rem; }
+.skip-link { position: absolute; left: -999px; } .skip-link:focus { left: 1rem; top: 1rem; z-index: 50; background: #fff; padding: .5rem 1rem; }

@@ -1,0 +1,19 @@
+global:
+  css:
+    base:
+      css/fonts.css: {}
+    theme:
+      dist/css/global.css: {}
+      dist/css/header.css: {}
+      dist/css/menu.css: {}
+      dist/css/menu--main.css: {}
+      dist/css/menu--footer.css: {}
+      dist/css/footer-bottom.css: {}
+      css/eu-tokens.css: {}
+      css/eu-forum.css: {}
+      /themes/custom/dc_theme/components/site-header/site-header.css: {}
+  js:
+    dist/js/header.js: {}
+  dependencies:
+    - core/drupal
+    - core/once

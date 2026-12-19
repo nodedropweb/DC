@@ -1,0 +1,4 @@
+/* Ubuntu (Ubuntu Font Licence 1.0, siehe fonts/UFL.txt), selbst gehostet; keine Anfrage an fremde Server. */
+@font-face { font-family: "Ubuntu"; font-style: normal; font-weight: 400; font-display: swap; src: url("../fonts/Ubuntu-Regular.ttf") format("truetype"); }
+@font-face { font-family: "Ubuntu"; font-style: normal; font-weight: 500; font-display: swap; src: url("../fonts/Ubuntu-Medium.ttf") format("truetype"); }
+@font-face { font-family: "Ubuntu"; font-style: normal; font-weight: 700; font-display: swap; src: url("../fonts/Ubuntu-Bold.ttf") format("truetype"); }

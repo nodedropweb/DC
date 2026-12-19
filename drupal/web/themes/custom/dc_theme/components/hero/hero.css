@@ -16,8 +16,6 @@
   --hero-accent: #ffc423; --hero-btn-bg: #ffc423; --hero-btn-ink: #12285f;
 }
 
-:root[data-palette="drupaleu"] { --hero-ring-a: #009cde; --hero-ring-b: #9a41b9; --hero-ring-c: #15be11; }
-:root[data-palette="drupaleu"][data-theme="light"] { --hero-ring-a: #0678be; --hero-ring-b: #8017b3; --hero-ring-c: #098147; }
 
 .hero { position: relative; isolation: isolate; overflow: hidden; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 1.5rem 2.5rem;
   border: 1px solid var(--hero-border); border-radius: 22px; padding: clamp(1.5rem, 4vw, 2.75rem); margin-bottom: 1.25rem;

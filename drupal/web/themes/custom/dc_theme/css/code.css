@@ -42,7 +42,7 @@
 }
 
 /* Farbschemas außer Dracula: Codefarben aus den Farben des Schemas */
-:root[data-palette="drupalde"], :root[data-palette="drupaleu"], :root[data-palette="meer"], :root[data-palette="wald"], :root[data-palette="glut"], :root[data-palette="schiefer"] {
+:root[data-palette="drupalde"], :root[data-palette="meer"], :root[data-palette="wald"], :root[data-palette="glut"], :root[data-palette="schiefer"] {
   --dc-tok-comment: var(--dc-ink-soft); --dc-tok-string: var(--dc-gold); --dc-tok-keyword: var(--dc-cat-2); --dc-tok-number: var(--dc-cat-1);
   --dc-tok-function: var(--dc-solved); --dc-tok-variable: var(--dc-cat-4); --dc-tok-attr: var(--dc-drupal-blue); --dc-tok-tag: var(--dc-cat-2);
   --dc-tok-class: var(--dc-drupal-blue); --dc-tok-constant: var(--dc-cat-1); --dc-tok-meta: var(--dc-cat-4); --dc-tok-ins: var(--dc-solved); --dc-tok-del: var(--dc-danger);

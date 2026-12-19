@@ -1,0 +1,19 @@
+/* Farben und Formen von drupal.de (Theme themekit aus la_eu), auf die Design-Tokens des Forums abgebildet.
+   Nur hell, wie drupal.de: Der Umschalter für Dunkel/Farbschema gehört zu dc_theme und fehlt hier. */
+:root {
+  color-scheme: light;
+  --dc-font: Ubuntu, "Noto Sans", system-ui, sans-serif;
+  --dc-display: Ubuntu, "Noto Sans", system-ui, sans-serif;
+  --dc-ink: #1b1c1e; --dc-ink-soft: #54585f;
+  --dc-paper: #ffffff; --dc-surface: #ffffff; --dc-surface-2: #f8f8f8; --dc-line: #e2e2e2;
+  --dc-brand: #0678be; --dc-brand-ink: #ffffff; --dc-brand-tint: #e3f1fa;
+  --dc-grad: #0678be;
+  --dc-link: #0678be; --dc-drupal-blue: #0678be;
+  --dc-solved: #098147; --dc-solved-tint: #e1f5e8;
+  --dc-gold: #6b5200; --dc-gold-tint: #fbf2c4; --dc-focus: #0678be;
+  --dc-danger: #c62a26; --dc-code: #8017b3;
+  --dc-glow: rgb(6 120 190 / .10);
+  --dc-shadow: 0 2px 14px rgb(0 0 0 / .09);
+  --dc-cat-1: #0678be; --dc-cat-2: #8017b3; --dc-cat-3: #098147; --dc-cat-4: #b4570f; --dc-cat-5: #c62a26; --dc-cat-6: #5a6672;
+  --dc-radius-s: 0; --dc-radius: 0; --dc-radius-pill: 0;
+}

@@ -1,0 +1,12 @@
+name: 'Drupal Center (Drupal EU)'
+type: theme
+description: 'Theme im Aussehen von drupal.de: übernimmt das fertig gebaute CSS des Themes „themekit“ aus dem Projekt la_eu (GPL-2.0-or-later), ohne Classy und ohne Google-Schriften. Baut auf dc_theme auf, damit alle Forum-Bausteine erhalten bleiben. Siehe ADR-0059.'
+package: Drupal Center
+base theme: dc_theme
+core_version_requirement: ^11.5 || ^12
+libraries:
+  - dc_eu/global
+libraries-override:
+  dc_theme/global:
+    js:
+      js/theme-toggle.js: false
