@@ -72,3 +72,42 @@ function dc_pages_seed(?array $only = NULL): int {
 function dc_pages_update_10001(): string {
   return 'Seite Übersetzen: ' . dc_pages_seed(['uebersetzen']) . ' angelegt.';
 }
+
+/**
+ * Datenschutzerklärung: Klaro, externe Medien im Handbuch, Suche und Termine ergänzen (ADR-0056).
+ *
+ * Die Seite wird von der Redaktion gepflegt, deshalb werden nur die bekannten Sätze des
+ * Entwurfs ersetzt. Ist ein Satz schon von Hand geändert, bleibt er unberührt und wird
+ * gemeldet. Ein zweiter Lauf ändert nichts.
+ */
+function dc_pages_update_10002(): string {
+  $dir = \Drupal::service('extension.list.module')->getPath('dc_pages') . '/data';
+  $edits = Yaml::decode((string) file_get_contents($dir . '/datenschutz-nachtrag.yml'))['edits'] ?? [];
+  $nodes = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'static_page', 'title' => 'Datenschutz']);
+  $node = $nodes ? reset($nodes) : NULL;
+  if (!$node) {
+    return 'Keine Seite „Datenschutz“ vorhanden, nichts geändert.';
+  }
+  $body = (string) $node->get('field_page_body')->value;
+  $done = 0;
+  $skipped = 0;
+  foreach ($edits as $edit) {
+    if (str_contains($body, $edit['new'])) {
+      continue;
+    }
+    if (substr_count($body, $edit['old']) === 1) {
+      $body = str_replace($edit['old'], $edit['new'], $body);
+      $done++;
+    }
+    else {
+      $skipped++;
+    }
+  }
+  if ($done) {
+    $node->set('field_page_body', ['value' => $body, 'format' => $node->get('field_page_body')->format]);
+    $node->setNewRevision(TRUE);
+    $node->setRevisionLogMessage('Klaro, externe Medien, Suche und Termine ergänzt (ADR-0056).');
+    $node->save();
+  }
+  return "Datenschutzerklärung: $done Stellen ergänzt, $skipped von Hand geändert und deshalb nicht angefasst.";
+}

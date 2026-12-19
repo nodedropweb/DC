@@ -82,9 +82,8 @@ final class PagesKernelTest extends KernelTestBase {
 
   public function testPagesRenderAndShowDraftNotice(): void {
     dc_pages_seed();
-    $html = (string) $this->container->get('renderer')->renderRoot(
-      $this->container->get('entity_type.manager')->getViewBuilder('node')->view($this->page('Impressum'), 'full')
-    );
+    $build = $this->container->get('entity_type.manager')->getViewBuilder('node')->view($this->page('Impressum'), 'full');
+    $html = (string) $this->container->get('renderer')->renderRoot($build);
     $this->assertStringContainsString('Angaben gemäß § 5 DDG', $html);
     $this->assertStringContainsString('ENTWURF', $html);
     $this->assertStringContainsString('PLATZHALTER', $html);
@@ -190,6 +189,34 @@ final class PagesKernelTest extends KernelTestBase {
     $this->assertSame('Seite Übersetzen: 0 angelegt.', dc_pages_update_10001());
     $this->assertNotNull($this->page('Übersetzen'));
     $this->assertCount(0, \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'static_page', 'title' => 'Team']), 'Bewusst gelöschte Seiten kommen nicht zurück.');
+  }
+
+  public function testPrivacyPageNamesExternalMediaAndConsent(): void {
+    dc_pages_seed(['datenschutz']);
+    $body = (string) $this->page('Datenschutz')->get('field_page_body')->value;
+    foreach (['Externe Inhalte im Handbuch', 'youtube-nocookie.com', 'Datenschutz-Einstellungen', 'klaro', 'Handbuch-Beiträge'] as $needle) {
+      $this->assertStringContainsString($needle, $body, $needle);
+    }
+    $this->assertStringNotContainsString('Ein Cookie-Banner ist daher nicht nötig', $body);
+  }
+
+  public function testUpdateCompletesAnOldPrivacyPageOnceAndSparesEditedSentences(): void {
+    dc_pages_seed(['datenschutz']);
+    $node = $this->page('Datenschutz');
+    $edits = \Drupal\Component\Serialization\Yaml::decode((string) file_get_contents(\Drupal::service('extension.list.module')->getPath('dc_pages') . '/data/datenschutz-nachtrag.yml'))['edits'];
+    $old = (string) $node->get('field_page_body')->value;
+    foreach ($edits as $e) {
+      $old = str_replace($e['new'], $e['old'], $old);
+    }
+    $this->assertStringNotContainsString('Externe Inhalte im Handbuch', $old);
+    // Die Redaktion hat den Cookie-Absatz schon selbst umgeschrieben: bleibt unberührt.
+    $edited = str_replace('Ein Cookie-Banner ist daher nicht nötig.', 'Unser eigener Text.', $old);
+    $node->set('field_page_body', ['value' => $edited, 'format' => 'page_html'])->save();
+    $this->assertStringContainsString('1 von Hand geändert', dc_pages_update_10002());
+    $body = (string) $this->page('Datenschutz')->get('field_page_body')->value;
+    $this->assertStringContainsString('Externe Inhalte im Handbuch', $body);
+    $this->assertStringContainsString('Unser eigener Text.', $body);
+    $this->assertStringContainsString('0 Stellen ergänzt', dc_pages_update_10002());
   }
 
 }
