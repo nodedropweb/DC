@@ -59,3 +59,6 @@ html:root {
 .ck.ck-toolbar { border-radius: var(--dc-radius-s) var(--dc-radius-s) 0 0; }
 .ck.ck-balloon-panel { box-shadow: var(--dc-shadow); }
 @media (forced-colors: active) { .ck.ck-editor__editable_inline.ck-focused { outline: 2px solid Highlight; } }
+
+/* Vollbild (ckeditor5_fullscreen): die Breitenbegrenzung des Editors gilt nur im Formular, nicht im Vollbild */
+.ck.ck-editor[data-fullscreen="fullscreeneditor"] { max-width: none !important; width: auto !important; background: var(--dc-paper); }

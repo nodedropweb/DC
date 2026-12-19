@@ -10,8 +10,8 @@ dc_community.badges_admin:
   parent: system.admin_config_people
   weight: 20
 dc_community.projects_review:
-  title: 'Projekte bestätigen'
-  description: 'Von Mitgliedern angegebene drupal.org-Projekte prüfen.'
+  title: 'Projekte bestätigen und bearbeiten'
+  description: 'Von Mitgliedern angegebene drupal.org-Projekte prüfen, ändern oder entfernen.'
   route_name: dc_community.projects_review
   parent: dc_community.badges_admin
   weight: 5

@@ -1,0 +1,21 @@
+langcode: de
+status: true
+dependencies:
+  module: [node, options]
+id: node.field_guide_version
+field_name: field_guide_version
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    - {value: '10', label: 'Drupal 10'}
+    - {value: '11', label: 'Drupal 11'}
+    - {value: '12', label: 'Drupal 12'}
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: -1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

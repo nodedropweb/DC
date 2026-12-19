@@ -1,0 +1,16 @@
+langcode: de
+status: true
+dependencies:
+  module: [node, link]
+id: node.field_guide_media
+field_name: field_guide_media
+entity_type: node
+type: link
+settings: {  }
+module: link
+locked: false
+cardinality: 8
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

@@ -1,0 +1,19 @@
+langcode: de
+status: true
+dependencies:
+  config: [node.type.guide]
+id: node.guide.status
+field_name: status
+entity_type: node
+bundle: guide
+label: Veröffentlicht
+description: ''
+required: false
+translatable: true
+default_value:
+  - {value: 0}
+default_value_callback: ''
+settings:
+  on_label: Veröffentlicht
+  off_label: Unveröffentlicht
+field_type: boolean

@@ -4,13 +4,34 @@ declare(strict_types=1);
 
 namespace Drupal\dc_events\Hook;
 
+use Drupal\Core\Config\ConfigFactoryInterface;
 use Drupal\Core\Form\FormStateInterface;
+use Drupal\Core\State\StateInterface;
+use Drupal\dc_events\Drupical;
 use Drupal\Core\Hook\Attribute\Hook;
 
 /**
  * Formularprüfung der Veranstaltungen (ADR-0048).
  */
 final class EventHooks {
+
+  public function __construct(private readonly Drupical $drupical, private readonly StateInterface $state, private readonly ConfigFactoryInterface $configFactory) {}
+
+  /**
+   * Holt täglich die deutschen Termine von Drupical (abschaltbar in dc_events.settings).
+   */
+  #[Hook('cron')]
+  public function cron(): void {
+    if (!$this->configFactory->get('dc_events.settings')->get('drupical_import')) {
+      return;
+    }
+    $now = time();
+    if ($now - (int) $this->state->get('dc_events.drupical_last', 0) < 86400) {
+      return;
+    }
+    $this->state->set('dc_events.drupical_last', $now);
+    $this->drupical->import($now);
+  }
 
   /**
    * Ort und Link erscheinen je nach Format und werden dann Pflicht.

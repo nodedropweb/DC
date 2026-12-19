@@ -51,6 +51,7 @@
     </details>
     <div class="site-header__account">
       {% block secondary_nav %}{% if login_url %}<a class="site-header__link" href="{{ login_url }}">{{ 'Anmelden'|t }}</a>{% endif %}{% endblock %}
+      {% if review_url %}<a class="site-header__link site-header__review" href="{{ review_url }}">{{ 'Zu prüfen'|t }}{% if review_count %}<span class="site-header__count" aria-label="{{ review_count }} {{ 'offen'|t }}">{{ review_count }}</span>{% endif %}</a>{% endif %}
       {% if user_name %}
         <a class="site-header__me" href="{{ profile_url }}">{{ include('dc_theme:avatar', {name: user_name, hue: user_hue}) }}<span>{{ user_name }}</span></a>
       {% elseif register_url %}

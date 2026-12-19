@@ -37,6 +37,16 @@ function dc_theme_preprocess_page(array &$variables): void {
       $header['register_url'] = Url::fromRoute('user.register')->toString();
     }
   }
+  if ($account->isAuthenticated() && \Drupal::hasService('dc_community.reviews')) {
+    $reviews = \Drupal::service('dc_community.reviews');
+    if ($reviews->canReview($account)) {
+      $header['review_url'] = Url::fromRoute('dc_community.reviews')->toString();
+      $header['review_count'] = $reviews->total($account);
+    }
+    $variables['#cache']['tags'][] = 'dc_community:review';
+    $variables['#cache']['tags'][] = 'node_list:guide';
+    $variables['#cache']['contexts'][] = 'user.permissions';
+  }
   $variables['dc_header'] = $header;
 
   // Kategorien-Leiste aus dem Forum-Modul (falls aktiv).

@@ -31,3 +31,6 @@ services:
   Drupal\dc_community\Hook\CardHooks:
     class: Drupal\dc_community\Hook\CardHooks
     arguments: ['@dc_community.projects']
+  dc_community.reviews:
+    class: Drupal\dc_community\Reviews
+    arguments: ['@database']

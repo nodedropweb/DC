@@ -59,3 +59,4 @@
 .site-header__look-panel fieldset.is-inline { grid-auto-flow: column; justify-content: start; gap: .35rem 1rem; }
 .site-header__look-panel fieldset.is-inline legend { grid-column: 1 / -1; }
 .site-header__look-reset { font: inherit; font-size: var(--dc-fs-sm); background: none; border: 0; padding: 0; margin-inline-start: .5rem; color: var(--dc-link); text-decoration: underline; cursor: pointer; }
+.site-header__count { display: inline-block; margin-inline-start: .35rem; min-inline-size: 1.4rem; padding: 0 .4rem; border-radius: var(--dc-radius-pill); background: var(--dc-grad); color: var(--dc-brand-ink); font-size: .78rem; font-weight: 800; line-height: 1.4rem; text-align: center; }

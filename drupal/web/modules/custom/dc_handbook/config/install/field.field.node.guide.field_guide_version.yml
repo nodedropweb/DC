@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_guide_version, node.type.guide]
+  module: [options]
+id: node.guide.field_guide_version
+field_name: field_guide_version
+entity_type: node
+bundle: guide
+label: 'Gilt für'
+description: 'Optional: für welche Drupal-Versionen der Beitrag gilt.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: list_string

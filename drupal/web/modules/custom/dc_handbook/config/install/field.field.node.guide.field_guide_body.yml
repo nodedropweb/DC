@@ -1,0 +1,18 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_guide_body, node.type.guide]
+  module: [text]
+id: node.guide.field_guide_body
+field_name: field_guide_body
+entity_type: node
+bundle: guide
+label: 'Beitrag'
+description: 'Schritt für Schritt erklärt. Bilder und Videos bitte unten als Link angeben, nicht im Text.'
+required: true
+translatable: false
+default_value:
+  - {value: '', format: handbook_html}
+default_value_callback: ''
+settings: {  }
+field_type: text_long

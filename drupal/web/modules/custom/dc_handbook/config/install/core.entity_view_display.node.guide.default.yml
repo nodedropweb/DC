@@ -1,0 +1,22 @@
+langcode: de
+status: true
+dependencies:
+  config:
+    - field.field.node.guide.field_guide_topic
+    - field.field.node.guide.field_guide_summary
+    - field.field.node.guide.field_guide_body
+    - field.field.node.guide.field_guide_version
+    - field.field.node.guide.field_guide_media
+    - node.type.guide
+  module: [options, text]
+id: node.guide.default
+targetEntityType: node
+bundle: guide
+mode: default
+content:
+  field_guide_summary: {type: string, label: hidden, weight: 0, region: content, settings: {link_to_entity: false}, third_party_settings: {  }}
+  field_guide_topic: {type: list_default, label: inline, weight: 1, region: content, settings: {  }, third_party_settings: {  }}
+  field_guide_version: {type: list_default, label: inline, weight: 2, region: content, settings: {  }, third_party_settings: {  }}
+  field_guide_body: {type: text_default, label: hidden, weight: 3, region: content, settings: {  }, third_party_settings: {  }}
+hidden:
+  field_guide_media: true

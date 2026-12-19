@@ -1,0 +1,36 @@
+langcode: de
+status: true
+dependencies:
+  config: [filter.format.handbook_html]
+  module: [ckeditor5, ckeditor5_fullscreen]
+format: handbook_html
+editor: ckeditor5
+settings:
+  toolbar:
+    items: [heading, bold, italic, code, '|', link, '|', bulletedList, numberedList, blockQuote, codeBlock, insertTable, horizontalLine, '|', undo, redo, '|', Fullscreen]
+  plugins:
+    ckeditor5_heading:
+      enabled_headings: [heading2, heading3, heading4]
+    ckeditor5_list:
+      properties:
+        reversed: false
+        startIndex: true
+      multiBlock: true
+    ckeditor5_codeBlock:
+      languages:
+        - {label: 'Plain text', language: plaintext}
+        - {label: 'PHP', language: php}
+        - {label: 'JavaScript', language: javascript}
+        - {label: 'CSS', language: css}
+        - {label: 'HTML', language: html}
+        - {label: 'XML', language: xml}
+        - {label: 'Twig', language: twig}
+        - {label: 'YAML', language: yaml}
+        - {label: 'JSON', language: json}
+        - {label: 'Bash', language: bash}
+        - {label: 'SQL', language: sql}
+        - {label: 'Apache', language: apache}
+        - {label: 'Nginx', language: nginx}
+        - {label: 'Diff', language: diff}
+image_upload:
+  status: false

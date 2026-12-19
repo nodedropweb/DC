@@ -85,10 +85,10 @@ class BadgeStats {
     // Veranstaltungen, Ausschreibungen, FAQ-Einträge.
     $nodes = $this->database->select('node_field_data', 'x')->fields('x', ['type'])
       ->condition('x.uid', $uid)->condition('x.status', 1)->condition('x.default_langcode', 1)
-      ->condition('x.type', ['event', 'tender', 'faq'], 'IN');
+      ->condition('x.type', ['event', 'tender', 'faq', 'guide'], 'IN');
     $nodes->addExpression('COUNT(*)', 'n');
     $nodes->groupBy('x.type');
-    $map = ['event' => 'events', 'tender' => 'tenders', 'faq' => 'faq'];
+    $map = ['event' => 'events', 'tender' => 'tenders', 'faq' => 'faq', 'guide' => 'guides'];
     foreach ($nodes->execute() as $row) {
       $m[$map[$row->type]] = (int) $row->n;
     }

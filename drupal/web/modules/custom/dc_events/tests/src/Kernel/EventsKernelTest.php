@@ -66,6 +66,23 @@ final class EventsKernelTest extends KernelTestBase {
     return (string) $this->container->get('renderer')->renderRoot($build);
   }
 
+  public function testGridIsDefaultAndListViewIsSelectable(): void {
+    $this->event('Camp', '+10 days', '+11 days');
+    $grid = $this->page();
+    $this->assertStringContainsString('events__items--raster', $grid);
+    $this->assertStringNotContainsString('events__items--liste', $grid);
+    $this->assertMatchesRegularExpression('~topic-tabs__tab is-active"[^>]*>Raster~', $grid);
+    $list = $this->page(['ansicht' => 'liste']);
+    $this->assertStringContainsString('events__items--liste', $list);
+    $this->assertMatchesRegularExpression('~topic-tabs__tab is-active"[^>]*>Liste~', $list);
+    $this->assertStringContainsString('/veranstaltungen?ansicht=liste', $grid);
+    $past = $this->page(['zeit' => 'vergangen', 'ansicht' => 'liste']);
+    $this->assertStringContainsString('zeit=vergangen', $past);
+    $odd = $this->page(['ansicht' => '<script>']);
+    $this->assertStringContainsString('events__items--raster', $odd);
+    $this->assertStringNotContainsString('<script>', $odd);
+  }
+
   private function page(array $query = []): string {
     $request = Request::create('/veranstaltungen', 'GET', $query);
     $request->setSession(new Session(new MockArraySessionStorage()));

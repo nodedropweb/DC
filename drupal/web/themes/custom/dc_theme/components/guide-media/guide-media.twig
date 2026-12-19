@@ -1,0 +1,15 @@
+<section class="guide-media" aria-label="{{ 'Videos und Bilder'|t }}">
+  <p class="guide-media__note">{{ 'Videos und Bilder liegen auf fremden Servern. Erst wenn Sie sie laden, erfährt der jeweilige Anbieter Ihre IP-Adresse.'|t }}
+    {% if items|length > 1 %}<button type="button" class="guide-media__all">{{ 'Alle laden'|t }}</button>{% endif %}</p>
+  <ul class="guide-media__list">
+    {% for m in items %}
+      <li class="guide-media__item guide-media__item--{{ m.type }}" data-guide-media="{{ m.type }}" data-src="{{ m.embed }}" data-title="{{ m.title }}">
+        <div class="guide-media__placeholder">
+          <p class="guide-media__what">{% if m.type == 'video' %}{{ 'Video von'|t }} {{ m.host }}{% else %}{{ 'Bild von'|t }} {{ m.host }}{% endif %}{% if m.title %}: {{ m.title }}{% endif %}</p>
+          <button type="button" class="guide-media__load">{% if m.type == 'video' %}{{ 'Video laden'|t }}{% else %}{{ 'Bild laden'|t }}{% endif %}</button>
+          <a class="guide-media__source" href="{{ m.source }}" rel="noopener noreferrer nofollow ugc" target="_blank">{{ 'Quelle öffnen'|t }}</a>
+        </div>
+      </li>
+    {% endfor %}
+  </ul>
+</section>

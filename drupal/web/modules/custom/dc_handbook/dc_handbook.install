@@ -1,0 +1,58 @@
+<?php
+
+/**
+ * @file
+ * Installation von dc_handbook: Rechte für Mitglieder und Moderation.
+ */
+
+declare(strict_types=1);
+
+use Drupal\user\Entity\Role;
+
+/**
+ * Implements hook_install().
+ */
+function dc_handbook_install(): void {
+  dc_handbook_grant_permissions();
+}
+
+/**
+ * Mitglieder reichen ein und bearbeiten eigene Beiträge; die Moderation prüft.
+ */
+function dc_handbook_grant_permissions(): void {
+  $known = array_keys(\Drupal::service('user.permissions')->getPermissions());
+  $grant = static function (string $role, array $permissions) use ($known): void {
+    $entity = Role::load($role);
+    if ($entity) {
+      foreach ($permissions as $permission) {
+        if (in_array($permission, $known, TRUE)) {
+          $entity->grantPermission($permission);
+        }
+      }
+      $entity->save();
+    }
+  };
+  $grant('authenticated', ['create guide content', 'edit own guide content', 'delete own guide content', 'view own unpublished content', 'use text format handbook_html']);
+  $grant('moderator', ['edit any guide content', 'delete any guide content', 'view any unpublished content', 'review guides']);
+}
+
+/**
+ * Eigenes Textformat „Handbuch“ mit Editor einspielen und Recht dafür vergeben (ADR-0052).
+ */
+function dc_handbook_update_10001(): string {
+  $storage = new \Drupal\Core\Config\FileStorage(\Drupal::service('extension.list.module')->getPath('dc_handbook') . '/config/install');
+  $done = [];
+  foreach (['filter_format' => 'filter.format.handbook_html', 'editor' => 'editor.editor.handbook_html'] as $type => $name) {
+    $manager = \Drupal::entityTypeManager()->getStorage($type);
+    if (!$manager->load('handbook_html')) {
+      $manager->createFromStorageRecord($storage->read($name))->save();
+      $done[] = $name;
+    }
+  }
+  $field = \Drupal\field\Entity\FieldConfig::loadByName('node', 'guide', 'field_guide_body');
+  if ($field) {
+    $field->set('default_value', [['value' => '', 'format' => 'handbook_html']])->save();
+  }
+  dc_handbook_grant_permissions();
+  return 'Angelegt: ' . implode(', ', $done);
+}

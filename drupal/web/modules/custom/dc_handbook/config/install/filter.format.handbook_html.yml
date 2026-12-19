@@ -1,0 +1,30 @@
+langcode: de
+status: true
+dependencies:
+  module: [filter]
+name: 'Handbuch'
+format: handbook_html
+weight: 5
+filters:
+  filter_html:
+    id: filter_html
+    provider: filter
+    status: true
+    weight: -10
+    settings:
+      allowed_html: '<br> <p> <h2> <h3> <h4> <a href hreflang> <em> <strong> <code class="language-*"> <pre> <ul> <ol start> <li> <blockquote> <hr> <table> <tr> <td> <td rowspan colspan> <th> <th rowspan colspan> <thead> <tbody> <tfoot> <caption>'
+      filter_html_help: true
+      filter_html_nofollow: true
+  filter_url:
+    id: filter_url
+    provider: filter
+    status: true
+    weight: 0
+    settings:
+      filter_url_length: 72
+  filter_htmlcorrector:
+    id: filter_htmlcorrector
+    provider: filter
+    status: true
+    weight: 10
+    settings: {  }

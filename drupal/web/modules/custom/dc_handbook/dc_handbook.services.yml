@@ -1,0 +1,7 @@
+services:
+  dc_handbook.guides:
+    class: Drupal\dc_handbook\Guides
+    arguments: ['@entity_type.manager', '@date.formatter', '@current_user']
+  Drupal\dc_handbook\Hook\GuideHooks:
+    class: Drupal\dc_handbook\Hook\GuideHooks
+    arguments: ['@current_user', '@messenger']

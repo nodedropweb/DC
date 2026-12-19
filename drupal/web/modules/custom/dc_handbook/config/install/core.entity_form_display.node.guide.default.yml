@@ -1,0 +1,23 @@
+langcode: de
+status: true
+dependencies:
+  config:
+    - field.field.node.guide.field_guide_topic
+    - field.field.node.guide.field_guide_summary
+    - field.field.node.guide.field_guide_body
+    - field.field.node.guide.field_guide_version
+    - field.field.node.guide.field_guide_media
+    - node.type.guide
+  module: [link, options, text]
+id: node.guide.default
+targetEntityType: node
+bundle: guide
+mode: default
+content:
+  title: {type: string_textfield, weight: 0, region: content, settings: {size: 80, placeholder: ''}, third_party_settings: {  }}
+  field_guide_topic: {type: options_select, weight: 1, region: content, settings: {  }, third_party_settings: {  }}
+  field_guide_summary: {type: string_textfield, weight: 2, region: content, settings: {size: 80, placeholder: ''}, third_party_settings: {  }}
+  field_guide_body: {type: text_textarea, weight: 3, region: content, settings: {rows: 14, placeholder: ''}, third_party_settings: {  }}
+  field_guide_version: {type: options_buttons, weight: 4, region: content, settings: {  }, third_party_settings: {  }}
+  field_guide_media: {type: link_default, weight: 5, region: content, settings: {placeholder_url: 'https://www.youtube.com/watch?v=…', placeholder_title: 'Beschriftung (kurz, für Screenreader wichtig)'}, third_party_settings: {  }}
+hidden: {  }

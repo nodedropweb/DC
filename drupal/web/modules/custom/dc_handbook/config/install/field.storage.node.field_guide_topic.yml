@@ -1,0 +1,25 @@
+langcode: de
+status: true
+dependencies:
+  module: [node, options]
+id: node.field_guide_topic
+field_name: field_guide_topic
+entity_type: node
+type: list_string
+settings:
+  allowed_values:
+    - {value: 'einstieg', label: 'Einstieg'}
+    - {value: 'module', label: 'Module und Konfiguration'}
+    - {value: 'theming', label: 'Theming'}
+    - {value: 'entwicklung', label: 'Entwicklung'}
+    - {value: 'sicherheit', label: 'Sicherheit und Updates'}
+    - {value: 'betrieb', label: 'Betrieb und Performance'}
+    - {value: 'tipps', label: 'Tipps und Tricks'}
+  allowed_values_function: ''
+module: options
+locked: false
+cardinality: 1
+translatable: false
+indexes: {  }
+persist_with_no_fields: false
+custom_storage: false

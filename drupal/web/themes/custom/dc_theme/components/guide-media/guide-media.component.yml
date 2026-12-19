@@ -1,0 +1,25 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Handbuch-Medien
+status: stable
+description: 'Videos (YouTube, datensparsam über youtube-nocookie.com) und Bilder von fremden Servern. Beim Seitenaufruf wird nichts geladen; erst ein Klick lädt das Medium und gibt dabei die IP-Adresse an den Anbieter.'
+props:
+  type: object
+  required: [items]
+  properties:
+    items:
+      type: array
+      items:
+        type: object
+        required: [type, source, embed, host]
+        properties:
+          type: {type: string, enum: [video, image]}
+          host: {type: string}
+          source: {type: string}
+          embed: {type: string}
+          title: {type: string}
+libraryOverrides:
+  css:
+    component:
+      guide-media.css: {}
+  js:
+    guide-media.js: {}

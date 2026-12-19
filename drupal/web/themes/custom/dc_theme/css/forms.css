@@ -21,3 +21,5 @@ input.error, textarea.error, select.error { border-color: var(--dc-danger); }
 .form-item--error-message, .form-item__error-message { color: var(--dc-danger); font-weight: 600; }
 .text-format-wrapper .filter-wrapper, .filter-help { font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }
 .filter-help a { color: var(--dc-link); }
+.projects-filter { display: flex; flex-wrap: wrap; gap: .75rem 1rem; align-items: flex-end; margin-block: 1rem; }
+.projects-filter .form-item, .projects-filter .form-actions { margin: 0; }

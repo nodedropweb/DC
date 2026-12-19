@@ -87,3 +87,17 @@ input[type="text"]:focus, input[type="password"]:focus, input[type="email"]:focu
 .comment__pill { display: inline-block; margin-inline-start: .5rem; padding: .05rem .6rem; border-radius: var(--dc-radius-pill); font-size: var(--dc-fs-sm); font-weight: 700; }
 .comment__pill--solution { background: var(--dc-solved-tint); color: var(--dc-solved); }
 .comment__pill--helpful { background: var(--dc-gold-tint); color: var(--dc-gold); }
+
+/* Rechte Spalte: jeder Block eine beschriftete Karte mit gleichem Abstand */
+.dc-aside { display: grid; gap: 1rem; align-content: start; }
+.dc-aside .dc-block { background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius); padding: 1rem 1.1rem; }
+.dc-aside .dc-block__title { margin: 0 0 .75rem; padding-block-end: .5rem; border-block-end: 1px solid var(--dc-line); font-family: var(--dc-display); font-size: var(--dc-fs-md); letter-spacing: .02em; }
+.dc-aside .dc-block__body { display: grid; gap: .6rem; }
+.dc-aside .dc-block__body p { margin: 0; max-width: none; }
+.dc-aside .dc-block__body a:not(.button):not(.add-content__link) { font-weight: 600; }
+.dc-aside .dc-block__body .button { display: block; margin-block-start: .35rem; text-align: center; padding: .5rem 1rem; font-size: var(--dc-fs-sm); box-shadow: none; }
+
+/* Handbuch: Themenfilter als umbrechende Reihe schmaler Chips (nicht gleich hoch gestreckt) */
+.guides__topics { flex-wrap: wrap; align-items: flex-start; gap: .5rem; margin-block-end: 1.25rem; }
+.guides__topics .events__tab { white-space: nowrap; padding: .35rem .9rem; line-height: 1.3; }
+.guides__topics ~ .button { margin-block-end: 1rem; }

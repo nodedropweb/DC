@@ -13,6 +13,8 @@ props:
     profile_url: {type: string, default: ''}
     login_url: {type: string, default: ''}
     register_url: {type: string, default: ''}
+    review_url: {type: string, default: ''}
+    review_count: {type: integer, default: 0}
 slots:
   primary_nav:
     title: Hauptnavigation

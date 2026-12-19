@@ -57,3 +57,14 @@ function dc_events_place_block(): bool {
   ])->save();
   return TRUE;
 }
+
+/**
+ * Einstellungen für den Import der Drupical-Termine anlegen.
+ */
+function dc_events_update_10001(): string {
+  $config = \Drupal::configFactory()->getEditable('dc_events.settings');
+  if ($config->isNew()) {
+    $config->set('drupical_import', TRUE)->set('countries', ['Germany'])->save();
+  }
+  return 'Einstellungen angelegt.';
+}

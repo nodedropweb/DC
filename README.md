@@ -94,6 +94,8 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-19 · Lösung durch Moderation, „gelöst“ ohne Antwort und „hilfreich“ (ADR-0049).
 - [x] 2026-12-19 · Weitere Farbschemas, Kontrast, Schriftgröße, Dichte, Bewegung, Druckansicht, Kategoriekarten im Stil der Vorlage (ADR-0050).
 - [x] 2026-12-19 · Abzeichen nach Discourse-Vorbild mit Gold/Silber/Bronze, eigenen Bildern, Verwaltung, drupal.org-Projekten (Bestätigung durch Moderation) und Mini-Profil am Autorennamen (ADR-0051, ersetzt ADR-0047).
+- [x] 2026-12-19 · Handbuch mit Medienlinks (Laden erst auf Klick), eigenem Textformat mit Vollbild, Moderation vor Veröffentlichung, Prüfungs-Übersicht, Block „Inhalt hinzufügen“ und Projektfilter (ADR-0052).
+- [x] 2026-12-19 · Übersetzer-Profil von localize.drupal.org mit Stufen und deutsche Termine von Drupical (ADR-0051 Nachtrag, ADR-0053).
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 

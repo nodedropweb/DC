@@ -1,0 +1,12 @@
+.guide-media { margin-block: 1.5rem; }
+.guide-media__note { color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); max-width: none; }
+.guide-media__list { list-style: none; margin: 0; padding: 0; display: grid; gap: 1rem; }
+.guide-media__placeholder { display: grid; gap: .6rem; justify-items: start; padding: 1.25rem; border: 1px dashed var(--dc-line); border-radius: var(--dc-radius); background: var(--dc-surface); }
+.guide-media__what { margin: 0; font-weight: 600; overflow-wrap: anywhere; max-width: none; }
+.guide-media__load, .guide-media__all { font: inherit; font-weight: 700; cursor: pointer; padding: .45rem 1.1rem; border-radius: var(--dc-radius-pill); border: 0; background: var(--dc-grad); color: var(--dc-brand-ink); }
+.guide-media__all { margin-inline-start: .5rem; padding-block: .2rem; }
+.guide-media__source { font-size: var(--dc-fs-sm); }
+.guide-media__frame { inline-size: 100%; aspect-ratio: 16 / 9; border: 0; border-radius: var(--dc-radius); background: #000; }
+.guide-media__image { display: block; max-inline-size: 100%; block-size: auto; border-radius: var(--dc-radius); border: 1px solid var(--dc-line); }
+.guide-media__error { color: var(--dc-ink-soft); }
+@media print { .guide-media__frame { display: none; } }

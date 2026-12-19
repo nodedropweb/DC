@@ -125,7 +125,22 @@ dc_community.drupalorg:
 dc_community.projects_review:
   path: '/admin/config/people/badges/projects'
   defaults:
-    _form: 'Drupal\dc_community\Form\ProjectReviewForm'
+    _controller: 'Drupal\dc_community\Controller\ProjectsReviewController::page'
     _title: 'Projekte bestätigen'
   requirements:
     _permission: 'grant badges'
+dc_community.project_edit:
+  path: '/admin/config/people/badges/projects/{project}/edit'
+  defaults:
+    _form: 'Drupal\dc_community\Form\ProjectEditForm'
+    _title: 'Projekt bearbeiten'
+  requirements:
+    _permission: 'grant badges'
+    project: '\d+'
+dc_community.reviews:
+  path: '/pruefungen'
+  defaults:
+    _controller: 'Drupal\dc_community\Controller\ReviewsController::page'
+    _title: 'Zu prüfen'
+  requirements:
+    _custom_access: 'Drupal\dc_community\Reviews::access'

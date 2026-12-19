@@ -94,6 +94,97 @@ final class ProjectsKernelTest extends KernelTestBase {
     $this->assertCount(0, $this->projects->queue());
   }
 
+  public function testChangingKindResetsVerificationAndModeratorCanEditAndRemove(): void {
+    $uid = (int) $this->user('vergessen')->id();
+    $other = (int) $this->user('fremd')->id();
+    $this->projects->add($uid, 'https://www.drupal.org/project/meintheme', 'module', 'maintainer');
+    $id = (int) $this->projects->list($uid)[0]['id'];
+    $this->projects->verify($id);
+    $this->assertTrue((bool) $this->projects->find($id)['verified']);
+    $this->assertFalse($this->projects->changeByOwner($other, $id, 'theme', 'maintainer'), 'Fremde dürfen nicht ändern');
+    $this->assertFalse($this->projects->changeByOwner($uid, $id, 'module', 'maintainer'), 'ohne Änderung nichts');
+    $this->assertFalse($this->projects->changeByOwner($uid, $id, 'unbekannt', 'maintainer'));
+    $this->assertTrue($this->projects->changeByOwner($uid, $id, 'theme', 'maintainer'));
+    $row = $this->projects->find($id);
+    $this->assertSame('theme', $row['kind']);
+    $this->assertFalse((bool) $row['verified'], 'Änderung verlangt neue Bestätigung');
+    $this->assertTrue($this->projects->changeByModerator($id, 'theme', 'maintainer', TRUE));
+    $this->assertTrue((bool) $this->projects->find($id)['verified']);
+    $this->assertArrayHasKey('themeautor', $this->container->get('dc_community.badges')->awardedMap($uid));
+    $this->assertTrue($this->projects->changeByModerator($id, 'theme', 'contributor', FALSE));
+    $this->assertFalse((bool) $this->projects->find($id)['verified']);
+    $this->assertCount(1, $this->projects->queue(FALSE));
+    $this->projects->removeById($id);
+    $this->assertNull($this->projects->find($id));
+  }
+
+  public function testTranslatorProfileGivesTierBadgesAfterModeration(): void {
+    $uid = (int) $this->user('uebersetzerin')->id();
+    $this->assertNull(Projects::parseLocalizeUrl('http://localize.drupal.org/user/1'));
+    foreach (['https://localize.drupal.org/user/abc', 'https://localize.drupal.org.evil.example/user/1', 'https://localize.drupal.org/user/0', 'https://x@localize.drupal.org/user/5', 'https://localize.drupal.org:8443/user/5', 'https://localize.drupal.org/node/5'] as $bad) {
+      $this->assertNull(Projects::parseLocalizeUrl($bad), $bad);
+    }
+    $this->assertSame('https://localize.drupal.org/user/213434', Projects::parseLocalizeUrl('https://localize.drupal.org/user/213434/')['url']);
+    $this->assertNotNull($this->projects->addTranslation($uid, 'https://example.org/user/1'));
+    $this->assertNull($this->projects->addTranslation($uid, 'https://localize.drupal.org/user/213434'));
+    $this->assertNotNull($this->projects->addTranslation($uid, 'https://localize.drupal.org/user/999'), 'nur ein Profil je Mitglied');
+    $row = $this->projects->list($uid)[0];
+    $this->assertSame(Projects::L10N, $row['kind']);
+    $this->assertFalse($this->projects->changeByOwner($uid, (int) $row['id'], 'module', 'maintainer'), 'Übersetzung lässt sich nicht umwidmen');
+    $this->assertArrayNotHasKey('uebersetzer', $this->container->get('dc_community.badges')->awardedMap($uid), 'ohne Bestätigung kein Abzeichen');
+    $this->projects->changeByModerator((int) $row['id'], 'module', 'maintainer', TRUE, 1500);
+    $this->assertSame(Projects::L10N, $this->projects->find((int) $row['id'])['kind']);
+    $this->assertSame(1500, (int) $this->projects->find((int) $row['id'])['amount']);
+    $map = $this->container->get('dc_community.badges')->awardedMap($uid);
+    $this->assertArrayHasKey('uebersetzer', $map);
+    $this->assertArrayHasKey('uebersetzer_silber', $map);
+    $this->assertArrayNotHasKey('uebersetzer_gold', $map);
+    $this->assertArrayNotHasKey('modulautor', $map, 'kein Modul-Abzeichen durch die Übersetzung');
+    $this->projects->changeByModerator((int) $row['id'], '', '', TRUE, 120000);
+    $this->assertArrayHasKey('uebersetzer_gold', $this->container->get('dc_community.badges')->awardedMap($uid));
+    $this->assertCount(1, $this->projects->queue(FALSE, ['kind' => Projects::L10N]));
+    $this->assertCount(0, $this->projects->queue(FALSE, ['kind' => 'module']));
+  }
+
+  public function testModerationAndMemberFormsBuildForProjectsAndTranslations(): void {
+    $user = $this->user('formen');
+    $uid = (int) $user->id();
+    $this->projects->add($uid, 'https://www.drupal.org/project/views', 'module', 'maintainer');
+    $this->projects->addTranslation($uid, 'https://localize.drupal.org/user/213434');
+    $rows = $this->projects->list($uid);
+    $builder = $this->container->get('form_builder');
+    foreach ($rows as $row) {
+      $form = $builder->getForm(\Drupal\dc_community\Form\ProjectEditForm::class, (int) $row['id']);
+      $this->assertArrayHasKey('verified', $form);
+      $this->assertSame($row['kind'] === Projects::L10N, isset($form['amount']));
+    }
+    $member = $builder->getForm(\Drupal\dc_community\Form\DrupalOrgForm::class, $user);
+    $this->assertArrayHasKey('l10n', $member);
+    $this->assertCount(2, array_filter(array_keys($member['projects']), 'is_int'));
+    $page = \Drupal\dc_community\Controller\ProjectsReviewController::create($this->container)->page();
+    $this->assertArrayHasKey('review', $page);
+    $this->assertArrayHasKey('filter', $page);
+  }
+
+  public function testQueueFilters(): void {
+    $a = (int) $this->user('anna')->id();
+    $b = (int) $this->user('bernd')->id();
+    $this->projects->add($a, 'https://www.drupal.org/project/alpha_mod', 'module', 'maintainer');
+    $this->projects->add($a, 'https://www.drupal.org/project/alpha_theme', 'theme', 'contributor');
+    $this->projects->add($b, 'https://www.drupal.org/project/beta_mod', 'module', 'contributor');
+    $this->projects->verify((int) $this->projects->list($a)[0]['id']);
+    $titles = static fn (array $rows): array => array_column($rows, 'title');
+    $this->assertCount(3, $this->projects->queue(FALSE, []));
+    $this->assertSame(['alpha_mod'], $titles($this->projects->queue(FALSE, ['status' => 'bestaetigt'])));
+    $this->assertCount(2, $this->projects->queue(FALSE, ['status' => 'offen']));
+    $this->assertEqualsCanonicalizing(['alpha_mod', 'beta_mod'], $titles($this->projects->queue(FALSE, ['kind' => 'module'])));
+    $this->assertSame(['beta_mod'], $titles($this->projects->queue(FALSE, ['kind' => 'module', 'role' => 'contributor'])));
+    $this->assertEqualsCanonicalizing(['alpha_mod', 'alpha_theme'], $titles($this->projects->queue(FALSE, ['q' => 'anna'])));
+    $this->assertSame(['beta_mod'], $titles($this->projects->queue(FALSE, ['q' => 'beta'])));
+    $this->assertCount(3, $this->projects->queue(FALSE, ['kind' => 'unbekannt', 'status' => 'quatsch']), 'ungültige Filter werden ignoriert');
+    $this->assertSame([], $this->projects->queue(FALSE, ['q' => '%']), 'Platzhalter werden nicht als solche gedeutet');
+  }
+
   public function testLimitAndRemoveAreScopedToOwner(): void {
     $a = (int) $this->user('a1')->id();
     $b = (int) $this->user('b1')->id();

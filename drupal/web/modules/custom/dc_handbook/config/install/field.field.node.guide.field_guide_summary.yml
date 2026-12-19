@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_guide_summary, node.type.guide]
+  module: [core]
+id: node.guide.field_guide_summary
+field_name: field_guide_summary
+entity_type: node
+bundle: guide
+label: 'Kurzfassung'
+description: 'Ein bis zwei Sätze für die Liste, höchstens 200 Zeichen.'
+required: true
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string

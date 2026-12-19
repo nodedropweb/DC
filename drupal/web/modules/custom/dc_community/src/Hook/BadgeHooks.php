@@ -19,7 +19,7 @@ use Drupal\votingapi\VoteInterface;
  */
 final class BadgeHooks {
 
-  private const NODE_TYPES = ['question', 'event', 'tender', 'faq'];
+  private const NODE_TYPES = ['question', 'event', 'tender', 'faq', 'guide'];
 
   public function __construct(private readonly BadgeEngine $engine) {}
 

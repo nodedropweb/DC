@@ -27,3 +27,9 @@
 .events-aside__actions .button { text-align: center; }
 .events-aside__empty { color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); }
 @media (prefers-reduced-motion: reduce) { .event-card { transition: none; } .event-card:hover { transform: none; } }
+.events__items--raster { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr)); gap: 1rem; }
+.events__items--liste { display: grid; gap: .6rem; }
+.events__items--liste .event-card { padding: .6rem 1rem; align-items: center; }
+.events__items--liste .event-card__title { margin: 0; }
+.events__items--liste .event-card__when, .events__items--liste .event-card__tags, .events__items--liste .event-card__line { display: inline; margin: 0 .6rem 0 0; }
+.events__items--liste .event-card__tags { display: inline-flex; }

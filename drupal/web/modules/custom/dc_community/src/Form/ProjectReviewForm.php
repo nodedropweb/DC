@@ -31,20 +31,24 @@ final class ProjectReviewForm extends FormBase {
    */
   public function buildForm(array $form, FormStateInterface $form_state): array {
     $options = [];
-    foreach ($this->projects->queue() as $r) {
+    $query = $this->getRequest()->query;
+    $filter = ['status' => (string) $query->get('status', 'alle'), 'kind' => (string) $query->get('kind', ''), 'role' => (string) $query->get('role', ''), 'q' => (string) $query->get('q', '')];
+    foreach ($this->projects->queue(FALSE, $filter) as $r) {
       $dname = $this->projects->username((int) $r['uid']);
       $options[$r['id']] = [
         'user' => $r['user_name'],
         'dorg' => $dname !== '' ? ['data' => ['#type' => 'link', '#title' => $dname, '#url' => \Drupal\Core\Url::fromUri(Projects::profileUrl($dname)), '#attributes' => ['rel' => 'noopener noreferrer', 'target' => '_blank']]] : '–',
         'project' => ['data' => ['#type' => 'link', '#title' => $r['title'], '#url' => \Drupal\Core\Url::fromUri($r['url']), '#attributes' => ['rel' => 'noopener noreferrer', 'target' => '_blank']]],
-        'kind' => Projects::KINDS[$r['kind']] ?? '',
+        'kind' => Projects::allKinds()[$r['kind']] ?? '',
         'role' => Projects::ROLES[$r['role']] ?? '',
+        'state' => $r['verified'] ? $this->t('bestätigt') : $this->t('wartet'),
+        'edit' => ['data' => ['#type' => 'link', '#title' => $this->t('Bearbeiten'), '#url' => \Drupal\Core\Url::fromRoute('dc_community.project_edit', ['project' => $r['id']])]],
       ];
     }
-    $form['intro'] = ['#markup' => '<p>' . $this->t('Prüfen Sie auf der Projektseite unter „Maintainers“, ob das Mitglied dort steht, und bestätigen Sie dann. Ein Maintainer eines Moduls oder Themes erhält dabei automatisch das passende Abzeichen.') . '</p>'];
+    $form['intro'] = ['#markup' => '<p>' . $this->t('Hier stehen alle angegebenen Projekte, offene zuerst. Mit „Bearbeiten“ ändern Sie Art, Rolle und Bestätigung oder entfernen ein Projekt. Prüfen Sie auf der Projektseite unter „Maintainers“, ob das Mitglied dort steht, und bestätigen Sie dann. Ein Maintainer eines Moduls oder Themes erhält dabei automatisch das passende Abzeichen.') . '</p>'];
     $form['items'] = [
-      '#type' => 'tableselect', '#options' => $options, '#empty' => $this->t('Es wartet nichts auf Bestätigung.'),
-      '#header' => ['user' => $this->t('Mitglied'), 'dorg' => $this->t('drupal.org'), 'project' => $this->t('Projekt'), 'kind' => $this->t('Art'), 'role' => $this->t('Rolle')],
+      '#type' => 'tableselect', '#options' => $options, '#empty' => $this->t('Keine Projekte zu diesem Filter.'),
+      '#header' => ['user' => $this->t('Mitglied'), 'dorg' => $this->t('drupal.org'), 'project' => $this->t('Projekt'), 'kind' => $this->t('Art'), 'role' => $this->t('Rolle'), 'state' => $this->t('Stand'), 'edit' => ''],
     ];
     if ($options) {
       $form['actions'] = ['#type' => 'actions'];
@@ -77,12 +81,8 @@ final class ProjectReviewForm extends FormBase {
   public function reject(array &$form, FormStateInterface $form_state): void {
     $n = 0;
     foreach (array_filter((array) $form_state->getValue('items')) as $id) {
-      foreach ($this->projects->queue() as $r) {
-        if ((int) $r['id'] === (int) $id) {
-          $this->projects->remove((int) $r['uid'], (int) $id);
-          $n++;
-        }
-      }
+      $this->projects->removeById((int) $id);
+      $n++;
     }
     $this->messenger()->addStatus($this->formatPlural($n, '1 Projekt entfernt.', '@count Projekte entfernt.'));
   }

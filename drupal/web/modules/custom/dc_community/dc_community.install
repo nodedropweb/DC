@@ -17,6 +17,7 @@ use Drupal\user\Entity\Role;
 function dc_community_install(): void {
   dc_community_install_fields();
   dc_community_grant_badge_permissions();
+  dc_community_place_add_block();
   dc_community_ensure_moderator_role();
 }
 
@@ -100,6 +101,7 @@ function dc_community_schema(): array {
         'role' => ['type' => 'varchar', 'length' => 16, 'not null' => TRUE],
         'verified' => ['type' => 'int', 'size' => 'tiny', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
         'verified_at' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0],
+        'amount' => ['type' => 'int', 'unsigned' => TRUE, 'not null' => TRUE, 'default' => 0, 'description' => 'Von der Moderation gesehene Zahl, z. B. freigegebene Übersetzungen.'],
       ],
       'primary key' => ['id'],
       'unique keys' => ['uid_url' => ['uid', 'url']],
@@ -141,4 +143,51 @@ function dc_community_update_10003(): string {
     $schema->createTable('dc_user_project', dc_community_schema()['dc_user_project']);
   }
   return 'Projekt-Tabelle angelegt.';
+}
+
+/**
+ * Legt den Block „Inhalt hinzufügen“ in der rechten Spalte an (wiederholbar).
+ *
+ * @return bool
+ *   TRUE, wenn der Block neu angelegt wurde.
+ */
+function dc_community_place_add_block(): bool {
+  if (!\Drupal::service('theme_handler')->themeExists('dc_theme') || \Drupal\block\Entity\Block::load('dc_theme_add_content')) {
+    return FALSE;
+  }
+  \Drupal\block\Entity\Block::create([
+    'id' => 'dc_theme_add_content',
+    'theme' => 'dc_theme',
+    'region' => 'sidebar_second',
+    'weight' => -5,
+    'plugin' => 'dc_community_add_content',
+    'settings' => ['id' => 'dc_community_add_content', 'label' => 'Inhalt hinzufügen', 'label_display' => 'visible', 'provider' => 'dc_community'],
+    'visibility' => [
+      'request_path' => [
+        'id' => 'request_path',
+        'negate' => TRUE,
+        'pages' => "/node/add/*\n/node/*/edit\n/node/*/delete\n/admin/*\n/user/login\n/user/register\n/user/password",
+      ],
+    ],
+  ])->save();
+  return TRUE;
+}
+
+/**
+ * Block „Inhalt hinzufügen“ für Angemeldete und Gäste.
+ */
+function dc_community_update_10004(): string {
+  return dc_community_place_add_block() ? 'Block „Inhalt hinzufügen“ angelegt.' : 'Block war schon da.';
+}
+
+/**
+ * Spalte für die Zahl freigegebener Übersetzungen (localize.drupal.org).
+ */
+function dc_community_update_10005(): string {
+  $schema = \Drupal::database()->schema();
+  if ($schema->tableExists('dc_user_project') && !$schema->fieldExists('dc_user_project', 'amount')) {
+    $schema->addField('dc_user_project', 'amount', dc_community_schema()['dc_user_project']['fields']['amount']);
+    return 'Spalte amount angelegt.';
+  }
+  return 'Nichts zu tun.';
 }

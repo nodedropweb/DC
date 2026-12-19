@@ -56,3 +56,5 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0049](0049-loesung-gelost-und-hilfreich.md) | Lösung, „gelöst“ und „hilfreich“ mit Moderation | akzeptiert (Dev) |
 | [0050](0050-darstellung-farbschemas-und-einstellungen.md) | Weitere Farbschemas, Darstellungsoptionen und Druckansicht | akzeptiert (Dev) |
 | [0051](0051-abzeichen-nach-discourse-vorbild.md) | Abzeichen nach Discourse-Vorbild, drupal.org-Angaben, Mini-Profil | akzeptiert (Dev) |
+| [0052](0052-handbuch-pruefungen-und-beitragen.md) | Handbuch mit Medienlinks, Prüfungen und „Inhalt hinzufügen“ | akzeptiert (Dev) |
+| [0053](0053-termine-von-drupical.md) | Deutsche Termine von Drupical übernehmen | akzeptiert (Dev) |

@@ -1,0 +1,19 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_guide_media, node.type.guide]
+  module: [link]
+id: node.guide.field_guide_media
+field_name: field_guide_media
+entity_type: node
+bundle: guide
+label: 'Videos und Bilder (nur Links)'
+description: 'YouTube-Links oder https-Links direkt auf eine Bilddatei (png, jpg, webp, gif). Nichts wird hochgeladen; Besucher laden Videos und Bilder erst nach einem Klick vom jeweiligen Anbieter.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings:
+  link_type: 16
+  title: 1
+field_type: link

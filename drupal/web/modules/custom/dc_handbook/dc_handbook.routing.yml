@@ -1,0 +1,14 @@
+dc_handbook.list:
+  path: '/handbuch'
+  defaults:
+    _controller: 'Drupal\dc_handbook\Controller\HandbookController::page'
+    _title: 'Handbuch'
+  requirements:
+    _permission: 'access content'
+dc_handbook.review:
+  path: '/handbuch/pruefen'
+  defaults:
+    _form: 'Drupal\dc_handbook\Form\GuideReviewForm'
+    _title: 'Handbuch-Beiträge prüfen'
+  requirements:
+    _permission: 'review guides'

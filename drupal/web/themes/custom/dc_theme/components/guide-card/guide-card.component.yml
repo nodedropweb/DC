@@ -1,0 +1,20 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Handbuch-Karte
+status: stable
+description: 'Ein Handbuch-Beitrag in der Liste: Thema, Titel, Kurzfassung, Autor, Datum, Versionen.'
+props:
+  type: object
+  required: [title, url]
+  properties:
+    title: {type: string}
+    url: {type: string}
+    summary: {type: string, default: ''}
+    topic: {type: string, default: ''}
+    versions: {type: string, default: ''}
+    author: {type: string, default: ''}
+    date: {type: string, default: ''}
+    media: {type: integer, default: 0}
+libraryOverrides:
+  css:
+    component:
+      guide-card.css: {}

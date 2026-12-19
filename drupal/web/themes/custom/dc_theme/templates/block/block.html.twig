@@ -1,0 +1,8 @@
+{#
+  Block als beschriftete Karte. Die Gestaltung steht in css/modern.css (.dc-block).
+#}
+{% set dc_block_class = 'dc-block dc-block--' ~ plugin_id|clean_class %}
+<section{{ attributes.addClass(dc_block_class) }}>
+  {% if label %}<h2{{ title_attributes.addClass('dc-block__title') }}>{{ label }}</h2>{% endif %}
+  <div{{ content_attributes.addClass('dc-block__body') }}>{{ content }}</div>
+</section>

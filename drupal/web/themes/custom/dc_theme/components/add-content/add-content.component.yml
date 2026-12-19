@@ -1,0 +1,22 @@
+$schema: https://git.drupalcode.org/project/drupal/-/raw/HEAD/core/assets/schemas/v1/metadata.schema.json
+name: Inhalt hinzufügen
+status: stable
+description: 'Knöpfe zum Beitragen für Angemeldete; Gäste bekommen eine Einladung zum Anmelden.'
+props:
+  type: object
+  properties:
+    items:
+      type: array
+      default: []
+      items:
+        type: object
+        properties:
+          label: {type: string}
+          icon: {type: string}
+          url: {type: string}
+    login_url: {type: string, default: ''}
+    register_url: {type: string, default: ''}
+libraryOverrides:
+  css:
+    component:
+      add-content.css: {}

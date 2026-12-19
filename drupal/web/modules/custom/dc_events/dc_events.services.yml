@@ -2,5 +2,12 @@ services:
   dc_events.events:
     class: Drupal\dc_events\Events
     arguments: ['@entity_type.manager', '@date.formatter']
+  dc_events.drupical:
+    class: Drupal\dc_events\Drupical
+    arguments: ['@http_client', '@entity_type.manager', '@config.factory', '@logger.channel.dc_events']
+  logger.channel.dc_events:
+    parent: logger.channel_base
+    arguments: ['dc_events']
   Drupal\dc_events\Hook\EventHooks:
     class: Drupal\dc_events\Hook\EventHooks
+    arguments: ['@dc_events.drupical', '@state', '@config.factory']

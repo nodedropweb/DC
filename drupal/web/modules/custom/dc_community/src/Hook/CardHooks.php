@@ -51,7 +51,7 @@ final class CardHooks {
         'username' => $name,
         'profile_url' => $name !== '' ? Projects::profileUrl($name) : '',
         'projects' => array_map(static fn (array $r): array => [
-          'title' => $r['title'], 'url' => $r['url'], 'kind' => Projects::KINDS[$r['kind']] ?? '', 'role' => Projects::ROLES[$r['role']] ?? '', 'verified' => (bool) $r['verified'],
+          'title' => $r['title'], 'url' => $r['url'], 'kind' => Projects::allKinds()[$r['kind']] ?? '', 'role' => Projects::ROLES[$r['role']] ?? '', 'verified' => (bool) $r['verified'],
         ], $list),
       ],
       '#weight' => -9,

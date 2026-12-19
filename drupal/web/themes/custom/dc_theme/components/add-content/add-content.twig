@@ -1,0 +1,10 @@
+<div class="add-content">
+  {% if items %}
+    <ul class="add-content__list">
+      {% for i in items %}<li><a class="add-content__link" href="{{ i.url }}"><span class="add-content__icon" aria-hidden="true">{{ i.icon|default('+') }}</span><span class="add-content__label">{{ i.label }}</span><span class="add-content__go" aria-hidden="true">›</span></a></li>{% endfor %}
+    </ul>
+  {% else %}
+    <p class="add-content__hint">{{ 'Melden Sie sich an, um Fragen zu stellen, Tipps einzureichen und Veranstaltungen einzutragen.'|t }}</p>
+    <p class="add-content__row">{% if login_url %}<a class="button" href="{{ login_url }}">{{ 'Anmelden'|t }}</a>{% endif %}{% if register_url %}<a href="{{ register_url }}">{{ 'Registrieren'|t }}</a>{% endif %}</p>
+  {% endif %}
+</div>

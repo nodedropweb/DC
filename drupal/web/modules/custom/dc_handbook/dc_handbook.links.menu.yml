@@ -1,0 +1,5 @@
+dc_handbook.list:
+  title: Handbuch
+  route_name: dc_handbook.list
+  menu_name: main
+  weight: 52

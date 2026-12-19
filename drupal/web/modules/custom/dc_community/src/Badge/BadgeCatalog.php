@@ -24,7 +24,7 @@ final class BadgeCatalog {
     'special' => 'Drupal-Beitrag (von der Moderation verliehen)',
   ];
 
-  public const METRICS = ['profile_complete', 'questions', 'answers', 'posts', 'up_given', 'up_received', 'answers_with_code', 'posts_with_link', 'events', 'tenders', 'faq', 'accepted', 'posts_liked', 'posts_liked2', 'posts_liked5', 'best_answer_up', 'best_question_answers', 'days', 'reputation'];
+  public const METRICS = ['profile_complete', 'questions', 'answers', 'posts', 'up_given', 'up_received', 'answers_with_code', 'posts_with_link', 'events', 'tenders', 'faq', 'guides', 'accepted', 'posts_liked', 'posts_liked2', 'posts_liked5', 'best_answer_up', 'best_question_answers', 'days', 'reputation'];
 
   /**
    * @return array<string, array{label:string, description:string, type:int, group:string, kind:string, rule:list<array{0:string,1:int}>, glyph:string}>
@@ -114,11 +114,11 @@ final class BadgeCatalog {
       ],
       'handbuch' => [
         'label' => 'Handbuch-Autor',
-        'description' => 'Hat einen Eintrag für FAQ und Handbuch geschrieben.',
+        'description' => 'Hat einen Beitrag im Handbuch veröffentlicht.',
         'type' => 3,
         'group' => 'start',
         'kind' => 'rule',
-        'rule' => [['faq', 1]],
+        'rule' => [['guides', 1]],
         'glyph' => 'book',
       ],
       'willkommen' => [
@@ -348,8 +348,26 @@ final class BadgeCatalog {
       ],
       'uebersetzer' => [
         'label' => 'Übersetzer',
-        'description' => 'Hat Drupal oder die Dokumentation übersetzt.',
+        'description' => 'Hat Übersetzungen auf localize.drupal.org freigegeben bekommen (Moderation bestätigt das Profil).',
         'type' => 3,
+        'group' => 'special',
+        'kind' => 'manual',
+        'rule' => [],
+        'glyph' => 'globe',
+      ],
+      'uebersetzer_silber' => [
+        'label' => 'Übersetzer (Silber)',
+        'description' => 'Hat mindestens 1 000 Übersetzungen auf localize.drupal.org freigegeben bekommen.',
+        'type' => 2,
+        'group' => 'special',
+        'kind' => 'manual',
+        'rule' => [],
+        'glyph' => 'globe',
+      ],
+      'uebersetzer_gold' => [
+        'label' => 'Übersetzer (Gold)',
+        'description' => 'Hat mindestens 10 000 Übersetzungen auf localize.drupal.org freigegeben bekommen.',
+        'type' => 1,
         'group' => 'special',
         'kind' => 'manual',
         'rule' => [],

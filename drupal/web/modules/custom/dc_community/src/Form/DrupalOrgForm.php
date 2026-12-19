@@ -47,16 +47,36 @@ final class DrupalOrgForm extends FormBase {
     ];
     $list = $this->projects->list($uid);
     if ($list) {
-      $options = [];
+      $form['projects'] = [
+        '#type' => 'table', '#tree' => TRUE, '#caption' => $this->t('Meine Projekte'),
+        '#header' => [$this->t('Projekt'), $this->t('Art'), $this->t('Rolle'), $this->t('Stand'), $this->t('Entfernen')],
+      ];
       foreach ($list as $row) {
-        $options[$row['id']] = $row['title'] . ' · ' . (Projects::KINDS[$row['kind']] ?? '') . ' · ' . (Projects::ROLES[$row['role']] ?? '') . ' · ' . ($row['verified'] ? $this->t('bestätigt') : $this->t('wartet auf Bestätigung'));
+        $id = (int) $row['id'];
+        $form['projects'][$id]['title'] = ['#type' => 'link', '#title' => $row['title'], '#url' => \Drupal\Core\Url::fromUri($row['url']), '#attributes' => ['rel' => 'noopener noreferrer']];
+        if ($row['kind'] === Projects::L10N) {
+          $form['projects'][$id]['kind'] = ['#markup' => $this->t('Übersetzung')];
+          $form['projects'][$id]['role'] = ['#markup' => '–'];
+        }
+        else {
+          $form['projects'][$id]['kind'] = ['#type' => 'select', '#title' => $this->t('Art'), '#title_display' => 'invisible', '#options' => Projects::KINDS, '#default_value' => $row['kind']];
+          $form['projects'][$id]['role'] = ['#type' => 'select', '#title' => $this->t('Rolle'), '#title_display' => 'invisible', '#options' => Projects::ROLES, '#default_value' => $row['role']];
+        }
+        $state = $row['verified'] ? $this->t('bestätigt') : $this->t('wartet auf Bestätigung');
+        $form['projects'][$id]['state'] = ['#markup' => ($row['kind'] === Projects::L10N && $row['verified'] && (int) $row['amount'] > 0) ? $this->t('bestätigt (@n Übersetzungen)', ['@n' => number_format((int) $row['amount'], 0, ',', '.')]) : $state];
+        $form['projects'][$id]['remove'] = ['#type' => 'checkbox', '#title' => $this->t('Entfernen'), '#title_display' => 'invisible'];
       }
-      $form['remove'] = ['#type' => 'checkboxes', '#title' => $this->t('Meine Projekte (zum Entfernen ankreuzen)'), '#options' => $options];
+      $form['projects_note'] = ['#markup' => '<p><small>' . $this->t('Ändern Sie Art oder Rolle, muss die Moderation das Projekt erneut bestätigen. Schon vergebene Abzeichen entzieht bei Bedarf die Moderation.') . '</small></p>'];
     }
     $form['add'] = ['#type' => 'details', '#title' => $this->t('Projekt hinzufügen'), '#open' => !$list];
     $form['add']['url'] = ['#type' => 'url', '#title' => $this->t('Adresse des Projekts'), '#description' => $this->t('Zum Beispiel https://www.drupal.org/project/views; Adressen von classic.drupal.org sind ebenfalls möglich.'), '#maxlength' => 255];
     $form['add']['kind'] = ['#type' => 'select', '#title' => $this->t('Art'), '#options' => Projects::KINDS];
     $form['add']['role'] = ['#type' => 'select', '#title' => $this->t('Meine Rolle'), '#options' => Projects::ROLES];
+    $form['l10n'] = ['#type' => 'details', '#title' => $this->t('Übersetzer-Profil (localize.drupal.org)'), '#open' => FALSE];
+    $form['l10n']['l10n_url'] = [
+      '#type' => 'url', '#title' => $this->t('Adresse Ihres Profils'), '#maxlength' => 255,
+      '#description' => $this->t('Zum Beispiel https://localize.drupal.org/user/123456. Die Moderation prüft, dass das Profil Ihnen gehört, und trägt die Zahl Ihrer freigegebenen Übersetzungen ein. Daraus ergeben sich die Abzeichen Übersetzer (ab 1), Silber (ab 1 000) und Gold (ab 10 000). Es wird nichts automatisch abgerufen.'),
+    ];
     $mine = [];
     foreach ($this->badges->forUser($uid, FALSE) as $b) {
       $mine[$b['id']] = $b['label'];
@@ -85,6 +105,10 @@ final class DrupalOrgForm extends FormBase {
     if ($url !== '' && !Projects::parseProjectUrl($url)) {
       $form_state->setErrorByName('url', $this->t('Bitte eine Projektadresse der Form https://www.drupal.org/project/name angeben.'));
     }
+    $l10n = trim((string) $form_state->getValue('l10n_url'));
+    if ($l10n !== '' && !Projects::parseLocalizeUrl($l10n)) {
+      $form_state->setErrorByName('l10n_url', $this->t('Bitte eine Adresse der Form https://localize.drupal.org/user/123456 angeben.'));
+    }
   }
 
   /**
@@ -93,8 +117,13 @@ final class DrupalOrgForm extends FormBase {
   public function submitForm(array &$form, FormStateInterface $form_state): void {
     $uid = (int) $form_state->get('uid');
     $this->projects->setUsername($uid, (string) $form_state->getValue('username'));
-    foreach (array_filter((array) $form_state->getValue('remove')) as $id) {
-      $this->projects->remove($uid, (int) $id);
+    foreach ((array) $form_state->getValue('projects') as $id => $values) {
+      if (!empty($values['remove'])) {
+        $this->projects->remove($uid, (int) $id);
+      }
+      elseif ($this->projects->changeByOwner($uid, (int) $id, (string) ($values['kind'] ?? ''), (string) ($values['role'] ?? ''))) {
+        $this->messenger()->addStatus($this->t('Das Projekt wurde geändert und wartet erneut auf Bestätigung.'));
+      }
     }
     $url = trim((string) $form_state->getValue('url'));
     if ($url !== '') {
@@ -104,6 +133,16 @@ final class DrupalOrgForm extends FormBase {
       }
       else {
         $this->messenger()->addStatus($this->t('Das Projekt wurde eingetragen und wartet auf Bestätigung durch die Moderation.'));
+      }
+    }
+    $l10n = trim((string) $form_state->getValue('l10n_url'));
+    if ($l10n !== '') {
+      $error = $this->projects->addTranslation($uid, $l10n);
+      if ($error) {
+        $this->messenger()->addError($this->t($error));
+      }
+      else {
+        $this->messenger()->addStatus($this->t('Ihr Übersetzer-Profil wurde eingetragen und wartet auf Bestätigung durch die Moderation.'));
       }
     }
     if ($form_state->hasValue('hidden')) {

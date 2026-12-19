@@ -1,0 +1,18 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_guide_topic, node.type.guide]
+  module: [options]
+id: node.guide.field_guide_topic
+field_name: field_guide_topic
+entity_type: node
+bundle: guide
+label: 'Thema'
+description: 'Wohin gehört der Beitrag?'
+required: true
+translatable: false
+default_value:
+  - {value: tipps}
+default_value_callback: ''
+settings: {  }
+field_type: list_string
