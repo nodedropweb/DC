@@ -1,0 +1,16 @@
+langcode: de
+status: true
+dependencies:
+  module: [node, text]
+id: node.field_news_body
+field_name: field_news_body
+entity_type: node
+type: text_long
+module: text
+cardinality: 1
+translatable: true
+settings: {  }
+locked: false
+persist_with_no_fields: false
+indexes: {  }
+custom_storage: false

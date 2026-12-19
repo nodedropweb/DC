@@ -1,0 +1,44 @@
+<?php
+
+/**
+ * @file
+ * Installation von dc_news: Rolle und Blöcke.
+ */
+
+declare(strict_types=1);
+
+use Drupal\block\Entity\Block;
+
+/**
+ * Implements hook_install().
+ */
+function dc_news_install(): void {
+  foreach (['dc_theme', 'dc_eu'] as $theme) {
+    if (!\Drupal::service('theme_handler')->themeExists($theme)) {
+      continue;
+    }
+    dc_news_place_block($theme, 'dc_news_top', 'highlighted', 'Aktuelles rund um Drupal', ['request_path' => ['id' => 'request_path', 'negate' => FALSE, 'pages' => "<front>\n/fragen"]]);
+    dc_news_place_block($theme, 'dc_news_security', 'sidebar_second', 'Drupal-Sicherheit', ['request_path' => ['id' => 'request_path', 'negate' => TRUE, 'pages' => "/node/add/*\n/node/*/edit\n/node/*/delete\n/admin/*\n/user/*"]]);
+  }
+}
+
+/**
+ * Legt einen Block an, falls er fehlt.
+ *
+ * @param array<string,mixed> $visibility
+ */
+function dc_news_place_block(string $theme, string $plugin, string $region, string $label, array $visibility): void {
+  $id = $theme . '_' . $plugin;
+  if (Block::load($id)) {
+    return;
+  }
+  Block::create([
+    'id' => $id,
+    'theme' => $theme,
+    'region' => $region,
+    'weight' => -5,
+    'plugin' => $plugin,
+    'settings' => ['id' => $plugin, 'label' => $label, 'label_display' => 'visible', 'provider' => 'dc_news'],
+    'visibility' => $visibility,
+  ])->save();
+}

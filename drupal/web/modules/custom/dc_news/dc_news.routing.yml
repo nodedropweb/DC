@@ -1,0 +1,7 @@
+dc_news.list:
+  path: '/neuigkeiten'
+  defaults:
+    _controller: '\Drupal\dc_news\Controller\NewsController::list'
+    _title: 'Neuigkeiten'
+  requirements:
+    _permission: 'access content'

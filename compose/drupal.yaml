@@ -47,6 +47,8 @@ services:
       REDIS_HOST: redis
       MATRIX_API_URL: http://synapse:8008
       MATRIX_SERVER_NAME: ${MATRIX_SERVER_NAME}
+      MATRIX_HOST: ${MATRIX_HOST}
+      CHAT_HOST: ${CHAT_HOST:-chat.localhost}
       DRUPAL_HOST: ${DRUPAL_HOST}
     secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_oidc_client_secret, synapse_as_token]
     volumes:
@@ -81,6 +83,8 @@ services:
       REDIS_HOST: redis
       MATRIX_API_URL: http://synapse:8008
       MATRIX_SERVER_NAME: ${MATRIX_SERVER_NAME}
+      MATRIX_HOST: ${MATRIX_HOST}
+      CHAT_HOST: ${CHAT_HOST:-chat.localhost}
     secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_as_token]
     volumes:
       - ./drupal:/opt/drupal

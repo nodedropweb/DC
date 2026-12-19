@@ -14,6 +14,8 @@ x-php-env: &php-env
   REDIS_HOST: redis
   MATRIX_API_URL: http://synapse:8008
   MATRIX_SERVER_NAME: ${MATRIX_SERVER_NAME}
+  MATRIX_HOST: ${MATRIX_HOST}
+  CHAT_HOST: ${CHAT_HOST:-chat.localhost}
   DRUPAL_HOST: ${DRUPAL_HOST}
   DC_SLOT: ${SLOT:?SLOT fehlt (blue oder green)}
   DC_RELEASE: ${RELEASE:?RELEASE fehlt}

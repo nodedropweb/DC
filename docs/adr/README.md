@@ -66,3 +66,6 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0059](0059-theme-dc-eu.md) | Theme dc_eu im Aussehen von drupal.de (themekit aus la_eu) | akzeptiert (Dev) |
 | [0060](0060-comment-mover-release-und-deutsch.md) | Comment Mover im Release-Image (git in der Bauphase) und auf Deutsch | akzeptiert (Dev) |
 | [0061](0061-abzeichen-sammelvergabe.md) | Abzeichen an viele Mitglieder auf einmal verleihen und entziehen (ohne VBO) | akzeptiert (Dev) |
+| [0062](0062-neuigkeiten-versionen-sicherheit.md) | Neuigkeiten, Versionen und Sicherheitsmeldungen | akzeptiert |
+| [0063](0063-synapse-aktuell-und-verwaltung.md) | Synapse aktuell halten und verwalten | akzeptiert |
+| [0064](0064-eigene-chat-oberflaeche.md) | Eigene Chat-Oberfläche (Element Web) | akzeptiert |

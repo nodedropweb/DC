@@ -19,9 +19,24 @@ services:
       interval: 10s
       retries: 5
 
+  # Eigene Chat-Oberfläche (ADR-0064): Anmeldung nur über Drupal Center, keine Fremddienste.
+  element:
+    profiles: [matrix]
+    image: ${ELEMENT_IMAGE:-vectorim/element-web:v1.12.38}
+    restart: unless-stopped
+    environment:
+      MATRIX_SERVER_NAME: ${MATRIX_SERVER_NAME}
+      MATRIX_HOST: ${MATRIX_HOST}
+    volumes:
+      - ./docker/element/config.json.tpl:/config.json.tpl:ro
+      - ./docker/element/render-config.sh:/docker-entrypoint.d/25-dc-config.sh:ro
+    networks: [edge]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+
   synapse:
     profiles: [matrix]
-    image: ${SYNAPSE_IMAGE:-matrixdotorg/synapse:v1.120.0}
+    image: ${SYNAPSE_IMAGE:-matrixdotorg/synapse:v1.167.1}
     restart: unless-stopped
     depends_on:
       synapse-db: { condition: service_healthy }
@@ -30,6 +45,7 @@ services:
       MATRIX_SERVER_NAME: ${MATRIX_SERVER_NAME}
       MATRIX_HOST: ${MATRIX_HOST}
       DRUPAL_HOST: ${DRUPAL_HOST}
+      CHAT_HOST: ${CHAT_HOST:-chat.localhost}
     secrets:
       - synapse_db_password
       - synapse_registration_secret

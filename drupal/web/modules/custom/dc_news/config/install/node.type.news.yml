@@ -1,0 +1,12 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module: [dc_news]
+name: Neuigkeit
+type: news
+description: 'Ankündigungen und Artikel der Redaktion, erscheinen oben auf der Startseite.'
+help: ''
+new_revision: true
+preview_mode: 1
+display_submitted: true

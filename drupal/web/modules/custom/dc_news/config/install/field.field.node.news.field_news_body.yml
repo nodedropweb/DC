@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.node.field_news_body, node.type.news]
+  module: [text]
+id: node.news.field_news_body
+field_name: field_news_body
+entity_type: node
+bundle: news
+label: Text
+required: true
+translatable: true
+field_type: text_long
+description: ''
+default_value: []
+default_value_callback: ''
+settings: {  }

@@ -56,6 +56,10 @@ oidc_providers:
         display_name_template: "{{ user.preferred_username or user.name }}"
     allow_existing_users: false
 
+# Die eigene Chat-Oberfläche braucht keine Rückfrage nach dem Drupal-Login (ADR-0064).
+sso:
+  client_whitelist: ["https://__CHAT_HOST__/"]
+
 # --- Benachrichtigungs-Bot (Application Service, ADR-0012) ---
 app_service_config_files:
   - /run/synapse/appservice-dcbot.yaml

@@ -6,6 +6,7 @@ services:
     environment:
       DRUPAL_HOST: ${DRUPAL_HOST}
       MATRIX_HOST: ${MATRIX_HOST}
+      CHAT_HOST: ${CHAT_HOST:-chat.localhost}
     volumes:
       - ./docker/caddy/Caddyfile:/etc/caddy/Caddyfile:ro
       # Verzeichnis statt Einzeldatei, damit ein Austausch der Datei im Container ankommt (ADR-0038)

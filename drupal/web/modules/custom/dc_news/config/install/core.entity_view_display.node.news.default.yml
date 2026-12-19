@@ -1,0 +1,13 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.field.node.news.field_news_body, node.type.news]
+  module: [text, user]
+id: node.news.default
+targetEntityType: node
+bundle: news
+mode: default
+content:
+  field_news_body: { type: text_default, label: hidden, weight: 0, region: content, settings: {  }, third_party_settings: {  } }
+hidden:
+  links: false

@@ -1,0 +1,10 @@
+services:
+  logger.channel.dc_news:
+    parent: logger.channel_base
+    arguments: ['dc_news']
+  dc_news.feeds:
+    class: Drupal\dc_news\Feeds
+    arguments: ['@http_client', '@state', '@cache_tags.invalidator', '@logger.channel.dc_news']
+  Drupal\dc_news\Hook\NewsHooks:
+    class: Drupal\dc_news\Hook\NewsHooks
+    arguments: ['@dc_news.feeds', '@state']

@@ -1,0 +1,10 @@
+name: 'Drupal Center Neuigkeiten'
+type: module
+description: 'Aktuelle Drupal-Versionen, Sicherheitsmeldungen und eigene Artikel oben im Forum. Siehe ADR-0062.'
+package: Drupal Center
+core_version_requirement: ^11.5 || ^12
+dependencies:
+  - drupal:node
+  - drupal:field
+  - drupal:text
+  - drupal:block

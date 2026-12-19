@@ -1,0 +1,18 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.field.node.news.field_news_body, node.type.news]
+  module: [text]
+id: node.news.default
+targetEntityType: node
+bundle: news
+mode: default
+content:
+  title: { type: string_textfield, weight: 0, region: content, settings: { size: 60, placeholder: '' }, third_party_settings: {  } }
+  field_news_body: { type: text_textarea, weight: 1, region: content, settings: { rows: 10, placeholder: '' }, third_party_settings: {  } }
+  sticky: { type: boolean_checkbox, weight: 2, region: content, settings: { display_label: true }, third_party_settings: {  } }
+  status: { type: boolean_checkbox, weight: 3, region: content, settings: { display_label: true }, third_party_settings: {  } }
+hidden:
+  created: true
+  uid: true
+  promote: true

@@ -15,6 +15,7 @@ sed -e "s|__SERVER_NAME__|${MATRIX_SERVER_NAME}|g" \
     -e "s|__OIDC_SECRET__|$(rd synapse_oidc_client_secret)|g" \
     -e "s|__MATRIX_HOST__|${MATRIX_HOST}|g" \
     -e "s|__DRUPAL_HOST__|${DRUPAL_HOST}|g" \
+    -e "s|__CHAT_HOST__|${CHAT_HOST}|g" \
     /homeserver.yaml.tpl > "$CONF/homeserver.yaml"
 SERVER_RE=$(printf '%s' "$MATRIX_SERVER_NAME" | sed 's/\./\\./g')
 rm -f "$CONF/appservice-dcbot.yaml"

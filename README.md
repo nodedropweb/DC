@@ -120,6 +120,9 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-19 · Comment Mover: `git` in der Bauphase des Release-Images, deutsche Beschriftungen (Ausschneiden, Einfügen, Zwischenablage), Test; Übersetzungen von localize.drupal.org (Kern und Module) einmalig eingecheckt, unsere `de.po` gewinnt (ADR-0060).
 - [x] 2026-12-19 · Abzeichen: Sammelvergabe mit Suche und Filtern, Verleihen und Entziehen für viele Mitglieder und mehrere Abzeichen zugleich, Rückfrage, Mitgliederliste je Abzeichen (ADR-0061).
 - [x] 2026-12-19 · Abzeichen im Verwaltungsmenü (Personen und Konfiguration) mit Schaltflächen auf der Personen-Seite; „Verwaltung“ und „Abzeichen vergeben“ im Konto-Menü der Kopfzeile für berechtigte Konten (ADR-0061, Nachtrag).
+  - [x] 2026-12-19 · Neuigkeiten oben auf der Startseite: aktuelle Versionen, Sicherheitsmeldungen, Artikel der Redaktion (`dc_news`, ADR-0062); Systemanforderungen in `docs/systemanforderungen.md`
+  - [x] 2026-12-19 · Synapse auf 1.167.1 aktualisiert, Verwaltung beschrieben (ADR-0063)
+  - [x] 2026-12-19 · Eigene Chat-Oberfläche mit Anmeldung über Drupal Center, Knopf „Chat öffnen“ im Profil (ADR-0064)
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 

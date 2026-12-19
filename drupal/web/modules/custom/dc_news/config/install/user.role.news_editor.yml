@@ -1,0 +1,13 @@
+langcode: de
+status: true
+dependencies:
+  config: [node.type.news]
+  module: [node]
+id: news_editor
+label: Redaktion
+weight: 5
+is_admin: false
+permissions:
+  - 'create news content'
+  - 'delete any news content'
+  - 'edit any news content'
