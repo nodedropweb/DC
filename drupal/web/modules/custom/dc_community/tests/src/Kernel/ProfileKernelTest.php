@@ -95,14 +95,14 @@ final class ProfileKernelTest extends KernelTestBase {
     $answer->save();
 
     $html = $this->profile($author);
-    $this->assertStringContainsString('Erste Antwort', $html);
-    $this->assertStringNotContainsString('Problemlöser', $html);
+    $this->assertStringContainsString('Antwortgeber · Bronze', $html);
+    $this->assertStringNotContainsString('Problemlöser · Bronze', $html);
 
     $this->container->get('dc_community.voting')->cast($answer, $voter, 1);
     $this->assertMatchesRegularExpression('/<strong>10<\/strong>/', $this->profile($author), 'Ein Vote allein erhöht die angezeigte Reputation.');
     $this->container->get('dc_community.accepted_answer')->accept($question, $answer, $asker);
     $html = $this->profile($author);
-    $this->assertStringContainsString('Problemlöser', $html, 'Badge nach Akzeptierung (Cache wurde invalidiert).');
+    $this->assertStringContainsString('Problemlöser · Bronze', $html, 'Badge nach Akzeptierung (Cache wurde invalidiert).');
     $this->assertMatchesRegularExpression('/<strong>25<\/strong>/', $html, '10 (Upvote) + 15 (akzeptiert).');
   }
 

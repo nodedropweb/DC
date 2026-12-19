@@ -12,31 +12,54 @@ use PHPUnit\Framework\TestCase;
  */
 final class BadgeCalculatorTest extends TestCase {
 
-  private function ids(array $stats, int $rep): array {
-    return array_column((new BadgeCalculator())->earned($stats + ['up' => 0, 'down' => 0, 'accepted' => 0, 'answers' => 0], $rep), 'id');
+  private function earned(array $stats, int $rep = 0): array {
+    $all = $stats + ['up' => 0, 'down' => 0, 'accepted' => 0, 'answers' => 0, 'questions' => 0, 'days' => 0];
+    $out = [];
+    foreach ((new BadgeCalculator())->earned($all, $rep) as $b) {
+      $out[$b['id']] = $b['tier'];
+    }
+    return $out;
   }
 
-  public function testNewUserHasNoBadges(): void {
-    $this->assertSame([], $this->ids([], 0));
+  public function testNewUserHasNothing(): void {
+    $this->assertSame([], $this->earned([]));
   }
 
-  public function testFirstAnswerAndSolver(): void {
-    $this->assertSame(['first_answer'], $this->ids(['answers' => 1], 0));
-    $this->assertSame(['first_answer', 'problem_solver'], $this->ids(['answers' => 1, 'accepted' => 1], 15));
+  public function testTiersAtThresholds(): void {
+    $this->assertSame(['answers' => 1], $this->earned(['answers' => 1]));
+    $this->assertSame(['answers' => 1], $this->earned(['answers' => 24]));
+    $this->assertSame(['answers' => 2], $this->earned(['answers' => 25]));
+    $this->assertSame(['answers' => 3], $this->earned(['answers' => 1000]));
+    $this->assertArrayNotHasKey('recognition', $this->earned(['up' => 9]));
+    $this->assertSame(1, $this->earned(['up' => 10])['recognition']);
   }
 
-  public function testThresholds(): void {
-    $this->assertNotContains('helpful', $this->ids(['up' => 9], 90));
-    $this->assertContains('helpful', $this->ids(['up' => 10], 100));
-    $this->assertContains('respected', $this->ids([], 100));
-    $this->assertNotContains('respected', $this->ids([], 99));
-    $this->assertContains('expert', $this->ids(['accepted' => 10, 'answers' => 10], 150));
+  public function testReputationQuestionsAndLoyalty(): void {
+    $this->assertSame(1, $this->earned([], 100)['reputation']);
+    $this->assertArrayNotHasKey('reputation', $this->earned([], 99));
+    $this->assertSame(3, $this->earned([], 5000)['reputation']);
+    $this->assertSame(2, $this->earned(['questions' => 10])['questions']);
+    $this->assertSame(['loyalty' => 2], $this->earned(['days' => 400]));
   }
 
-  public function testBadgesCarryLabelAndDescription(): void {
-    $badge = (new BadgeCalculator())->earned(['up' => 0, 'down' => 0, 'accepted' => 1, 'answers' => 1], 15)[1];
-    $this->assertSame('Problemlöser', $badge['label']);
-    $this->assertNotSame('', $badge['description']);
+  public function testMissingStatsAreZero(): void {
+    $this->assertSame([], array_column((new BadgeCalculator())->earned([], 0), 'id'));
+  }
+
+  public function testBadgeCarriesLabelTierAndDescription(): void {
+    $badge = (new BadgeCalculator())->earned(['accepted' => 10], 0)[0];
+    $this->assertSame('solutions', $badge['id']);
+    $this->assertSame('Problemlöser · Silber', $badge['label']);
+    $this->assertSame('Silber – ab 10: akzeptierte Antworten', $badge['description']);
+  }
+
+  public function testProgressShowsNextGoal(): void {
+    $items = array_column((new BadgeCalculator())->progress(['answers' => 30], 0), NULL, 'id');
+    $this->assertSame(2, $items['answers']['level']);
+    $this->assertSame(100, $items['answers']['next']);
+    $this->assertTrue($items['answers']['tiers'][1]['reached']);
+    $this->assertFalse($items['answers']['tiers'][2]['reached']);
+    $this->assertNull((new BadgeCalculator())->progress(['answers' => 500], 0)[0]['next']);
   }
 
 }

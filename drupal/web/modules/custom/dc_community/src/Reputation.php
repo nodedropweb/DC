@@ -28,7 +28,7 @@ class Reputation {
   /**
    * Kennzahlen eines Nutzers (Grundlage für Reputation und Badges).
    *
-   * @return array{up:int,down:int,accepted:int,answers:int}
+   * @return array{up:int,down:int,accepted:int,answers:int,questions:int,days:int}
    */
   public function stats(int $uid): array {
     $votes = $this->database->select('votingapi_vote', 'v');
@@ -50,7 +50,16 @@ class Reputation {
       ->condition('c.uid', $uid)->condition('c.status', 1)
       ->condition('c.default_langcode', 1)->condition('c.entity_type', 'node');
 
+    $questions = $this->database->select('node_field_data', 'q')
+      ->condition('q.uid', $uid)->condition('q.type', 'question')
+      ->condition('q.status', 1)->condition('q.default_langcode', 1);
+    $created = (int) $this->database->select('users_field_data', 'u')
+      ->fields('u', ['created'])->condition('u.uid', $uid)->condition('u.default_langcode', 1)
+      ->execute()->fetchField();
+
     return [
+      'questions' => (int) $questions->countQuery()->execute()->fetchField(),
+      'days' => $created > 0 ? max(0, intdiv(\Drupal::time()->getRequestTime() - $created, 86400)) : 0,
       'up' => (int) ($row['up'] ?? 0),
       'down' => (int) ($row['down'] ?? 0),
       'accepted' => (int) $accepted->countQuery()->execute()->fetchField(),

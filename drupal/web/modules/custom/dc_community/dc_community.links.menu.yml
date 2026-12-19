@@ -1,0 +1,5 @@
+dc_community.achievements:
+  title: 'Erfolge'
+  route_name: dc_community.achievements
+  menu_name: main
+  weight: 5

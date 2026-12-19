@@ -51,3 +51,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0044](0044-comment-mover-und-grafiken.md) | Comment Mover für die Moderation, eigene Grafiken für Kategorien und Kopfbereich | akzeptiert (Dev) |
 | [0045](0045-codesprache-wie-in-obsidian.md) | Codesprache wie in Obsidian (```php) | akzeptiert (Dev) |
 | [0046](0046-farbschemas-und-kopfbereich.md) | Farbschema und Modus wählbar, Kopfbereich ohne Überlappung | akzeptiert (Dev) |
+| [0047](0047-erfolge-mit-stufen.md) | Erfolge mit drei Stufen (Bronze, Silber, Gold) | akzeptiert (Dev) |

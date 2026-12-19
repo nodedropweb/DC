@@ -35,3 +35,10 @@ dc_community.unaccept:
     parameters:
       comment:
         type: entity:comment
+dc_community.achievements:
+  path: '/erfolge'
+  defaults:
+    _controller: 'Drupal\dc_community\Controller\AchievementsController::page'
+    _title: 'Erfolge'
+  requirements:
+    _permission: 'access content'

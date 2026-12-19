@@ -139,10 +139,12 @@ final class CommunityHooks {
         'answers' => $stats['answers'],
         'accepted' => $stats['accepted'],
         'badges' => $this->badges->earned($stats, $score),
+        'overview_url' => Url::fromRoute('dc_community.achievements')->toString(),
       ],
       '#weight' => -10,
       '#cache' => [
         'tags' => [self::ALL_VOTES_TAG, 'comment_list', 'node_list', 'user:' . $user->id()],
+        'max-age' => 86400,
       ],
     ];
   }

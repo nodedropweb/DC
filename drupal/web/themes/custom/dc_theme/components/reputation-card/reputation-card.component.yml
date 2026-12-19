@@ -9,6 +9,7 @@ props:
     reputation: {type: integer, title: Reputation}
     answers: {type: integer, default: 0}
     accepted: {type: integer, default: 0}
+    overview_url: {type: string, default: ''}
     badges:
       type: array
       items:
@@ -18,6 +19,7 @@ props:
           id: {type: string}
           label: {type: string}
           description: {type: string}
+          tier: {type: integer}
 libraryOverrides:
   css:
     component:
