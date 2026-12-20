@@ -25,7 +25,6 @@ code:
     theme:
       css/code.css: {}
   js:
-    js/code-highlight.js: {attributes: {defer: true}}
   dependencies:
     - core/drupal
     - core/once

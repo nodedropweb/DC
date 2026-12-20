@@ -23,6 +23,28 @@ function dc_news_install(): void {
 }
 
 /**
+ * Neuigkeiten bekommen ein eigenes Textformat mit Bildern (news_html).
+ */
+function dc_news_update_11001(): void {
+  \Drupal::service('module_installer')->install(['file', 'editor', 'ckeditor5']);
+  $source = new \Drupal\Core\Config\FileStorage(__DIR__ . '/config/install');
+  $manager = \Drupal::entityTypeManager();
+  foreach (['filter_format' => 'filter.format.news_html', 'editor' => 'editor.editor.news_html'] as $type => $name) {
+    $data = $source->read($name);
+    if (!$manager->getStorage($type)->load($data['format'])) {
+      $manager->getStorage($type)->create($data)->save();
+    }
+  }
+  $manager->getStorage('user_role')->load('news_editor')?->grantPermission('use text format news_html')->save();
+  $manager->getStorage('field_config')->load('node.news.field_news_body')?->setSetting('allowed_formats', ['news_html'])->save();
+  $nodes = $manager->getStorage('node');
+  foreach ($nodes->loadMultiple($nodes->getQuery()->accessCheck(FALSE)->condition('type', 'news')->execute()) as $node) {
+    $node->get('field_news_body')->first()?->set('format', 'news_html');
+    $node->save();
+  }
+}
+
+/**
  * Legt einen Block an, falls er fehlt.
  *
  * @param array<string,mixed> $visibility

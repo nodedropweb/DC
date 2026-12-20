@@ -8,3 +8,6 @@ dependencies:
   - drupal:field
   - drupal:text
   - drupal:block
+  - drupal:file
+  - drupal:editor
+  - drupal:ckeditor5

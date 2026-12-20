@@ -57,15 +57,21 @@ function dc_theme_preprocess_page(array &$variables): void {
   }
   if ($account->isAuthenticated() && \Drupal::hasService('dc_bell.bell')) {
     $bell = \Drupal::service('dc_bell.bell');
-    $recent = [];
-    $unread = 0;
-    foreach ($bell->items($account) as $item) {
-      $unread += $item['seen'] ? 0 : 1;
-      if (count($recent) < 6) {
-        $recent[] = ['text' => $item['text'], 'icon' => $item['icon'], 'seen' => $item['seen'], 'url' => Url::fromRoute('dc_bell.open', ['id' => $item['id']])->toString()];
+    $streams = [
+      'bell' => [$bell::STREAM_MESSAGES, Url::fromRoute('dc_bell.all')->toString()],
+      'awards' => [$bell::STREAM_AWARDS, \Drupal::moduleHandler()->moduleExists('dc_community') ? Url::fromRoute('dc_community.badges')->toString() : Url::fromRoute('dc_bell.all')->toString()],
+    ];
+    foreach ($streams as $key => [$stream, $all_url]) {
+      $recent = [];
+      $unread = 0;
+      foreach ($bell->items($account, $bell::WINDOW, $stream) as $item) {
+        $unread += $item['seen'] ? 0 : 1;
+        if (count($recent) < 6) {
+          $recent[] = ['text' => $item['text'], 'icon' => $item['icon'], 'seen' => $item['seen'], 'url' => Url::fromRoute('dc_bell.open', ['id' => $item['id']])->toString()];
+        }
       }
+      $header[$key] = ['count' => $unread, 'items' => $recent, 'all_url' => $all_url];
     }
-    $header['bell'] = ['count' => $unread, 'items' => $recent, 'all_url' => Url::fromRoute('dc_bell.all')->toString()];
     $variables['#cache']['tags'][] = \Drupal\dc_bell\Bell::cacheTag((int) $account->id());
   }
   // Theme-Wahl im Menü "Design" (ADR-0072): nur, wenn das Modul und beide Themes da sind.

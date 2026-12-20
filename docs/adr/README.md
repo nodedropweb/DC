@@ -78,3 +78,5 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0071](0071-farbschema-legacy.md) | Farbschema „Legacy“ | akzeptiert (Dev) |
 | [0072](0072-theme-wahl.md) | Theme im Menü „Design“ wählbar | akzeptiert (Dev) |
 | [0073](0073-drupalde-brand.md) | „Drupal e.V.“ im Stil der Brand Guidelines | akzeptiert (Dev) |
+| [0074](0074-abzeichen-eigener-strom.md) | Abzeichen als eigener Strom neben der Glocke | akzeptiert (Dev) |
+| [0075](0075-highlight-js.md) | highlight.js über das Modul highlight_js, vom eigenen Server | akzeptiert (Dev) |

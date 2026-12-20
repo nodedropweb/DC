@@ -7,6 +7,7 @@
 {% set login_url = h.login_url|default(null) %}
 {% set search_url = h.search_url|default(null) %}
 {% set bell = h.bell|default(null) %}
+{% set awards = h.awards|default(null) %}
 {% set review_url = h.review_url|default(null) %}
 {% set review_count = h.review_count|default(0) %}
 {% set user_name = h.user_name|default(null) %}
@@ -45,6 +46,24 @@
               <p class="site-header__bell-empty">{{ 'Keine Benachrichtigungen.'|t }}</p>
             {% endif %}
             <a class="site-header__bell-all" href="{{ bell.all_url }}">{{ 'Alle ansehen'|t }}</a>
+          </div>
+        </details>
+      {% endif %}
+      {% if awards %}
+        <details class="site-header__bell site-header__awards{{ awards.count ? ' has-new' }}">
+          <summary class="site-header__bell-button" title="{{ 'Abzeichen'|t }}" aria-label="{{ awards.count ? 'Abzeichen, @count neu'|t({'@count': awards.count}) : 'Abzeichen'|t }}">
+            <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true" focusable="false"><g fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"><circle cx="12" cy="9" r="6"/><path d="M8.5 14 7 22l5-3 5 3-1.5-8"/></g></svg>
+            {% if awards.count %}<span class="site-header__count">{{ awards.count }} {{ 'neu'|t }}</span>{% endif %}
+          </summary>
+          <div class="site-header__bell-panel">
+            {% if awards.items %}
+              <ul class="site-header__bell-list">
+                {% for n in awards.items %}<li class="{{ n.seen ? 'is-seen' : 'is-new' }}"><a href="{{ n.url }}">{% if n.icon %}<img class="site-header__bell-icon" src="{{ n.icon }}" alt="" width="28" height="28" loading="lazy">{% endif %}<span>{{ n.text }}</span></a></li>{% endfor %}
+              </ul>
+            {% else %}
+              <p class="site-header__bell-empty">{{ 'Noch keine neuen Abzeichen.'|t }}</p>
+            {% endif %}
+            <a class="site-header__bell-all" href="{{ awards.all_url }}">{{ 'Alle Abzeichen ansehen'|t }}</a>
           </div>
         </details>
       {% endif %}

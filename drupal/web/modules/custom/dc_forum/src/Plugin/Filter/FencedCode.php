@@ -14,7 +14,7 @@ use Drupal\filter\Plugin\FilterInterface;
  * Sprache für Codeblöcke wie in Obsidian: ```php, Code, ``` oder „php“ in der ersten Zeile des Blocks.
  *
  * Läuft vor der HTML-Prüfung. Ergebnis ist <pre><code class="language-php">, das die
- * Hervorhebung im Theme (js/code-highlight.js) einfärbt (ADR-0045).
+ * Hervorhebung (highlight.js, Modul dc_highlight) einfärbt (ADR-0045, ADR-0075).
  */
 #[Filter(
   id: 'dc_forum_fenced_code',

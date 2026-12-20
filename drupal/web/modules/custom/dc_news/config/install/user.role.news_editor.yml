@@ -1,8 +1,8 @@
 langcode: de
 status: true
 dependencies:
-  config: [node.type.news]
-  module: [node]
+  config: [filter.format.news_html, node.type.news]
+  module: [filter, node]
 id: news_editor
 label: Redaktion
 weight: 5
@@ -11,3 +11,4 @@ permissions:
   - 'create news content'
   - 'delete any news content'
   - 'edit any news content'
+  - 'use text format news_html'

@@ -1,0 +1,23 @@
+<?php
+
+/**
+ * @file
+ * Installation von dc_highlight.
+ */
+
+declare(strict_types=1);
+
+use Drupal\dc_highlight\Hook\HighlightHooks;
+use Drupal\filter\Entity\FilterFormat;
+
+/**
+ * Implements hook_install().
+ */
+function dc_highlight_install(bool $is_syncing): void {
+  if ($is_syncing) {
+    return;
+  }
+  foreach (HighlightHooks::FORMATS as $id) {
+    FilterFormat::load($id)?->setFilterConfig('highlight_js', ['status' => TRUE, 'weight' => 100])->save();
+  }
+}

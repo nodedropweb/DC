@@ -5,7 +5,7 @@
 set -euo pipefail
 cd "$(dirname "$0")/.."
 D="docker compose exec -T php vendor/bin/drush"
-$D en block dc_de dc_forum dc_faq dc_profile -y
+$D en block dc_de dc_forum dc_faq dc_profile dc_highlight -y
 $D theme:install dc_theme -y
 $D config:set system.theme default dc_theme -y
 # Datenschutz: Das Update-Modul und der Sicherheitshinweis-Feed des Kerns fragen updates.drupal.org an. Beide aus.

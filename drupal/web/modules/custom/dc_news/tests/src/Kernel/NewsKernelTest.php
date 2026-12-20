@@ -24,7 +24,7 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 #[RunTestsInSeparateProcesses]
 final class NewsKernelTest extends KernelTestBase {
 
-  protected static $modules = ['system', 'user', 'field', 'text', 'filter', 'node', 'block', 'dc_news'];
+  protected static $modules = ['system', 'user', 'field', 'file', 'text', 'filter', 'editor', 'ckeditor5', 'node', 'block', 'dc_news'];
 
   protected function setUp(): void {
     parent::setUp();

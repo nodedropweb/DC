@@ -98,3 +98,8 @@
 /* "Design" als Palette statt Text; feste Größe, weil dc_eu jedes SVG auf 100 % setzt. */
 .site-header__look > summary.site-header__mode { display: inline-flex; align-items: center; gap: .2rem; padding: .35rem .55rem; line-height: 1; }
 .site-header__palette { width: 1.35rem; height: 1.35rem; flex: none; }
+
+/* Abzeichen als eigener Strom neben der Glocke; auffällig nur, wenn etwas neu ist (ADR-0074). */
+.site-header__awards svg { inline-size: 1.25rem; block-size: 1.25rem; flex: none; }
+.site-header__awards.has-new > .site-header__bell-button { border: 2px solid #b7791f; background: #ffe9b0; color: #4a3000; }
+.site-header__awards.has-new > .site-header__bell-button .site-header__count { background: #4a3000; color: #ffe9b0; }

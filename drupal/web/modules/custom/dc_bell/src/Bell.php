@@ -25,6 +25,10 @@ class Bell {
   /** So viele der neuesten Benachrichtigungen werden betrachtet. */
   public const WINDOW = 50;
 
+  /** Zwei getrennte Ströme in der Kopfzeile: Abzeichen und alles Übrige (ADR-0074). */
+  public const STREAM_AWARDS = 'awards';
+  public const STREAM_MESSAGES = 'messages';
+
   public function __construct(
     private readonly Connection $database,
     private readonly EntityTypeManagerInterface $entityTypeManager,
@@ -41,7 +45,7 @@ class Bell {
    *
    * @return list<array{id:int,seen:bool,kind:string,title:string,text:string,icon:string,created:int,url:string}>
    */
-  public function items(AccountInterface $account, int $limit = self::WINDOW): array {
+  public function items(AccountInterface $account, int $limit = self::WINDOW, ?string $stream = NULL): array {
     $uid = (int) $account->id();
     if ($uid === 0) {
       return [];
@@ -53,6 +57,10 @@ class Bell {
       ->condition($query->andConditionGroup()->condition('e.plugin', 'dc_badge')->condition('e.reference', 'dcbadge-' . $uid . '-%', 'LIKE'))
       ->condition($query->andConditionGroup()->condition('e.plugin', 'dc_note')->condition('e.reference', 'dcnote-' . $uid . '-%', 'LIKE'))
       ->condition($query->andConditionGroup()->condition('e.plugin', 'dc_question')->condition('e.reference', 'dcq-%', 'LIKE'));
+    // Je Strom ein eigenes Fenster: Viele Nachrichten verdrängen kein Abzeichen.
+    if ($stream !== NULL) {
+      $query->condition('e.plugin', 'dc_badge', $stream === self::STREAM_AWARDS ? '=' : '<>');
+    }
     $rows = $query->fields('n', ['id', 'seen', 'created'])->fields('e', ['reference', 'plugin', 'label'])
       ->condition('n.uid', $uid)->condition($or)
       ->orderBy('n.id', 'DESC')->range(0, self::WINDOW)->execute()->fetchAll();
@@ -208,15 +216,15 @@ class Bell {
     return ['kind' => 'reply', 'title' => $title, 'text' => $text, 'icon' => '', 'url' => $comment->permalink()->toString()];
   }
 
-  public function unreadCount(AccountInterface $account): int {
-    return count(array_filter($this->items($account), static fn (array $i): bool => !$i['seen']));
+  public function unreadCount(AccountInterface $account, ?string $stream = NULL): int {
+    return count(array_filter($this->items($account, self::WINDOW, $stream), static fn (array $i): bool => !$i['seen']));
   }
 
   /**
    * Markiert eine eigene Benachrichtigung als gelesen und liefert das Ziel (Adresse auf dieser Seite).
    */
   public function open(AccountInterface $account, int $id): ?string {
-    foreach ($this->items($account) as $item) {
+    foreach (array_merge($this->items($account), $this->items($account, self::WINDOW, self::STREAM_AWARDS)) as $item) {
       if ($item['id'] === $id) {
         $this->markSeen([$id], (int) $account->id());
         return $item['url'];
@@ -226,7 +234,8 @@ class Bell {
   }
 
   public function markAllSeen(AccountInterface $account): int {
-    $ids = array_column(array_filter($this->items($account), static fn (array $i): bool => !$i['seen']), 'id');
+    $all = array_merge($this->items($account), $this->items($account, self::WINDOW, self::STREAM_AWARDS));
+    $ids = array_values(array_unique(array_column(array_filter($all, static fn (array $i): bool => !$i['seen']), 'id')));
     $this->markSeen($ids, (int) $account->id());
     return count($ids);
   }

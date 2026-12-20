@@ -16,6 +16,7 @@ props:
     review_url: {type: string, default: ''}
     review_count: {type: integer, default: 0}
     layout: {type: object, description: 'Theme-Wahl: current, default, options (Name zu Bezeichnung).'}
+    awards: {type: object, description: 'Abzeichen getrennt von der Glocke: count (neu), items, all_url.'}
     bell: {type: object, description: 'Glocke: count (ungelesen), items (text, seen, url), all_url. Nur für angemeldete Mitglieder.'}
 slots:
   primary_nav:

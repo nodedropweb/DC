@@ -1,0 +1,8 @@
+name: 'Drupal Center Code-Hervorhebung'
+type: module
+description: 'Nutzt das Modul highlight_js, liefert highlight.js aber vom eigenen Server statt von einem CDN. Siehe ADR-0075.'
+package: Drupal Center
+core_version_requirement: ^11.5
+dependencies:
+  - drupal:filter
+  - highlight_js:highlight_js

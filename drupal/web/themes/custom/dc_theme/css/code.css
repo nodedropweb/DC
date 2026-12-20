@@ -21,24 +21,25 @@
 .dc-code pre { margin: 0; border: 0; border-radius: 0; background: transparent; line-height: 1.55; tab-size: 4; }
 .dc-code pre code { color: var(--dc-ink); }
 
-.dc-tok--comment { color: var(--dc-tok-comment); font-style: italic; }
-.dc-tok--string { color: var(--dc-tok-string); }
-.dc-tok--keyword { color: var(--dc-tok-keyword); }
-.dc-tok--number { color: var(--dc-tok-number); }
-.dc-tok--function { color: var(--dc-tok-function); }
-.dc-tok--variable { color: var(--dc-tok-variable); }
-.dc-tok--attr { color: var(--dc-tok-attr); }
-.dc-tok--tag { color: var(--dc-tok-tag); }
-.dc-tok--class { color: var(--dc-tok-class); }
-.dc-tok--constant { color: var(--dc-tok-constant); }
-.dc-tok--meta { color: var(--dc-tok-meta); }
-.dc-tok--punct { color: var(--dc-tok-punct); }
-.dc-tok--ins { color: var(--dc-tok-ins); background: color-mix(in srgb, var(--dc-tok-ins) 14%, transparent); }
-.dc-tok--del { color: var(--dc-tok-del); background: color-mix(in srgb, var(--dc-tok-del) 14%, transparent); }
+/* Klassen von highlight.js (ADR-0075) auf die Codefarben der Farbschemas. */
+.dc-code pre code.hljs { display: block; background: transparent; padding: 0; }
+pre code .hljs-comment, pre code .hljs-quote { color: var(--dc-tok-comment); font-style: italic; }
+pre code .hljs-string, pre code .hljs-regexp { color: var(--dc-tok-string); }
+pre code .hljs-keyword, pre code .hljs-selector-tag, pre code .hljs-doctag { color: var(--dc-tok-keyword); }
+pre code .hljs-number, pre code .hljs-symbol, pre code .hljs-bullet { color: var(--dc-tok-number); }
+pre code .hljs-title, pre code .hljs-section { color: var(--dc-tok-function); }
+pre code .hljs-variable, pre code .hljs-template-variable, pre code .hljs-params { color: var(--dc-tok-variable); }
+pre code .hljs-attr, pre code .hljs-attribute, pre code .hljs-property { color: var(--dc-tok-attr); }
+pre code .hljs-tag, pre code .hljs-name { color: var(--dc-tok-tag); }
+pre code .hljs-type, pre code .hljs-built_in, pre code .hljs-title.class_, pre code .hljs-selector-class, pre code .hljs-selector-id { color: var(--dc-tok-class); }
+pre code .hljs-literal { color: var(--dc-tok-constant); }
+pre code .hljs-meta { color: var(--dc-tok-meta); }
+pre code .hljs-punctuation, pre code .hljs-operator { color: var(--dc-tok-punct); }
+pre code .hljs-addition { color: var(--dc-tok-ins); background: color-mix(in srgb, var(--dc-tok-ins) 14%, transparent); }
+pre code .hljs-deletion { color: var(--dc-tok-del); background: color-mix(in srgb, var(--dc-tok-del) 14%, transparent); }
 
 @media (forced-colors: active) {
-  .dc-tok { color: inherit; background: none; }
-  .dc-tok--comment { font-style: italic; }
+  pre code [class^="hljs-"] { color: inherit; background: none; }
 }
 
 /* Farbschemas außer Dracula: Codefarben aus den Farben des Schemas */

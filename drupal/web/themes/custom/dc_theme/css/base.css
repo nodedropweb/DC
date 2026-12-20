@@ -93,3 +93,8 @@ textarea { font-family: var(--dc-font); }
 .dc-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 0 1.5rem; }
 .dc-cta .button { font-size: var(--dc-fs-lg); padding: .7rem 1.6rem; text-decoration: none; }
 .dc-cta__note { font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }
+
+/* Bilder im Text bleiben in ihrer Spalte. */
+.question__body img { max-width: 100%; height: auto; border-radius: 8px; }
+.question__body figure { margin: 1rem 0 1.5rem; }
+.question__body figcaption { font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }
