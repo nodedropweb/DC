@@ -75,3 +75,5 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0068](0068-anleitung-beim-fragen.md) | Anleitung beim Stellen einer Frage | akzeptiert |
 | [0069](0069-telegram-und-discord.md) | Telegram-Hinweise und Discord-Ankündigungen | akzeptiert (Dev) |
 | [0070](0070-type-tray-und-project-store.md) | Type Tray und Project Store | akzeptiert (Dev) |
+| [0071](0071-farbschema-legacy.md) | Farbschema „Legacy“ | akzeptiert (Dev) |
+| [0072](0072-theme-wahl.md) | Theme im Menü „Design“ wählbar | akzeptiert (Dev) |

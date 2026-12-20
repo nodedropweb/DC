@@ -29,6 +29,7 @@
       </form>
     {% endif %}
           <div class="site-header__account">
+      {% if h.layout|default(null) %}{% include '@dc_theme/includes/look-menu.html.twig' with {layout: h.layout, full: false} only %}{% endif %}
       {% if login_url %}<a class="site-header__link" href="{{ login_url }}">{{ 'Anmelden'|t }}</a>{% endif %}
       {% if bell %}
         <details class="site-header__bell">
@@ -66,7 +67,14 @@
     <main class="dc-main" id="main-content" tabindex="-1">
       {{ page.highlighted }}
       {{ page.header }}
+      {% if eu_hex %}
+        <figure class="eu-hex">
+          <div class="eu-hex__frame"><img src="{{ eu_hex.src }}" alt="" width="920" height="816"></div>
+          <figcaption class="eu-credit">{{ 'Foto:'|t }} <a href="{{ eu_hex.url }}" rel="noopener noreferrer">{{ eu_hex.author }} / Pexels</a></figcaption>
+        </figure>
+      {% endif %}
       {{ page.content }}
+      {% if eu_front_credit %}<p class="eu-credit">{{ 'Foto im Startbereich:'|t }} <a href="{{ eu_front_credit.url }}" rel="noopener noreferrer">{{ eu_front_credit.author }} / Pexels</a></p>{% endif %}
     </main>
     {% if page.sidebar_second %}<aside class="dc-aside" aria-label="{{ 'Ausschreibungen'|t }}">{{ page.sidebar_second }}</aside>{% endif %}
   </div>

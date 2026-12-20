@@ -20,3 +20,7 @@ Die Seite soll auf Wunsch genauso aussehen wie drupal.de und dasselbe Theme nutz
 - Die Übernahme ist ein Stand von 2026-12-04; Änderungen an drupal.de ziehen wir bei Bedarf von Hand nach (Quelle und Stand stehen in `dc_eu/README.md`).
 - Im Browser geprüft (2026-12-19, Dev): Startseite, Frage mit Code, Bestenliste, Handbuch, Fragen-Editor (CKEditor), Konto-Bereich mit Abmelden, Glocke (Aufklappfeld), mobile Menü-Schaltfläche mit Vollbild-Menü (Navigation, Suche, Konto). Angemeldete Seiten wurden dafür mit geprüftem Zertifikat abgerufen und als Datei angesehen.
 - Bekannt und offen: Der Menüpunkt „My account“ im Konto-Menü ist noch nicht übersetzt (gilt auch für `dc_theme`); Glocke und Konto-Bereich übernehmen die Formen, aber nicht jede Einzelheit von drupal.de; Seiten für Profil, Moderation und Verwaltung wurden nicht einzeln gesichtet.
+
+## Nachtrag 2026-12-20
+Der Startkasten zeigt wie drupal.de ein Foto im Sechseck mit Verlaufsrahmen (Formen aus themekit) statt des Logo-Rings. Abweichend von oben wird dafür ein Foto aus den Beispielinhalten übernommen (Pexels-Lizenz, siehe `dc_eu/README.md`); Logos bleiben außen vor.
+Auch die Übersichtsseiten FAQ, Usergroups, Veranstaltungen, Handbuch und Ausschreibungen zeigen ein Sechseck-Foto (Pexels, selbst gehostet); der Autor steht direkt am Bild, die Quellen in `dc_eu/README.md`.

@@ -7,48 +7,6 @@
         <input id="dc-search" name="keys" type="search" placeholder="{{ 'Fragen, Handbuch und FAQ durchsuchen'|t }}" autocomplete="off">
       </form>
     {% endif %}
-    <details class="site-header__look" data-look>
-      <summary class="site-header__mode" title="{{ 'Darstellung wählen'|t }}">{{ 'Design'|t }}</summary>
-      <div class="site-header__look-panel">
-        <fieldset>
-          <legend>{{ 'Modus'|t }}</legend>
-          <label><input type="radio" name="dc-theme" value="dark" checked> {{ 'Dunkel'|t }}</label>
-          <label><input type="radio" name="dc-theme" value="light"> {{ 'Hell'|t }}</label>
-          <label><input type="radio" name="dc-theme" value="auto"> {{ 'Automatisch (wie das Gerät)'|t }}</label>
-        </fieldset>
-        <fieldset>
-          <legend>{{ 'Farbschema'|t }}</legend>
-          <label><input type="radio" name="dc-palette" value="dracula" checked> <span class="swatch swatch--dracula" aria-hidden="true"></span> {{ 'Dracula (Standard)'|t }}</label>
-          <label><input type="radio" name="dc-palette" value="drupalde"> <span class="swatch swatch--drupalde" aria-hidden="true"></span> {{ 'Drupal e.V.'|t }}</label>
-          <label><input type="radio" name="dc-palette" value="meer"> <span class="swatch swatch--meer" aria-hidden="true"></span> {{ 'Meer'|t }}</label>
-          <label><input type="radio" name="dc-palette" value="wald"> <span class="swatch swatch--wald" aria-hidden="true"></span> {{ 'Wald'|t }}</label>
-          <label><input type="radio" name="dc-palette" value="glut"> <span class="swatch swatch--glut" aria-hidden="true"></span> {{ 'Glut'|t }}</label>
-          <label><input type="radio" name="dc-palette" value="schiefer"> <span class="swatch swatch--schiefer" aria-hidden="true"></span> {{ 'Schiefer'|t }}</label>
-        </fieldset>
-        <fieldset class="is-inline">
-          <legend>{{ 'Kontrast'|t }}</legend>
-          <label><input type="radio" name="dc-contrast" value="normal" checked> {{ 'Normal'|t }}</label>
-          <label><input type="radio" name="dc-contrast" value="high"> {{ 'Hoch'|t }}</label>
-        </fieldset>
-        <fieldset class="is-inline">
-          <legend>{{ 'Schriftgröße'|t }}</legend>
-          <label><input type="radio" name="dc-size" value="normal" checked> {{ 'Normal'|t }}</label>
-          <label><input type="radio" name="dc-size" value="large"> {{ 'Groß'|t }}</label>
-          <label><input type="radio" name="dc-size" value="xlarge"> {{ 'Sehr groß'|t }}</label>
-        </fieldset>
-        <fieldset class="is-inline">
-          <legend>{{ 'Dichte'|t }}</legend>
-          <label><input type="radio" name="dc-density" value="normal" checked> {{ 'Normal'|t }}</label>
-          <label><input type="radio" name="dc-density" value="compact"> {{ 'Kompakt'|t }}</label>
-        </fieldset>
-        <fieldset class="is-inline">
-          <legend>{{ 'Bewegung'|t }}</legend>
-          <label><input type="radio" name="dc-motion" value="normal" checked> {{ 'Normal'|t }}</label>
-          <label><input type="radio" name="dc-motion" value="reduce"> {{ 'Reduziert'|t }}</label>
-        </fieldset>
-        <p class="site-header__look-note">{{ 'Wird nur in diesem Browser gespeichert.'|t }} <button type="button" class="site-header__look-reset" data-look-reset>{{ 'Zurücksetzen'|t }}</button></p>
-      </div>
-    </details>
     <div class="site-header__account">
       {% block secondary_nav %}{% if login_url %}<a class="site-header__link" href="{{ login_url }}">{{ 'Anmelden'|t }}</a>{% endif %}{% endblock %}
       {% if bell %}
@@ -75,6 +33,7 @@
       {% elseif register_url %}
         <a class="site-header__cta" href="{{ register_url }}">{{ 'Registrieren'|t }}</a>
       {% endif %}
+      {% include '@dc_theme/includes/look-menu.html.twig' with {layout: layout|default(null), full: true} only %}
     </div>
   </div>
   {% block primary_nav %}{% endblock %}

@@ -6,6 +6,8 @@
 set -euo pipefail
 D="docker exec -w /opt/drupal dc-php-1 vendor/bin/drush"
 $D theme:install dc_eu -y
+# Theme-Wahl im Menü "Design" (ADR-0072)
+$D en dc_look -y
 $D php:eval '
 $s = \Drupal::entityTypeManager()->getStorage("block");
 $n = 0;

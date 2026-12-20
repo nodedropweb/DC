@@ -15,6 +15,7 @@ props:
     register_url: {type: string, default: ''}
     review_url: {type: string, default: ''}
     review_count: {type: integer, default: 0}
+    layout: {type: object, description: 'Theme-Wahl: current, default, options (Name zu Bezeichnung).'}
     bell: {type: object, description: 'Glocke: count (ungelesen), items (text, seen, url), all_url. Nur für angemeldete Mitglieder.'}
 slots:
   primary_nav:

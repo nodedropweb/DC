@@ -1,0 +1,53 @@
+{# Menü "Design", genutzt von dc_theme und dc_eu (ADR-0046, ADR-0072). full: auch Farben, Modus und Lesbarkeit. #}
+    <details class="site-header__look" data-look>
+      <summary class="site-header__mode" title="{{ 'Darstellung wählen'|t }}">{{ 'Design'|t }}</summary>
+      <div class="site-header__look-panel">
+        {% if layout %}
+        <fieldset>
+          <legend>{{ 'Theme'|t }}</legend>
+          {% for name, label in layout.options %}<label><input type="radio" name="dc-layout" value="{{ name }}" data-default="{{ layout.default }}" autocomplete="off"{% if name == layout.current %} checked{% endif %}> {{ label }}</label>
+          {% endfor %}
+        </fieldset>
+        {% endif %}
+        {% if full %}
+        <fieldset>
+          <legend>{{ 'Modus'|t }}</legend>
+          <label><input type="radio" name="dc-theme" value="dark" checked> {{ 'Dunkel'|t }}</label>
+          <label><input type="radio" name="dc-theme" value="light"> {{ 'Hell'|t }}</label>
+          <label><input type="radio" name="dc-theme" value="auto"> {{ 'Automatisch (wie das Gerät)'|t }}</label>
+        </fieldset>
+        <fieldset>
+          <legend>{{ 'Farbschema'|t }}</legend>
+          <label><input type="radio" name="dc-palette" value="dracula" checked> <span class="swatch swatch--dracula" aria-hidden="true"></span> {{ 'Dracula (Standard)'|t }}</label>
+          <label><input type="radio" name="dc-palette" value="legacy"> <span class="swatch swatch--legacy" aria-hidden="true"></span> {{ 'Legacy (altes Drupalcenter)'|t }}</label>
+          <label><input type="radio" name="dc-palette" value="drupalde"> <span class="swatch swatch--drupalde" aria-hidden="true"></span> {{ 'Drupal e.V.'|t }}</label>
+          <label><input type="radio" name="dc-palette" value="meer"> <span class="swatch swatch--meer" aria-hidden="true"></span> {{ 'Meer'|t }}</label>
+          <label><input type="radio" name="dc-palette" value="wald"> <span class="swatch swatch--wald" aria-hidden="true"></span> {{ 'Wald'|t }}</label>
+          <label><input type="radio" name="dc-palette" value="glut"> <span class="swatch swatch--glut" aria-hidden="true"></span> {{ 'Glut'|t }}</label>
+          <label><input type="radio" name="dc-palette" value="schiefer"> <span class="swatch swatch--schiefer" aria-hidden="true"></span> {{ 'Schiefer'|t }}</label>
+        </fieldset>
+        <fieldset class="is-inline">
+          <legend>{{ 'Kontrast'|t }}</legend>
+          <label><input type="radio" name="dc-contrast" value="normal" checked> {{ 'Normal'|t }}</label>
+          <label><input type="radio" name="dc-contrast" value="high"> {{ 'Hoch'|t }}</label>
+        </fieldset>
+        <fieldset class="is-inline">
+          <legend>{{ 'Schriftgröße'|t }}</legend>
+          <label><input type="radio" name="dc-size" value="normal" checked> {{ 'Normal'|t }}</label>
+          <label><input type="radio" name="dc-size" value="large"> {{ 'Groß'|t }}</label>
+          <label><input type="radio" name="dc-size" value="xlarge"> {{ 'Sehr groß'|t }}</label>
+        </fieldset>
+        <fieldset class="is-inline">
+          <legend>{{ 'Dichte'|t }}</legend>
+          <label><input type="radio" name="dc-density" value="normal" checked> {{ 'Normal'|t }}</label>
+          <label><input type="radio" name="dc-density" value="compact"> {{ 'Kompakt'|t }}</label>
+        </fieldset>
+        <fieldset class="is-inline">
+          <legend>{{ 'Bewegung'|t }}</legend>
+          <label><input type="radio" name="dc-motion" value="normal" checked> {{ 'Normal'|t }}</label>
+          <label><input type="radio" name="dc-motion" value="reduce"> {{ 'Reduziert'|t }}</label>
+        </fieldset>
+        {% endif %}
+        <p class="site-header__look-note">{{ 'Wird nur in diesem Browser gespeichert.'|t }} <button type="button" class="site-header__look-reset" data-look-reset>{{ 'Zurücksetzen'|t }}</button></p>
+      </div>
+    </details>

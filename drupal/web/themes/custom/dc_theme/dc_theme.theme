@@ -68,6 +68,16 @@ function dc_theme_preprocess_page(array &$variables): void {
     $header['bell'] = ['count' => $unread, 'items' => $recent, 'all_url' => Url::fromRoute('dc_bell.all')->toString()];
     $variables['#cache']['tags'][] = \Drupal\dc_bell\Bell::cacheTag((int) $account->id());
   }
+  // Theme-Wahl im Menü "Design" (ADR-0072): nur, wenn das Modul und beide Themes da sind.
+  if (\Drupal::moduleHandler()->moduleExists('dc_look') && \Drupal::service('theme_handler')->themeExists('dc_eu')) {
+    $header['layout'] = [
+      'current' => \Drupal::theme()->getActiveTheme()->getName(),
+      'default' => (string) \Drupal::config('system.theme')->get('default'),
+      'options' => ['dc_theme' => 'Drupal Center', 'dc_eu' => 'Drupal EU'],
+    ];
+    $variables['#cache']['contexts'][] = 'theme';
+    $variables['#cache']['tags'][] = 'config:system.theme';
+  }
   $variables['dc_header'] = $header;
 
   // Kategorien-Leiste aus dem Forum-Modul (falls aktiv).

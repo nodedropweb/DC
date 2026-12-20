@@ -1,0 +1,87 @@
+/* Farbschema "Legacy": orientiert am bisherigen drupalcenter.de (Theme "bluecenter"). Nachgebaut mit den
+   Farbwerten der Live-Seite, ohne deren Grafikdateien und ohne externe Schriften. Immer hell, wie das Original
+   (theme-toggle.js setzt dafür data-theme="light"). */
+:root[data-palette="legacy"] {
+  color-scheme: light;
+  --dc-ink: #000000; --dc-ink-soft: #454545;
+  --dc-paper: #ffffff; --dc-surface: #ffffff; --dc-surface-2: #f6f6f2; --dc-line: #bfbfba;
+  --dc-brand: #044771; --dc-brand-ink: #ffffff; --dc-brand-tint: #dfedf7;
+  --dc-grad: linear-gradient(135deg, #0b72b0 0%, #044771 100%);
+  --dc-link: #0c488a; --dc-drupal-blue: #0c488a;
+  --dc-solved: #47650f; --dc-solved-tint: #e7f2d8;
+  --dc-gold: #6b5200; --dc-gold-tint: #fbf2c4; --dc-focus: #c25e00;
+  --dc-danger: #b3261e; --dc-code: #a8338a;
+  --dc-glow: transparent; --dc-shadow: none;
+  --dc-cat-1: #0b72b0; --dc-cat-2: #c4338a; --dc-cat-3: #044771; --dc-cat-4: #b4570f; --dc-cat-5: #55761a; --dc-cat-6: #6c7194;
+  --dc-font: Arial, "Lucida Grande", Helvetica, sans-serif;
+  --dc-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
+  --dc-radius-s: 0px; --dc-radius: 0px; --dc-radius-pill: 2px;
+}
+
+/* Kopf: blauer Verlauf mit dem Logo des bisherigen Drupalcenters */
+:root[data-palette="legacy"] .site-header { background: linear-gradient(180deg, #0779bf 0%, #0a7bc0 62%, #51afe9 100%); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; position: static; }
+:root[data-palette="legacy"] .site-header__brand { width: 17rem; max-width: 100%; aspect-ratio: 380 / 78; background: url("../images/legacy/logo.gif") left center / contain no-repeat; }
+/* Die neue Wortmarke weicht dem Bild; der Link behält seinen Namen über aria-label. */
+:root[data-palette="legacy"] .site-header__brand > * { display: none; }
+:root[data-palette="legacy"] .site-header__account > .site-header__link,
+:root[data-palette="legacy"] .site-header__secondary a,
+:root[data-palette="legacy"] .site-header__me { color: #fff; }
+:root[data-palette="legacy"] .site-header__secondary a:hover,
+:root[data-palette="legacy"] .site-header__account > .site-header__link:hover { color: #fff; text-decoration: underline; }
+:root[data-palette="legacy"] .site-header__secondary a.is-active { color: #fff; text-decoration: underline; }
+
+/* "Design" steht rechts als Textlink, ohne Kasten */
+/* Das allgemeine details-Aussehen (weißer Kasten) gehört nicht in den Kopf. */
+:root[data-palette="legacy"] details.site-header__look { background: none; border: 0; margin: 0; }
+:root[data-palette="legacy"] .site-header__mode { color: #fff; background: none; border-color: transparent; }
+:root[data-palette="legacy"] .site-header__mode::after { content: " ▾"; content: " ▾" / ""; }
+:root[data-palette="legacy"] .site-header__mode:hover, :root[data-palette="legacy"] .site-header__look[open] > summary { color: #fff; border-color: #fff; }
+
+/* Hauptnavigation: dunkelblaue Leiste mit mittigen Reitern */
+:root[data-palette="legacy"] .site-header__nav { background: #044771; border-top: 0; }
+:root[data-palette="legacy"] .site-header__nav ul { justify-content: center; gap: 0; padding: 0; }
+:root[data-palette="legacy"] .site-header__nav a { color: #fff; border-radius: 0; padding: .5rem 1rem; border-inline-end: 1px solid #2a6a93; font-size: var(--dc-fs-sm); }
+:root[data-palette="legacy"] .site-header__nav a::before { content: "» "; content: "» " / ""; }
+:root[data-palette="legacy"] .site-header__nav a:hover { background: #0b72b0; color: #fff; }
+:root[data-palette="legacy"] .site-header__nav a.is-active,
+:root[data-palette="legacy"] .site-header__nav li.menu-item--active-trail > a { background: #fff; color: #044771; }
+
+/* Linke Spalte: hellblaue Kästen mit blauem Titelbalken */
+:root[data-palette="legacy"] .category-nav { background: #dfedf7; border: 1px solid #0b72b0; padding: 0 0 .5rem; }
+:root[data-palette="legacy"] .category-nav__title { background: #0b72b0; color: #fff; margin: 0 0 .5rem; padding: .35rem .6rem; font-size: var(--dc-fs-sm); text-align: center; text-transform: none; letter-spacing: 0; }
+:root[data-palette="legacy"] .category-nav__list { padding-inline: .4rem; }
+
+/* Rechte Spalte: cremefarbene Kästen; Termine wie im Original grün */
+:root[data-palette="legacy"] .dc-aside .dc-block { background: #f6f6f2; border: 1px solid #bfbfba; border-radius: 0; }
+:root[data-palette="legacy"] .dc-aside .dc-block__title { color: #044771; }
+:root[data-palette="legacy"] .dc-aside .dc-block[id*="upcoming-events"] { border-color: #55761a; }
+:root[data-palette="legacy"] .dc-aside .dc-block[id*="upcoming-events"] .dc-block__title { background: #55761a; color: #fff; padding: .35rem .6rem; }
+
+/* Kasten oben ("Mission") */
+:root[data-palette="legacy"] .hero { background: #0779bf; border: 1px solid #044771; border-radius: 0; color: #fff; box-shadow: none;
+  --dc-ink: #fff; --dc-ink-soft: #fff; --dc-link: #fff; --dc-surface: #044771; --dc-surface-2: #044771; --dc-line: #7db9dc; --dc-brand-ink: #044771; --dc-grad: linear-gradient(#fff, #fff); }
+:root[data-palette="legacy"] .hero__art { display: none; }
+:root[data-palette="legacy"] .hero :is(h1, h2, p, dt, dd) { color: #fff; background: none; -webkit-text-fill-color: currentColor; }
+
+/* Kompakt wie im Original: kleine Überschrift, wenig Höhe */
+:root[data-palette="legacy"] .hero { padding: .8rem 1rem; }
+:root[data-palette="legacy"] .hero h1 { max-width: none; font-size: var(--dc-fs-xl); line-height: 1.25; letter-spacing: 0; margin: 0; }
+:root[data-palette="legacy"] .hero .hero__lead { margin-block: .4rem; max-width: none; }
+:root[data-palette="legacy"] .hero .hero__search { margin-block: .5rem; }
+:root[data-palette="legacy"] .hero__search input { background: #fff; color: #000; }
+:root[data-palette="legacy"] .hero__search input::placeholder { color: #454545; }
+:root[data-palette="legacy"] .hero__stats { margin-block: .5rem 0; }
+:root[data-palette="legacy"] .hero__stats dd { font-size: var(--dc-fs-lg); }
+
+/* Listen wie die Forentabelle */
+:root[data-palette="legacy"] .dc-list { border-top: 3px solid #0b72b0; }
+:root[data-palette="legacy"] .topic-row { border-radius: 0; box-shadow: none; }
+:root[data-palette="legacy"] .dc-list > .topic-row:nth-child(even) { background: #f6f6f2; }
+
+/* Grüner Knopf; dunkle Schrift, weil Weiß auf diesem Grün zu blass wäre */
+:root[data-palette="legacy"] :is(.button, input[type="submit"]) { background: #9fc748; color: #17240a; border: 1px solid #7ca327; border-radius: 2px; box-shadow: none; }
+:root[data-palette="legacy"] :is(.button, input[type="submit"]):hover { background: #b4d768; color: #17240a; }
+
+:root[data-palette="legacy"] .dc-footer { background: #f6f6f2; }
+
+.swatch--legacy { background: conic-gradient(#0779bf 0 33%, #044771 0 66%, #9fc748 0); }

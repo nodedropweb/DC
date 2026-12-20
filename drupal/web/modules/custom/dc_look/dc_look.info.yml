@@ -1,0 +1,7 @@
+name: 'Drupal Center: Theme-Wahl'
+type: module
+description: 'Lässt Besucher im Menü "Design" zwischen den Themes wählen (ADR-0072).'
+package: Drupal Center
+core_version_requirement: ^11.5 || ^12
+dependencies:
+  - drupal:system

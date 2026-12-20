@@ -1,0 +1,12 @@
+services:
+  dc_look.theme_negotiator:
+    class: Drupal\dc_look\Theme\ChosenTheme
+    arguments: ['@request_stack', '@theme_handler']
+    tags:
+      # Unter der Verwaltungsoberfläche (-40), über dem Standard-Theme (-100).
+      - { name: theme_negotiator, priority: -50 }
+  dc_look.page_cache_policy:
+    class: Drupal\dc_look\PageCache\DenyChosenTheme
+    public: false
+    tags:
+      - { name: page_cache_request_policy }
