@@ -1,48 +1,128 @@
-# DC – Drupal Center (Relaunch)
+<div align="center">
 
-Neuer Entwurf für das Drupal Center: Drupal-Backend, Matrix/Synapse für Omnichannel-Benachrichtigungen, modernes Frontend mit Discourse-/Stack-Overflow-Dynamik. Privacy by Design ist verbindlich.
+# Drupal Center
+
+**Sieht aus wie das Drupal Center. Ist es aber nicht.**<br>
+Eine neue Version davon, auf modernem Drupal: Fragen, Wissen und Termine der deutschsprachigen Community an einem Ort.
+
+![Drupal](https://img.shields.io/badge/Drupal-11.5-0779bf) ![PHP](https://img.shields.io/badge/PHP-8.5-777bb4) ![Privacy by Design](https://img.shields.io/badge/Privacy-by_Design-55761a) ![Status](https://img.shields.io/badge/Status-in_Entwicklung-orange) [![Lizenz](https://img.shields.io/badge/Lizenz-GPL--3.0-blue)](LICENSE)
+
+<img src="docs/bilder/handbuch.jpg" alt="Handbuch des neuen Drupal Center im Design Legacy" width="820">
+
+[Was drin ist](#was-drin-ist) · [Bilder](#bilder) · [Loslegen](#schnellstart-entwicklung) · [Aufbau](#architektur-im-überblick) · [Fortschritt](#fortschritt)
+
+</div>
+
+> [!NOTE]
+> Das Projekt ist in Entwicklung und noch nicht öffentlich. Impressum und Datenschutzerklärung enthalten Platzhalter.
+
+## Was drin ist
+
+| | |
+|---|---|
+| **Fragen und Antworten** | Kategorien, Stimmen, markierte Lösung, Filter nach Drupal-Version, Code-Hervorhebung |
+| **Handbuch** | Als Buch zum Durchblättern, mit Teil zu Drupal 12; Beiträge prüft die Moderation |
+| **FAQ** | Für Einsteiger, in einfacher Sprache |
+| **Treffen** | Veranstaltungen, Usergroups, Ausschreibungen, Neuigkeiten und Sicherheitsmeldungen |
+| **Mitmachen** | Abzeichen, Bestenliste, Benachrichtigungen (Glocke, auf Wunsch Matrix oder Telegram) |
+| **Darstellung** | Standard „Legacy“, weitere Farbschemas, Dunkelmodus, Schriftgröße, Kontrast; zweites Theme „Drupal EU“ |
+| **Datenschutz** | Alles vom eigenen Server, fremde Medien erst nach Klick, Konto selbst löschbar |
+
+**Was das Ganze erst rund macht:** Die Beiträge und Links des bisherigen drupalcenter.de sollen so weit wie möglich mitkommen. Dazu gibt es einen Vorschlag ([ADR-0079](docs/adr/0079-alte-datenbank-uebernehmen.md)); Zugriff und Erlaubnis fehlen noch.
+
+## Bilder
+
+| FAQ | Veranstaltungen |
+|---|---|
+| ![FAQ für Einsteiger](docs/bilder/faq.jpg) | ![Veranstaltungen](docs/bilder/veranstaltungen.jpg) |
+
+| Design „Drupal e.V.“ | Design „Dracula“ (dunkel) |
+|---|---|
+| ![Kategorien im Design Drupal e.V.](docs/bilder/design-drupal-ev.jpg) | ![Kategorien im Design Dracula](docs/bilder/design-dracula.jpg) |
+
+<details>
+<summary>Theme „Drupal EU“</summary>
+
+![Seite Übersetzen im Theme Drupal EU](docs/bilder/theme-drupal-eu.png)
+
+Foto im Sechseck: Arturo A / Pexels.
+</details>
 
 ## Schnellstart (Entwicklung)
+
+Du brauchst Docker mit Compose.
+
 ```bash
 cp .env.example .env
 ./scripts/init-secrets.sh
-docker compose config -q                 # Konfiguration prüfen
-docker compose up -d --build            # Drupal, DB, Redis, Proxy
+docker compose up -d --build             # Drupal, DB, Redis, Proxy
 ./scripts/install-drupal.sh              # einmalig: composer install + drush site:install
-./scripts/setup-oidc.sh                  # einmalig: SSO-Client für Synapse (danach: docker compose restart synapse)
-./scripts/setup-notifications.sh         # einmalig: Danse, Push Framework, Matrix-Kanal
-./scripts/setup-usergroups.sh            # einmalig: Usergroup-Liste /usergroups (redaktionell pflegbar)
-./scripts/setup-seiten.sh                # einmalig: feste Seiten (Impressum, Datenschutz, Kontakt, Team, Verhaltensregeln, Infos)
-./scripts/setup-suche.sh                 # einmalig: Volltextsuche /suche (Search API, Datenbank)
-./scripts/setup-spamschutz.sh            # einmalig: Spam-Schutz (Honeypot) und Rolle „Moderation“
-./scripts/setup-mail.sh                  # einmalig: Mailversand (smtp), Registrierung, Passwort-Reset (Dev: Mailpit, http://localhost:8025)
-./scripts/test.sh                        # Unit- und Kernel-Tests (SQLite, berührt die Drupal-DB nicht)
+./scripts/setup-community.sh             # einmalig: Forum, FAQ, Profil, Theme
+```
+
+<details>
+<summary>Weitere Funktionen einrichten (je einmalig)</summary>
+
+```bash
+./scripts/setup-oidc.sh                  # SSO-Client für Synapse (danach: docker compose restart synapse)
+./scripts/setup-notifications.sh         # Danse, Push Framework, Matrix-Kanal
+./scripts/setup-usergroups.sh            # Usergroup-Liste /usergroups
+./scripts/setup-seiten.sh                # Impressum, Datenschutz, Kontakt, Team, Verhaltensregeln, Infos
+./scripts/setup-suche.sh                 # Volltextsuche /suche
+./scripts/setup-spamschutz.sh            # Spam-Schutz und Rolle „Moderation“
+./scripts/setup-mail.sh                  # Mailversand, Registrierung (Dev: Mailpit, http://localhost:8025)
+./scripts/setup-neuigkeiten.sh           # Neuigkeiten, Versionen, Sicherheitsmeldungen
+./scripts/setup-medien.sh                # externe Videos und Bilder nach Klick
+./scripts/setup-verwaltung.sh            # Verwaltungsseiten
+./scripts/setup-messenger.sh             # Telegram und Discord (Token vorher in secrets/)
+./scripts/setup-theme-eu.sh              # zweites Theme „Drupal EU“
 docker compose --profile matrix up -d    # zusätzlich Synapse
 ```
-Codebase: `drupal/` (Composer-Root, Docroot `drupal/web`). Falls `vendor/` fehlt, holt das Install-Skript es per `composer install` im `php`-Container.
+</details>
 
-## Fehlersuche (Entwicklung unter WSL 2)
+Tests: `./scripts/test.sh` (Unit- und Kernel-Tests mit SQLite, die Drupal-Datenbank bleibt unberührt).
+
+Der Code liegt in `drupal/` (Composer-Root, Docroot `drupal/web`), die eigenen Module unter `drupal/web/modules/custom`, die Themes unter `drupal/web/themes/custom`.
+
+<details>
+<summary><strong>Fehlersuche unter WSL 2 (Seite zeigt 502)</strong></summary>
+
 **Seite zeigt 502, PHP erreicht Datenbank oder Redis nicht („Operation timed out“).** Ursache war zweimal derselbe Konflikt: Alle WSL-Distros teilen sich ein Netzwerk samt Firewall-Regeln. Läuft in einer zweiten Distro ebenfalls ein Docker-Dienst, schreibt dieser beim Start seine Regeln über die der Compose-Netze, und die Container verlieren sich. Erkennbar daran, dass `iptables-save` für die aktiven `br-…`-Brücken keine Regeln mehr enthält, dafür aber für ungenutzte Brücken einer anderen Docker-Installation.
 
 - **Abhilfe:** Docker nur in einer Distro betreiben. In jeder anderen `sudo systemctl disable --now docker.service docker.socket`.
 - **Sofort reparieren:** In der Docker-Distro `sudo systemctl restart docker`, warten bis alle Container „healthy“ sind, dann `docker compose exec php vendor/bin/drush cr`.
 - **Zustand sichern, bevor man neu startet:** `iptables-save`, `ip -br addr`, `docker network ls` und ein TCP-Test von `php` zu `drupal-db:3306` genügen, um einen Fall mit der gesunden Lage zu vergleichen.
+</details>
 
 ## Architektur im Überblick
+
+```mermaid
+flowchart LR
+  I([Internet]) --> P[proxy · Caddy] --> W[web · nginx] --> F[php · fpm]
+  F --> D[(MariaDB)]
+  F --> R[(Redis · nur Cache)]
+  P --> S[Synapse]
+  F <-->|bridge-matrix| S
+  S --> PG[(PostgreSQL)]
 ```
-Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► drupal-db (MariaDB)
-                │                                      ├─► redis (nur Cache)
-                └────────────► synapse ◄───────────────┘ (Brücke: bridge-matrix)
-                                  └─► synapse-db (PostgreSQL)
-```
+
 | Datei | Zweck |
 |---|---|
 | `compose.yaml` | Wurzel: `include`, Netze, Secrets, Volumes |
 | `compose/proxy.yaml` · `drupal.yaml` · `database.yaml` · `cache.yaml` · `matrix.yaml` | je ein Verantwortungsbereich |
 | `docker/` | Dockerfile, nginx-, Caddy- und Synapse-Konfiguration |
-| `docs/adr/` | Entscheidungsprotokolle (ADRs, siehe unten), fortlaufend nummeriert, Index in `docs/adr/README.md` |
+| `docs/adr/` | Entscheidungsprotokolle, Index in [docs/adr/README.md](docs/adr/README.md) |
 
-### Was ist ein ADR?
+## Weiterlesen
+
+- [Entscheidungen (ADRs)](docs/adr/README.md)
+- [Datenschutz](docs/datenschutz/)
+- [Systemanforderungen](docs/systemanforderungen.md) · [Drupal 12](docs/drupal-12-bericht.md) · [Sicherung](docs/backup.md)
+- [Abgleich mit drupalcenter.de](docs/abgleich-drupalcenter-de.md)
+
+<details>
+<summary><strong>Was ist ein ADR?</strong></summary>
+
 **ADR** steht für *Architecture Decision Record*, auf Deutsch „Entscheidungsprotokoll“. Es ist eine kurze Textdatei, die **eine** wichtige Entscheidung festhält, damit man später nachlesen kann, *warum* etwas so gebaut wurde und nicht anders.
 
 - **Wann:** bei Entscheidungen, die man später sonst nicht mehr versteht oder bei denen es echte Alternativen gab (z. B. welches Modul, welche Datenschutz-Lösung, welcher Aufbau). Kleine Korrekturen und reine Fehlerbehebungen brauchen keinen.
@@ -50,8 +130,13 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - **Ablage:** `docs/adr/NNNN-kurztitel.md`, die nächste freie Nummer nehmen und die Datei im Index `docs/adr/README.md` eintragen. Der Status ist `vorgeschlagen`, `akzeptiert` oder `ersetzt`.
 - **Ändern:** Eine Entscheidung wird nicht umgeschrieben, sondern mit einem Nachtrag ergänzt oder durch ein neues ADR ersetzt. So bleibt die Geschichte lesbar.
 - **Beispiele:** ADR-0054 (warum Klaro und nicht Better Embed), ADR-0055 (Drupal-12-Kompatibilität), ADR-0056 (Datenschutzerklärung nach Klaro).
+</details>
 
 ## Fortschritt
+
+<details>
+<summary>Alle Schritte anzeigen</summary>
+
 - [x] 2026-12-17 · Schritt 1: Modulare Compose-Struktur, Netzsegmentierung, Secrets, Privacy-Defaults, ADR-0001–0007 (`docker compose config` validiert; Container noch **nicht** gestartet/getestet)
 - [x] 2026-12-17 · Klärungsrunde abgeschlossen (ADR-0008); Drupal-DB auf MariaDB umgestellt (ADR-0004)
 - [x] 2026-12-17 · Schritt 2: Drupal-11-Codebase (`drupal/`), `settings.php` aus Secrets, Redis-Anbindung, Install-Skript, Stack im Lauf getestet (ADR-0009)
@@ -143,15 +228,26 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-20 · FAQ für Einsteiger: 13 Startfragen (ADR-0016)
 - [ ] 2026-12-20 · Alte Datenbank von drupalcenter.de übernehmen (ADR-0079, Vorschlag): Zugriff, Erlaubnis und Umgang mit Konten offen
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
-
-## Teststand Schritt 2
-Im Lauf geprüft (Sandbox-Docker): alle Dienste `healthy`, Drupal-Installation (minimal) und HTTP 200 über nginx, DB/Redis/Web ohne Internetzugang, Redis verlangt Auth, `php`→`synapse` über `bridge-matrix` erreichbar, Synapse `healthy` mit abgeschalteter Föderation.
-**Nicht geprüft:** `phpredis`-Build und der Redis-Cache-Zweig (in der Sandbox ist der Alpine-Mirror gesperrt, getestet mit `INSTALL_PHPREDIS=0`); Caddy-TLS mit echter Domain; Backup/Restore. Bitte lokal mit `INSTALL_PHPREDIS=1` bauen und `drush en redis` prüfen.
-
-## Entscheidungen
-Alle Fragen aus Schritt 1 sind beantwortet und in [ADR-0008](docs/adr/0008-projektentscheidungen-schritt-1.md) festgehalten: MariaDB, Drupal-Theme (SDC), Föderation dauerhaft aus, SSO mit Drupal als IdP, Single-Host Compose, Drupal 11 vanilla + Recipes, keine Migration, Ziel ≈ 1.000 Nutzer.
+- [x] 2026-12-20 · README neu gestaltet, mit Bildern
+</details>
 
 ## Offen
+
 - **Update-Modul:** abgeschaltet (ADR-0021); Sicherheitsupdates per `composer audit`.
 - **Browser-Test für SSO** fehlt als Repo-Test (aktuell nur manuell geprüft).
 - **Domain:** derzeit Platzhalter `*.localhost`; vor Produktivstart festlegen (Matrix-`server_name` ist unveränderlich).
+
+<details>
+<summary>Teststand Schritt 2 und frühe Entscheidungen</summary>
+
+### Teststand Schritt 2
+Im Lauf geprüft (Sandbox-Docker): alle Dienste `healthy`, Drupal-Installation (minimal) und HTTP 200 über nginx, DB/Redis/Web ohne Internetzugang, Redis verlangt Auth, `php`→`synapse` über `bridge-matrix` erreichbar, Synapse `healthy` mit abgeschalteter Föderation.
+**Nicht geprüft:** `phpredis`-Build und der Redis-Cache-Zweig (in der Sandbox ist der Alpine-Mirror gesperrt, getestet mit `INSTALL_PHPREDIS=0`); Caddy-TLS mit echter Domain; Backup/Restore. Bitte lokal mit `INSTALL_PHPREDIS=1` bauen und `drush en redis` prüfen.
+
+### Entscheidungen aus Schritt 1
+Alle Fragen aus Schritt 1 sind beantwortet und in [ADR-0008](docs/adr/0008-projektentscheidungen-schritt-1.md) festgehalten: MariaDB, Drupal-Theme (SDC), Föderation dauerhaft aus, SSO mit Drupal als IdP, Single-Host Compose, Drupal 11 vanilla + Recipes, keine Migration, Ziel ≈ 1.000 Nutzer.
+</details>
+
+## Lizenz
+
+[GPL-3.0](LICENSE)
