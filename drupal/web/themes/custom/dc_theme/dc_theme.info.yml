@@ -10,6 +10,8 @@ libraries:
 libraries-extend:
   type_tray/type_tray:
     - dc_theme/type-tray
+  colorbox/default:
+    - dc_theme/colorbox
 regions:
   primary_menu: Hauptnavigation
   secondary_menu: Zweitnavigation

@@ -113,4 +113,30 @@ final class NewsKernelTest extends KernelTestBase {
     $this->assertSame('Die Einleitung.', \Drupal\dc_news\Articles::intro($node));
   }
 
+  public function testLightboxWrapsLocalImages(): void {
+    $attachment = new class {
+
+      public function attach(array &$page): void {
+        $page['#attached']['library'][] = 'colorbox/colorbox';
+      }
+
+    };
+    $this->container->set('colorbox.attachment', $attachment);
+    $filter = $this->container->get('plugin.manager.filter')->createInstance('dc_news_lightbox');
+    $text = '<p>Text</p><figure><img src="/sites/default/files/a.png" alt="Ein Bild"><figcaption>Unterschrift</figcaption></figure>'
+      . '<p><img src="https://fremd.example/b.png" alt="fremd"></p><p><a href="/x"><img src="/sites/default/files/c.png" alt="schon verlinkt"></a></p>';
+    $result = $filter->process($text, 'de');
+    $html = (string) $result->getProcessedText();
+    $this->assertStringContainsString('<a href="/sites/default/files/a.png" class="colorbox" data-colorbox-gallery="news" title="Unterschrift"><img', $html);
+    $this->assertStringNotContainsString('href="https://fremd.example', $html, 'Fremde Bilder bekommen keinen Link.');
+    $this->assertSame(1, substr_count($html, 'class="colorbox"'), 'Nur das eigene, noch nicht verlinkte Bild.');
+    $this->assertContains('colorbox/colorbox', $result->getAttachments()['library']);
+  }
+
+  public function testLightboxDoesNothingWithoutColorbox(): void {
+    $filter = $this->container->get('plugin.manager.filter')->createInstance('dc_news_lightbox');
+    $text = '<p><img src="/sites/default/files/a.png" alt="Bild"></p>';
+    $this->assertSame($text, (string) $filter->process($text, 'de')->getProcessedText());
+  }
+
 }

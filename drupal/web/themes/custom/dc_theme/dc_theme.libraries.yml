@@ -33,3 +33,8 @@ type-tray:
   css:
     theme:
       css/type-tray.css: {}
+
+colorbox:
+  css:
+    theme:
+      css/colorbox.css: {}

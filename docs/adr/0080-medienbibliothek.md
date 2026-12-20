@@ -11,6 +11,8 @@ Bilder der Redaktion (Neuigkeiten, Logos der Usergroups) lagen als lose Dateien 
 - `standalone_url` ist aus: Es gibt keine eigene Seite je Medium.
 - Sehen darf jeder, anlegen und verwalten nur die Redaktionsrollen (`news_editor`, `page_editor`, `faq_editor`, `usergroup_editor`, `moderator`).
 - **Lightbox:** Das Modul `drupal/colorbox` öffnet Bilder aus der Medienbibliothek beim Anklicken groß über der Seite. Der Formatter „Colorbox“ ist für den Medientyp „Image“ eingestellt (großes Bild, Alternativtext als Bildunterschrift, Bilder einer Seite als Galerie). Die JavaScript-Bibliothek `turbojettechnologies/colorbox` 1.7.0 kommt über Composer in `web/libraries/colorbox` und wird vom eigenen Server geladen, nichts von einem CDN.
+- **Aussehen:** `dc_theme/css/colorbox.css` gibt der Lightbox das Aussehen des Themes (Farben, Ränder, Rundungen aus den `--dc-*`-Werten, runde Knöpfe aus Text statt der Bilddatei des Moduls). Es hängt per `libraries-extend` am Colorbox-Stil „default“ und wird nur geladen, wenn Colorbox auf der Seite ist. Das Subtheme `dc_eu` erbt es.
+- **Neuigkeiten:** Der Filter `dc_news_lightbox` im Textformat `news_html` macht eigene Bilder in Artikeln anklickbar.
 - `scripts/setup-mediathek.sh` richtet das ein und liest vorhandene Bilder ein (`scripts/mediathek-einlesen.php`). Das läuft mehrfach ohne Schaden. Der Alternativtext kommt aus dem Beitrag, in dem das Bild vorkommt.
 
 ## Folgen

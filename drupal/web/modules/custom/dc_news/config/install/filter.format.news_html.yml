@@ -1,7 +1,7 @@
 langcode: de
 status: true
 dependencies:
-  module: [editor, filter]
+  module: [dc_news, editor, filter]
 name: 'Neuigkeiten (mit Bildern)'
 format: news_html
 weight: 1
@@ -44,4 +44,10 @@ filters:
     provider: editor
     status: true
     weight: 11
+    settings: {  }
+  dc_news_lightbox:
+    id: dc_news_lightbox
+    provider: dc_news
+    status: true
+    weight: 20
     settings: {  }

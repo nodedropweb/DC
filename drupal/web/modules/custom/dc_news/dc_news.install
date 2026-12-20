@@ -45,6 +45,17 @@ function dc_news_update_11001(): void {
 }
 
 /**
+ * Bilder in Neuigkeiten öffnen sich in der Lightbox (Colorbox, ADR-0080).
+ */
+function dc_news_update_11002(): void {
+  $format = \Drupal::entityTypeManager()->getStorage('filter_format')->load('news_html');
+  if ($format && !$format->filters('dc_news_lightbox')->status) {
+    $format->setFilterConfig('dc_news_lightbox', ['id' => 'dc_news_lightbox', 'provider' => 'dc_news', 'status' => TRUE, 'weight' => 20, 'settings' => []]);
+    $format->save();
+  }
+}
+
+/**
  * Legt einen Block an, falls er fehlt.
  *
  * @param array<string,mixed> $visibility

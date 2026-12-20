@@ -1,0 +1,31 @@
+/* Lightbox (Colorbox, ADR-0080) im Aussehen des Themes: Farben, Ränder und Rundungen kommen aus den --dc-Werten,
+   damit sie zu jedem Farbschema und zum Hell- und Dunkelmodus passen. Wird nur geladen, wenn Colorbox auf der Seite ist
+   (libraries-extend in dc_theme.info.yml). Die Bedienknöpfe sind reiner Text/CSS, ohne die Bilddatei des Moduls. */
+#cboxOverlay { background: #060a14; }
+#colorbox { outline: 0; }
+#colorbox #cboxWrapper { background: var(--dc-surface, #fff); border: 1px solid var(--dc-line, #ccc); border-radius: var(--dc-radius, 12px); box-shadow: 0 18px 60px rgb(0 0 0 / .45); }
+#colorbox #cboxContent { background: var(--dc-surface, #fff); color: var(--dc-ink, #111); }
+#colorbox #cboxLoadedContent { margin-bottom: 3rem; border-radius: var(--dc-radius-s, 8px) var(--dc-radius-s, 8px) 0 0; }
+#colorbox #cboxLoadingOverlay { background: var(--dc-surface, #fff); }
+#colorbox #cboxError { padding: 2rem; border: 1px solid var(--dc-line, #ccc); color: var(--dc-ink, #111); }
+
+/* Bildunterschrift: liegt unten auf dem Bild, gut lesbar auf hellem wie dunklem Grund */
+#colorbox #cboxTitle { bottom: 3rem; padding: .6rem 1rem; color: var(--dc-ink, #111); font-size: var(--dc-fs-sm, .9rem); line-height: 1.4;
+  background: color-mix(in srgb, var(--dc-surface, #fff) 90%, transparent); border-top: 1px solid var(--dc-line, #ccc); }
+#colorbox #cboxCurrent { bottom: .75rem; left: 7.5rem; color: var(--dc-ink-soft, #555); font-size: var(--dc-fs-sm, .9rem); }
+
+/* Knöpfe: runde Schaltflächen mit Zeichen statt der Bilddatei */
+#colorbox #cboxPrevious, #colorbox #cboxNext, #colorbox #cboxClose, #colorbox #cboxSlideshow {
+  position: absolute; bottom: .4rem; width: 2.2rem; height: 2.2rem; text-indent: 0; font-size: 0; line-height: 0; background: var(--dc-surface-2, #eee) none;
+  color: var(--dc-ink, #111); border: 1px solid var(--dc-line, #ccc); border-radius: var(--dc-radius-pill, 999px); cursor: pointer; transition: background .15s ease, color .15s ease; }
+#colorbox #cboxPrevious { left: .75rem; }
+#colorbox #cboxNext { left: 3.4rem; }
+#colorbox #cboxClose { right: .75rem; }
+#colorbox #cboxSlideshow { right: 3.4rem; width: auto; padding: 0 .9rem; font-size: var(--dc-fs-sm, .9rem); line-height: 1; text-indent: 0; background-image: none; }
+#colorbox #cboxPrevious::before, #colorbox #cboxNext::before, #colorbox #cboxClose::before { display: block; font-size: 1.4rem; line-height: 2.1rem; text-align: center; }
+#colorbox #cboxPrevious::before { content: "\2039"; }
+#colorbox #cboxNext::before { content: "\203A"; }
+#colorbox #cboxClose::before { content: "\00D7"; }
+#colorbox #cboxPrevious:hover, #colorbox #cboxNext:hover, #colorbox #cboxClose:hover, #colorbox #cboxSlideshow:hover { background-color: var(--dc-brand, #0779bf); color: var(--dc-brand-ink, #fff); border-color: var(--dc-brand, #0779bf); background-position: 0 0; }
+#colorbox #cboxPrevious:focus-visible, #colorbox #cboxNext:focus-visible, #colorbox #cboxClose:focus-visible, #colorbox #cboxSlideshow:focus-visible { outline: 3px solid var(--dc-focus, #ffc423); outline-offset: 2px; }
+@media (prefers-reduced-motion: reduce) { #colorbox #cboxPrevious, #colorbox #cboxNext, #colorbox #cboxClose, #colorbox #cboxSlideshow { transition: none; } }
