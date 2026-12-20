@@ -88,3 +88,8 @@ textarea { font-family: var(--dc-font); }
 
 /* Kontextlinks (Bleistift) bleiben zugeklappt, auch in Menüs, deren Listen als Flexbox gesetzt sind. */
 .contextual .contextual-links[hidden] { display: none; }
+
+/* Hervorgehobener Weg am Seitenanfang (Übersetzen) */
+.dc-cta { display: flex; flex-wrap: wrap; align-items: center; gap: .5rem 1rem; margin: 0 0 1.5rem; }
+.dc-cta .button { font-size: var(--dc-fs-lg); padding: .7rem 1.6rem; text-decoration: none; }
+.dc-cta__note { font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }

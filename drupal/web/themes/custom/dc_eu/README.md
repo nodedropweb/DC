@@ -26,4 +26,5 @@ Alle unter der Pexels-Lizenz (https://www.pexels.com/license/), am 2026-12-20 ge
 | `images/hex-usergroups.jpg` | Matheus Bertelli | https://www.pexels.com/photo/32436096/ |
 | `images/hex-events.jpg` | Luis Quintero | https://www.pexels.com/photo/15325468/ |
 | `images/hex-handbook.jpg` | Polina Tankilevitch | https://www.pexels.com/photo/6929270/ |
+| `images/hex-translate.jpg` | Arturo A | https://www.pexels.com/photo/13752245/ |
 | `images/hex-tenders.jpg` | Yan Krukau | https://www.pexels.com/photo/7792841/ |

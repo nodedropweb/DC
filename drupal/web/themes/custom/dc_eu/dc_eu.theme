@@ -23,6 +23,11 @@ function dc_eu_preprocess_page(array &$variables): void {
   $variables['#cache']['contexts'][] = 'route';
   $variables['#cache']['contexts'][] = 'url.path.is_front';
   $photo = $photos[(string) \Drupal::routeMatch()->getRouteName()] ?? NULL;
+  // „Übersetzen“ ist eine redaktionelle Seite und wird an ihrer festen Adresse erkannt.
+  $node = \Drupal::routeMatch()->getRouteName() === 'entity.node.canonical' ? \Drupal::routeMatch()->getParameter('node') : NULL;
+  if ($node instanceof \Drupal\node\NodeInterface && \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $node->id()) === '/uebersetzen') {
+    $photo = ['hex-translate.jpg', 'Arturo A', 13752245];
+  }
   $variables['eu_hex'] = $photo ? [
     'src' => \Drupal::service('file_url_generator')->generateString(\Drupal::service('extension.list.theme')->getPath('dc_eu') . '/images/' . $photo[0]),
     'author' => $photo[1],

@@ -132,6 +132,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-20 · „Inhalte hinzufügen“ gruppiert (Type Tray), „Erweitern“ mit Project Store (`scripts/setup-verwaltung.sh`, ADR-0070)
 - [x] 2026-12-20 · Farbschema „Legacy“ im Stil des bisherigen drupalcenter.de (Menü „Design“, ADR-0071)
 - [x] 2026-12-20 · Theme (Drupal Center oder Drupal EU) im Menü „Design“ wählbar (ADR-0072)
+- [x] 2026-12-20 · „Übersetzen“: Knopf zum Übersetzungsserver vor dem Text, in Drupal EU mit Sechseck-Foto
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2

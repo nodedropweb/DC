@@ -113,3 +113,26 @@ function dc_theme_preprocess_page(array &$variables): void {
   $variables['#cache']['contexts'][] = 'user';
   $variables['#cache']['tags'][] = 'config:user.settings';
 }
+
+/**
+ * Implements hook_preprocess_node().
+ *
+ * „Übersetzen“: Der Weg zum Übersetzungsserver steht als Knopf vor dem Text. Er wird hier ergänzt
+ * und nicht in den Seitentext geschrieben, damit die Redaktion ihn nicht versehentlich verliert.
+ */
+function dc_theme_preprocess_node(array &$variables): void {
+  $node = $variables['node'];
+  if ($node->bundle() !== 'static_page' || $variables['view_mode'] !== 'full'
+    || \Drupal::service('path_alias.manager')->getAliasByPath('/node/' . $node->id()) !== '/uebersetzen') {
+    return;
+  }
+  $variables['content']['dc_translate'] = [
+    '#type' => 'inline_template',
+    '#weight' => -100,
+    '#template' => '<p class="dc-cta"><a class="button button--primary dc-button" href="https://localize.drupal.org/translate/languages/de">{{ label }}</a> <span class="dc-cta__note">{{ note }}</span></p>',
+    '#context' => [
+      'label' => t('Zum Übersetzungsserver'),
+      'note' => t('localize.drupal.org, externe Seite der Drupal-Gemeinschaft'),
+    ],
+  ];
+}

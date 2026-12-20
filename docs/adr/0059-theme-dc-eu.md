@@ -23,4 +23,4 @@ Die Seite soll auf Wunsch genauso aussehen wie drupal.de und dasselbe Theme nutz
 
 ## Nachtrag 2026-12-20
 Der Startkasten zeigt wie drupal.de ein Foto im Sechseck mit Verlaufsrahmen (Formen aus themekit) statt des Logo-Rings. Abweichend von oben wird dafür ein Foto aus den Beispielinhalten übernommen (Pexels-Lizenz, siehe `dc_eu/README.md`); Logos bleiben außen vor.
-Auch die Übersichtsseiten FAQ, Usergroups, Veranstaltungen, Handbuch und Ausschreibungen zeigen ein Sechseck-Foto (Pexels, selbst gehostet); der Autor steht direkt am Bild, die Quellen in `dc_eu/README.md`.
+Auch die Übersichtsseiten FAQ, Usergroups, Veranstaltungen, Handbuch, Ausschreibungen und Übersetzen zeigen ein Sechseck-Foto (Pexels, selbst gehostet); der Autor steht direkt am Bild, die Quellen in `dc_eu/README.md`.
