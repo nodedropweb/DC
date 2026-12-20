@@ -19,6 +19,9 @@ Ab **Teil C** ist alles gleich.
 | Arbeitsspeicher | 4 GB frei | 8 GB |
 | Platz | 15 GB | 30 GB |
 | Freie Ports | 80, 443 | zusätzlich 8025 (Mailpit) |
+| Prozessor | 64-Bit, x86 oder ARM | 2 oder mehr Kerne |
+
+Das ist wenig: Im Leerlauf brauchen alle Dienste zusammen etwa 400 MB Arbeitsspeicher, die Images rund 2,1 GB Platz. Getestet ist bisher nur x86-64, ARM sollte laufen (siehe [Systemanforderungen](systemanforderungen.md)).
 
 Unter WSL bekommt Ubuntu standardmäßig die Hälfte des Arbeitsspeichers von Windows. Reicht das nicht, siehe Schritt B5.
 
