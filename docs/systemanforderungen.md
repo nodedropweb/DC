@@ -37,6 +37,23 @@ Das ist **kein Lasttest**. Unter Last und mit dem Altbestand steigt der Bedarf d
 
 Zum bloßen Ausprobieren auf dem eigenen Rechner reichen 4 GB RAM und 15 GB Platz (siehe [Installation](installation.md)).
 
+## Für wie viele Nutzer reicht das?
+**Das ist eine grobe Schätzung. Einen Lasttest gab es nicht.** Sie beruht auf den Einstellungen im Projekt und auf Erfahrungswerten mit Drupal, nicht auf Messungen am Drupal Center.
+
+Entscheidend ist nicht die Zahl der Konten, sondern wie viele Leute **gleichzeitig** angemeldet Seiten aufrufen. Eine Seite für Angemeldete kostet PHP und die Datenbank etwa 0,2 bis 0,5 Sekunden Rechenzeit. Besucher ohne Anmeldung bekommen die meisten Seiten aus dem Zwischenspeicher in wenigen Millisekunden und belasten den Server kaum.
+
+| | Probebetrieb (2 vCPU, 4 GB) | Echtbetrieb (4 vCPU, 8 GB) |
+|---|---|---|
+| gleichzeitig aktive, angemeldete Nutzer | etwa 50 bis 100 | etwa 200 bis 400 |
+| Besucher ohne Anmeldung gleichzeitig | mehrere hundert | über tausend |
+| Konten insgesamt | kein Engpass (Zehntausende möglich) | kein Engpass |
+
+Dazu gilt:
+- **PHP-Prozesse:** Das PHP-Image startet mit höchstens **5 gleichzeitigen PHP-Prozessen** (`pm.max_children = 5`, Voreinstellung). Für den Echtbetrieb sollte man das auf 10 bis 15 anheben, sonst warten Anfragen, obwohl der Server noch Luft hat. Das ist noch nicht umgesetzt.
+- **Chat (Matrix):** Er läuft getrennt, braucht aber eigenen Arbeitsspeicher und wächst mit der Zahl der Räume und Nutzer.
+- **Altbestand:** Wenn die alte Datenbank übernommen wird (ADR-0079), wachsen Datenbank und Suchindex, und der Bedarf an Platz und Arbeitsspeicher steigt.
+- **Belastung messen:** Vor dem Echtbetrieb gehört ein Lasttest dazu (zum Beispiel mit `k6` oder `ab` gegen die Startseite, eine Frage und die Suche, mit angemeldeten Nutzern). Dann ersetzen echte Zahlen diese Schätzung.
+
 ## Voraussetzungen
 - Linux-Server mit Root-Zugriff, Docker und Docker Compose. Klassisches Shared Hosting reicht nicht.
 - Ports 80 und 443 frei. Läuft dort schon ein Webserver, muss er davor geschaltet oder ein eigener Server genommen werden.

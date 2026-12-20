@@ -32,7 +32,7 @@ Eine neue Version davon, auf modernem Drupal: Fragen, Wissen und Termine der deu
 
 ## Schlank im Betrieb
 
-Das Drupal Center braucht **kaum Ressourcen**: im Leerlauf rund 400 MB Arbeitsspeicher für alle Dienste, etwa 2,1 GB für die Images. Zum Ausprobieren genügen **4 GB RAM und 15 GB Platz**, für einen ersten Echtbetrieb sind **8 GB RAM und 30 GB Platz** großzügig. Es ist **nicht an x86 gebunden**: Alle Images gibt es auch für ARM64, es sollte also auf einem Raspberry Pi oder einem Linux-Smartphone laufen. Getestet ist bisher nur x86-64. Der Anspruch ist, weniger zu brauchen als das bisherige drupalcenter.de, gemessen wurde der Vergleich noch nicht. Mehr in den [Systemanforderungen](docs/systemanforderungen.md).
+Das Drupal Center braucht **kaum Ressourcen**: im Leerlauf rund 400 MB Arbeitsspeicher für alle Dienste, etwa 2,1 GB für die Images. Zum Ausprobieren genügen **4 GB RAM und 15 GB Platz**, für einen ersten Echtbetrieb sind **8 GB RAM und 30 GB Platz** großzügig. Es ist **nicht an x86 gebunden**: Alle Images gibt es auch für ARM64, es sollte also auf einem Raspberry Pi oder einem Linux-Smartphone laufen. Getestet ist bisher nur x86-64. Der Anspruch ist, weniger zu brauchen als das bisherige drupalcenter.de, gemessen wurde der Vergleich noch nicht. Als grobe Schätzung (nicht gemessen) reicht der Probebetrieb für etwa 50 bis 100 gleichzeitig angemeldete Nutzer, der Echtbetrieb für einige hundert. Mehr in den [Systemanforderungen](docs/systemanforderungen.md).
 
 ## Bilder
 
