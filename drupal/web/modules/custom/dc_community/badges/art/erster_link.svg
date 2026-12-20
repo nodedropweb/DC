@@ -1,8 +1,9 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" width="256" height="256" role="img" aria-label="Erster Link">
-<defs><radialGradient id="g" cx="32%" cy="26%" r="90%"><stop offset="0" stop-color="#7ed7a7"/><stop offset=".55" stop-color="#2fbf71"/><stop offset="1" stop-color="#1f704d"/></radialGradient></defs>
-<circle cx="64" cy="64" r="64" fill="url(#g)"/>
-<circle cx="64" cy="64" r="56" fill="none" stroke="#fff" stroke-opacity=".28" stroke-width="2"/>
-<path d="M18 52a50 50 0 0 1 92 0" fill="none" stroke="#fff" stroke-opacity=".22" stroke-width="6" stroke-linecap="round"/>
-<g transform="translate(34 36) scale(2.55)" fill="none" stroke="#0b1020" stroke-opacity=".28" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" transform-origin="0 0"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></g>
-<g transform="translate(32 32) scale(2.55)" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></g>
+<circle cx="64" cy="64" r="62" fill="#ffffff"/>
+<path d="M64 7A57 57 0 0 1 113.36 92.5" fill="none" stroke="#12285f" stroke-width="10"/>
+<path d="M113.36 92.5A57 57 0 0 1 14.64 92.5" fill="none" stroke="#f46351" stroke-width="10"/>
+<path d="M14.64 92.5A57 57 0 0 1 64 7" fill="none" stroke="#ffc423" stroke-width="10"/>
+<circle cx="64" cy="64" r="48" fill="#ffffff"/>
+<circle cx="64" cy="64" r="47" fill="none" stroke="#12285f" stroke-width="2"/>
+<g transform="translate(34 34) scale(2.5)" fill="none" stroke="#12285f" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 14a4 4 0 0 0 5.700 0l3-3a4 4 0 0 0-5.700-5.700l-1 1"/><path d="M14 10a4 4 0 0 0-5.700 0l-3 3a4 4 0 0 0 5.700 5.700l1-1"/></g>
 </svg>

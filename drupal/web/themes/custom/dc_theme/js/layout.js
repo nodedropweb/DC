@@ -14,6 +14,15 @@
     if (!look) { return; }
     look.addEventListener('change', function (event) {
       var input = event.target;
+      // Im Theme dc_eu: Ein Farbschema wählen heißt, mit diesem Schema zu Drupal Center zu wechseln.
+      if (input.name === 'dc-palette' && !look.hasAttribute('data-look-full')) {
+        var theme = look.querySelector('input[name="dc-layout"]');
+        try { localStorage.setItem('dc-palette', input.value); } catch (e) { /* Speicher gesperrt */ }
+        if (theme.getAttribute('data-default') === 'dc_theme') { save('', 0); }
+        else { save('dc_theme', 365); }
+        location.reload();
+        return;
+      }
       if (input.name !== 'dc-layout') { return; }
       if (input.value === input.getAttribute('data-default')) { save('', 0); }
       else { save(input.value, 365); }

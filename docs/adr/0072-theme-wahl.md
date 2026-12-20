@@ -6,7 +6,7 @@ Status: akzeptiert (Dev) · Datum: 2026-12-20
 Neben `dc_theme` gibt es `dc_eu` (ADR-0059). Besucher sollen selbst wechseln können. Außerdem stand der Knopf "Design" mitten im Kopf, im Schema "Legacy" störend neben dem Logo.
 
 ## Entscheidung
-- Der Knopf steht am Ende der Kontozeile. Das Menü liegt in `dc_theme/templates/includes/look-menu.html.twig` und wird von beiden Themes genutzt; in `dc_eu` enthält es nur die Theme-Wahl.
+- Der Knopf steht am Ende der Kontozeile. Das Menü liegt in `dc_theme/templates/includes/look-menu.html.twig` und wird von beiden Themes genutzt; in `dc_eu` enthält es Theme und Farbschema; die Wahl eines Farbschemas wechselt dort zu Drupal Center.
 - Neues Modul `dc_look`: Theme-Negotiator (Priorität -50, die Verwaltungsoberfläche bleibt unberührt) und eine Regel, die den Seiten-Cache für Gäste bei gesetztem Cookie umgeht.
 - Die Wahl steht im Cookie `dc_layout` (nur der Theme-Name, ein Jahr, `SameSite=Lax`). Es entsteht erst durch die eigene Wahl und wird beim Standard-Theme gelöscht. Damit weicht diese eine Einstellung von ADR-0046 (nur `localStorage`) ab, weil der Server das Theme kennen muss.
 

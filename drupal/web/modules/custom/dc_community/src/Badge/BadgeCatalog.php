@@ -33,7 +33,7 @@ final class BadgeCatalog {
     return [
       'autobiograf' => [
         'label' => 'Autobiograf',
-        'description' => 'Hat das Profil ausgefüllt (mindestens zwei Angaben oder ein Bild).',
+        'description' => 'Hat im Profil „Über mich“ ausgefüllt.',
         'type' => 3,
         'group' => 'start',
         'kind' => 'rule',

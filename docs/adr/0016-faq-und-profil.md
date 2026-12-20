@@ -23,3 +23,6 @@ Wunsch des Besitzers: FAQ per vorhandenem Modul oder neu, **nachträglich bearbe
 
 ## Offen
 Nicht im Browser getestet (Kernel-Tests decken Konfiguration, Rendering, Filter, Sortierung und Rolle ab).
+
+## Nachtrag 2026-12-20: „Über mich“ und eigene Website
+Beides freiwillig und öffentlich. „Über mich“ ist reiner Text ohne anklickbare Links, die Website ein einzelner Link mit `nofollow ugc`. Das Abzeichen „Autobiograf“ gibt es für ein ausgefülltes „Über mich“, vorher genügten zwei beliebige Angaben oder ein Bild. Bereits verliehene Abzeichen bleiben.

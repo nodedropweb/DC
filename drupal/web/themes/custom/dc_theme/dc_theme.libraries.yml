@@ -13,6 +13,7 @@ global:
       components/badge/badge.css: {}
       components/avatar/avatar.css: {}
       css/legacy.css: {weight: 10}
+      css/drupalde.css: {weight: 10}
       css/print.css: {media: print}
   js:
     js/theme-toggle.js: {attributes: {defer: false}, preprocess: true}

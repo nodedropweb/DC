@@ -128,11 +128,14 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [x] 2026-12-19 · Mitglieder können ihr Konto selbst löschen, Beiträge bleiben bei „Anonym“, Matrix-Konto wird mitgelöscht (ADR-0067)
   - [x] 2026-12-19 · „Frage stellen“ mit Anleitung und vorausgefüllter Gliederung (ADR-0068)
   - [x] 2026-12-20 · Telegram-Hinweise (Opt-in) und Discord-Ankündigungen (`scripts/setup-messenger.sh`, ADR-0069); mit echten Zugängen noch nicht getestet
+  - [x] 2026-12-20 · Profil mit „Über mich“ und eigener Website; „Autobiograf“ hängt an „Über mich“ (ADR-0016)
+  - [x] 2026-12-20 · Abzeichen in den Farben von Drupal Deutschland (`scripts/generate-badges.py`, ADR-0051)
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [x] 2026-12-20 · „Inhalte hinzufügen“ gruppiert (Type Tray), „Erweitern“ mit Project Store (`scripts/setup-verwaltung.sh`, ADR-0070)
 - [x] 2026-12-20 · Farbschema „Legacy“ im Stil des bisherigen drupalcenter.de (Menü „Design“, ADR-0071)
 - [x] 2026-12-20 · Theme (Drupal Center oder Drupal EU) im Menü „Design“ wählbar (ADR-0072)
 - [x] 2026-12-20 · „Übersetzen“: Knopf zum Übersetzungsserver vor dem Text, in Drupal EU mit Sechseck-Foto
+- [x] 2026-12-20 · Farbschema „Drupal e.V.“ im Stil der Drupal Brand Guidelines, ohne Markenzeichen (ADR-0073)
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2

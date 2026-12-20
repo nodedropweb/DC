@@ -29,7 +29,6 @@
       </form>
     {% endif %}
           <div class="site-header__account">
-      {% if h.layout|default(null) %}{% include '@dc_theme/includes/look-menu.html.twig' with {layout: h.layout, full: false} only %}{% endif %}
       {% if login_url %}<a class="site-header__link" href="{{ login_url }}">{{ 'Anmelden'|t }}</a>{% endif %}
       {% if bell %}
         <details class="site-header__bell">
@@ -56,6 +55,7 @@
       {% elseif register_url %}
         <a class="site-header__cta" href="{{ register_url }}">{{ 'Registrieren'|t }}</a>
       {% endif %}
+      {% if h.layout|default(null) %}{% include '@dc_theme/includes/look-menu.html.twig' with {layout: h.layout, full: false} only %}{% endif %}
     </div>
         </div>
         <button class="navigation-toggle" aria-expanded="false">{{ 'Menü'|t }}</button>

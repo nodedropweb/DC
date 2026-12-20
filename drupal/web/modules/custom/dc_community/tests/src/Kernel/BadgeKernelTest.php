@@ -268,5 +268,24 @@ final class BadgeKernelTest extends KernelTestBase {
     $this->assertNotContains('dc_community.account_admin', $plain);
   }
 
+  /**
+   * „Autobiograf“ hängt allein an „Über mich“.
+   */
+  public function testProfileCompleteNeedsAboutText(): void {
+    $user = \Drupal\user\Entity\User::create([
+      'name' => 'schreiber',
+      'status' => 1,
+      'field_dc_role' => 'developer',
+      'field_dc_website' => ['uri' => 'https://example.com'],
+    ]);
+    $user->save();
+    $stats = \Drupal::service('dc_community.badge_stats');
+    $method = new \ReflectionMethod($stats, 'profileComplete');
+    $this->assertFalse($method->invoke($stats, (int) $user->id()));
+    $user->set('field_dc_about', 'Ich baue Seiten mit Drupal.')->save();
+    $this->assertTrue($method->invoke($stats, (int) $user->id()));
+  }
+
 }
+
 

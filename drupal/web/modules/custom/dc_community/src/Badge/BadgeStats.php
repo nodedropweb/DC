@@ -98,20 +98,11 @@ class BadgeStats {
   }
 
   /**
-   * Profil gilt als ausgefüllt bei mindestens zwei Angaben (oder Bild).
+   * Profil gilt als ausgefüllt, wenn „Über mich“ ausgefüllt ist.
    */
   private function profileComplete(int $uid): bool {
     $user = $this->entityTypeManager->getStorage('user')->load($uid);
-    if (!$user) {
-      return FALSE;
-    }
-    $filled = 0;
-    foreach (['field_dc_company', 'field_dc_role', 'field_dc_social', 'user_picture'] as $name) {
-      if ($user->hasField($name) && !$user->get($name)->isEmpty()) {
-        $filled++;
-      }
-    }
-    return $filled >= 2;
+    return $user && $user->hasField('field_dc_about') && trim((string) $user->get('field_dc_about')->value) !== '';
   }
 
 }

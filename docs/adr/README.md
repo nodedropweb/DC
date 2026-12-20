@@ -77,3 +77,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0070](0070-type-tray-und-project-store.md) | Type Tray und Project Store | akzeptiert (Dev) |
 | [0071](0071-farbschema-legacy.md) | Farbschema „Legacy“ | akzeptiert (Dev) |
 | [0072](0072-theme-wahl.md) | Theme im Menü „Design“ wählbar | akzeptiert (Dev) |
+| [0073](0073-drupalde-brand.md) | „Drupal e.V.“ im Stil der Brand Guidelines | akzeptiert (Dev) |

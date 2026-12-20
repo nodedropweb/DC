@@ -113,6 +113,13 @@ function dc_pages_update_10006(): string {
 }
 
 /**
+ * Datenschutzerklärung um „Über mich“ und eigene Website ergänzen.
+ */
+function dc_pages_update_10007(): string {
+  return _dc_pages_apply_edits('datenschutz-profil.yml', 'Profilangaben ergänzt.');
+}
+
+/**
  * Ersetzt bekannte Sätze der Datenschutzerklärung; Handänderungen bleiben.
  */
 function _dc_pages_apply_edits(string $file, string $log): string {

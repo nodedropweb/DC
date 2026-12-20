@@ -8,5 +8,5 @@
 .badge--type-3 { --ring-a: #cd7f32; --ring-b: #8a4f1c; --ring-c: #f0b27a; }
 /* Rahmen: vom Theme vorgegeben, Bild rund eingepasst */
 .badge__ring { display: block; inline-size: 100%; block-size: 100%; box-sizing: border-box; padding: 7%; border-radius: 50%; background: conic-gradient(from 210deg, var(--ring-c), var(--ring-a) 25%, var(--ring-b) 55%, var(--ring-a) 80%, var(--ring-c)); }
-.badge__img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; border-radius: 50%; background: var(--dc-surface-2, #222); box-shadow: inset 0 0 0 2px rgb(0 0 0 / .25); }
+.badge__img { display: block; inline-size: 100%; block-size: 100%; object-fit: cover; }
 .badge.is-locked { filter: grayscale(1) opacity(.45); }

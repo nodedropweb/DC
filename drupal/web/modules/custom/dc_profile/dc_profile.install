@@ -12,6 +12,7 @@ declare(strict_types=1);
  */
 function dc_profile_install(): void {
   dc_profile_enable_self_cancel();
+  dc_profile_show_about();
   $repository = \Drupal::service('entity_display.repository');
   $form = $repository->getFormDisplay('user', 'user');
   $form->setComponent('field_dc_role', ['type' => 'options_select', 'weight' => 60])
@@ -47,4 +48,39 @@ function dc_profile_enable_self_cancel(): void {
  */
 function dc_profile_update_10001(): void {
   dc_profile_enable_self_cancel();
+}
+
+/**
+ * „Über mich“ und eigene Website in Formular und Profil zeigen.
+ */
+function dc_profile_show_about(): void {
+  $repository = \Drupal::service('entity_display.repository');
+  $repository->getFormDisplay('user', 'user')
+    ->setComponent('field_dc_about', ['type' => 'string_textarea', 'weight' => 59, 'settings' => ['rows' => 5, 'placeholder' => '']])
+    ->setComponent('field_dc_website', ['type' => 'link_default', 'weight' => 63])
+    ->save();
+  $repository->getViewDisplay('user', 'user')
+    ->setComponent('field_dc_about', ['type' => 'basic_string', 'label' => 'above', 'weight' => 0])
+    ->setComponent('field_dc_website', [
+      'type' => 'link', 'label' => 'inline', 'weight' => 2,
+      'settings' => ['trim_length' => 80, 'rel' => 'nofollow ugc noopener', 'target' => '_blank', 'url_only' => FALSE, 'url_plain' => FALSE],
+    ])
+    ->save();
+}
+
+/**
+ * „Über mich“ und eigene Website auf bestehenden Installationen anlegen.
+ */
+function dc_profile_update_10002(): void {
+  $source = new \Drupal\Core\Config\FileStorage(\Drupal::service('extension.list.module')->getPath('dc_profile') . '/config/install');
+  foreach (['field_storage_config' => 'field.storage.user.', 'field_config' => 'field.field.user.user.'] as $type => $prefix) {
+    $storage = \Drupal::entityTypeManager()->getStorage($type);
+    foreach (['field_dc_about', 'field_dc_website'] as $name) {
+      $id = ($type === 'field_config' ? 'user.user.' : 'user.') . $name;
+      if (!$storage->load($id)) {
+        $storage->create($source->read($prefix . $name))->save();
+      }
+    }
+  }
+  dc_profile_show_about();
 }

@@ -94,3 +94,7 @@
   .site-header__inner, .site-header__account { flex-wrap: wrap; }
   .site-header__account { min-width: 0; max-width: 100%; justify-content: flex-end; }
 }
+
+/* "Design" als Palette statt Text; feste Größe, weil dc_eu jedes SVG auf 100 % setzt. */
+.site-header__look > summary.site-header__mode { display: inline-flex; align-items: center; gap: .2rem; padding: .35rem .55rem; line-height: 1; }
+.site-header__palette { width: 1.35rem; height: 1.35rem; flex: none; }

@@ -1,0 +1,17 @@
+langcode: de
+status: true
+dependencies:
+  config: [field.storage.user.field_dc_about]
+  module: [user]
+id: user.user.field_dc_about
+field_name: field_dc_about
+entity_type: user
+bundle: user
+label: 'Über mich'
+description: 'Freiwillig. Ein paar Sätze zu dir, werden öffentlich im Profil angezeigt. Dafür gibt es das Abzeichen „Autobiograf“.'
+required: false
+translatable: false
+default_value: {  }
+default_value_callback: ''
+settings: {  }
+field_type: string_long

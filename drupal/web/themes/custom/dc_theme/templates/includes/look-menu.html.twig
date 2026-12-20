@@ -1,6 +1,6 @@
-{# Menü "Design", genutzt von dc_theme und dc_eu (ADR-0046, ADR-0072). full: auch Farben, Modus und Lesbarkeit. #}
-    <details class="site-header__look" data-look>
-      <summary class="site-header__mode" title="{{ 'Darstellung wählen'|t }}">{{ 'Design'|t }}</summary>
+{# Menü "Design", genutzt von dc_theme und dc_eu (ADR-0046, ADR-0072). Theme und Farbschema immer; full: auch Modus und Lesbarkeit. #}
+    <details class="site-header__look" data-look{% if full %} data-look-full{% endif %}>
+      <summary class="site-header__mode" title="{{ 'Design: Darstellung wählen'|t }}"><svg class="site-header__palette" viewBox="0 0 24 24" width="22" height="22" aria-hidden="true" focusable="false"><path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round" d="M12 3a9 9 0 1 0 0 18c1.2 0 1.9-.8 1.9-1.8 0-.9-.7-1.3-.7-2.2 0-1 .8-1.8 1.9-1.8H17a4 4 0 0 0 4-4C21 6.700 17 3 12 3Z"/><g fill="currentColor"><circle cx="7.4" cy="11.6" r="1.4"/><circle cx="9.6" cy="7.7" r="1.4"/><circle cx="14.2" cy="7.5" r="1.4"/><circle cx="17" cy="10.8" r="1.4"/></g></svg><span class="visually-hidden">{{ 'Design'|t }}</span></summary>
       <div class="site-header__look-panel">
         {% if layout %}
         <fieldset>
@@ -9,22 +9,22 @@
           {% endfor %}
         </fieldset>
         {% endif %}
-        {% if full %}
         <fieldset>
-          <legend>{{ 'Modus'|t }}</legend>
-          <label><input type="radio" name="dc-theme" value="dark" checked> {{ 'Dunkel'|t }}</label>
-          <label><input type="radio" name="dc-theme" value="light"> {{ 'Hell'|t }}</label>
-          <label><input type="radio" name="dc-theme" value="auto"> {{ 'Automatisch (wie das Gerät)'|t }}</label>
-        </fieldset>
-        <fieldset>
-          <legend>{{ 'Farbschema'|t }}</legend>
-          <label><input type="radio" name="dc-palette" value="dracula" checked> <span class="swatch swatch--dracula" aria-hidden="true"></span> {{ 'Dracula (Standard)'|t }}</label>
+          <legend>{{ full ? 'Farbschema'|t : 'Farbschema (Drupal Center)'|t }}</legend>
+          <label><input type="radio" name="dc-palette" value="dracula" autocomplete="off"{% if full %} checked{% endif %}> <span class="swatch swatch--dracula" aria-hidden="true"></span> {{ 'Dracula (Standard)'|t }}</label>
           <label><input type="radio" name="dc-palette" value="legacy"> <span class="swatch swatch--legacy" aria-hidden="true"></span> {{ 'Legacy (altes Drupalcenter)'|t }}</label>
           <label><input type="radio" name="dc-palette" value="drupalde"> <span class="swatch swatch--drupalde" aria-hidden="true"></span> {{ 'Drupal e.V.'|t }}</label>
           <label><input type="radio" name="dc-palette" value="meer"> <span class="swatch swatch--meer" aria-hidden="true"></span> {{ 'Meer'|t }}</label>
           <label><input type="radio" name="dc-palette" value="wald"> <span class="swatch swatch--wald" aria-hidden="true"></span> {{ 'Wald'|t }}</label>
           <label><input type="radio" name="dc-palette" value="glut"> <span class="swatch swatch--glut" aria-hidden="true"></span> {{ 'Glut'|t }}</label>
           <label><input type="radio" name="dc-palette" value="schiefer"> <span class="swatch swatch--schiefer" aria-hidden="true"></span> {{ 'Schiefer'|t }}</label>
+        </fieldset>
+        {% if full %}
+        <fieldset>
+          <legend>{{ 'Modus'|t }}</legend>
+          <label><input type="radio" name="dc-theme" value="dark" checked> {{ 'Dunkel'|t }}</label>
+          <label><input type="radio" name="dc-theme" value="light"> {{ 'Hell'|t }}</label>
+          <label><input type="radio" name="dc-theme" value="auto"> {{ 'Automatisch (wie das Gerät)'|t }}</label>
         </fieldset>
         <fieldset class="is-inline">
           <legend>{{ 'Kontrast'|t }}</legend>

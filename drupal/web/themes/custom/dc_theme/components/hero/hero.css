@@ -78,3 +78,6 @@
 :root[data-palette="meer"], :root[data-palette="wald"], :root[data-palette="glut"], :root[data-palette="schiefer"], :root[data-palette="meer"][data-theme="light"], :root[data-palette="wald"][data-theme="light"], :root[data-palette="glut"][data-theme="light"], :root[data-palette="schiefer"][data-theme="light"] {
   --hero-ring-a: var(--dc-cat-1); --hero-ring-b: var(--dc-cat-3); --hero-ring-c: var(--dc-cat-2);
 }
+
+/* Bildnachweis zum Foto im Schema "Drupal e.V." (css/drupalde.css) */
+.hero__credit { display: none; }

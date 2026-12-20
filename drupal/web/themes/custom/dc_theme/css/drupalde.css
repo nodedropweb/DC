@@ -1,0 +1,42 @@
+/* Farbschema "Drupal e.V." im Stil der Drupal Brand Guidelines (ADR-0073): offizielle Farben, große Überschriften,
+   Foto im Fenster-Grafikelement. Ohne Tropfen und andere Markenzeichen. */
+:root[data-palette="drupalde"] {
+  --dc-ink: #e9f4fb; --dc-ink-soft: #b9d3e8;
+  --dc-paper: #0a1838; --dc-surface: #12285f; --dc-surface-2: #1a3370; --dc-line: #35508c;
+  --dc-brand: #009cde; --dc-brand-ink: #0a1838; --dc-brand-tint: #1d3d82;
+  --dc-grad: linear-gradient(135deg, #009cde 0%, #4cc0ee 100%);
+  --dc-link: #7fd0f5; --dc-drupal-blue: #009cde; --dc-focus: #ffc423;
+  --dc-radius-s: 8px; --dc-radius: 16px; --dc-radius-pill: 999px; --dc-glow: transparent;
+}
+:root[data-palette="drupalde"][data-theme="light"] {
+  --dc-ink: #12285f; --dc-ink-soft: #3f507a;
+  --dc-paper: #ffffff; --dc-surface: #ffffff; --dc-surface-2: #eef8fd; --dc-line: #c4dfee;
+  --dc-brand: #006aa9; --dc-brand-ink: #ffffff; --dc-brand-tint: #ccedf9;
+  --dc-grad: linear-gradient(135deg, #12285f 0%, #006aa9 100%);
+  --dc-link: #006aa9; --dc-focus: #006aa9;
+}
+
+/* Kein Markenzeichen: Die Wortmarke steht allein. */
+:root[data-palette="drupalde"] .site-header__drop { display: none; }
+:root[data-palette="drupalde"] .site-header { background: var(--dc-paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
+:root[data-palette="drupalde"] .site-header__tld { background: #009cde; color: #0a1838; border-radius: 999px; }
+
+/* Startkasten: Drupal-Blau, Navy-Schrift, weiße Rahmenlinie */
+:root[data-palette="drupalde"] .hero:not(.hero--compact) { background: #009cde; border: 0; border-radius: 0;
+  --hero-ink: #0a1838; --hero-lead: #0a1838; --hero-accent: #0a1838; --hero-btn-bg: #12285f; --hero-btn-ink: #ffffff; }
+:root[data-palette="drupalde"] .hero:not(.hero--compact) > *,
+:root[data-palette="drupalde"] .hero:not(.hero--compact) .hero__content > * { position: relative; z-index: 1; }
+:root[data-palette="drupalde"] .hero:not(.hero--compact) .hero__title { font-weight: 700; letter-spacing: -.02em; }
+:root[data-palette="drupalde"] .hero .hero__search { background: #fff; border-color: #fff; }
+:root[data-palette="drupalde"] .hero .hero__search input { color: #12285f; }
+:root[data-palette="drupalde"] .hero .hero__search input::placeholder { color: #3f507a; }
+
+/* Statt des Logo-Rings: Community-Foto groß im Fenster-Grafikelement der Drupal Brand Guidelines */
+:root[data-palette="drupalde"] .hero__logo { display: none; }
+:root[data-palette="drupalde"] .hero:not(.hero--compact) .hero__art { display: block; grid-column: 1 / -1; grid-row: 5; justify-self: center; position: relative; width: min(100%, 44rem); aspect-ratio: 320 / 244;
+  background: url("../images/brand/window.svg") center / contain no-repeat; }
+:root[data-palette="drupalde"] .hero__art::before { content: ""; position: absolute; inset: 17.21% 6.875% 9.55% 9.375%; border-radius: .5rem;
+  background: url("../images/brand/rotterdam.jpg") center / cover no-repeat; }
+:root[data-palette="drupalde"] .hero__credit { display: block; grid-column: 1 / -1; grid-row: 6; justify-self: center; margin: -1rem 0 0; font-size: .78rem; text-align: center; color: #0a1838; }
+:root[data-palette="drupalde"] .hero__credit a { color: inherit; text-decoration: underline; }
+@media (forced-colors: active) { :root[data-palette="drupalde"] .hero__art, :root[data-palette="drupalde"] .hero__credit { display: none; } }
