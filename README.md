@@ -141,6 +141,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-20 · Handbuch mit 25 Startbeiträgen (ADR-0077)
 - [x] 2026-12-20 · Handbuch als Buch mit Inhaltsverzeichnis, Blättern und Teil zu Drupal 12 (ADR-0078)
 - [x] 2026-12-20 · FAQ für Einsteiger: 13 Startfragen (ADR-0016)
+- [ ] 2026-12-20 · Alte Datenbank von drupalcenter.de übernehmen (ADR-0079, Vorschlag): Zugriff, Erlaubnis und Umgang mit Konten offen
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2

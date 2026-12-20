@@ -26,3 +26,6 @@ Neue Randbedingung vom Auftraggeber: **Es gibt keinen Zugriff auf die Datenbank 
 - **Technik des Imports:** Parser für die Drupal-7-Markup des Bestands, Zielstruktur (Inhaltstyp `question` mit Antworten oder eigener Typ `archive_question`), Abbildung der Forenhierarchie auf die DC-Kategorien.
 - **Anhänge und Bilder:** Ob Dateianhänge übernommen werden (Größe, Rechte) oder nur Verweise.
 - **Autorennamen als Text:** Nur nach Datenschutzprüfung (siehe Entscheidung 3).
+
+## Nachtrag 2026-12-20
+[ADR-0079](0079-alte-datenbank-uebernehmen.md) schlägt vor, die alte Datenbank zu übernehmen. Solange er nicht angenommen ist und kein Zugriff besteht, gilt dieser ADR weiter.
