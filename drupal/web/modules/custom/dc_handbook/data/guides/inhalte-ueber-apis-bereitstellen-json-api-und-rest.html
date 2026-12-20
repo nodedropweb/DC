@@ -1,0 +1,14 @@
+<p>Drupal kann mehr als Webseiten ausliefern. Eine App oder ein anderes Frontend holt sich die Inhalte über eine Schnittstelle, oft „headless“ oder „decoupled“ genannt.</p>
+<h3>Zwei Module im Core</h3>
+<ul>
+<li><strong>JSON:API:</strong> einschalten und sofort nutzen, mit Filtern, Sortierung und Verweisen. Für die meisten Fälle die erste Wahl.</li>
+<li><strong>RESTful Web Services:</strong> wenn du Ressourcen und Formate selbst bestimmen willst.</li>
+</ul>
+<pre><code class="language-bash">curl "https://example.org/jsonapi/node/article?sort=-created&amp;page[limit]=5"</code></pre>
+<h3>Sicher bleiben</h3>
+<ul>
+<li>JSON:API standardmäßig nur lesend betreiben.</li>
+<li>Es gelten die Drupal-Berechtigungen. Prüfe als anonymer Besucher, was sichtbar ist.</li>
+<li>Für angemeldete Zugriffe HTTPS und ein geeignetes Verfahren wie OAuth nutzen.</li>
+</ul>
+<p><strong>Dein Drupal Center Team</strong></p>

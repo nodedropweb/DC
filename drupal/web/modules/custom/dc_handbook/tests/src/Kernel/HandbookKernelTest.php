@@ -269,4 +269,24 @@ final class HandbookKernelTest extends KernelTestBase {
     $this->assertStringNotContainsString('<img', $html);
   }
 
+  public function testSeedCreatesGuidesOnce(): void {
+    $this->installConfig(['filter']);
+    $count = dc_handbook_seed();
+    $this->assertSame(25, $count);
+    $this->assertSame(0, dc_handbook_seed());
+    $guides = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'guide']);
+    $this->assertCount(25, $guides);
+    $filter = \Drupal::entityTypeManager()->getStorage('filter_format')->load('handbook_html');
+    $this->assertNotNull($filter);
+    foreach ($guides as $guide) {
+      $this->assertTrue($guide->isPublished(), $guide->label());
+      $this->assertCount(0, $guide->get('field_guide_topic')->validate(), $guide->label());
+      $this->assertCount(0, $guide->get('field_guide_version')->validate(), $guide->label());
+      $this->assertLessThanOrEqual(255, mb_strlen($guide->get('field_guide_summary')->value), $guide->label());
+      $html = (string) $guide->get('field_guide_body')->value;
+      $this->assertGreaterThan(200, strlen($html), $guide->label());
+      $this->assertDoesNotMatchRegularExpression('~data-list-item-id|<img|<iframe|<script~', $html, $guide->label());
+    }
+  }
+
 }

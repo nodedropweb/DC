@@ -1,0 +1,19 @@
+<p>Eine Drupal-Seite ist nie ganz fertig. Sicherheitsmeldungen erscheinen meist mittwochs, plane dafür feste Zeit ein.</p>
+<h3>Der bewährte Ablauf</h3>
+<ol>
+<li>Sicherung von Datenbank und Dateien anlegen.</li>
+<li>Lokal oder auf einer Testumgebung aktualisieren, nie zuerst live.</li>
+<li>Datenbank-Updates ausführen und Konfiguration exportieren.</li>
+<li>Testen, committen und erst dann ausrollen.</li>
+</ol>
+<pre><code class="language-bash">composer update "drupal/core-*" --with-all-dependencies
+vendor/bin/drush updatedb
+vendor/bin/drush config:export
+vendor/bin/drush cache:rebuild</code></pre>
+<h3>Gute Gewohnheiten</h3>
+<ul>
+<li><strong>Kleine Schritte:</strong> Lieber oft wenig aktualisieren als einmal im Jahr alles.</li>
+<li><strong>Prüfen:</strong> <code>composer audit</code> zeigt bekannte Sicherheitslücken.</li>
+<li><strong>Aufräumen:</strong> Ungenutzte Module deinstallieren und entfernen.</li>
+</ul>
+<p><strong>Dein Drupal Center Team</strong></p>

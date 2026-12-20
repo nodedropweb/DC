@@ -1,0 +1,19 @@
+<p>Die alte Seite hat tausend Artikel? Die musst du nicht abtippen. Die <strong>Migrate-API</strong> holt sie herüber.</p>
+<h3>Das Prinzip</h3>
+<ul>
+<li><strong>Quelle:</strong> Datenbank, CSV, JSON oder ein altes Drupal.</li>
+<li><strong>Verarbeitung:</strong> Werte umwandeln und Felder zuordnen.</li>
+<li><strong>Ziel:</strong> Inhalte, Benutzer, Begriffe oder Medien.</li>
+</ul>
+<p>Die Zuordnung beschreibst du in YAML. Hilfreich sind die Module <em>Migrate Plus</em> und <em>Migrate Tools</em>.</p>
+<pre><code class="language-bash">drush migrate:status
+drush migrate:import artikel --limit=10
+drush migrate:rollback artikel</code></pre>
+<h3>Tipps aus der Praxis</h3>
+<ul>
+<li>Erst mit wenigen Datensätzen testen und oft zurückrollen.</li>
+<li>Die alte Seite aufräumen, bevor du sie umziehst.</li>
+<li>Alte Adressen weiterleiten, sonst laufen Links ins Leere.</li>
+<li>Von Drupal 7 aus gibt es fertige Vorlagen, die Teil des Core sind jedoch zur Ausmusterung vorgesehen.</li>
+</ul>
+<p><strong>Dein Drupal Center Team</strong></p>

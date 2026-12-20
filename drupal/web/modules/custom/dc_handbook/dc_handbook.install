@@ -2,19 +2,63 @@
 
 /**
  * @file
- * Installation von dc_handbook: Rechte für Mitglieder und Moderation.
+ * Installation von dc_handbook: Rechte für Mitglieder und Moderation, Startinhalte.
  */
 
 declare(strict_types=1);
 
+use Drupal\Component\Serialization\Yaml;
+use Drupal\node\Entity\Node;
 use Drupal\user\Entity\Role;
 
 /**
  * Implements hook_install().
  */
-function dc_handbook_install(): void {
+function dc_handbook_install(?bool $is_syncing = NULL): void {
   dc_handbook_grant_permissions();
   dc_handbook_configure_klaro();
+  // Nur bei einer echten Installation: nicht beim Konfigurationsimport und nicht, wenn Tests
+  // die Funktion direkt aufrufen.
+  if ($is_syncing === FALSE) {
+    dc_handbook_seed();
+  }
+}
+
+/**
+ * Legt die Startbeiträge an (idempotent: vorhandene Titel werden übersprungen).
+ *
+ * @return int
+ *   Anzahl neu angelegter Beiträge.
+ */
+function dc_handbook_seed(): int {
+  $dir = \Drupal::service('extension.list.module')->getPath('dc_handbook') . '/data';
+  $rows = Yaml::decode((string) file_get_contents($dir . '/guides.yml'))['guides'] ?? [];
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $now = \Drupal::time()->getRequestTime();
+  $created = 0;
+  foreach ($rows as $position => $row) {
+    $exists = $storage->getQuery()->accessCheck(FALSE)
+      ->condition('type', 'guide')->condition('title', $row['title'])->range(0, 1)->execute();
+    if ($exists) {
+      continue;
+    }
+    // /handbuch zeigt die zuletzt geänderten zuerst: So steht der erste Eintrag der Liste oben.
+    $time = $now - $position;
+    Node::create([
+      'type' => 'guide',
+      'title' => $row['title'],
+      'uid' => 1,
+      'status' => 1,
+      'created' => $time,
+      'changed' => $time,
+      'field_guide_topic' => $row['topic'],
+      'field_guide_version' => $row['versions'],
+      'field_guide_summary' => $row['summary'],
+      'field_guide_body' => ['value' => (string) file_get_contents($dir . '/guides/' . $row['slug'] . '.html'), 'format' => 'handbook_html'],
+    ])->save();
+    $created++;
+  }
+  return $created;
 }
 
 /**
@@ -140,4 +184,11 @@ function dc_handbook_configure_klaro(): void {
 function dc_handbook_update_10002(): string {
   dc_handbook_configure_klaro();
   return 'Klaro eingerichtet.';
+}
+
+/**
+ * Startbeiträge auf bestehenden Seiten anlegen (ADR-0077).
+ */
+function dc_handbook_update_10003(): string {
+  return 'Handbuch: ' . dc_handbook_seed() . ' Beiträge angelegt.';
 }

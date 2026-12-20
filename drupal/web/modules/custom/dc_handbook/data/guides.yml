@@ -1,0 +1,261 @@
+# Startinhalte des Handbuchs (ADR-0077). Reihenfolge = Reihenfolge auf /handbuch.
+# Der Text jedes Beitrags liegt in guides/<slug>.html. JSON ist gültiges YAML.
+{
+  "guides": [
+    {
+      "slug": "willkommen-im-handbuch-des-drupal-center",
+      "title": "Willkommen im Handbuch des Drupal Center",
+      "topic": "einstieg",
+      "versions": [
+        "10",
+        "11",
+        "12"
+      ],
+      "summary": "Für wen ist dieses Handbuch und wer kann mitmachen?"
+    },
+    {
+      "slug": "was-ist-ueberhaupt-drupal",
+      "title": "Was ist überhaupt Drupal?",
+      "topic": "tipps",
+      "versions": [
+        "10",
+        "11",
+        "12"
+      ],
+      "summary": "Ein kurzer Überblick darüber, was Drupal ist."
+    },
+    {
+      "slug": "drupal-core-module-und-themes-wie-alles-zusammenspielt",
+      "title": "Drupal Core, Module und Themes: Wie alles zusammenspielt",
+      "topic": "einstieg",
+      "versions": [
+        "10",
+        "11",
+        "12"
+      ],
+      "summary": "Wenn du verstehst, wie Drupal intern sortiert ist, fällt der Einstieg gleich viel leichter. Grobe Faustregel: Drupal trennt das Fundament, die Funktionen und das Aussehen voneinander."
+    },
+    {
+      "slug": "themes-in-drupal-layout-twig-und-standard-themes",
+      "title": "Themes in Drupal: Layout, Twig und Standard-Themes",
+      "topic": "theming",
+      "versions": [
+        "10",
+        "11",
+        "12"
+      ],
+      "summary": "Ein Theme entscheidet darüber, wie deine Drupal-Seite aussieht – also über Layout, Farben, Typografie und das gesamte visuelle Erscheinungsbild."
+    },
+    {
+      "slug": "infrastruktur-und-architektur-code-datenbank-und-dateien",
+      "title": "Infrastruktur und Architektur: Code, Datenbank und Dateien",
+      "topic": "betrieb",
+      "versions": [
+        "10",
+        "11",
+        "12"
+      ],
+      "summary": "Drupal läuft als PHP-Anwendung auf einem Hosting-Stack wie LAMP. Code, Datenbank und Dateien müssen dabei zusammenpassen."
+    },
+    {
+      "slug": "die-drupal-community-wo-du-hilfe-findest-und-mitmachst",
+      "title": "Die Drupal-Community: Wo du Hilfe findest und mitmachst",
+      "topic": "einstieg",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Drupal lebt von Menschen. Hier erfährst du, wo sie sich treffen und wie du auch ohne Programmierkenntnisse beitragen kannst."
+    },
+    {
+      "slug": "releases-und-neuerungen-drupal-11-und-12",
+      "title": "Releases und Neuerungen: Drupal 11 und 12",
+      "topic": "einstieg",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Drupal erscheint nach festem Fahrplan. Was das für deine Upgrades bedeutet und was die neuen Versionen mitbringen."
+    },
+    {
+      "slug": "ein-neues-drupal-projekt-aufsetzen",
+      "title": "Ein neues Drupal-Projekt aufsetzen",
+      "topic": "einstieg",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Mit Composer die Codebasis anlegen, Drupal installieren und die ersten Einstellungen vornehmen."
+    },
+    {
+      "slug": "wartung-und-updates-so-bleibt-deine-seite-sicher",
+      "title": "Wartung und Updates: So bleibt deine Seite sicher",
+      "topic": "sicherheit",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Updates sind Pflicht. Mit einem festen Ablauf werden sie zur Routine statt zum Abenteuer."
+    },
+    {
+      "slug": "inhaltsstrukturen-entitaeten-inhaltstypen-und-felder",
+      "title": "Inhaltsstrukturen: Entitäten, Inhaltstypen und Felder",
+      "topic": "module",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Wer seine Inhalte gut strukturiert, kann sie überall wiederverwenden. Die Grundbegriffe einfach erklärt."
+    },
+    {
+      "slug": "mehrsprachige-seiten-mit-drupal",
+      "title": "Mehrsprachige Seiten mit Drupal",
+      "topic": "module",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Vier Core-Module machen deine Seite mehrsprachig. Hier erfährst du, welches wofür da ist."
+    },
+    {
+      "slug": "benutzer-rollen-und-berechtigungen",
+      "title": "Benutzer, Rollen und Berechtigungen",
+      "topic": "sicherheit",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Wer darf was? Rollen bündeln Rechte. Gib jedem nur so viel, wie die Aufgabe braucht."
+    },
+    {
+      "slug": "views-und-anzeigemodi-listen-ohne-programmieren",
+      "title": "Views und Anzeigemodi: Listen ohne Programmieren",
+      "topic": "module",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Mit Views klickst du dir Listen, Seiten und Blöcke zusammen. Anzeigemodi bestimmen, wie jeder Eintrag aussieht."
+    },
+    {
+      "slug": "dateien-bilder-und-die-medienbibliothek",
+      "title": "Dateien, Bilder und die Medienbibliothek",
+      "topic": "module",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Bilder einmal hochladen, überall nutzen und in passender Größe ausliefern."
+    },
+    {
+      "slug": "suche-auf-deiner-drupal-seite",
+      "title": "Suche auf deiner Drupal-Seite",
+      "topic": "module",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Search API oder das alte Core-Modul? So findest du die passende Suche für dein Projekt."
+    },
+    {
+      "slug": "kontaktformulare",
+      "title": "Kontaktformulare",
+      "topic": "module",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Vom einfachen Kontaktformular bis Webform: was du brauchst und was beim Datenschutz zählt."
+    },
+    {
+      "slug": "inhalte-erstellen-der-alltag-in-der-redaktion",
+      "title": "Inhalte erstellen: Der Alltag in der Redaktion",
+      "topic": "einstieg",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "So legst du Inhalte an, ordnest sie in Menüs und Begriffe ein und nutzt Medien."
+    },
+    {
+      "slug": "seiten-visuell-gestalten-bloecke-und-layout-builder",
+      "title": "Seiten visuell gestalten: Blöcke und Layout Builder",
+      "topic": "theming",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Seitenlayouts per Klick bauen, ohne ein Template anzufassen."
+    },
+    {
+      "slug": "redaktions-workflows-entwurf-pruefung-veroeffentlichung",
+      "title": "Redaktions-Workflows: Entwurf, Prüfung, Veröffentlichung",
+      "topic": "module",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Mit Content Moderation gehen Inhalte erst nach Freigabe online."
+    },
+    {
+      "slug": "git-drush-und-composer-im-alltag",
+      "title": "Git, Drush und Composer im Alltag",
+      "topic": "tipps",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Die drei Werkzeuge, die du als Drupal-Entwickler täglich brauchst, mit den wichtigsten Befehlen."
+    },
+    {
+      "slug": "eigene-module-entwickeln-der-einstieg",
+      "title": "Eigene Module entwickeln: Der Einstieg",
+      "topic": "entwicklung",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Wie ein Modul aufgebaut ist und wann sich eigener Code lohnt."
+    },
+    {
+      "slug": "eigene-themes-entwickeln-twig-bibliotheken-und-komponenten",
+      "title": "Eigene Themes entwickeln: Twig, Bibliotheken und Komponenten",
+      "topic": "theming",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Vom Starterkit zum eigenen Design: die Bausteine eines Drupal-Themes."
+    },
+    {
+      "slug": "inhalte-ueber-apis-bereitstellen-json-api-und-rest",
+      "title": "Inhalte über APIs bereitstellen: JSON:API und REST",
+      "topic": "entwicklung",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "So holen sich Apps und andere Systeme Inhalte aus Drupal."
+    },
+    {
+      "slug": "inhalte-nach-drupal-migrieren",
+      "title": "Inhalte nach Drupal migrieren",
+      "topic": "entwicklung",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Alte Inhalte übernehmen mit der Migrate-API: Quelle, Verarbeitung, Ziel."
+    },
+    {
+      "slug": "multisite-mehrere-websites-mit-einer-codebasis",
+      "title": "Multisite: Mehrere Websites mit einer Codebasis",
+      "topic": "betrieb",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Eine Codebasis, viele Seiten. Wann sich das lohnt und wann besser nicht."
+    }
+  ]
+}

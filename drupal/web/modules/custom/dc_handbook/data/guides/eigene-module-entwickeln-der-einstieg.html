@@ -1,0 +1,16 @@
+<p>Bevor du programmierst: Löst es der Core oder ein vorhandenes Modul? Wenn nicht, ist ein eigenes Modul der richtige Ort, niemals eine Änderung am Core.</p>
+<h3>Das Minimum</h3>
+<p>Ein Ordner unter <code>web/modules/custom/</code> mit einer Info-Datei:</p>
+<pre><code class="language-yaml">name: Hallo
+type: module
+description: Mein erstes Modul
+core_version_requirement: ^11</code></pre>
+<h3>Die Bausteine</h3>
+<ul>
+<li><strong>Routen und Controller:</strong> eigene Seiten.</li>
+<li><strong>Services:</strong> wiederverwendbare Logik, per Dependency Injection eingebunden.</li>
+<li><strong>Plugins:</strong> zum Beispiel Blöcke oder Textfilter, markiert mit PHP-Attributen.</li>
+<li><strong>Hooks:</strong> auf Ereignisse reagieren, seit Drupal 11.1 auch als Methoden mit <code>#[Hook]</code>.</li>
+</ul>
+<p><strong>Tipp:</strong> Halte dich an die Coding Standards, prüfe Zugriffsrechte und schreib Tests. Das Modul Devel und <code>drush generate</code> nehmen dir Tipparbeit ab.</p>
+<p><strong>Dein Drupal Center Team</strong></p>

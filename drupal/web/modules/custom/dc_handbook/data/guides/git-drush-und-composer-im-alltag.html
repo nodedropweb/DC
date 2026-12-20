@@ -1,0 +1,19 @@
+<p>Drei Werkzeuge, ein Team: <strong>Git</strong> merkt sich Änderungen, <strong>Composer</strong> holt Code, <strong>Drush</strong> steuert Drupal.</p>
+<h3>Git</h3>
+<pre><code class="language-bash">git status
+git switch -c mein-feature
+git add pfad/zur/datei
+git commit -m "Kurz und klar beschreiben"
+git pull --rebase</code></pre>
+<h3>Composer</h3>
+<pre><code class="language-bash">composer require drupal/pathauto
+composer outdated "drupal/*"
+composer install</code></pre>
+<h3>Drush</h3>
+<pre><code class="language-bash">drush cr          # Cache leeren
+drush updb        # Datenbank-Updates
+drush cex         # Konfiguration exportieren
+drush cim         # Konfiguration importieren
+drush uli         # Einmal-Anmeldelink</code></pre>
+<p><strong>Tipp:</strong> In die Versionsverwaltung gehören Code, <code>composer.lock</code> und Konfiguration, niemals Passwörter. Automatische Tests vor dem Ausrollen ersparen dir Ärger.</p>
+<p><strong>Dein Drupal Center Team</strong></p>

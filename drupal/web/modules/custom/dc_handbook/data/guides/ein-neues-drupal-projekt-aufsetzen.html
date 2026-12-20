@@ -1,0 +1,17 @@
+<p>Lust auf die erste eigene Installation? Mit <strong>Composer</strong> und <strong>Drush</strong> ist das in wenigen Minuten erledigt. Zum lokalen Ausprobieren eignet sich eine Umgebung wie DDEV.</p>
+<h3>Codebasis anlegen</h3>
+<pre><code class="language-bash">composer create-project drupal/recommended-project mein-projekt
+cd mein-projekt
+composer require drush/drush</code></pre>
+<h3>Installieren</h3>
+<p>Entweder über den Browser mit dem Installationsassistenten oder auf der Kommandozeile:</p>
+<pre><code class="language-bash">vendor/bin/drush site:install standard --site-name="Meine Seite"</code></pre>
+<p>Die Datenbank muss vorher bereitstehen; in DDEV ist das schon erledigt.</p>
+<h3>Die ersten Handgriffe</h3>
+<ul>
+<li>Zeitzone, Sprache und Absenderadresse prüfen.</li>
+<li>Für dich ein eigenes Konto anlegen, das Administratorkonto nicht teilen.</li>
+<li>Unter <em>Berichte → Statusbericht</em> nachsehen, ob etwas rot ist.</li>
+<li>Den Code in Git aufnehmen, Zugangsdaten aber nicht.</li>
+</ul>
+<p><strong>Dein Drupal Center Team</strong></p>
