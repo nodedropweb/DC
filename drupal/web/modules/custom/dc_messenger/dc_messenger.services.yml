@@ -1,0 +1,7 @@
+services:
+  dc_messenger.telegram:
+    class: Drupal\dc_messenger\TelegramBot
+    arguments: ['@http_client', '@user.data', '@keyvalue.expirable', '@state', '@logger.channel.push_framework']
+  dc_messenger.discord:
+    class: Drupal\dc_messenger\DiscordWebhook
+    arguments: ['@http_client', '@logger.channel.push_framework']

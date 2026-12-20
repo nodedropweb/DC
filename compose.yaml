@@ -46,6 +46,10 @@ secrets:
     file: ./secrets/synapse_oidc_client_secret
   synapse_as_token:
     file: ./secrets/synapse_as_token
+  telegram_bot_token:
+    file: ./secrets/telegram_bot_token
+  discord_webhook_url:
+    file: ./secrets/discord_webhook_url
   synapse_hs_token:
     file: ./secrets/synapse_hs_token
 

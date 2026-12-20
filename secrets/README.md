@@ -15,3 +15,5 @@ Jedes Secret ist eine Datei in diesem Ordner (nicht versioniert, siehe ADR-0005)
 | `synapse_as_token` | synapse, php (Matrix-Bot für Benachrichtigungen) |
 | `synapse_hs_token` | synapse (Application-Service-Registrierung) |
 | `synapse_oidc_client_secret` | synapse, php (nur zum Anlegen des OIDC-Clients) |
+| `telegram_bot_token` | php (Telegram-Hinweise; leer = aus) |
+| `discord_webhook_url` | php (Discord-Ankündigungen; leer = aus) |

@@ -1,0 +1,8 @@
+{
+  "edits": [
+    {
+      "old": "<h2>Empfänger</h2>",
+      "new": "<h2>Telegram und Discord (freiwillig)</h2>\n<p>Falls wir Telegram anbieten, kannst du in deinem Profil Hinweise einschalten. Wir speichern dann deine Telegram-Chat-ID und senden an Telegram nur den Hinweis, dass es Neues gibt, mit einem Link, ohne Titel, Namen oder Inhalte. Du schaltest das im Profil oder mit /stop wieder ab. Falls wir einen Discord-Kanal betreiben, erscheinen dort Titel und Link neuer öffentlicher Neuigkeiten und Fragen, ohne Namen. Telegram und Discord sind Drittanbieter. [PLATZHALTER: Anbieter und Übermittlung in Drittländer prüfen]</p>\n<h2>Empfänger</h2>"
+    }
+  ]
+}

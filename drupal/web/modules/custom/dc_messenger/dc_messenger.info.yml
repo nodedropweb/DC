@@ -1,0 +1,10 @@
+name: 'Drupal Center Telegram und Discord'
+type: module
+description: 'Freiwillige Telegram-Hinweise für Mitglieder und Discord-Ankündigungen neuer Inhalte. Ohne hinterlegte Zugänge passiert nichts. Siehe ADR-0069.'
+package: Drupal Center
+core_version_requirement: ^11.5 || ^12
+dependencies:
+  - drupal:node
+  - push_framework:push_framework
+  - danse:danse
+  - dc_pf_matrix:dc_pf_matrix

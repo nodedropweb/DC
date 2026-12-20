@@ -1,0 +1,10 @@
+dc_messenger.telegram:
+  type: config_object
+  label: 'Telegram-Kanal'
+  mapping:
+    active:
+      type: boolean
+      label: 'Kanal aktiv'
+    use_default_settings:
+      type: boolean
+      label: 'Standard-Einstellungen des Push Frameworks verwenden'

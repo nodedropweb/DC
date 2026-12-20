@@ -97,3 +97,13 @@ Personen mit der Rolle `moderator` können Fragen und Kommentare bearbeiten, Kom
 
 ## Hinweis Browser-Anfragen
 Die SSO-Seiten von Synapse luden in der Standardvorlage Logos von matrix.org, riot.im und static.element.io, der Browser hätte diese Fremdserver kontaktiert. Die Vorlage ist ersetzt; im Browser-Test werden nur noch eigene Hosts angefragt (ADR-0024).
+
+## V11 Telegram-Hinweise und Discord-Ankündigungen (optional, ADR-0069)
+
+| Feld | Inhalt |
+|---|---|
+| Zweck | Hinweis auf Neues per Telegram; Ankündigung neuer öffentlicher Inhalte in Discord |
+| Daten | Telegram: Chat-ID, Verbindungscode (1 Stunde), Hinweistext mit Link. Discord: Titel und Link, keine Namen |
+| Rechtsgrundlage | Telegram: Einwilligung (Profil, jederzeit widerrufbar). Discord: [PLATZHALTER: prüfen] |
+| Empfänger | Telegram, Discord (Drittanbieter) [PLATZHALTER: Drittlandübermittlung prüfen] |
+| Löschung | Chat-ID beim Trennen, bei „/stop“ und mit dem Konto; Discord-Nachrichten von Hand |

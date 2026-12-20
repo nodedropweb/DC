@@ -50,7 +50,7 @@ services:
       MATRIX_HOST: ${MATRIX_HOST}
       CHAT_HOST: ${CHAT_HOST:-chat.localhost}
       DRUPAL_HOST: ${DRUPAL_HOST}
-    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_oidc_client_secret, synapse_as_token]
+    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_oidc_client_secret, synapse_as_token, telegram_bot_token, discord_webhook_url]
     volumes:
       - ./drupal:/opt/drupal
       - drupal_files:/opt/drupal/web/sites/default/files
@@ -85,7 +85,7 @@ services:
       MATRIX_SERVER_NAME: ${MATRIX_SERVER_NAME}
       MATRIX_HOST: ${MATRIX_HOST}
       CHAT_HOST: ${CHAT_HOST:-chat.localhost}
-    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_as_token]
+    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_as_token, telegram_bot_token, discord_webhook_url]
     volumes:
       - ./drupal:/opt/drupal
       - drupal_files:/opt/drupal/web/sites/default/files

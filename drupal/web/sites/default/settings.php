@@ -49,6 +49,10 @@ $settings['dc_public_base_url'] = getenv('DRUPAL_HOST') ? 'https://' . getenv('D
 $settings['dc_matrix_server_name'] = getenv('MATRIX_SERVER_NAME') ?: '';
 $settings['dc_matrix_as_token'] = $dc_secret('synapse_as_token');
 
+// Telegram und Discord (ADR-0069); leere Datei = ausgeschaltet.
+$settings['dc_telegram_bot_token'] = $dc_secret('telegram_bot_token');
+$settings['dc_discord_webhook'] = $dc_secret('discord_webhook_url');
+
 // Redis als Cache-Backend (reiner Cache, ADR-0006). Nicht während der Installation
 // und nur, wenn die PHP-Erweiterung geladen ist.
 if (extension_loaded('redis')

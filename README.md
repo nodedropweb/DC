@@ -127,6 +127,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
   - [x] 2026-12-19 · Verschlüsselte Sicherung mit Prüfskript (ADR-0066, docs/backup.md); offen: zweiter Speicherort, Ausfallmeldung
   - [x] 2026-12-19 · Mitglieder können ihr Konto selbst löschen, Beiträge bleiben bei „Anonym“, Matrix-Konto wird mitgelöscht (ADR-0067)
   - [x] 2026-12-19 · „Frage stellen“ mit Anleitung und vorausgefüllter Gliederung (ADR-0068)
+  - [x] 2026-12-20 · Telegram-Hinweise (Opt-in) und Discord-Ankündigungen (`scripts/setup-messenger.sh`, ADR-0069); mit echten Zugängen noch nicht getestet
 - [ ] 2026-12-19 · Anbindbare Messenger (ADR-0041, Vorschlag): Überblick über Matrix-Brücken und Einstufung nach Datenschutz; Entscheidung durch das Team offen, im Stack ist keine Brücke aktiv.
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 

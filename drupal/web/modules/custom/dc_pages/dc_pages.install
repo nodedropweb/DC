@@ -106,6 +106,13 @@ function dc_pages_update_10005(): string {
 }
 
 /**
+ * Datenschutzerklärung um Telegram und Discord ergänzen (ADR-0069).
+ */
+function dc_pages_update_10006(): string {
+  return _dc_pages_apply_edits('datenschutz-messenger.yml', 'Telegram und Discord ergänzt.');
+}
+
+/**
  * Ersetzt bekannte Sätze der Datenschutzerklärung; Handänderungen bleiben.
  */
 function _dc_pages_apply_edits(string $file, string $log): string {

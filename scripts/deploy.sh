@@ -14,6 +14,7 @@
 set -Eeuo pipefail
 
 cd "$(dirname "$0")/.."
+./scripts/init-secrets.sh   # legt neu hinzugekommene Secret-Dateien an, überschreibt nichts
 STATE=deploy
 mkdir -p "$STATE/caddy" "$STATE/backups"
 MODE=deploy; MAINT=0
