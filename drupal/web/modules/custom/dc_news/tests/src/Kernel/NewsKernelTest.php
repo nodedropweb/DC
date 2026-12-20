@@ -106,4 +106,11 @@ final class NewsKernelTest extends KernelTestBase {
     $role->grantPermission('access content')->save();
   }
 
+  public function testTeaserShowsOnlyIntro(): void {
+    $node = Node::create(['type' => 'news', 'title' => 'Mit Zwischenüberschrift', 'status' => 1,
+      'field_news_body' => ['value' => "<p>Die Einleitung.</p>\n<h3>Was ist neu?</h3>\n<p>Mehr.</p>", 'format' => 'news_html']]);
+    $node->save();
+    $this->assertSame('Die Einleitung.', \Drupal\dc_news\Articles::intro($node));
+  }
+
 }

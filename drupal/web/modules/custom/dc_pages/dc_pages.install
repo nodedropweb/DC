@@ -120,6 +120,13 @@ function dc_pages_update_10007(): string {
 }
 
 /**
+ * Datenschutzerklärung um Profilbild und Theme-Cookie ergänzen.
+ */
+function dc_pages_update_10008(): string {
+  return _dc_pages_apply_edits('datenschutz-design-bild.yml', 'Profilbild und Cookie dc_layout ergänzt.');
+}
+
+/**
  * Ersetzt bekannte Sätze der Datenschutzerklärung; Handänderungen bleiben.
  */
 function _dc_pages_apply_edits(string $file, string $log): string {

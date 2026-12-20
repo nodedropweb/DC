@@ -4,7 +4,9 @@ declare(strict_types=1);
 
 namespace Drupal\dc_news;
 
+use Drupal\Component\Utility\Unicode;
 use Drupal\Core\Url;
+use Drupal\node\NodeInterface;
 
 /**
  * Darstellung der eigenen Neuigkeiten.
@@ -31,10 +33,20 @@ final class Articles {
           'link' => ['#type' => 'link', '#title' => $node->label(), '#url' => Url::fromRoute('entity.node.canonical', ['node' => $node->id()])],
         ],
         'date' => ['#type' => 'html_tag', '#tag' => 'p', '#attributes' => ['class' => ['dc-news__date']], '#plain_text' => $formatter->format($node->getCreatedTime(), 'custom', 'd.m.Y')],
-        'body' => $node->get('field_news_body')->view(['label' => 'hidden', 'type' => 'text_trimmed', 'settings' => ['trim_length' => 300]]),
+        'body' => ['#type' => 'html_tag', '#tag' => 'p', 'intro' => ['#plain_text' => self::intro($node)]],
       ];
     }
     return $rows;
+  }
+
+  /**
+   * Der erste Absatz als reiner Text; Zwischenüberschriften und Bilder gehören nicht in den Anreißer.
+   */
+  public static function intro(NodeInterface $node): string {
+    $html = (string) $node->get('field_news_body')->processed;
+    $first = preg_match('~<p[^>]*>(.*?)</p>~su', $html, $match) ? $match[1] : $html;
+    $text = trim(html_entity_decode(strip_tags($first), ENT_QUOTES | ENT_HTML5, 'UTF-8'));
+    return Unicode::truncate($text, 300, TRUE, TRUE);
   }
 
 }

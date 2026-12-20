@@ -11,6 +11,6 @@ Neben `dc_theme` gibt es `dc_eu` (ADR-0059). Besucher sollen selbst wechseln kö
 - Die Wahl steht im Cookie `dc_layout` (nur der Theme-Name, ein Jahr, `SameSite=Lax`). Es entsteht erst durch die eigene Wahl und wird beim Standard-Theme gelöscht. Damit weicht diese eine Einstellung von ADR-0046 (nur `localStorage`) ab, weil der Server das Theme kennen muss.
 
 ## Folgen
-- Die Datenschutzerklärung muss das Cookie `dc_layout` nennen (als funktional, ohne Einwilligung). Noch offen.
+- Die Datenschutzerklärung muss das Cookie `dc_layout` nennen (als funktional, ohne Einwilligung). Ergänzt am 2026-12-20; rechtlich noch zu prüfen.
 - `dc_eu` braucht seine Block-Platzierungen (`scripts/setup-theme-eu.sh`); neue Blöcke dort nachziehen.
 - Gäste mit abweichendem Theme bekommen keine Seiten aus dem Seiten-Cache.

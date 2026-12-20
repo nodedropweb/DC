@@ -1,0 +1,14 @@
+# Profilbild (ADR-0076) und Cookie dc_layout (ADR-0072) für bestehende Seiten (dc_pages_update_10008).
+# JSON ist gültiges YAML.
+{
+  "edits": [
+    {
+      "old": "und können jederzeit geändert oder gelöscht werden (Einwilligung, Art. 6 Abs. 1 lit. a).</p>",
+      "new": "und können jederzeit geändert oder gelöscht werden (Einwilligung, Art. 6 Abs. 1 lit. a).</p>\n<p><strong>Profilbild (freiwillig):</strong> Du kannst ein Bild hochladen. Es ist öffentlich abrufbar. Beim Speichern kodieren wir es neu und entfernen dabei Aufnahmedaten wie Ort und Kamera. Du kannst es jederzeit ändern oder entfernen; ohne Bild zeigen wir deine Initialen. Wir laden keine Bilder von fremden Diensten wie Gravatar (Einwilligung, Art. 6 Abs. 1 lit. a).</p>"
+    },
+    {
+      "old": "Beide Angaben sind für den Betrieb der Seite nötig.</p>",
+      "new": "Beide Angaben sind für den Betrieb der Seite nötig.</p>\n<p>Wählst du im Design-Menü ein anderes Theme als das Standard-Theme, merkt sich das ein Cookie namens <code>dc_layout</code>. Es enthält nur den Namen des Themes, gilt ein Jahr und wird gelöscht, sobald du zum Standard zurückkehrst. Ohne eigene Wahl entsteht es nicht. Das gewählte Farbschema bleibt wie die helle oder dunkle Darstellung lokal in deinem Browser.</p>"
+    }
+  ]
+}

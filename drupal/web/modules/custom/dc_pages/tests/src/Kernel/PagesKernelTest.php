@@ -198,6 +198,8 @@ final class PagesKernelTest extends KernelTestBase {
       $this->assertStringContainsString($needle, $body, $needle);
     }
     $this->assertStringNotContainsString('Ein Cookie-Banner ist daher nicht nötig', $body);
+    $this->assertStringContainsString('<code>dc_layout</code>', $body);
+    $this->assertStringContainsString('Profilbild (freiwillig)', $body);
   }
 
   public function testUpdateCompletesAnOldPrivacyPageOnceAndSparesEditedSentences(): void {
@@ -207,7 +209,7 @@ final class PagesKernelTest extends KernelTestBase {
     // Spätere Änderungen zuerst zurücknehmen, sonst passen die älteren nicht.
     $data = \Drupal::service('extension.list.module')->getPath('dc_pages') . '/data/';
     $later = [];
-    foreach (['datenschutz-profil.yml', 'datenschutz-messenger.yml', 'datenschutz-knoepfe.yml', 'datenschutz-medien.yml'] as $file) {
+    foreach (['datenschutz-design-bild.yml', 'datenschutz-profil.yml', 'datenschutz-messenger.yml', 'datenschutz-knoepfe.yml', 'datenschutz-medien.yml'] as $file) {
       $later = array_merge($later, \Drupal\Component\Serialization\Yaml::decode((string) file_get_contents($data . $file))['edits']);
     }
     $old = (string) $node->get('field_page_body')->value;
@@ -227,10 +229,12 @@ final class PagesKernelTest extends KernelTestBase {
     dc_pages_update_10005();
     dc_pages_update_10006();
     dc_pages_update_10007();
+    dc_pages_update_10008();
     $body = (string) $this->page('Datenschutz')->get('field_page_body')->value;
     $this->assertStringContainsString('„Bild laden“, „Video laden“ oder „Alle laden“', $body);
     $this->assertStringContainsString('„Immer erlauben …“', $body);
     $this->assertStringNotContainsString('Ja (dieses Mal)', $body);
+    $this->assertStringContainsString('Profilbild (freiwillig)', $body);
   }
 
 }

@@ -38,7 +38,7 @@
 :root[data-palette="drupalde"] .hero:not(.hero--compact) .hero__art { display: block; grid-column: 1 / -1; grid-row: 5; justify-self: center; position: relative; width: min(100%, 44rem); aspect-ratio: 320 / 244;
   background: url("../images/brand/window.svg") center / contain no-repeat; }
 :root[data-palette="drupalde"] .hero__art::before { content: ""; position: absolute; inset: 17.21% 6.875% 9.55% 9.375%; border-radius: .5rem;
-  background: url("../images/brand/rotterdam.jpg") center / cover no-repeat; }
+  background: url("../images/brand/prag.jpg") center / cover no-repeat; }
 :root[data-palette="drupalde"] .hero__credit { display: block; grid-column: 1 / -1; grid-row: 6; justify-self: center; margin: -1rem 0 0; font-size: .78rem; text-align: center; color: #0a1838; }
 :root[data-palette="drupalde"] .hero__credit a { color: inherit; text-decoration: underline; }
 @media (forced-colors: active) { :root[data-palette="drupalde"] .hero__art, :root[data-palette="drupalde"] .hero__credit { display: none; } }
