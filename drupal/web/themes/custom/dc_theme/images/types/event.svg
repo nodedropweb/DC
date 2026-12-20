@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Veranstaltung">
+<rect x="3" y="3" width="58" height="58" rx="14" fill="#F46351" stroke="#FF8B7C" stroke-width="2"/>
+<rect x="11" y="15" width="42" height="39" rx="6" fill="#fff"/>
+<path fill="#12285F" d="M11 21C11 17.700 13.700 15 17 15H47C50.300 15 53 17.700 53 21V27H11Z"/>
+<path stroke="#fff" stroke-width="9" stroke-linecap="round" d="M21 12V19M43 12V19"/>
+<path stroke="#12285F" stroke-width="5" stroke-linecap="round" d="M21 11V18M43 11V18"/>
+<path fill="#FFC423" stroke="#12285F" stroke-width="2" stroke-linejoin="round" d="M32 30L35.200 36.600L42.500 37.600L37.200 42.700L38.500 49.900L32 46.400L25.500 49.900L26.800 42.700L21.500 37.600L28.800 36.600Z"/>
+</svg>

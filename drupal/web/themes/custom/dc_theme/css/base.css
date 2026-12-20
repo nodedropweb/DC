@@ -85,3 +85,6 @@ textarea { font-family: var(--dc-font); }
 .vertical-tabs__menu-item-title, .vertical-tabs__menu-item.is-selected .vertical-tabs__menu-item-title { color: var(--dc-ink); }
 .vertical-tabs__pane { background: var(--dc-surface); color: var(--dc-ink); border: 0; }
 .vertical-tabs__pane > summary, .vertical-tabs__pane legend { color: var(--dc-ink); }
+
+/* Kontextlinks (Bleistift) bleiben zugeklappt, auch in Menüs, deren Listen als Flexbox gesetzt sind. */
+.contextual .contextual-links[hidden] { display: none; }

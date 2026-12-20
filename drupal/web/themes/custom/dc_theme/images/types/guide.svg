@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Handbuch-Beitrag">
+<rect x="3" y="3" width="58" height="58" rx="14" fill="#2F5BD0" stroke="#6F91EA" stroke-width="2"/>
+<path fill="#fff" d="M10 17C17 14 25 14.500 30.5 19V51C25 47 17 46.500 10 49Z"/>
+<path fill="#fff" d="M54 17C47 14 39 14.500 33.500 19V51C39 47 47 46.500 54 49Z"/>
+<path fill="#FFC423" d="M40 10H49V33L44.500 29L40 33Z"/>
+<path fill="none" stroke="#12285F" stroke-width="3" stroke-linecap="round" d="M15.500 25C18.500 24.300 22 24.600 25 26M15.500 33C18.500 32.300 22 32.600 25 34"/>
+</svg>

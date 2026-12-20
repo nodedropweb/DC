@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Neuigkeit">
+<rect x="3" y="3" width="58" height="58" rx="14" fill="#FFC423" stroke="#E0A100" stroke-width="2"/>
+<path fill="#12285F" stroke="#12285F" stroke-width="4" stroke-linejoin="round" d="M12 25H22L40 14V48L22 37H12Z"/>
+<path fill="#12285F" d="M17 37H25L28 51C28.500 53 27 54 25.500 54H23C21.500 54 20.500 53 20 51.500Z"/>
+<path fill="none" stroke="#F46351" stroke-width="4.500" stroke-linecap="round" d="M47 31H55M46 21L52 16M46 41L52 46"/>
+</svg>

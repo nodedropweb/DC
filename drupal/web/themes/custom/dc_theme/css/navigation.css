@@ -1,0 +1,28 @@
+/* Seitenleiste des Kernmoduls "Navigation" im gewählten Farbschema (Modus und Palette der Darstellung).
+   Das Modul färbt alles über seine --admin-toolbar-color-Variablen; hier zeigen sie auf die Tokens des Themes.
+   Ohne aktives Modul greifen die Regeln nicht. */
+html .admin-toolbar,
+html .admin-toolbar-control-bar,
+html .top-bar,
+html .toolbar-popover__wrapper,
+html .toolbar-tooltip {
+  --admin-toolbar-color-white: var(--dc-surface);
+  --admin-toolbar-color-gray-020: var(--dc-surface-2);
+  --admin-toolbar-color-gray-050: var(--dc-surface-2);
+  --admin-toolbar-color-gray-070: var(--dc-line);
+  --admin-toolbar-color-gray-100: var(--dc-line);
+  --admin-toolbar-color-gray-200: var(--dc-line);
+  --admin-toolbar-color-gray-600: var(--dc-ink-soft);
+  --admin-toolbar-color-gray-700: var(--dc-ink-soft);
+  --admin-toolbar-color-gray-800: var(--dc-ink-soft);
+  --admin-toolbar-color-gray-900: var(--dc-ink);
+  --admin-toolbar-color-gray-950: var(--dc-ink);
+  --admin-toolbar-color-gray-990: var(--dc-ink);
+  --admin-toolbar-color-blue-450: var(--dc-brand);
+  --admin-toolbar-color-blue-600: var(--dc-link);
+  --admin-toolbar-color-blue-700: var(--dc-link);
+  --admin-toolbar-color-orange-300: var(--dc-brand-tint);
+  --admin-toolbar-color-expanded: var(--dc-surface-2);
+  --admin-toolbar-color-focus: var(--dc-focus);
+  font-family: var(--dc-font);
+}

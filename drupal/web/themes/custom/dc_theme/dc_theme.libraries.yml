@@ -9,6 +9,7 @@ global:
       css/tables.css: {}
       css/klaro.css: {}
       css/hovercard.css: {}
+      css/navigation.css: {}
       components/badge/badge.css: {}
       components/avatar/avatar.css: {}
       css/print.css: {media: print}

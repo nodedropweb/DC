@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="FAQ-Eintrag">
+<rect x="3" y="3" width="58" height="58" rx="14" fill="#2F5BD0" stroke="#6F91EA" stroke-width="2"/>
+<path fill="#FFC423" d="M15 10H36C39 10 41 12 41 15V30C41 33 39 35 36 35H20L12 42V34C10.500 33 10 31.500 10 30V15C10 12 12 10 15 10Z"/>
+<path fill="#fff" stroke="#2F5BD0" stroke-width="3" stroke-linejoin="round" d="M28 23H49C52.500 23 55 25.500 55 29V43C55 46 53.500 48 51 48.500V56L42 49H28C24.500 49 22 46.500 22 43V29C22 25.500 24.500 23 28 23Z"/>
+<path fill="none" stroke="#12285F" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" d="M30.500 36L36 41.500L46.500 31"/>
+<path fill="none" stroke="#12285F" stroke-width="3.600" stroke-linecap="round" stroke-linejoin="round" d="M17 18.500C17 13.500 25 13.500 25 18.500C25 21.500 21 21.500 21 24.500"/>
+<circle cx="21" cy="30" r="2.200" fill="#12285F"/>
+</svg>

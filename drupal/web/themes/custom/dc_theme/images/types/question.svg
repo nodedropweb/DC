@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Frage">
+<rect x="3" y="3" width="58" height="58" rx="14" fill="#2F5BD0" stroke="#6F91EA" stroke-width="2"/>
+<path fill="#fff" d="M18 12H46C50 12 53 15 53 19V39C53 43 50 46 46 46H30L19 55V46H18C14 46 11 43 11 39V19C11 15 14 12 18 12Z"/>
+<path fill="none" stroke="#12285F" stroke-width="5.5" stroke-linecap="round" stroke-linejoin="round" d="M25 24C25 15.5 39 15.5 39 24C39 29.5 32 29.5 32 34.5"/>
+<circle cx="32" cy="40.8" r="3.4" fill="#12285F"/>
+</svg>

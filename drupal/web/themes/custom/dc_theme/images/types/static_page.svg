@@ -1,0 +1,7 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" width="64" height="64" role="img" aria-label="Feste Seite">
+<rect x="3" y="3" width="58" height="58" rx="14" fill="#FFC423" stroke="#E0A100" stroke-width="2"/>
+<path fill="#fff" stroke="#12285F" stroke-width="3.500" stroke-linejoin="round" d="M16 10H38L49 21V54H16Z"/>
+<path fill="#12285F" stroke="#12285F" stroke-width="3.500" stroke-linejoin="round" d="M38 10V21H49Z"/>
+<path stroke="#F46351" stroke-width="4.500" stroke-linecap="round" d="M23 24H31"/>
+<path stroke="#12285F" stroke-width="3.500" stroke-linecap="round" d="M23 32H42M23 39H42M23 46H35"/>
+</svg>
