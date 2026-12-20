@@ -9,7 +9,7 @@ Eine neue Version davon, auf modernem Drupal: Fragen, Wissen und Termine der deu
 
 <img src="docs/bilder/handbuch.jpg" alt="Handbuch des neuen Drupal Center im Design Legacy" width="820">
 
-[Was drin ist](#was-drin-ist) · [Bilder](#bilder) · [Loslegen](#schnellstart-entwicklung) · [Aufbau](#architektur-im-überblick) · [Fortschritt](#fortschritt)
+[Was drin ist](#was-drin-ist) · [Bilder](#bilder) · [Loslegen](#schnellstart-entwicklung) · [Installation](docs/installation.md) · [Aufbau](#architektur-im-überblick) · [Fortschritt](#fortschritt)
 
 </div>
 
@@ -46,6 +46,7 @@ Eine neue Version davon, auf modernem Drupal: Fragen, Wissen und Termine der deu
 ![Seite Übersetzen im Theme Drupal EU](docs/bilder/theme-drupal-eu.png)
 
 Foto im Sechseck: Arturo A / Pexels.
+
 </details>
 
 ## Schnellstart (Entwicklung)
@@ -78,6 +79,7 @@ docker compose up -d --build             # Drupal, DB, Redis, Proxy
 ./scripts/setup-theme-eu.sh              # zweites Theme „Drupal EU“
 docker compose --profile matrix up -d    # zusätzlich Synapse
 ```
+
 </details>
 
 Tests: `./scripts/test.sh` (Unit- und Kernel-Tests mit SQLite, die Drupal-Datenbank bleibt unberührt).
@@ -92,6 +94,7 @@ Der Code liegt in `drupal/` (Composer-Root, Docroot `drupal/web`), die eigenen M
 - **Abhilfe:** Docker nur in einer Distro betreiben. In jeder anderen `sudo systemctl disable --now docker.service docker.socket`.
 - **Sofort reparieren:** In der Docker-Distro `sudo systemctl restart docker`, warten bis alle Container „healthy“ sind, dann `docker compose exec php vendor/bin/drush cr`.
 - **Zustand sichern, bevor man neu startet:** `iptables-save`, `ip -br addr`, `docker network ls` und ein TCP-Test von `php` zu `drupal-db:3306` genügen, um einen Fall mit der gesunden Lage zu vergleichen.
+
 </details>
 
 ## Architektur im Überblick
@@ -115,6 +118,7 @@ flowchart LR
 
 ## Weiterlesen
 
+- [**Installation Schritt für Schritt (Ubuntu und WSL)**](docs/installation.md)
 - [Entscheidungen (ADRs)](docs/adr/README.md)
 - [Datenschutz](docs/datenschutz/)
 - [Systemanforderungen](docs/systemanforderungen.md) · [Drupal 12](docs/drupal-12-bericht.md) · [Sicherung](docs/backup.md)
@@ -130,6 +134,7 @@ flowchart LR
 - **Ablage:** `docs/adr/NNNN-kurztitel.md`, die nächste freie Nummer nehmen und die Datei im Index `docs/adr/README.md` eintragen. Der Status ist `vorgeschlagen`, `akzeptiert` oder `ersetzt`.
 - **Ändern:** Eine Entscheidung wird nicht umgeschrieben, sondern mit einem Nachtrag ergänzt oder durch ein neues ADR ersetzt. So bleibt die Geschichte lesbar.
 - **Beispiele:** ADR-0054 (warum Klaro und nicht Better Embed), ADR-0055 (Drupal-12-Kompatibilität), ADR-0056 (Datenschutzerklärung nach Klaro).
+
 </details>
 
 ## Fortschritt
@@ -230,6 +235,7 @@ flowchart LR
 - [ ] 2026-12-20 · Alte Datenbank von drupalcenter.de übernehmen (ADR-0079, Vorschlag): Zugriff, Erlaubnis und Umgang mit Konten offen
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 - [x] 2026-12-20 · README neu gestaltet, mit Bildern
+
 </details>
 
 ## Offen
@@ -247,6 +253,7 @@ Im Lauf geprüft (Sandbox-Docker): alle Dienste `healthy`, Drupal-Installation (
 
 ### Entscheidungen aus Schritt 1
 Alle Fragen aus Schritt 1 sind beantwortet und in [ADR-0008](docs/adr/0008-projektentscheidungen-schritt-1.md) festgehalten: MariaDB, Drupal-Theme (SDC), Föderation dauerhaft aus, SSO mit Drupal als IdP, Single-Host Compose, Drupal 11 vanilla + Recipes, keine Migration, Ziel ≈ 1.000 Nutzer.
+
 </details>
 
 ## Lizenz
