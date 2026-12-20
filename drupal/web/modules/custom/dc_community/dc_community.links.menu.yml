@@ -46,3 +46,10 @@ dc_community.projects_review:
   route_name: dc_community.projects_review
   parent: dc_community.badges_admin
   weight: 5
+# Konto-Menü: eigene drupal.org-Angaben und Projekte. Über Struktur → Menüs → Konto-Menü verschiebbar oder abschaltbar.
+dc_community.account_drupalorg:
+  title: 'Drupal.org und Projekte'
+  description: 'Dein drupal.org-Name und deine Projekte (freiwillig).'
+  route_name: dc_community.drupalorg_own
+  menu_name: account
+  weight: -5

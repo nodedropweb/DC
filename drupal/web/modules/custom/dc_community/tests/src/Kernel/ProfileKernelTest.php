@@ -78,6 +78,31 @@ final class ProfileKernelTest extends KernelTestBase {
     $this->assertStringContainsString('nofollow', $html);
   }
 
+  public function testOwnProfileLinksToDrupalOrgFormButOthersDoNot(): void {
+    $owner = User::create(['name' => 'owner', 'status' => 1]);
+    $owner->save();
+    $other = User::create(['name' => 'other', 'status' => 1]);
+    $other->save();
+    $url = '/user/' . $owner->id() . '/drupal-org';
+    $this->container->get('current_user')->setAccount($owner);
+    $this->assertStringContainsString($url, $this->profile($owner));
+    $this->container->get('current_user')->setAccount($other);
+    $this->assertStringNotContainsString($url, $this->profile($owner));
+    $this->container->get('current_user')->setAccount(User::getAnonymousUser());
+    $this->assertStringNotContainsString($url, $this->profile($owner));
+  }
+
+  public function testAccountMenuLinkLeadsToOwnDrupalOrgForm(): void {
+    $owner = User::create(['name' => 'menu', 'status' => 1]);
+    $owner->save();
+    $this->container->get('current_user')->setAccount($owner);
+    $this->container->get('router.builder')->rebuild();
+    $link = $this->container->get('plugin.manager.menu.link')->getDefinition('dc_community.account_drupalorg');
+    $this->assertSame('account', $link['menu_name']);
+    $response = \Drupal\dc_community\Controller\DrupalOrgOwnController::create($this->container)->go();
+    $this->assertStringEndsWith('/user/' . $owner->id() . '/drupal-org', $response->getTargetUrl());
+  }
+
   public function testProfileWithoutOptionalFieldsStillShowsReputation(): void {
     $user = User::create(['name' => 'plain', 'status' => 1]);
     $user->save();

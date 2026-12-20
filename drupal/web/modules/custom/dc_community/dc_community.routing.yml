@@ -151,3 +151,11 @@ dc_community.reviews:
     _title: 'Zu prüfen'
   requirements:
     _custom_access: 'Drupal\dc_community\Reviews::access'
+
+dc_community.drupalorg_own:
+  path: '/user/drupal-org'
+  defaults:
+    _controller: 'Drupal\dc_community\Controller\DrupalOrgOwnController::go'
+    _title: 'Drupal.org und Abzeichen'
+  requirements:
+    _user_is_logged_in: 'TRUE'
