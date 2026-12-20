@@ -267,3 +267,10 @@ function dc_handbook_update_10004(): string {
   dc_handbook_configure_book();
   return 'Handbuch als Buch: ' . dc_handbook_seed() . ' Kapitelseiten angelegt.';
 }
+
+/**
+ * Teil 6 „Drupal 12“ auf bestehenden Seiten anlegen und ins Buch einordnen (ADR-0078).
+ */
+function dc_handbook_update_10005(): string {
+  return 'Handbuch: ' . dc_handbook_seed() . ' Beiträge zu Drupal 12 angelegt.';
+}

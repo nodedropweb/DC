@@ -1,0 +1,15 @@
+<p>Der Umstieg ist kein Neubau. Mit etwas Vorbereitung ist er gut planbar, und Drupal 11.5 gibt dir dafür Zeit bis Ende 2028.</p>
+<h3>Vorbereiten</h3>
+<ol>
+<li>Auf die neueste Version von Drupal 11 aktualisieren.</li>
+<li>Mit dem Modul <em>Upgrade Status</em> prüfen, was noch hakt.</li>
+<li>Für jedes Modul und Theme nachsehen, ob es eine Version für Drupal 12 gibt.</li>
+<li>Nutzt du etwas, das aus dem Core gefallen ist? Dann den Ersatz installieren, solange du noch auf 11 bist.</li>
+<li>Server auf PHP 8.5 und eine passende Datenbank bringen.</li>
+</ol>
+<h3>Umsteigen</h3>
+<p>Immer zuerst auf einer Kopie, mit frischer Sicherung:</p>
+<pre><code class="language-bash">composer require "drupal/core-recommended:^12" "drupal/core-composer-scaffold:^12" "drupal/core-project-message:^12" --update-with-all-dependencies</code></pre>
+<p>Danach <code>/update.php</code> aufrufen, die Caches mit <code>vendor/bin/dr cr</code> leeren und gründlich testen.</p>
+<p><strong>Tipp:</strong> Fehlt ein Modul noch, lohnt ein Blick in dessen Issue Queue. Oft wartet dort ein Merge Request, den du testen kannst.</p>
+<p><strong>Dein Drupal Center Team</strong></p>

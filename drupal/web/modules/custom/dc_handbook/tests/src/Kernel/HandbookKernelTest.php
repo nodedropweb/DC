@@ -273,17 +273,17 @@ final class HandbookKernelTest extends KernelTestBase {
   public function testSeedCreatesGuidesOnce(): void {
     $this->installConfig(['filter']);
     $count = dc_handbook_seed();
-    $this->assertSame(30, $count);
+    $this->assertSame(36, $count);
     $this->assertSame(0, dc_handbook_seed());
     $guides = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'guide']);
-    $this->assertCount(30, $guides);
+    $this->assertCount(36, $guides);
     // Das Verzeichnis zeigt nur, was die angemeldete Person sehen darf.
     $this->container->get('current_user')->setAccount(User::load(1));
     $book = $this->container->get('dc_handbook.guides')->book();
     $this->assertNotNull($book);
     $this->assertSame('Willkommen im Handbuch des Drupal Center', $book['root']->label());
-    $this->assertCount(30, $book['nids']);
-    $this->assertSame(['Teil 1: Einstieg', 'Teil 2: Website aufbauen', 'Teil 3: Redaktion', 'Teil 4: Betrieb', 'Teil 5: Entwickeln'],
+    $this->assertCount(36, $book['nids']);
+    $this->assertSame(['Teil 1: Einstieg', 'Teil 2: Website aufbauen', 'Teil 3: Redaktion', 'Teil 4: Betrieb', 'Teil 5: Entwickeln', 'Teil 6: Drupal 12'],
       array_map(static fn (array $e) => $e['node']->label(), $book['entries']));
     $this->assertSame('Was ist überhaupt Drupal?', $book['entries'][0]['below'][0]['node']->label());
     $filter = \Drupal::entityTypeManager()->getStorage('filter_format')->load('handbook_html');

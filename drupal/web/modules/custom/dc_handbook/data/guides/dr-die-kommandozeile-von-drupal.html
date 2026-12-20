@@ -1,0 +1,22 @@
+<p><code>dr</code> ist die Kommandozeile, die Drupal selbst mitbringt. Du findest sie in deinem Projekt unter <code>vendor/bin/dr</code>, schon seit Drupal 11.</p>
+<h3>Die wichtigsten Befehle</h3>
+<table>
+<thead><tr><th>Befehl</th><th>Kurz</th><th>Zweck</th></tr></thead>
+<tbody>
+<tr><td><code>dr cache:rebuild</code></td><td><code>cr</code></td><td>Caches leeren</td></tr>
+<tr><td><code>dr ex:install</code></td><td><code>en</code></td><td>Module und Themes einschalten</td></tr>
+<tr><td><code>dr user:login</code></td><td><code>uli</code></td><td>Einmal-Anmeldelink erzeugen</td></tr>
+<tr><td><code>dr system:status</code></td><td><code>status</code></td><td>Zustand der Seite anzeigen</td></tr>
+<tr><td><code>dr system:cron</code></td><td><code>cron</code></td><td>Cron ausführen</td></tr>
+<tr><td><code>dr recipe:apply</code></td><td><code>recipe</code></td><td>Recipe anwenden</td></tr>
+<tr><td><code>dr content:export</code></td><td></td><td>Inhalte als YAML ausgeben</td></tr>
+<tr><td><code>dr generate-theme</code></td><td></td><td>Neues Theme erzeugen</td></tr>
+</tbody>
+</table>
+<pre><code class="language-bash">vendor/bin/dr list
+vendor/bin/dr help ex:install
+vendor/bin/dr en views,views_ui
+vendor/bin/dr uli --uid=1</code></pre>
+<h3>Und Drush?</h3>
+<p>Datenbank-Updates und Konfigurations-Import gibt es in <code>dr</code> noch nicht. Als wir diese Seite geschrieben haben (Dezember 2026), ließ sich außerdem kein Drush zusammen mit Drupal 12.0.1 installieren. Updates startest du bis dahin über <code>/update.php</code>. Prüf den aktuellen Stand, das ändert sich vermutlich bald.</p>
+<p><strong>Dein Drupal Center Team</strong></p>

@@ -1,0 +1,13 @@
+<p>Zum Ausprobieren brauchst du nur PHP 8.5, Composer und ein paar Minuten.</p>
+<h3>Projekt anlegen</h3>
+<pre><code class="language-bash">composer create-project drupal/recommended-project:^12 meine-seite
+cd meine-seite</code></pre>
+<h3>Schnell testen</h3>
+<p>Ein Befehl installiert Drupal und startet gleich einen kleinen Webserver:</p>
+<pre><code class="language-bash">vendor/bin/dr quick-start standard --site-name "Testseite"</code></pre>
+<h3>Richtig installieren</h3>
+<p>Mit eigener Datenbank und Webserver führt dich der Browser durch die Installation. Auf der Kommandozeile geht es so:</p>
+<pre><code class="language-bash">vendor/bin/dr install standard --site-name "Meine Seite"</code></pre>
+<p>Statt eines Profils kannst du auch ein <strong>Recipe</strong> angeben, zum Beispiel <code>core/recipes/standard</code>.</p>
+<p><strong>Achtung:</strong> <code>quick-start</code> ist nur zum Testen gedacht, nicht für den Betrieb.</p>
+<p><strong>Dein Drupal Center Team</strong></p>

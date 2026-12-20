@@ -1,0 +1,17 @@
+<p>Der häufigste Stolperstein beim Umstieg ist nicht Drupal, sondern der Server darunter. Prüf ihn zuerst.</p>
+<h3>Mindestversionen für Drupal 12.0</h3>
+<table>
+<thead><tr><th>Was</th><th>Mindestens</th></tr></thead>
+<tbody>
+<tr><td>PHP</td><td>8.5</td></tr>
+<tr><td>MariaDB</td><td>10.11</td></tr>
+<tr><td>MySQL</td><td>8.0</td></tr>
+<tr><td>PostgreSQL</td><td>18</td></tr>
+<tr><td>SQLite</td><td>3.45</td></tr>
+</tbody>
+</table>
+<pre><code class="language-bash">php -v
+mariadb --version
+vendor/bin/dr status</code></pre>
+<p><strong>Tipp:</strong> Frag deinen Hoster früh, ob er PHP 8.5 anbietet. Gerade PostgreSQL 18 ist ein großer Sprung.</p>
+<p><strong>Dein Drupal Center Team</strong></p>

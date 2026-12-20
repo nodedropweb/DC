@@ -366,6 +366,73 @@
       "summary": "Alte Inhalte übernehmen mit der Migrate-API: Quelle, Verarbeitung, Ziel.",
       "parent": "teil-5-entwickeln",
       "weight": 3
+    },
+    {
+      "slug": "teil-6-drupal-12",
+      "title": "Teil 6: Drupal 12",
+      "topic": "einstieg",
+      "versions": [
+        "12"
+      ],
+      "summary": "Was sich mit Drupal 12 ändert: Voraussetzungen, die Kommandozeile dr, Installation und Umstieg.",
+      "parent": "willkommen-im-handbuch-des-drupal-center",
+      "weight": 5
+    },
+    {
+      "slug": "drupal-12-neu-und-weggefallen",
+      "title": "Drupal 12: Neu und weggefallen",
+      "topic": "einstieg",
+      "versions": [
+        "12"
+      ],
+      "summary": "Schlankerer Core, neues Admin-Theme: Was du vor dem Umstieg wissen solltest.",
+      "parent": "teil-6-drupal-12",
+      "weight": 0
+    },
+    {
+      "slug": "drupal-12-die-voraussetzungen",
+      "title": "Drupal 12: Die Voraussetzungen",
+      "topic": "betrieb",
+      "versions": [
+        "12"
+      ],
+      "summary": "PHP 8.5 und aktuelle Datenbanken: Prüfe deinen Server, bevor du loslegst.",
+      "parent": "teil-6-drupal-12",
+      "weight": 1
+    },
+    {
+      "slug": "dr-die-kommandozeile-von-drupal",
+      "title": "dr: Die Kommandozeile von Drupal",
+      "topic": "tipps",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Caches leeren, Module einschalten, anmelden: Das kann dr, und das kann es noch nicht.",
+      "parent": "teil-6-drupal-12",
+      "weight": 2
+    },
+    {
+      "slug": "drupal-12-installieren",
+      "title": "Drupal 12 installieren",
+      "topic": "einstieg",
+      "versions": [
+        "12"
+      ],
+      "summary": "Vom leeren Ordner zur laufenden Seite, mit Composer und dr.",
+      "parent": "teil-6-drupal-12",
+      "weight": 3
+    },
+    {
+      "slug": "von-drupal-11-auf-drupal-12-umsteigen",
+      "title": "Von Drupal 11 auf Drupal 12 umsteigen",
+      "topic": "sicherheit",
+      "versions": [
+        "12"
+      ],
+      "summary": "Eine Checkliste, mit der der Umstieg planbar wird.",
+      "parent": "teil-6-drupal-12",
+      "weight": 4
     }
   ]
 }
