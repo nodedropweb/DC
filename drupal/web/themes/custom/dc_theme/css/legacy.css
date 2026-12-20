@@ -50,6 +50,9 @@
 :root[data-palette="legacy"] .category-nav { background: #dfedf7; border: 1px solid #0b72b0; padding: 0 0 .5rem; }
 :root[data-palette="legacy"] .category-nav__title { background: #0b72b0; color: #fff; margin: 0 0 .5rem; padding: .35rem .6rem; font-size: var(--dc-fs-sm); text-align: center; text-transform: none; letter-spacing: 0; }
 :root[data-palette="legacy"] .category-nav__list { padding-inline: .4rem; }
+/* Wie im oberen Menü: kräftiges Blau mit weißer Schrift, sonst sieht man auf dem hellblauen Kasten nichts. */
+:root[data-palette="legacy"] .category-nav__item:is(:hover, :focus-visible) { background: #0b72b0; color: #fff; }
+:root[data-palette="legacy"] .category-nav__item:is(:hover, :focus-visible) .category-nav__count { color: #fff; }
 
 /* Rechte Spalte: cremefarbene Kästen; Termine wie im Original grün */
 :root[data-palette="legacy"] .dc-aside .dc-block { background: #f6f6f2; border: 1px solid #bfbfba; border-radius: 0; }

@@ -11,6 +11,8 @@
 .category-nav__dot--1 { background: var(--dc-cat-1); } .category-nav__dot--2 { background: var(--dc-cat-2); }
 .category-nav__dot--3 { background: var(--dc-cat-3); } .category-nav__dot--4 { background: var(--dc-cat-4); }
 .category-nav__dot--5 { background: var(--dc-cat-5); } .category-nav__dot--6 { background: var(--dc-cat-6); }
+/* Farbpunkte sind zuschaltbar (Menü „Design“). */
+:root:not([data-dots="on"]) .category-nav__dot { display: none; }
 @media (max-width: 52rem) {
   .category-nav__list { display: flex; flex-wrap: nowrap; gap: .4rem; overflow-x: auto; padding-bottom: .25rem; scrollbar-width: none; }
   .category-nav__item { white-space: nowrap; }

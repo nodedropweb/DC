@@ -47,6 +47,11 @@
           <label><input type="radio" name="dc-motion" value="normal" checked> {{ 'Normal'|t }}</label>
           <label><input type="radio" name="dc-motion" value="reduce"> {{ 'Reduziert'|t }}</label>
         </fieldset>
+        <fieldset class="is-inline">
+          <legend>{{ 'Farbpunkte bei den Kategorien'|t }}</legend>
+          <label><input type="radio" name="dc-dots" value="off" checked> {{ 'Aus'|t }}</label>
+          <label><input type="radio" name="dc-dots" value="on"> {{ 'An'|t }}</label>
+        </fieldset>
         {% endif %}
         <p class="site-header__look-note">{{ 'Wird nur in diesem Browser gespeichert.'|t }} <button type="button" class="site-header__look-reset" data-look-reset>{{ 'Zurücksetzen'|t }}</button></p>
       </div>

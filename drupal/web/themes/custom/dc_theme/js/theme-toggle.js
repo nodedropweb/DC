@@ -13,7 +13,8 @@
     'dc-contrast': {attr: 'data-contrast', def: 'normal', values: ['normal', 'high']},
     'dc-size': {attr: 'data-size', def: 'normal', values: ['normal', 'large', 'xlarge']},
     'dc-density': {attr: 'data-density', def: 'normal', values: ['normal', 'compact']},
-    'dc-motion': {attr: 'data-motion', def: 'normal', values: ['normal', 'reduce']}
+    'dc-motion': {attr: 'data-motion', def: 'normal', values: ['normal', 'reduce']},
+    'dc-dots': {attr: 'data-dots', def: 'off', values: ['off', 'on']}
   };
   var media = window.matchMedia ? window.matchMedia('(prefers-color-scheme: light)') : null;
   function read(key) { try { return localStorage.getItem(key); } catch (e) { return null; } }
