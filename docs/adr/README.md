@@ -74,3 +74,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0067](0067-selbst-austritt.md) | Mitglieder löschen ihr Konto selbst | akzeptiert |
 | [0068](0068-anleitung-beim-fragen.md) | Anleitung beim Stellen einer Frage | akzeptiert |
 | [0069](0069-telegram-und-discord.md) | Telegram-Hinweise und Discord-Ankündigungen | akzeptiert (Dev) |
+| [0070](0070-type-tray-und-project-store.md) | Type Tray und Project Store | akzeptiert (Dev) |

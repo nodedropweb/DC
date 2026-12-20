@@ -1,0 +1,15 @@
+/* Type Tray ("Inhalte hinzufügen", ADR-0070) in den Farben des Themes: das Modul bringt feste helle Flächen mit. */
+.type-tray-page .type-tray-teaser { background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); overflow: hidden; width: 100%; }
+.type-tray-page .type-tray__gray-bar { background: var(--dc-surface-2); }
+.type-tray-page .type-tray__text { color: var(--dc-ink-soft); }
+.type-tray-page .type-tray__text a { color: var(--dc-link); }
+.type-tray-page .type-tray__icon img { display: block; }
+:root:not([data-theme="light"]) .type-tray-page .type-tray__icon img,
+:root:not([data-theme="light"]) .type-tray-page .favorite-link__icon { filter: invert(1) hue-rotate(180deg); }
+.type-tray-page .current-layout { color: var(--dc-ink-soft); }
+.type-tray-page .search-input { background: var(--dc-surface); border: 1px solid var(--dc-line); border-radius: var(--dc-radius-s); color: var(--dc-ink); }
+.type-tray-page .type-tray__image img { max-width: 100%; height: auto; }
+/* Im Forum-Layout ist die Mittelspalte schmal: Spaltenzahl nach Platz statt nach Fensterbreite. */
+.type-tray-page.layout--grid .type-tray-category ul { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 16rem), 1fr)); gap: var(--dc-gap); }
+.type-tray-page.layout--grid .type-tray-category li { margin: 0; }
+.type-tray-page.layout--grid .type-tray-teaser { margin: 0; }

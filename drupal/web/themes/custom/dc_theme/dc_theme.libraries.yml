@@ -25,3 +25,8 @@ code:
   dependencies:
     - core/drupal
     - core/once
+
+type-tray:
+  css:
+    theme:
+      css/type-tray.css: {}

@@ -7,6 +7,9 @@ core_version_requirement: ^11.5 || ^12
 libraries:
   - dc_theme/global
   - dc_theme/code
+libraries-extend:
+  type_tray/type_tray:
+    - dc_theme/type-tray
 regions:
   primary_menu: Hauptnavigation
   secondary_menu: Zweitnavigation

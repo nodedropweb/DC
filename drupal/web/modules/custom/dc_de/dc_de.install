@@ -96,3 +96,10 @@ function dc_de_update_10002(): void {
 function dc_de_update_10003(): void {
   dc_de_import_translations();
 }
+
+/**
+ * Übersetzungen für Type Tray (Seite „Inhalte hinzufügen“) einlesen.
+ */
+function dc_de_update_10004(): void {
+  dc_de_import_translations();
+}

@@ -264,3 +264,12 @@ msgstr "Du hast @pasted Kommentar(e) eingefügt."
 
 msgid "Your comment has been posted."
 msgstr "Deine Antwort wurde veröffentlicht."
+
+msgid "Favorites"
+msgstr "Favoriten"
+
+msgid "Click this for a row style layout."
+msgstr "Als Liste anzeigen."
+
+msgid "Click this for a column style layout."
+msgstr "Als Raster anzeigen."
