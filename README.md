@@ -78,6 +78,7 @@ docker compose up -d --build             # Drupal, DB, Redis, Proxy
 ./scripts/setup-mail.sh                  # Mailversand, Registrierung (Dev: Mailpit, http://localhost:8025)
 ./scripts/setup-neuigkeiten.sh           # Neuigkeiten, Versionen, Sicherheitsmeldungen
 ./scripts/setup-medien.sh                # externe Videos und Bilder nach Klick
+./scripts/setup-mediathek.sh             # Medienbibliothek, Lightbox (Colorbox), vorhandene Bilder einlesen
 ./scripts/setup-verwaltung.sh            # Verwaltungsseiten
 ./scripts/setup-messenger.sh             # Telegram und Discord (Token vorher in secrets/)
 ./scripts/setup-theme-eu.sh              # zweites Theme „Drupal EU“
@@ -188,6 +189,7 @@ flowchart LR
 - [x] 2026-12-19 · Drupal-Versionen (ADR-0040): Auswahl und Filter nur noch Drupal 12 und 11; ältere Werte als „Support beendet“ gekennzeichnet und nur bei bestehenden Fragen behalten.
 - [x] 2026-12-19 · Dev-Umgebung: Ursache der wiederkehrenden 502-Fehler gefunden (zweiter Docker-Dienst in einer anderen WSL-Distro überschreibt die gemeinsamen Firewall-Regeln), im README unter „Fehlersuche“ beschrieben.
 - [x] 2026-12-20 · Installationsanleitung Schritt für Schritt für Ubuntu und WSL: [docs/installation.md](docs/installation.md)
+- [x] 2026-12-20 · Medienbibliothek mit Lightbox Colorbox (ADR-0080): `scripts/setup-mediathek.sh` liest vorhandene Bilder ein; Colorbox ist noch nicht für Drupal 12 freigegeben
 - [x] 2026-12-19 · Ausschreibungen (ADR-0042): Inhaltstyp mit Art, Version, Stack, Hoster, SSH, Panel, Budget und Kontakt, Seite `/ausschreibungen` und Liste in der rechten Spalte; Editor in Themefarben, Beitragsformulare im Frontend-Theme, Drupal-Tropfen im Logo.
 - [x] 2026-12-19 · Code-Hervorhebung ohne Fremdbibliothek, Kategorieübersicht `/kategorien`, auffälliger Kopfbereich, Tabellen und Antwort-Aktionen (ADR-0043).
 - [x] 2026-12-19 · Comment Mover (Antworten verschieben), eigene SVG-Grafiken für Kategorien und Kopfbereich (ADR-0044).

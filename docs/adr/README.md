@@ -82,3 +82,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0075](0075-highlight-js.md) | highlight.js über das Modul highlight_js, vom eigenen Server | akzeptiert (Dev) |
 | [0076](0076-profilbild.md) | Freiwilliges Profilbild mit user_menu_avatar | akzeptiert (Dev) |
 | [0079](0079-alte-datenbank-uebernehmen.md) | Alte Datenbank von drupalcenter.de übernehmen | vorgeschlagen |
+| [0080](0080-medienbibliothek.md) | Medienbibliothek für lokale Bilder, Lightbox mit Colorbox | akzeptiert (Dev) |
