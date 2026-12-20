@@ -1,6 +1,6 @@
 /* Farbschema "Legacy": orientiert am bisherigen drupalcenter.de (Theme "bluecenter"). Nachgebaut mit den
-   Farbwerten der Live-Seite, ohne deren Grafikdateien und ohne externe Schriften. Immer hell, wie das Original
-   (theme-toggle.js setzt dafür data-theme="light"). */
+   Farbwerten der Live-Seite, ohne deren Grafikdateien und ohne externe Schriften. Ohne eigene Wahl hell wie
+   das Original; der Dunkelmodus ist unsere Ergänzung (siehe theme-toggle.js). */
 :root[data-palette="legacy"] {
   color-scheme: light;
   --dc-ink: #000000; --dc-ink-soft: #454545;
@@ -17,6 +17,24 @@
   --dc-display: "Helvetica Neue", Helvetica, Arial, sans-serif;
   --dc-radius-s: 0px; --dc-radius: 0px; --dc-radius-pill: 2px;
 }
+
+/* Dunkel: dieselbe Blaufamilie, nur abgedunkelt. */
+:root[data-palette="legacy"]:not([data-theme="light"]) {
+  color-scheme: dark;
+  --dc-ink: #e8eef2; --dc-ink-soft: #b3c2cc;
+  --dc-paper: #0d171f; --dc-surface: #13222d; --dc-surface-2: #192c3a; --dc-line: #31495a;
+  --dc-brand: #6cc0f0; --dc-brand-ink: #04202f; --dc-brand-tint: #12354b;
+  --dc-link: #8ccdf5; --dc-drupal-blue: #8ccdf5;
+  --dc-solved: #b7dd74; --dc-solved-tint: #243312;
+  --dc-gold: #f1d870; --dc-gold-tint: #3a3110; --dc-focus: #ffb15c;
+  --dc-danger: #ff8f86; --dc-code: #f09bd6;
+  --dc-cat-1: #6cc0f0; --dc-cat-2: #f08ac4; --dc-cat-3: #9db8ff; --dc-cat-4: #f3a764; --dc-cat-5: #b7dd74; --dc-cat-6: #a9aed0;
+}
+:root[data-palette="legacy"]:not([data-theme="light"]) .site-header { background: linear-gradient(180deg, #05466f 0%, #06507e 62%, #0b6698 100%); }
+:root[data-palette="legacy"]:not([data-theme="light"]) .site-header__nav { background: #032d48; }
+:root[data-palette="legacy"]:not([data-theme="light"]) .site-header__nav a.is-active,
+:root[data-palette="legacy"]:not([data-theme="light"]) .site-header__nav li.menu-item--active-trail > a { background: var(--dc-paper); color: #fff; }
+:root[data-palette="legacy"]:not([data-theme="light"]) .hero { background: #06507e; }
 
 /* Kopf: blauer Verlauf mit dem Logo des bisherigen Drupalcenters */
 :root[data-palette="legacy"] .site-header { background: linear-gradient(180deg, #0779bf 0%, #0a7bc0 62%, #51afe9 100%); -webkit-backdrop-filter: none; backdrop-filter: none; border-bottom: 0; position: static; }
@@ -47,7 +65,7 @@
 :root[data-palette="legacy"] .site-header__nav li.menu-item--active-trail > a { background: #fff; color: #044771; }
 
 /* Linke Spalte: hellblaue Kästen mit blauem Titelbalken */
-:root[data-palette="legacy"] .category-nav { background: #dfedf7; border: 1px solid #0b72b0; padding: 0 0 .5rem; }
+:root[data-palette="legacy"] .category-nav { background: var(--dc-brand-tint); border: 1px solid #0b72b0; padding: 0 0 .5rem; }
 :root[data-palette="legacy"] .category-nav__title { background: #0b72b0; color: #fff; margin: 0 0 .5rem; padding: .35rem .6rem; font-size: var(--dc-fs-sm); text-align: center; text-transform: none; letter-spacing: 0; }
 :root[data-palette="legacy"] .category-nav__list { padding-inline: .4rem; }
 /* Wie im oberen Menü: kräftiges Blau mit weißer Schrift, sonst sieht man auf dem hellblauen Kasten nichts. */
@@ -55,8 +73,8 @@
 :root[data-palette="legacy"] .category-nav__item:is(:hover, :focus-visible) .category-nav__count { color: #fff; }
 
 /* Rechte Spalte: cremefarbene Kästen; Termine wie im Original grün */
-:root[data-palette="legacy"] .dc-aside .dc-block { background: #f6f6f2; border: 1px solid #bfbfba; border-radius: 0; }
-:root[data-palette="legacy"] .dc-aside .dc-block__title { color: #044771; }
+:root[data-palette="legacy"] .dc-aside .dc-block { background: var(--dc-surface-2); border: 1px solid var(--dc-line); border-radius: 0; }
+:root[data-palette="legacy"] .dc-aside .dc-block__title { color: var(--dc-brand); }
 :root[data-palette="legacy"] .dc-aside .dc-block[id*="upcoming-events"] { border-color: #55761a; }
 :root[data-palette="legacy"] .dc-aside .dc-block[id*="upcoming-events"] .dc-block__title { background: #55761a; color: #fff; padding: .35rem .6rem; }
 
@@ -79,12 +97,12 @@
 /* Listen wie die Forentabelle */
 :root[data-palette="legacy"] .dc-list { border-top: 3px solid #0b72b0; }
 :root[data-palette="legacy"] .topic-row { border-radius: 0; box-shadow: none; }
-:root[data-palette="legacy"] .dc-list > .topic-row:nth-child(even) { background: #f6f6f2; }
+:root[data-palette="legacy"] .dc-list > .topic-row:nth-child(even) { background: var(--dc-surface-2); }
 
 /* Grüner Knopf; dunkle Schrift, weil Weiß auf diesem Grün zu blass wäre */
 :root[data-palette="legacy"] :is(.button, input[type="submit"]) { background: #9fc748; color: #17240a; border: 1px solid #7ca327; border-radius: 2px; box-shadow: none; }
 :root[data-palette="legacy"] :is(.button, input[type="submit"]):hover { background: #b4d768; color: #17240a; }
 
-:root[data-palette="legacy"] .dc-footer { background: #f6f6f2; }
+:root[data-palette="legacy"] .dc-footer { background: var(--dc-surface-2); }
 
 .swatch--legacy { background: conic-gradient(#0779bf 0 33%, #044771 0 66%, #9fc748 0); }

@@ -8,7 +8,8 @@ Wer das bisherige Drupalcenter kennt, soll dessen Aussehen wählen können.
 ## Entscheidung
 - Weiteres Farbschema im Menü "Design" (`data-palette="legacy"`, `dc_theme/css/legacy.css`): blauer Kopfverlauf, dunkelblaue Navigationsleiste mit Reitern, hellblaue Kategorien links, cremefarbene Kästen rechts, grüne Termine und Knöpfe, Arial.
 - Die Farbwerte stammen von der Live-Seite (Theme "bluecenter"). Von den Grafikdateien wird nur das alte Logo übernommen (`dc_theme/images/legacy/logo.gif`, von drupalcenter.de, selbst gehostet).
-- "Legacy" ist wie das Original immer hell; `theme-toggle.js` setzt dafür `data-theme="light"`, die gespeicherte Moduswahl bleibt erhalten.
+- "Legacy" ist seit 2026-12-20 das Standard-Farbschema von `dc_theme` (vorher Dracula, dunkel).
+- "Legacy" ist ohne eigene Wahl hell wie das Original. Wer im Menü „Design“ Dunkel oder Automatisch wählt, bekommt eine dunkle Fassung in derselben Blaufamilie (Ergänzung, 2026-12-20).
 - Abweichungen wegen des Kontrasts: etwas dunkleres Blau und Grün hinter weißer Schrift, dunkle Schrift auf den hellgrünen Knöpfen.
 
 ## Folgen

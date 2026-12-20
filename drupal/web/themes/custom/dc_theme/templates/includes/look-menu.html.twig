@@ -11,8 +11,8 @@
         {% endif %}
         <fieldset>
           <legend>{{ full ? 'Farbschema'|t : 'Farbschema (Drupal Center)'|t }}</legend>
-          <label><input type="radio" name="dc-palette" value="dracula" autocomplete="off"{% if full %} checked{% endif %}> <span class="swatch swatch--dracula" aria-hidden="true"></span> {{ 'Dracula (Standard)'|t }}</label>
-          <label><input type="radio" name="dc-palette" value="legacy"> <span class="swatch swatch--legacy" aria-hidden="true"></span> {{ 'Legacy (altes Drupalcenter)'|t }}</label>
+          <label><input type="radio" name="dc-palette" value="legacy" autocomplete="off"{% if full %} checked{% endif %}> <span class="swatch swatch--legacy" aria-hidden="true"></span> {{ 'Legacy (Standard)'|t }}</label>
+          <label><input type="radio" name="dc-palette" value="dracula"> <span class="swatch swatch--dracula" aria-hidden="true"></span> {{ 'Dracula'|t }}</label>
           <label><input type="radio" name="dc-palette" value="drupalde"> <span class="swatch swatch--drupalde" aria-hidden="true"></span> {{ 'Drupal e.V.'|t }}</label>
           <label><input type="radio" name="dc-palette" value="meer"> <span class="swatch swatch--meer" aria-hidden="true"></span> {{ 'Meer'|t }}</label>
           <label><input type="radio" name="dc-palette" value="wald"> <span class="swatch swatch--wald" aria-hidden="true"></span> {{ 'Wald'|t }}</label>
@@ -22,8 +22,8 @@
         {% if full %}
         <fieldset>
           <legend>{{ 'Modus'|t }}</legend>
-          <label><input type="radio" name="dc-theme" value="dark" checked> {{ 'Dunkel'|t }}</label>
-          <label><input type="radio" name="dc-theme" value="light"> {{ 'Hell'|t }}</label>
+          <label><input type="radio" name="dc-theme" value="dark"> {{ 'Dunkel'|t }}</label>
+          <label><input type="radio" name="dc-theme" value="light" checked> {{ 'Hell'|t }}</label>
           <label><input type="radio" name="dc-theme" value="auto"> {{ 'Automatisch (wie das Gerät)'|t }}</label>
         </fieldset>
         <fieldset class="is-inline">

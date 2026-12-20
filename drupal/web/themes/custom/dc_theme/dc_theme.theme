@@ -161,3 +161,16 @@ function dc_theme_preprocess_menu__account(array &$variables): void {
     }
   }
 }
+
+/**
+ * Implements hook_preprocess_HOOK() for html.
+ *
+ * Standard ist das Farbschema „Legacy“ (ADR-0071). Die Attribute stehen schon im HTML, damit er auch ohne
+ * JavaScript gilt; theme-toggle.js ändert sie nach der eigenen Wahl. Untertheme dc_eu bleibt unberührt.
+ */
+function dc_theme_preprocess_html(array &$variables): void {
+  if (\Drupal::theme()->getActiveTheme()->getName() === 'dc_theme') {
+    $variables['html_attributes']->setAttribute('data-palette', 'legacy');
+    $variables['html_attributes']->setAttribute('data-theme', 'light');
+  }
+}
