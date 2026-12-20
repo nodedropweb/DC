@@ -1,0 +1,11 @@
+# Stift an den Symbolen der Kopfzeile (Glocke, Abzeichen, Konto, Design). Siehe dc_theme_preprocess_page().
+dc_look_header_menu:
+  title: 'Konto-Menü bearbeiten'
+  route_name: entity.menu.edit_form
+  group: dc_header
+  weight: 0
+dc_look_header_blocks:
+  title: 'Blöcke der Kopfzeile'
+  route_name: block.admin_display
+  group: dc_header
+  weight: 1

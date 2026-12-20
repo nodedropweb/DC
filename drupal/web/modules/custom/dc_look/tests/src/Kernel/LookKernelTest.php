@@ -38,6 +38,12 @@ final class LookKernelTest extends KernelTestBase {
     $this->container->get('request_stack')->pop();
   }
 
+  public function testHeaderHasContextualLinks(): void {
+    $groups = array_map(static fn (array $definition): string => (string) $definition['group'], $this->container->get('plugin.manager.menu.contextual_link')->getDefinitions());
+    $this->assertSame('dc_header', $groups['dc_look_header_menu'] ?? NULL);
+    $this->assertSame('dc_header', $groups['dc_look_header_blocks'] ?? NULL);
+  }
+
   public function testNoPageCacheWithCookie(): void {
     $policy = $this->container->get('page_cache_request_policy');
     $this->assertSame(RequestPolicyInterface::DENY, $policy->check(Request::create('/', 'GET', [], ['dc_layout' => 'dc_eu'])));

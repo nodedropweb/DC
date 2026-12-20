@@ -7,7 +7,7 @@
         <input id="dc-search" name="keys" type="search" placeholder="{{ 'Fragen, Handbuch und FAQ durchsuchen'|t }}" autocomplete="off">
       </form>
     {% endif %}
-    <div class="site-header__account">
+    <div class="site-header__account{{ contextual ? ' contextual-region' }}">{{ contextual }}
       {% block secondary_nav %}{% if login_url %}<a class="site-header__link" href="{{ login_url }}">{{ 'Anmelden'|t }}</a>{% endif %}{% endblock %}
       {% if bell %}
         <details class="site-header__bell">

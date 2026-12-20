@@ -92,6 +92,16 @@ function dc_theme_preprocess_page(array &$variables): void {
     $variables['#cache']['contexts'][] = 'theme';
     $variables['#cache']['tags'][] = 'config:system.theme';
   }
+  // Stift (Kontext-Links) für die Symbole der Kopfzeile, wie bei Menü-Blöcken (nur mit Recht und passenden Modulen).
+  if (\Drupal::moduleHandler()->moduleExists('dc_look') && \Drupal::moduleHandler()->moduleExists('contextual')
+    && \Drupal::moduleHandler()->moduleExists('menu_ui') && $account->hasPermission('access contextual links')
+    && $account->hasPermission('administer menu')) {
+    $header['contextual'] = [
+      '#type' => 'contextual_links_placeholder',
+      '#id' => _contextual_links_to_id(['dc_header' => ['route_parameters' => ['menu' => 'account']]]),
+    ];
+  }
+  $variables['#cache']['contexts'][] = 'user.permissions';
   $variables['dc_header'] = $header;
 
   // Kategorien-Leiste aus dem Forum-Modul (falls aktiv).

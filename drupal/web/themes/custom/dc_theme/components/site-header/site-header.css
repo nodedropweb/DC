@@ -10,6 +10,12 @@
 .site-header__secondary li { margin: 0; padding: 0; }
 .site-header__secondary a { display: block; color: var(--dc-ink); font-weight: 600; text-decoration: none; padding: .4rem .6rem; border-radius: var(--dc-radius-s); }
 .site-header__secondary a:hover, .site-header__secondary a.is-active { color: var(--dc-link); }
+/* Kontext-Knopf des Konto-Menüs: Er läge sonst am oberen Rand unter der Verwaltungsleiste. Hier sitzt er unter dem Menü. */
+.site-header__secondary .contextual-region, .site-header__account.contextual-region { position: relative; }
+/* Der Rahmen reicht unten um die Höhe des Knopfs weiter (ohne die Kopfzeile zu verändern), damit die Maus den Stift erreicht, ohne den Bereich zu verlassen. */
+.site-header__account.contextual-region { padding-block-end: 1.8rem; margin-block-end: -1.8rem; }
+.site-header__secondary .contextual-region { padding-block-end: 1.8rem; margin-block-end: -1.8rem; }
+.site-header__secondary .contextual, .site-header__account > .contextual { inset-block-start: auto; inset-block-end: .1rem; inset-inline-end: 0; z-index: 30; }
 .site-header__nav { border-top: 1px solid color-mix(in srgb, var(--dc-line) 70%, transparent); }
 .site-header__nav-inner { max-width: var(--dc-page-max); margin: 0 auto; padding: 0 1rem; }
 .site-header__nav ul { list-style: none; margin: 0; padding: .4rem 0; display: flex; flex-wrap: wrap; gap: .25rem; }
