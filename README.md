@@ -135,7 +135,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-20 · Farbschema „Legacy“ im Stil des bisherigen drupalcenter.de (Menü „Design“, ADR-0071)
 - [x] 2026-12-20 · Theme (Drupal Center oder Drupal EU) im Menü „Design“ wählbar (ADR-0072)
 - [x] 2026-12-20 · „Übersetzen“: Knopf zum Übersetzungsserver vor dem Text, in Drupal EU mit Sechseck-Foto
-- [x] 2026-12-20 · Farbschema „Drupal e.V.“ im Stil der Drupal Brand Guidelines, ohne Markenzeichen (ADR-0073)
+- [x] 2026-12-20 · Farbschema „Drupal e.V.“ im Stil der Drupal Brand Guidelines, umkreistes Drupalicon als Logo (ADR-0073)
 - [x] 2026-12-20 · Abzeichen mit eigenem Symbol neben der Glocke (ADR-0074), Bilder im Text der Neuigkeiten, Code-Hervorhebung mit highlight.js vom eigenen Server (ADR-0075)
 - [x] 2026-12-20 · „Zu prüfen“ als Symbol, freiwilliges Profilbild mit user_menu_avatar (ADR-0076)
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)

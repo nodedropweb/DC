@@ -1,5 +1,5 @@
 /* Farbschema "Drupal e.V." im Stil der Drupal Brand Guidelines (ADR-0073): offizielle Farben, große Überschriften,
-   Foto im Fenster-Grafikelement. Ohne Tropfen und andere Markenzeichen. */
+   Foto im Fenster-Grafikelement. Das umkreiste Drupalicon steht als Logo in der Kopfzeile. */
 :root[data-palette="drupalde"] {
   --dc-ink: #e9f4fb; --dc-ink-soft: #b9d3e8;
   --dc-paper: #0a1838; --dc-surface: #12285f; --dc-surface-2: #1a3370; --dc-line: #35508c;
@@ -16,8 +16,10 @@
   --dc-link: #006aa9; --dc-focus: #006aa9;
 }
 
-/* Kein Markenzeichen: Die Wortmarke steht allein. */
+/* Das umkreiste Drupalicon aus dem Startkasten als Logo neben der Wortmarke. */
 :root[data-palette="drupalde"] .site-header__drop { display: none; }
+:root[data-palette="drupalde"] .site-header__brand::before { content: ""; flex: none; width: 2.75rem; height: 2.75rem; background: url("../images/brand/logo-dunkel.svg") center / contain no-repeat; }
+:root[data-palette="drupalde"][data-theme="light"] .site-header__brand::before { background-image: url("../images/brand/logo-hell.svg"); }
 :root[data-palette="drupalde"] .site-header { background: var(--dc-paper); -webkit-backdrop-filter: none; backdrop-filter: none; }
 :root[data-palette="drupalde"] .site-header__tld { background: #009cde; color: #0a1838; border-radius: 999px; }
 
