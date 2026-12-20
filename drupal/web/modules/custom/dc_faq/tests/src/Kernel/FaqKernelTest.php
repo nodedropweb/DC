@@ -60,6 +60,7 @@ final class FaqKernelTest extends KernelTestBase {
     $this->faq('Entwurf', '<p>X</p>', 5, FALSE);
     $html = $this->page();
     $this->assertStringContainsString('<details', $html);
+    $this->assertSame(substr_count($html, '<details'), substr_count($html, 'name="faq"'), 'Nur ein Eintrag gleichzeitig offen.');
     $this->assertLessThan(strpos($html, 'Zweite'), strpos($html, 'Erste'), 'Sortierung nach Gewicht.');
     $this->assertStringNotContainsString('Entwurf', $html, 'Unveröffentlichtes bleibt verborgen.');
   }
@@ -111,6 +112,22 @@ final class FaqKernelTest extends KernelTestBase {
       $messages[] = $v->getPropertyPath() . ': ' . $v->getMessage();
     }
     $this->assertSame([], $messages);
+  }
+
+  public function testSeedCreatesBeginnerQuestionsOnce(): void {
+    $this->container->get('module_handler')->loadInclude('dc_faq', 'install');
+    $this->assertSame(13, dc_faq_seed());
+    $this->assertSame(0, dc_faq_seed());
+    $html = $this->page();
+    $this->assertLessThan(strpos($html, 'Was kostet Drupal?'), strpos($html, 'Was ist Drupal überhaupt?'));
+    // Der Filter darf von den Antworten nichts wegnehmen.
+    foreach (\Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'faq']) as $node) {
+      $raw = (string) $node->get('field_faq_answer')->value;
+      $filtered = (string) check_markup($raw, 'faq_html');
+      foreach (['<li>', '<a ', '<code>', '<strong>'] as $tag) {
+        $this->assertSame(substr_count($raw, $tag), substr_count($filtered, $tag), $node->label());
+      }
+    }
   }
 
 }

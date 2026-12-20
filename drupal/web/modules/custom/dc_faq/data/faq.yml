@@ -1,0 +1,70 @@
+# Startfragen für Einsteiger (ADR-0016). JSON ist gültiges YAML.
+{
+  "faq": [
+    {
+      "question": "Was ist Drupal überhaupt?",
+      "weight": 1,
+      "answer": "<p>Drupal ist eine kostenlose Software, mit der du Websites baust und pflegst. Du schreibst Texte und lädst Bilder im Browser hoch, Drupal macht daraus die Seiten. Solche Programme nennt man Content-Management-System, kurz CMS.</p><p>Drupal eignet sich für den Vereinsauftritt genauso wie für große Portale. Seine Stärke zeigt es, wenn es um viele verschiedene Inhalte und um Rechte für mehrere Leute geht.</p>"
+    },
+    {
+      "question": "Ist Drupal das Richtige für mich?",
+      "weight": 2,
+      "answer": "<p>Frag dich, was deine Seite können soll. Für eine einzelne Visitenkarte reicht oft etwas Einfacheres. Drupal lohnt sich, wenn zum Beispiel mehrere Leute mitarbeiten, Inhalte strukturiert sind (Termine, Kurse, Produkte), die Seite mehrsprachig sein oder später wachsen soll.</p><p>Der Einstieg braucht etwas mehr Geduld als bei einem Baukasten. Dafür stößt du seltener an Grenzen.</p>"
+    },
+    {
+      "question": "Was kostet Drupal?",
+      "weight": 3,
+      "answer": "<p>Die Software kostet nichts, auch für Firmen. Sie ist Open Source, du darfst sie nutzen und verändern.</p><p>Bezahlen musst du für das Drumherum: eine Adresse (Domain), Platz auf einem Server und, wenn du nicht alles selbst machst, die Hilfe von Fachleuten.</p>"
+    },
+    {
+      "question": "Muss ich programmieren können?",
+      "weight": 4,
+      "answer": "<p>Nein. Inhalte anlegen, Felder und Listen einrichten, Module einschalten und vieles mehr erledigst du per Klick. Das nennt man Site Building.</p><p>Programmieren brauchst du erst für ganz eigene Funktionen oder ein eigenes Design. Zum Installieren und Aktualisieren hilft es, ein paar Befehle in ein Terminal tippen zu können.</p>"
+    },
+    {
+      "question": "Wie probiere ich Drupal am einfachsten aus?",
+      "weight": 5,
+      "answer": "<p>Am bequemsten läuft Drupal zum Üben auf deinem eigenen Rechner, zum Beispiel mit dem kostenlosen Werkzeug <a href=\"https://ddev.com\">DDEV</a>. Dort kannst du nichts kaputt machen, was andere sehen.</p><p>Für den Anfang gibt es außerdem <a href=\"https://www.drupal.org/project/cms\">Drupal CMS</a>, eine Fassung, in der viel Nützliches schon eingerichtet ist.</p>"
+    },
+    {
+      "question": "Welche Version soll ich nehmen: Drupal 11 oder 12?",
+      "weight": 6,
+      "answer": "<p>Beide werden unterstützt, 11 bis Ende 2028 und 12 bis Ende 2030.</p><ul><li><strong>Drupal 11</strong> ist gerade die bequemere Wahl, wenn du viele Erweiterungen brauchst: Noch sind nicht alle für 12 angepasst.</li><li><strong>Drupal 12</strong> ist die neueste Version. Sie braucht PHP 8.5 auf dem Server.</li></ul><p>Mehr dazu im <a href=\"/handbuch\">Handbuch</a>, Teil 6.</p>"
+    },
+    {
+      "question": "Was sind Module und Themes?",
+      "weight": 7,
+      "answer": "<p><strong>Module</strong> geben deiner Seite neue Funktionen, etwa ein Formular oder eine Bildergalerie. <strong>Themes</strong> bestimmen das Aussehen. Beides gibt es kostenlos auf drupal.org.</p><p>Fang klein an: Jedes zusätzliche Modul muss auch aktualisiert werden.</p>"
+    },
+    {
+      "question": "Ich verstehe die Fachwörter nicht. Was bedeuten Core, Node, Taxonomie und View?",
+      "weight": 8,
+      "answer": "<ul><li><strong>Core:</strong> das Grundpaket von Drupal.</li><li><strong>Node:</strong> ein einzelner Inhalt, zum Beispiel ein Artikel oder eine Seite.</li><li><strong>Inhaltstyp:</strong> die Vorlage dafür, mit ihren Feldern.</li><li><strong>Taxonomie:</strong> Kategorien und Schlagworte.</li><li><strong>View:</strong> eine Liste, die du dir zusammenklickst.</li><li><strong>Block:</strong> ein Kästchen, das du auf der Seite platzierst.</li></ul>"
+    },
+    {
+      "question": "Was ist Composer, und brauche ich das wirklich?",
+      "weight": 9,
+      "answer": "<p>Composer ist ein Hilfsprogramm, das Drupal, Module und Themes herunterlädt und dafür sorgt, dass die Versionen zusammenpassen. Du tippst zum Beispiel <code>composer require drupal/pathauto</code>.</p><p>Ja, für eine Seite, die du länger betreiben willst, solltest du es benutzen. Updates werden damit viel einfacher.</p>"
+    },
+    {
+      "question": "Ist Drupal sicher, und was muss ich dafür tun?",
+      "weight": 10,
+      "answer": "<p>Drupal hat ein eigenes Sicherheitsteam. Sicher bleibt deine Seite aber nur, wenn du mitmachst:</p><ul><li>Sicherheitsupdates bald einspielen, sie erscheinen meist mittwochs.</li><li>Lange, einmalige Passwörter verwenden.</li><li>Rechte sparsam vergeben.</li><li>Regelmäßig sichern und die Sicherung einmal testweise zurückspielen.</li></ul>"
+    },
+    {
+      "question": "Meine Seite läuft noch mit Drupal 10 oder älter. Was nun?",
+      "weight": 11,
+      "answer": "<p>Keine Panik, aber schieb es nicht auf: Diese Versionen bekommen keine Sicherheitsupdates mehr.</p><p>Von Drupal 10 geht es zuerst auf Drupal 11. Von Drupal 7 ist es ein Umzug auf eine neue Seite, bei dem du die Inhalte übernimmst. Mach vorher eine vollständige Sicherung. Wenn du unsicher bist, frag hier nach und nenne deine Version.</p>"
+    },
+    {
+      "question": "Wo lerne ich Drupal Schritt für Schritt?",
+      "weight": 12,
+      "answer": "<p>Unser <a href=\"/handbuch\">Handbuch</a> liest sich von vorne nach hinten und beginnt ganz ohne Vorwissen. Fang mit Teil 1 an und probiere nebenbei alles auf einer Testseite aus.</p><p>Außerdem lohnt sich ein Besuch bei einer Usergroup in deiner Nähe.</p>"
+    },
+    {
+      "question": "Wie stelle ich hier eine Frage, damit mir jemand helfen kann?",
+      "weight": 13,
+      "answer": "<p>Es gibt keine dummen Fragen. Hilfreich ist, wenn du schreibst:</p><ul><li>Was willst du erreichen?</li><li>Was hast du schon versucht?</li><li>Was passiert stattdessen? Kopiere Fehlermeldungen wörtlich.</li><li>Welche Drupal-Version nutzt du? Sie steht im Statusbericht.</li></ul><p>Poste niemals Passwörter oder Zugangsdaten.</p>"
+    }
+  ]
+}

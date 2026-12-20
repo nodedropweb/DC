@@ -7,7 +7,9 @@
 
 declare(strict_types=1);
 
+use Drupal\Component\Serialization\Yaml;
 use Drupal\Core\Config\FileStorage;
+use Drupal\node\Entity\Node;
 
 /**
  * Aktiviert den WYSIWYG-Editor (CKEditor 5) für das Textformat faq_html.
@@ -21,4 +23,49 @@ function dc_faq_update_10001(): void {
     $data = $source->read($name);
     $config_factory->getEditable($name)->setData($data)->save();
   }
+}
+
+/**
+ * Implements hook_install().
+ */
+function dc_faq_install(?bool $is_syncing = NULL): void {
+  if ($is_syncing === FALSE) {
+    dc_faq_seed();
+  }
+}
+
+/**
+ * Legt die Fragen für Einsteiger an (idempotent: vorhandene Fragen werden übersprungen).
+ *
+ * @return int
+ *   Anzahl neu angelegter Fragen.
+ */
+function dc_faq_seed(): int {
+  $file = \Drupal::service('extension.list.module')->getPath('dc_faq') . '/data/faq.yml';
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $created = 0;
+  foreach (Yaml::decode((string) file_get_contents($file))['faq'] ?? [] as $row) {
+    $exists = $storage->getQuery()->accessCheck(FALSE)
+      ->condition('type', 'faq')->condition('title', $row['question'])->range(0, 1)->execute();
+    if ($exists) {
+      continue;
+    }
+    Node::create([
+      'type' => 'faq',
+      'title' => $row['question'],
+      'uid' => 1,
+      'status' => 1,
+      'field_faq_answer' => ['value' => $row['answer'], 'format' => 'faq_html'],
+      'field_faq_weight' => $row['weight'],
+    ])->save();
+    $created++;
+  }
+  return $created;
+}
+
+/**
+ * Fragen für Einsteiger auf bestehenden Seiten anlegen.
+ */
+function dc_faq_update_10002(): string {
+  return 'FAQ: ' . dc_faq_seed() . ' Fragen angelegt.';
 }
