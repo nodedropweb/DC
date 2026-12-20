@@ -1,1 +1,1 @@
-<span class="avatar avatar--h{{ hue|default(0) }}" aria-hidden="true">{{ name|slice(0, 2)|upper }}</span>
+{% if image %}<img class="avatar" src="{{ image }}" alt="" width="32" height="32">{% else %}<span class="avatar avatar--h{{ hue|default(0) }}" aria-hidden="true">{{ name|slice(0, 2)|upper }}</span>{% endif %}

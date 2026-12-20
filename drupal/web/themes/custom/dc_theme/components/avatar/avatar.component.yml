@@ -8,6 +8,7 @@ props:
   properties:
     name: {type: string}
     hue: {type: integer, minimum: 0, maximum: 11, default: 0, description: 'Farbton-Index, z. B. Benutzer-ID modulo 12'}
+    image: {type: string, default: '', description: 'Adresse des eigenen Profilbilds; ohne Bild die Initialen'}
 libraryOverrides:
   css:
     component:

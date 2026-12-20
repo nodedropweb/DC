@@ -13,6 +13,7 @@ declare(strict_types=1);
 function dc_profile_install(): void {
   dc_profile_enable_self_cancel();
   dc_profile_show_about();
+  dc_profile_show_picture();
   $repository = \Drupal::service('entity_display.repository');
   $form = $repository->getFormDisplay('user', 'user');
   $form->setComponent('field_dc_role', ['type' => 'options_select', 'weight' => 60])
@@ -83,4 +84,53 @@ function dc_profile_update_10002(): void {
     }
   }
   dc_profile_show_about();
+}
+
+/**
+ * Profilbild ins Formular und Profil setzen, user_menu_avatar darauf einstellen.
+ */
+function dc_profile_show_picture(): void {
+  if (!\Drupal\field\Entity\FieldConfig::loadByName('user', 'user', 'user_picture')) {
+    return;
+  }
+  $repository = \Drupal::service('entity_display.repository');
+  $repository->getFormDisplay('user', 'user')
+    ->setComponent('user_picture', ['type' => 'image_image', 'weight' => -10, 'settings' => ['preview_image_style' => 'thumbnail', 'progress_indicator' => 'throbber']])
+    ->save();
+  $repository->getViewDisplay('user', 'user')
+    ->setComponent('user_picture', ['type' => 'image', 'label' => 'hidden', 'weight' => -20, 'settings' => ['image_style' => 'thumbnail', 'image_link' => '']])
+    ->save();
+  if (\Drupal::moduleHandler()->moduleExists('user_menu_avatar')) {
+    // Das Bild steht schon in der Kopfzeile, deshalb bleibt das Kontomenü beim Text.
+    // Alle Schlüssel setzen: Fehlt einer, bricht das Modul beim Rendern von Menüs ab.
+    \Drupal::configFactory()->getEditable('user_menu_avatar.settings')
+      ->set('display_menu_avatar', 'no')
+      ->set('avatar_image_field', 'user_picture')
+      ->set('avatar_image_style', 'thumbnail')
+      ->set('display_anonymous_avatar', 'no')
+      ->set('avatar_shape', 'circle')
+      ->set('avatar_size', 32)
+      ->set('display_user_name', 'no')
+      ->set('avatar_custom_name_field', '')
+      ->set('avatar_custom_display_text', '')
+      ->set('anonymous_user_avatar', [])
+      ->set('display_anonymous_text', 'no')
+      ->save();
+  }
+}
+
+/**
+ * Freiwilliges Profilbild auf bestehenden Installationen (ADR-0076).
+ */
+function dc_profile_update_11001(): void {
+  \Drupal::service('module_installer')->install(['file', 'image', 'user_menu_avatar']);
+  $source = new \Drupal\Core\Config\FileStorage(__DIR__ . '/config/optional');
+  $manager = \Drupal::entityTypeManager();
+  foreach (['field_storage_config' => 'field.storage.user.user_picture', 'field_config' => 'field.field.user.user.user_picture'] as $type => $name) {
+    $data = $source->read($name);
+    if (!$manager->getStorage($type)->load($data['id'])) {
+      $manager->getStorage($type)->create($data)->save();
+    }
+  }
+  dc_profile_show_picture();
 }

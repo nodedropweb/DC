@@ -103,3 +103,10 @@
 .site-header__awards svg { inline-size: 1.25rem; block-size: 1.25rem; flex: none; }
 .site-header__awards.has-new > .site-header__bell-button { border: 2px solid #b7791f; background: #ffe9b0; color: #4a3000; }
 .site-header__awards.has-new > .site-header__bell-button .site-header__count { background: #4a3000; color: #ffe9b0; }
+.site-header__review { text-decoration: none; }
+.site-header__review:hover { color: var(--dc-ink); border-color: var(--dc-brand); }
+.site-header__review svg { inline-size: 1.25rem; block-size: 1.25rem; flex: none; }
+img.avatar { object-fit: cover; inline-size: 2rem; block-size: 2rem; border-radius: 50%; }
+/* Es wartet etwas auf Prüfung: eigene Farbe, damit es sich von den Abzeichen abhebt. */
+.site-header__review.has-new, .site-header__review.has-new:hover { border: 2px solid #c2410c; background: #ffd9c2; color: #5a1e00; }
+.site-header__review.has-new .site-header__count { background: #5a1e00; color: #ffd9c2; }

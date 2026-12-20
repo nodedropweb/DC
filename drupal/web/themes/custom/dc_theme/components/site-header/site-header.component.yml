@@ -10,6 +10,7 @@ props:
     search_url: {type: string, default: ''}
     user_name: {type: string, default: ''}
     user_hue: {type: integer, default: 0}
+    user_picture: {type: string, default: ''}
     profile_url: {type: string, default: ''}
     login_url: {type: string, default: ''}
     register_url: {type: string, default: ''}

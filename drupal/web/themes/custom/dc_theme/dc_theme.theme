@@ -30,6 +30,7 @@ function dc_theme_preprocess_page(array &$variables): void {
     'search_url' => \Drupal::moduleHandler()->moduleExists('dc_search') ? Url::fromRoute('view.dc_suche.page_1')->toString() : '',
     'user_name' => '',
     'user_hue' => 0,
+    'user_picture' => '',
     'profile_url' => '',
     'login_url' => '',
     'register_url' => '',
@@ -38,6 +39,13 @@ function dc_theme_preprocess_page(array &$variables): void {
     $header['user_name'] = (string) $account->getDisplayName();
     $header['user_hue'] = (int) $account->id() % 12;
     $header['profile_url'] = Url::fromRoute('entity.user.canonical', ['user' => $account->id()])->toString();
+    // Freiwilliges Profilbild, über den Dienst von user_menu_avatar (ADR-0076).
+    $user = \Drupal::entityTypeManager()->getStorage('user')->load($account->id());
+    if (\Drupal::hasService('umas') && $user?->hasField('user_picture') && !$user->get('user_picture')->isEmpty()) {
+      $header['user_picture'] = (string) \Drupal::service('umas')->getFieldImage($user->get('user_picture'), 'thumbnail');
+    }
+    $variables['#cache']['tags'][] = 'user:' . $account->id();
+    $variables['#cache']['contexts'][] = 'user';
   }
   else {
     $header['login_url'] = Url::fromRoute('user.login')->toString();
@@ -141,4 +149,15 @@ function dc_theme_preprocess_node(array &$variables): void {
       'note' => t('localize.drupal.org, externe Seite der Drupal-Gemeinschaft'),
     ],
   ];
+}
+
+/**
+ * „Mein Konto“ entfällt im Kontomenü: Bild und Name daneben führen auf dieselbe Seite.
+ */
+function dc_theme_preprocess_menu__account(array &$variables): void {
+  foreach ($variables['items'] as $key => $item) {
+    if ($item['url']->isRouted() && $item['url']->getRouteName() === 'user.page') {
+      unset($variables['items'][$key]);
+    }
+  }
 }
