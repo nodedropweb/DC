@@ -1,0 +1,19 @@
+{#
+/**
+ * Blättern im Handbuch (ADR-0078): Unterseiten, Zurück, Inhalt, Weiter.
+ */
+#}
+{% if tree or has_links %}
+  <nav class="guide-nav" aria-label="Im Handbuch blättern">
+    {% if show_tree and tree %}
+      <div class="guide-nav__tree">{{ tree }}</div>
+    {% endif %}
+    {% if has_links %}
+      <ul class="guide-nav__list">
+        <li class="guide-nav__prev">{% if prev_url %}<a href="{{ prev_url }}" rel="prev"><span>‹ Zurück</span><strong>{{ prev_title }}</strong></a>{% endif %}</li>
+        <li class="guide-nav__up"><a href="{{ path('dc_handbook.list') }}">Inhalt</a></li>
+        <li class="guide-nav__next">{% if next_url %}<a href="{{ next_url }}" rel="next"><span>Weiter ›</span><strong>{{ next_title }}</strong></a>{% endif %}</li>
+      </ul>
+    {% endif %}
+  </nav>
+{% endif %}

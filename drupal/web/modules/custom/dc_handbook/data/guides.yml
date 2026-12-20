@@ -1,4 +1,4 @@
-# Startinhalte des Handbuchs (ADR-0077). Reihenfolge = Reihenfolge auf /handbuch.
+# Das Handbuch als Buch (ADR-0077, ADR-0078): Reihenfolge = Lesereihenfolge, parent/weight = Gliederung.
 # Der Text jedes Beitrags liegt in guides/<slug>.html. JSON ist gültiges YAML.
 {
   "guides": [
@@ -11,7 +11,21 @@
         "11",
         "12"
       ],
-      "summary": "Für wen ist dieses Handbuch und wer kann mitmachen?"
+      "summary": "Für wen ist dieses Handbuch und wer kann mitmachen?",
+      "parent": null,
+      "weight": 0
+    },
+    {
+      "slug": "teil-1-einstieg",
+      "title": "Teil 1: Einstieg",
+      "topic": "einstieg",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Was Drupal ist, wie es aufgebaut ist und wie du loslegst.",
+      "parent": "willkommen-im-handbuch-des-drupal-center",
+      "weight": 0
     },
     {
       "slug": "was-ist-ueberhaupt-drupal",
@@ -22,7 +36,9 @@
         "11",
         "12"
       ],
-      "summary": "Ein kurzer Überblick darüber, was Drupal ist."
+      "summary": "Ein kurzer Überblick darüber, was Drupal ist.",
+      "parent": "teil-1-einstieg",
+      "weight": 0
     },
     {
       "slug": "drupal-core-module-und-themes-wie-alles-zusammenspielt",
@@ -33,7 +49,9 @@
         "11",
         "12"
       ],
-      "summary": "Wenn du verstehst, wie Drupal intern sortiert ist, fällt der Einstieg gleich viel leichter. Grobe Faustregel: Drupal trennt das Fundament, die Funktionen und das Aussehen voneinander."
+      "summary": "Wenn du verstehst, wie Drupal intern sortiert ist, fällt der Einstieg gleich viel leichter. Grobe Faustregel: Drupal trennt das Fundament, die Funktionen und das Aussehen voneinander.",
+      "parent": "teil-1-einstieg",
+      "weight": 1
     },
     {
       "slug": "themes-in-drupal-layout-twig-und-standard-themes",
@@ -44,7 +62,9 @@
         "11",
         "12"
       ],
-      "summary": "Ein Theme entscheidet darüber, wie deine Drupal-Seite aussieht – also über Layout, Farben, Typografie und das gesamte visuelle Erscheinungsbild."
+      "summary": "Ein Theme entscheidet darüber, wie deine Drupal-Seite aussieht – also über Layout, Farben, Typografie und das gesamte visuelle Erscheinungsbild.",
+      "parent": "teil-1-einstieg",
+      "weight": 2
     },
     {
       "slug": "infrastruktur-und-architektur-code-datenbank-und-dateien",
@@ -55,7 +75,9 @@
         "11",
         "12"
       ],
-      "summary": "Drupal läuft als PHP-Anwendung auf einem Hosting-Stack wie LAMP. Code, Datenbank und Dateien müssen dabei zusammenpassen."
+      "summary": "Drupal läuft als PHP-Anwendung auf einem Hosting-Stack wie LAMP. Code, Datenbank und Dateien müssen dabei zusammenpassen.",
+      "parent": "teil-1-einstieg",
+      "weight": 3
     },
     {
       "slug": "die-drupal-community-wo-du-hilfe-findest-und-mitmachst",
@@ -65,7 +87,9 @@
         "11",
         "12"
       ],
-      "summary": "Drupal lebt von Menschen. Hier erfährst du, wo sie sich treffen und wie du auch ohne Programmierkenntnisse beitragen kannst."
+      "summary": "Drupal lebt von Menschen. Hier erfährst du, wo sie sich treffen und wie du auch ohne Programmierkenntnisse beitragen kannst.",
+      "parent": "teil-1-einstieg",
+      "weight": 4
     },
     {
       "slug": "releases-und-neuerungen-drupal-11-und-12",
@@ -75,7 +99,9 @@
         "11",
         "12"
       ],
-      "summary": "Drupal erscheint nach festem Fahrplan. Was das für deine Upgrades bedeutet und was die neuen Versionen mitbringen."
+      "summary": "Drupal erscheint nach festem Fahrplan. Was das für deine Upgrades bedeutet und was die neuen Versionen mitbringen.",
+      "parent": "teil-1-einstieg",
+      "weight": 5
     },
     {
       "slug": "ein-neues-drupal-projekt-aufsetzen",
@@ -85,17 +111,21 @@
         "11",
         "12"
       ],
-      "summary": "Mit Composer die Codebasis anlegen, Drupal installieren und die ersten Einstellungen vornehmen."
+      "summary": "Mit Composer die Codebasis anlegen, Drupal installieren und die ersten Einstellungen vornehmen.",
+      "parent": "teil-1-einstieg",
+      "weight": 6
     },
     {
-      "slug": "wartung-und-updates-so-bleibt-deine-seite-sicher",
-      "title": "Wartung und Updates: So bleibt deine Seite sicher",
-      "topic": "sicherheit",
+      "slug": "teil-2-website-aufbauen",
+      "title": "Teil 2: Website aufbauen",
+      "topic": "module",
       "versions": [
         "11",
         "12"
       ],
-      "summary": "Updates sind Pflicht. Mit einem festen Ablauf werden sie zur Routine statt zum Abenteuer."
+      "summary": "Inhalte strukturieren, Zugriffe regeln und Funktionen zusammensetzen.",
+      "parent": "willkommen-im-handbuch-des-drupal-center",
+      "weight": 1
     },
     {
       "slug": "inhaltsstrukturen-entitaeten-inhaltstypen-und-felder",
@@ -105,7 +135,9 @@
         "11",
         "12"
       ],
-      "summary": "Wer seine Inhalte gut strukturiert, kann sie überall wiederverwenden. Die Grundbegriffe einfach erklärt."
+      "summary": "Wer seine Inhalte gut strukturiert, kann sie überall wiederverwenden. Die Grundbegriffe einfach erklärt.",
+      "parent": "teil-2-website-aufbauen",
+      "weight": 0
     },
     {
       "slug": "mehrsprachige-seiten-mit-drupal",
@@ -115,7 +147,9 @@
         "11",
         "12"
       ],
-      "summary": "Vier Core-Module machen deine Seite mehrsprachig. Hier erfährst du, welches wofür da ist."
+      "summary": "Vier Core-Module machen deine Seite mehrsprachig. Hier erfährst du, welches wofür da ist.",
+      "parent": "teil-2-website-aufbauen",
+      "weight": 1
     },
     {
       "slug": "benutzer-rollen-und-berechtigungen",
@@ -125,7 +159,9 @@
         "11",
         "12"
       ],
-      "summary": "Wer darf was? Rollen bündeln Rechte. Gib jedem nur so viel, wie die Aufgabe braucht."
+      "summary": "Wer darf was? Rollen bündeln Rechte. Gib jedem nur so viel, wie die Aufgabe braucht.",
+      "parent": "teil-2-website-aufbauen",
+      "weight": 2
     },
     {
       "slug": "views-und-anzeigemodi-listen-ohne-programmieren",
@@ -135,7 +171,9 @@
         "11",
         "12"
       ],
-      "summary": "Mit Views klickst du dir Listen, Seiten und Blöcke zusammen. Anzeigemodi bestimmen, wie jeder Eintrag aussieht."
+      "summary": "Mit Views klickst du dir Listen, Seiten und Blöcke zusammen. Anzeigemodi bestimmen, wie jeder Eintrag aussieht.",
+      "parent": "teil-2-website-aufbauen",
+      "weight": 3
     },
     {
       "slug": "dateien-bilder-und-die-medienbibliothek",
@@ -145,7 +183,9 @@
         "11",
         "12"
       ],
-      "summary": "Bilder einmal hochladen, überall nutzen und in passender Größe ausliefern."
+      "summary": "Bilder einmal hochladen, überall nutzen und in passender Größe ausliefern.",
+      "parent": "teil-2-website-aufbauen",
+      "weight": 4
     },
     {
       "slug": "suche-auf-deiner-drupal-seite",
@@ -155,7 +195,9 @@
         "11",
         "12"
       ],
-      "summary": "Search API oder das alte Core-Modul? So findest du die passende Suche für dein Projekt."
+      "summary": "Search API oder das alte Core-Modul? So findest du die passende Suche für dein Projekt.",
+      "parent": "teil-2-website-aufbauen",
+      "weight": 5
     },
     {
       "slug": "kontaktformulare",
@@ -165,7 +207,21 @@
         "11",
         "12"
       ],
-      "summary": "Vom einfachen Kontaktformular bis Webform: was du brauchst und was beim Datenschutz zählt."
+      "summary": "Vom einfachen Kontaktformular bis Webform: was du brauchst und was beim Datenschutz zählt.",
+      "parent": "teil-2-website-aufbauen",
+      "weight": 6
+    },
+    {
+      "slug": "teil-3-redaktion",
+      "title": "Teil 3: Redaktion",
+      "topic": "module",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Inhalte schreiben, gestalten und freigeben.",
+      "parent": "willkommen-im-handbuch-des-drupal-center",
+      "weight": 2
     },
     {
       "slug": "inhalte-erstellen-der-alltag-in-der-redaktion",
@@ -175,7 +231,9 @@
         "11",
         "12"
       ],
-      "summary": "So legst du Inhalte an, ordnest sie in Menüs und Begriffe ein und nutzt Medien."
+      "summary": "So legst du Inhalte an, ordnest sie in Menüs und Begriffe ein und nutzt Medien.",
+      "parent": "teil-3-redaktion",
+      "weight": 0
     },
     {
       "slug": "seiten-visuell-gestalten-bloecke-und-layout-builder",
@@ -185,7 +243,9 @@
         "11",
         "12"
       ],
-      "summary": "Seitenlayouts per Klick bauen, ohne ein Template anzufassen."
+      "summary": "Seitenlayouts per Klick bauen, ohne ein Template anzufassen.",
+      "parent": "teil-3-redaktion",
+      "weight": 1
     },
     {
       "slug": "redaktions-workflows-entwurf-pruefung-veroeffentlichung",
@@ -195,7 +255,21 @@
         "11",
         "12"
       ],
-      "summary": "Mit Content Moderation gehen Inhalte erst nach Freigabe online."
+      "summary": "Mit Content Moderation gehen Inhalte erst nach Freigabe online.",
+      "parent": "teil-3-redaktion",
+      "weight": 2
+    },
+    {
+      "slug": "teil-4-betrieb",
+      "title": "Teil 4: Betrieb",
+      "topic": "betrieb",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Werkzeuge, Updates und mehrere Seiten.",
+      "parent": "willkommen-im-handbuch-des-drupal-center",
+      "weight": 3
     },
     {
       "slug": "git-drush-und-composer-im-alltag",
@@ -205,47 +279,21 @@
         "11",
         "12"
       ],
-      "summary": "Die drei Werkzeuge, die du als Drupal-Entwickler täglich brauchst, mit den wichtigsten Befehlen."
+      "summary": "Die drei Werkzeuge, die du als Drupal-Entwickler täglich brauchst, mit den wichtigsten Befehlen.",
+      "parent": "teil-4-betrieb",
+      "weight": 0
     },
     {
-      "slug": "eigene-module-entwickeln-der-einstieg",
-      "title": "Eigene Module entwickeln: Der Einstieg",
-      "topic": "entwicklung",
+      "slug": "wartung-und-updates-so-bleibt-deine-seite-sicher",
+      "title": "Wartung und Updates: So bleibt deine Seite sicher",
+      "topic": "sicherheit",
       "versions": [
         "11",
         "12"
       ],
-      "summary": "Wie ein Modul aufgebaut ist und wann sich eigener Code lohnt."
-    },
-    {
-      "slug": "eigene-themes-entwickeln-twig-bibliotheken-und-komponenten",
-      "title": "Eigene Themes entwickeln: Twig, Bibliotheken und Komponenten",
-      "topic": "theming",
-      "versions": [
-        "11",
-        "12"
-      ],
-      "summary": "Vom Starterkit zum eigenen Design: die Bausteine eines Drupal-Themes."
-    },
-    {
-      "slug": "inhalte-ueber-apis-bereitstellen-json-api-und-rest",
-      "title": "Inhalte über APIs bereitstellen: JSON:API und REST",
-      "topic": "entwicklung",
-      "versions": [
-        "11",
-        "12"
-      ],
-      "summary": "So holen sich Apps und andere Systeme Inhalte aus Drupal."
-    },
-    {
-      "slug": "inhalte-nach-drupal-migrieren",
-      "title": "Inhalte nach Drupal migrieren",
-      "topic": "entwicklung",
-      "versions": [
-        "11",
-        "12"
-      ],
-      "summary": "Alte Inhalte übernehmen mit der Migrate-API: Quelle, Verarbeitung, Ziel."
+      "summary": "Updates sind Pflicht. Mit einem festen Ablauf werden sie zur Routine statt zum Abenteuer.",
+      "parent": "teil-4-betrieb",
+      "weight": 1
     },
     {
       "slug": "multisite-mehrere-websites-mit-einer-codebasis",
@@ -255,7 +303,69 @@
         "11",
         "12"
       ],
-      "summary": "Eine Codebasis, viele Seiten. Wann sich das lohnt und wann besser nicht."
+      "summary": "Eine Codebasis, viele Seiten. Wann sich das lohnt und wann besser nicht.",
+      "parent": "teil-4-betrieb",
+      "weight": 2
+    },
+    {
+      "slug": "teil-5-entwickeln",
+      "title": "Teil 5: Entwickeln",
+      "topic": "entwicklung",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Eigene Module und Themes, Schnittstellen und Migration.",
+      "parent": "willkommen-im-handbuch-des-drupal-center",
+      "weight": 4
+    },
+    {
+      "slug": "eigene-module-entwickeln-der-einstieg",
+      "title": "Eigene Module entwickeln: Der Einstieg",
+      "topic": "entwicklung",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Wie ein Modul aufgebaut ist und wann sich eigener Code lohnt.",
+      "parent": "teil-5-entwickeln",
+      "weight": 0
+    },
+    {
+      "slug": "eigene-themes-entwickeln-twig-bibliotheken-und-komponenten",
+      "title": "Eigene Themes entwickeln: Twig, Bibliotheken und Komponenten",
+      "topic": "theming",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Vom Starterkit zum eigenen Design: die Bausteine eines Drupal-Themes.",
+      "parent": "teil-5-entwickeln",
+      "weight": 1
+    },
+    {
+      "slug": "inhalte-ueber-apis-bereitstellen-json-api-und-rest",
+      "title": "Inhalte über APIs bereitstellen: JSON:API und REST",
+      "topic": "entwicklung",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "So holen sich Apps und andere Systeme Inhalte aus Drupal.",
+      "parent": "teil-5-entwickeln",
+      "weight": 2
+    },
+    {
+      "slug": "inhalte-nach-drupal-migrieren",
+      "title": "Inhalte nach Drupal migrieren",
+      "topic": "entwicklung",
+      "versions": [
+        "11",
+        "12"
+      ],
+      "summary": "Alte Inhalte übernehmen mit der Migrate-API: Quelle, Verarbeitung, Ziel.",
+      "parent": "teil-5-entwickeln",
+      "weight": 3
     }
   ]
 }

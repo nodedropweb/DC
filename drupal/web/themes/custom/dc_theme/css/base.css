@@ -98,3 +98,19 @@ textarea { font-family: var(--dc-font); }
 .question__body img { max-width: 100%; height: auto; border-radius: 8px; }
 .question__body figure { margin: 1rem 0 1.5rem; }
 .question__body figcaption { font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }
+
+/* Handbuch als Buch: Inhaltsverzeichnis und Blättern (ADR-0078) */
+.guides__book { margin-block: 1.5rem; }
+.guides__print { display: inline-block; margin-inline-start: 1rem; }
+.guides__toc { padding-inline-start: 0; list-style: none; }
+.guides__toc > li { margin-block-end: 1.25rem; font-weight: 700; }
+.guides__toc-pages { margin-block-start: .35rem; font-weight: 400; }
+.guides__toc-pages li { margin-block: .25rem; }
+.guide-nav { margin-block-start: 2rem; border-block-start: 1px solid var(--dc-line); padding-block-start: 1rem; }
+.guide-nav__list { display: grid; grid-template-columns: 1fr auto 1fr; gap: .75rem; align-items: stretch; margin: 1rem 0 0; padding: 0; list-style: none; }
+.guide-nav__list li { margin: 0; }
+.guide-nav__list a { display: flex; flex-direction: column; justify-content: center; height: 100%; padding: .6rem .9rem; border: 1px solid var(--dc-line); border-radius: .5rem; text-decoration: none; }
+.guide-nav__list a:hover, .guide-nav__list a:focus-visible { border-color: currentColor; }
+.guide-nav__list span { font-size: .85rem; }
+.guide-nav__next { text-align: end; }
+@media (max-width: 34rem) { .guide-nav__list { grid-template-columns: 1fr; } .guide-nav__next { text-align: start; } }

@@ -16,6 +16,7 @@
     ],
     "require": {
         "composer/installers": "^2.3",
+        "drupal/book": "^3.0",
         "drupal/ckeditor5_fullscreen": "^1.0",
         "drupal/comment_mover": "2.0.x-dev@dev",
         "drupal/core-composer-scaffold": "^11.5",

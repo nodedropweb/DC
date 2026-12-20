@@ -4,6 +4,7 @@ declare(strict_types=1);
 
 namespace Drupal\dc_handbook;
 
+use Drupal\book\BookManagerInterface;
 use Drupal\Core\Datetime\DateFormatterInterface;
 use Drupal\Core\Entity\EntityTypeManagerInterface;
 use Drupal\Core\Session\AccountInterface;
@@ -18,7 +19,53 @@ class Guides {
     private readonly EntityTypeManagerInterface $entityTypeManager,
     private readonly DateFormatterInterface $dates,
     private readonly AccountInterface $currentUser,
+    private readonly ?BookManagerInterface $books = NULL,
   ) {}
+
+  /**
+   * Das Handbuch als Buch: das älteste Buch, dessen Startseite ein Handbuch-Beitrag ist.
+   *
+   * @return array{bid:int,root:\Drupal\node\NodeInterface,entries:list<array<string,mixed>>,nids:list<int>}|null
+   *   NULL, solange es kein Buch gibt.
+   */
+  public function book(): ?array {
+    if (!$this->books) {
+      return NULL;
+    }
+    $storage = $this->entityTypeManager->getStorage('node');
+    $bids = array_keys($this->books->getAllBooks());
+    sort($bids);
+    foreach ($bids as $bid) {
+      $root = $storage->load($bid);
+      if (!$root instanceof NodeInterface || $root->bundle() !== 'guide' || !$root->access('view')) {
+        continue;
+      }
+      $nids = [(int) $bid];
+      $tree = $this->books->bookTreeAllData((int) $bid);
+      $top = reset($tree);
+      return ['bid' => (int) $bid, 'root' => $root, 'entries' => $this->entries($top['below'] ?? [], $nids), 'nids' => $nids];
+    }
+    return NULL;
+  }
+
+  /**
+   * @param array<mixed> $tree
+   * @param list<int> $nids
+   *
+   * @return list<array<string,mixed>>
+   */
+  private function entries(array $tree, array &$nids): array {
+    $entries = [];
+    foreach ($tree as $item) {
+      $node = $this->entityTypeManager->getStorage('node')->load($item['link']['nid']);
+      if (!$node instanceof NodeInterface || !$node->access('view') || !$node->isPublished()) {
+        continue;
+      }
+      $nids[] = (int) $node->id();
+      $entries[] = ['node' => $node, 'below' => $this->entries($item['below'] ?? [], $nids)];
+    }
+    return $entries;
+  }
 
   /**
    * @return array<string,string>
@@ -36,15 +83,23 @@ class Guides {
     return $q;
   }
 
-  public function count(string $topic = ''): int {
-    return (int) $this->query($topic)->count()->execute();
+  public function count(string $topic = '', array $exclude = []): int {
+    $query = $this->query($topic);
+    if ($exclude) {
+      $query->condition('nid', $exclude, 'NOT IN');
+    }
+    return (int) $query->count()->execute();
   }
 
   /**
    * @return list<array<string,mixed>>
    */
-  public function list(string $topic, int $limit, int $page): array {
-    $ids = $this->query($topic)->sort('changed', 'DESC')->sort('nid', 'DESC')->range($page * $limit, $limit)->execute();
+  public function list(string $topic, int $limit, int $page, array $exclude = []): array {
+    $query = $this->query($topic)->sort('changed', 'DESC')->sort('nid', 'DESC')->range($page * $limit, $limit);
+    if ($exclude) {
+      $query->condition('nid', $exclude, 'NOT IN');
+    }
+    $ids = $query->execute();
     $rows = [];
     foreach ($this->entityTypeManager->getStorage('node')->loadMultiple($ids) as $node) {
       $rows[] = $this->row($node);

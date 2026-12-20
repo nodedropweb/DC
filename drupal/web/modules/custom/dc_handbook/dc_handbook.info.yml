@@ -12,6 +12,7 @@ dependencies:
   - drupal:filter
   - drupal:editor
   - drupal:ckeditor5
+  - book:book
   - ckeditor5_fullscreen:ckeditor5_fullscreen
   - dc_community:dc_community
   - klaro:klaro

@@ -17,6 +17,7 @@ use Drupal\user\Entity\Role;
 function dc_handbook_install(?bool $is_syncing = NULL): void {
   dc_handbook_grant_permissions();
   dc_handbook_configure_klaro();
+  dc_handbook_configure_book();
   // Nur bei einer echten Installation: nicht beim Konfigurationsimport und nicht, wenn Tests
   // die Funktion direkt aufrufen.
   if ($is_syncing === FALSE) {
@@ -58,7 +59,72 @@ function dc_handbook_seed(): int {
     ])->save();
     $created++;
   }
+  if (\Drupal::moduleHandler()->moduleExists('book')) {
+    dc_handbook_build_book($rows);
+  }
   return $created;
+}
+
+/**
+ * Ordnet die Startbeiträge zum Buch. Schon eingeordnete Beiträge bleiben, wo sie sind.
+ *
+ * @param list<array<string,mixed>> $rows
+ *   Einträge aus data/guides.yml, Eltern vor ihren Kindern.
+ */
+function dc_handbook_build_book(array $rows): void {
+  $storage = \Drupal::entityTypeManager()->getStorage('node');
+  $books = \Drupal::service('book.manager');
+  $nids = [];
+  $bid = 0;
+  foreach ($rows as $row) {
+    $ids = $storage->getQuery()->accessCheck(FALSE)->condition('type', 'guide')->condition('title', $row['title'])->range(0, 1)->execute();
+    $nid = (int) reset($ids);
+    if (!$nid) {
+      continue;
+    }
+    $nids[$row['slug']] = $nid;
+    $link = $books->loadBookLink($nid, FALSE);
+    if ($row['parent'] === NULL) {
+      $bid = $link ? (int) $link['bid'] : $nid;
+    }
+    if ($link || !$bid) {
+      continue;
+    }
+    $books->saveBookLink([
+      'nid' => $nid,
+      'bid' => $bid,
+      'pid' => $row['parent'] === NULL ? 0 : ($nids[$row['parent']] ?? $bid),
+      'weight' => $row['weight'],
+    ], TRUE);
+  }
+}
+
+/**
+ * Book-Modul für das Handbuch: nur Handbuch-Beiträge, Blättern unter dem Text, Rechte (ADR-0078).
+ */
+function dc_handbook_configure_book(): void {
+  if (!\Drupal::moduleHandler()->moduleExists('book')) {
+    return;
+  }
+  \Drupal::configFactory()->getEditable('book.settings')
+    ->set('allowed_types', [['content_type' => 'guide', 'child_type' => 'guide']])
+    ->save();
+  $display = \Drupal::entityTypeManager()->getStorage('entity_view_display')->load('node.guide.default');
+  $display?->setComponent('book_navigation', ['weight' => 60, 'region' => 'content'])->save();
+  $grants = [
+    'anonymous' => ['access printer-friendly version'],
+    'authenticated' => ['access printer-friendly version'],
+    'moderator' => ['add content to books', 'administer book outlines', 'reorder book pages'],
+  ];
+  foreach ($grants as $role => $permissions) {
+    $entity = Role::load($role);
+    if ($entity) {
+      foreach ($permissions as $permission) {
+        $entity->grantPermission($permission);
+      }
+      $entity->save();
+    }
+  }
 }
 
 /**
@@ -191,4 +257,13 @@ function dc_handbook_update_10002(): string {
  */
 function dc_handbook_update_10003(): string {
   return 'Handbuch: ' . dc_handbook_seed() . ' Beiträge angelegt.';
+}
+
+/**
+ * Handbuch auf das Book-Modul umstellen: Modul einschalten, Kapitel anlegen, gliedern (ADR-0078).
+ */
+function dc_handbook_update_10004(): string {
+  \Drupal::service('module_installer')->install(['book']);
+  dc_handbook_configure_book();
+  return 'Handbuch als Buch: ' . dc_handbook_seed() . ' Kapitelseiten angelegt.';
 }

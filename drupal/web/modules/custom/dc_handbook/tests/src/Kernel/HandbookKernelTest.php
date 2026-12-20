@@ -24,7 +24,7 @@ final class HandbookKernelTest extends KernelTestBase {
 
   protected static $modules = [
     'system', 'user', 'field', 'text', 'filter', 'node', 'options', 'link', 'comment', 'block', 'path_alias', 'file', 'image',
-    'votingapi', 'editor', 'ckeditor5', 'ckeditor5_fullscreen', 'klaro', 'dc_community', 'dc_profile', 'dc_handbook',
+    'votingapi', 'editor', 'ckeditor5', 'ckeditor5_fullscreen', 'klaro', 'book', 'dc_community', 'dc_profile', 'dc_handbook',
   ];
 
   protected function setUp(): void {
@@ -38,10 +38,11 @@ final class HandbookKernelTest extends KernelTestBase {
     $this->installEntitySchema('vote_result');
     $this->installSchema('comment', ['comment_entity_statistics']);
     $this->installSchema('node', ['node_access']);
+    $this->installSchema('book', ['book']);
     $this->installSchema('file', ['file_usage']);
     $this->installSchema('user', ['users_data']);
     $this->installSchema('dc_community', ['dc_badge_award', 'dc_user_project']);
-    $this->installConfig(['system', 'node', 'comment', 'votingapi', 'klaro', 'dc_community', 'dc_profile', 'dc_handbook']);
+    $this->installConfig(['system', 'node', 'comment', 'votingapi', 'klaro', 'book', 'dc_community', 'dc_profile', 'dc_handbook']);
     User::create(['name' => 'root', 'status' => 1])->save();
     Role::create(['id' => 'authenticated', 'label' => 'Angemeldet'])->save();
     Role::create(['id' => 'anonymous', 'label' => 'Anonym'])->save();
@@ -272,10 +273,19 @@ final class HandbookKernelTest extends KernelTestBase {
   public function testSeedCreatesGuidesOnce(): void {
     $this->installConfig(['filter']);
     $count = dc_handbook_seed();
-    $this->assertSame(25, $count);
+    $this->assertSame(30, $count);
     $this->assertSame(0, dc_handbook_seed());
     $guides = \Drupal::entityTypeManager()->getStorage('node')->loadByProperties(['type' => 'guide']);
-    $this->assertCount(25, $guides);
+    $this->assertCount(30, $guides);
+    // Das Verzeichnis zeigt nur, was die angemeldete Person sehen darf.
+    $this->container->get('current_user')->setAccount(User::load(1));
+    $book = $this->container->get('dc_handbook.guides')->book();
+    $this->assertNotNull($book);
+    $this->assertSame('Willkommen im Handbuch des Drupal Center', $book['root']->label());
+    $this->assertCount(30, $book['nids']);
+    $this->assertSame(['Teil 1: Einstieg', 'Teil 2: Website aufbauen', 'Teil 3: Redaktion', 'Teil 4: Betrieb', 'Teil 5: Entwickeln'],
+      array_map(static fn (array $e) => $e['node']->label(), $book['entries']));
+    $this->assertSame('Was ist überhaupt Drupal?', $book['entries'][0]['below'][0]['node']->label());
     $filter = \Drupal::entityTypeManager()->getStorage('filter_format')->load('handbook_html');
     $this->assertNotNull($filter);
     foreach ($guides as $guide) {

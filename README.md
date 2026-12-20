@@ -139,6 +139,7 @@ Internet ─► proxy (Caddy) ─► web (nginx) ─► php (fpm) ─┬─► d
 - [x] 2026-12-20 · Abzeichen mit eigenem Symbol neben der Glocke (ADR-0074), Bilder im Text der Neuigkeiten, Code-Hervorhebung mit highlight.js vom eigenen Server (ADR-0075)
 - [x] 2026-12-20 · „Zu prüfen“ als Symbol, freiwilliges Profilbild mit user_menu_avatar (ADR-0076)
 - [x] 2026-12-20 · Handbuch mit 25 Startbeiträgen (ADR-0077)
+- [x] 2026-12-20 · Handbuch als Buch mit Inhaltsverzeichnis und Blättern (ADR-0078)
 - [ ] Schritt 5: Backup/Restore, Monitoring, Produktions-Härtung, DSGVO-Dokumentation (VVT, Löschkonzept)
 
 ## Teststand Schritt 2
