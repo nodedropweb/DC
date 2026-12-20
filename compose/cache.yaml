@@ -9,7 +9,7 @@ services:
       - >
         exec redis-server --requirepass "$$(cat /run/secrets/redis_password)"
         --save "" --appendonly no
-        --maxmemory 256mb --maxmemory-policy allkeys-lru
+        --maxmemory ${REDIS_MAXMEMORY:-256mb} --maxmemory-policy allkeys-lru
     secrets: [redis_password]
     networks: [data-drupal]
     read_only: true

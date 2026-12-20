@@ -50,6 +50,10 @@ services:
       MATRIX_HOST: ${MATRIX_HOST}
       CHAT_HOST: ${CHAT_HOST:-chat.localhost}
       DRUPAL_HOST: ${DRUPAL_HOST}
+      PHP_PM_MAX_CHILDREN: ${PHP_PM_MAX_CHILDREN:-5}
+      PHP_PM_START_SERVERS: ${PHP_PM_START_SERVERS:-2}
+      PHP_PM_MIN_SPARE_SERVERS: ${PHP_PM_MIN_SPARE_SERVERS:-1}
+      PHP_PM_MAX_SPARE_SERVERS: ${PHP_PM_MAX_SPARE_SERVERS:-3}
     secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_oidc_client_secret, synapse_as_token, telegram_bot_token, discord_webhook_url]
     volumes:
       - ./drupal:/opt/drupal
@@ -61,7 +65,7 @@ services:
     security_opt: ["no-new-privileges:true"]
     deploy:
       resources:
-        limits: { memory: 1g }
+        limits: { memory: "${PHP_MEMORY_LIMIT:-1g}" }
     healthcheck:
       test: ["CMD-SHELL", "php-fpm -t >/dev/null 2>&1 || exit 1"]
       interval: 30s

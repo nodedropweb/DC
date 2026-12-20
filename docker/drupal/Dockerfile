@@ -9,4 +9,7 @@ RUN if [ "$INSTALL_PHPREDIS" = "1" ]; then \
       && apk del .build; \
     fi
 COPY php.ini /usr/local/etc/php/conf.d/zz-dc.ini
+# Prozess-Pool: Werte kommen aus der Umgebung (compose), Voreinstellung wie im PHP-Image.
+ENV PHP_PM_MAX_CHILDREN=5 PHP_PM_START_SERVERS=2 PHP_PM_MIN_SPARE_SERVERS=1 PHP_PM_MAX_SPARE_SERVERS=3
+COPY php-fpm.conf /usr/local/etc/php-fpm.d/zz-dc.conf
 USER www-data

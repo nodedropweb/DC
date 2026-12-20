@@ -49,10 +49,44 @@ Entscheidend ist nicht die Zahl der Konten, sondern wie viele Leute **gleichzeit
 | Konten insgesamt | kein Engpass (Zehntausende möglich) | kein Engpass |
 
 Dazu gilt:
-- **PHP-Prozesse:** Das PHP-Image startet mit höchstens **5 gleichzeitigen PHP-Prozessen** (`pm.max_children = 5`, Voreinstellung). Für den Echtbetrieb sollte man das auf 10 bis 15 anheben, sonst warten Anfragen, obwohl der Server noch Luft hat. Das ist noch nicht umgesetzt.
+- **PHP-Prozesse:** Ohne Einstellung startet PHP mit höchstens **5 gleichzeitigen Prozessen** (Voreinstellung des PHP-Images). Auf größeren Maschinen muss man das anheben, sonst warten Anfragen, obwohl der Server Luft hat. Das geht jetzt über `.env`, siehe den nächsten Abschnitt.
 - **Chat (Matrix):** Er läuft getrennt, braucht aber eigenen Arbeitsspeicher und wächst mit der Zahl der Räume und Nutzer.
 - **Altbestand:** Wenn die alte Datenbank übernommen wird (ADR-0079), wachsen Datenbank und Suchindex, und der Bedarf an Platz und Arbeitsspeicher steigt.
 - **Belastung messen:** Vor dem Echtbetrieb gehört ein Lasttest dazu (zum Beispiel mit `k6` oder `ab` gegen die Startseite, eine Frage und die Suche, mit angemeldeten Nutzern). Dann ersetzen echte Zahlen diese Schätzung.
+
+## Große Maschine: Beispiel mit 16 Kernen und 128 GB
+Die Voreinstellungen sind klein, damit es auf jedem Rechner startet. Auf einem großen Server trägst du die Werte in `.env` ein und startest die Dienste neu (`docker compose up -d`). Für 16 Kerne und 128 GB Arbeitsspeicher:
+
+```bash
+# PHP: etwa 4 Prozesse je Kern, weil viel auf die Datenbank gewartet wird
+PHP_PM_MAX_CHILDREN=64
+PHP_PM_START_SERVERS=16
+PHP_PM_MIN_SPARE_SERVERS=8
+PHP_PM_MAX_SPARE_SERVERS=24
+PHP_MEMORY_LIMIT=16g          # Obergrenze des PHP-Containers
+
+# Datenbank: der Zwischenspeicher soll die ganze Datenbank aufnehmen können
+DB_BUFFER_POOL_SIZE=16G
+DB_LOG_FILE_SIZE=1G
+DB_MAX_CONNECTIONS=400
+
+# Redis (Zwischenspeicher)
+REDIS_MAXMEMORY=4gb
+```
+
+| Wert | Voreinstellung | Bedeutung |
+|---|---|---|
+| `PHP_PM_MAX_CHILDREN` | 5 | gleichzeitige PHP-Prozesse; jeder braucht meist 50 bis 100 MB, höchstens 512 MB (`memory_limit`) |
+| `PHP_PM_START_SERVERS`, `…_MIN_SPARE_SERVERS`, `…_MAX_SPARE_SERVERS` | 2, 1, 3 | wie viele Prozesse bereitstehen |
+| `PHP_MEMORY_LIMIT` | 1g | Speichergrenze des PHP-Containers; mindestens `PHP_PM_MAX_CHILDREN` mal etwa 150 MB |
+| `DB_BUFFER_POOL_SIZE` | 128M | Zwischenspeicher von MariaDB; groß genug für die ganze Datenbank, damit fast nichts von der Platte gelesen wird |
+| `DB_LOG_FILE_SIZE` | 96M | Schreibprotokoll von MariaDB; größer bei vielen Schreibzugriffen |
+| `DB_MAX_CONNECTIONS` | 151 | gleichzeitige Datenbankverbindungen; mindestens PHP-Prozesse plus Cron plus Reserve |
+| `REDIS_MAXMEMORY` | 256mb | Obergrenze des Zwischenspeichers (ältestes fliegt zuerst raus) |
+
+Geprüft ist, dass die Werte ankommen (PHP-FPM, MariaDB und Redis melden sie zurück) und die Seite danach antwortet, sowie dass die Voreinstellungen unverändert gelten. **Unter Last getestet ist nichts.** Auch gilt das Beispiel für die Drupal-Dienste; der Chat (Synapse mit PostgreSQL) hat eigene Einstellungen und ist hier nicht berücksichtigt. Zusätzlich zu diesen Werten hat das PHP-Image einen größeren OPcache (256 MB, 30000 Dateien), der für alle Maschinen gilt.
+
+Grobe Schätzung für diese Maschine (nicht gemessen): etwa 500 bis 1000 gleichzeitig angemeldete Nutzer und deutlich mehr Besucher ohne Anmeldung. Die Grenze liegt dann eher bei der Datenbank und beim Chat als bei PHP.
 
 ## Voraussetzungen
 - Linux-Server mit Root-Zugriff, Docker und Docker Compose. Klassisches Shared Hosting reicht nicht.
