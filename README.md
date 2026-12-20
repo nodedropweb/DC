@@ -50,7 +50,7 @@ Foto im Sechseck: Arturo A / Pexels.
 
 ## Schnellstart (Entwicklung)
 
-Du brauchst Docker mit Compose.
+Du brauchst Docker mit Compose. Eine ausführliche Anleitung Schritt für Schritt für **Ubuntu** und **Windows mit WSL** steht in [docs/installation.md](docs/installation.md); hier die Kurzfassung:
 
 ```bash
 cp .env.example .env
@@ -178,6 +178,7 @@ flowchart LR
 - [x] 2026-12-19 · Seite „Übersetzen“ (ADR-0039): erklärt den Übersetzungsserver und wie man mitmacht, mit Verweisen auf localize.drupal.org nur im Abschnitt „Direkt loslegen“; in Haupt- und Fußnavigation; Update legt sie auf bestehenden Seiten an.
 - [x] 2026-12-19 · Drupal-Versionen (ADR-0040): Auswahl und Filter nur noch Drupal 12 und 11; ältere Werte als „Support beendet“ gekennzeichnet und nur bei bestehenden Fragen behalten.
 - [x] 2026-12-19 · Dev-Umgebung: Ursache der wiederkehrenden 502-Fehler gefunden (zweiter Docker-Dienst in einer anderen WSL-Distro überschreibt die gemeinsamen Firewall-Regeln), im README unter „Fehlersuche“ beschrieben.
+- [x] 2026-12-20 · Installationsanleitung Schritt für Schritt für Ubuntu und WSL: [docs/installation.md](docs/installation.md)
 - [x] 2026-12-19 · Ausschreibungen (ADR-0042): Inhaltstyp mit Art, Version, Stack, Hoster, SSH, Panel, Budget und Kontakt, Seite `/ausschreibungen` und Liste in der rechten Spalte; Editor in Themefarben, Beitragsformulare im Frontend-Theme, Drupal-Tropfen im Logo.
 - [x] 2026-12-19 · Code-Hervorhebung ohne Fremdbibliothek, Kategorieübersicht `/kategorien`, auffälliger Kopfbereich, Tabellen und Antwort-Aktionen (ADR-0043).
 - [x] 2026-12-19 · Comment Mover (Antworten verschieben), eigene SVG-Grafiken für Kategorien und Kopfbereich (ADR-0044).
