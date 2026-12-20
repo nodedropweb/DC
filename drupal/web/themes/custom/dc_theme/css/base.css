@@ -102,6 +102,7 @@ textarea { font-family: var(--dc-font); }
 /* Handbuch als Buch: Inhaltsverzeichnis und Blättern (ADR-0078) */
 .guides__book { margin-block: 1.5rem; }
 .guides__print { display: inline-block; margin-inline-start: 1rem; }
+.guides__book h2 { margin-block-start: 2rem; }
 .guides__toc { padding-inline-start: 0; list-style: none; }
 .guides__toc > li { margin-block-end: 1.25rem; font-weight: 700; }
 .guides__toc-pages { margin-block-start: .35rem; font-weight: 400; }
