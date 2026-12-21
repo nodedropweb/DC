@@ -237,6 +237,8 @@ Das schaltet Forum, FAQ, Profil und das Theme ein. Danach, je nachdem, was du au
 ./scripts/setup-neuigkeiten.sh   # Neuigkeiten, Versionen, Sicherheitsmeldungen
 ./scripts/setup-medien.sh        # externe Videos und Bilder nach Klick
 ./scripts/setup-mediathek.sh     # Medienbibliothek, Lightbox, mobil optimierte Bilder; liest vorhandene Bilder ein
+./scripts/setup-rundgaenge.sh     # geführte Rundgänge für Besucher und Administration
+./scripts/setup-admin-uebersicht.sh # einheitlicher Einstieg in die Verwaltung unter /admin/dc
 ./scripts/setup-usergroups.sh    # Liste der Usergroups
 ./scripts/setup-verwaltung.sh    # Verwaltungsseiten
 ./scripts/setup-theme-eu.sh      # zweites Theme „Drupal EU“

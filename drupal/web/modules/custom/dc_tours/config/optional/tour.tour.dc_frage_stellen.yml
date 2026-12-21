@@ -1,0 +1,53 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_frage_stellen
+label: Eine gute Frage stellen
+routes:
+- route_name: node.add
+  route_params:
+    node_type: question
+tips:
+  anleitung:
+    id: anleitung
+    plugin: text
+    label: Erst lesen
+    weight: -90
+    position: bottom
+    selector: .question-guide
+    body: <p>Diese Hinweise helfen, schnell eine gute Antwort zu bekommen.</p>
+  titel:
+    id: titel
+    plugin: text
+    label: Titel
+    weight: -88
+    position: bottom
+    selector: '#edit-title-wrapper'
+    body: <p>Der Titel nennt das Problem, zum Beispiel „Views zeigt nach dem Update keine Bilder mehr“, nicht „Hilfe!“.</p>
+  kategorie:
+    id: kategorie
+    plugin: text
+    label: Kategorie
+    weight: -86
+    position: bottom
+    selector: '#edit-field-category-wrapper'
+    body: <p>Wähle das Thema, das am besten passt.</p>
+  version:
+    id: version
+    plugin: text
+    label: Drupal-Version
+    weight: -84
+    position: bottom
+    selector: '#edit-field-drupal-version-wrapper'
+    body: <p>Gib die Version an, mit der das Problem auftritt. Das spart Rückfragen.</p>
+  text:
+    id: text
+    plugin: text
+    label: Beschreibung
+    weight: -82
+    position: top
+    selector: '#edit-field-question-body-wrapper'
+    body: '<p>Fülle die Abschnitte aus und lösche, was nicht passt. Kopiere Fehlermeldungen wörtlich und entferne Passwörter und persönliche Daten.</p><p>Bilder: per Link, oder zum Hochladen mit dem Abzeichen „Mitglied“.</p>'

@@ -38,3 +38,8 @@ colorbox:
   css:
     theme:
       css/colorbox.css: {}
+
+tour:
+  css:
+    theme:
+      css/tour.css: {}

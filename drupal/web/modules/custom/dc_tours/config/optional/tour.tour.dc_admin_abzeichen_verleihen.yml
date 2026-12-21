@@ -1,0 +1,35 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_admin_abzeichen_verleihen
+label: Abzeichen verleihen und entziehen
+routes:
+- route_name: dc_community.badge_grant
+tips:
+  suche:
+    id: suche
+    plugin: text
+    label: Mitglieder finden
+    weight: -90
+    position: bottom
+    selector: '#edit-filter'
+    body: <p>Suche Mitglieder nach Name, Rolle oder Abzeichen.</p>
+  auswahl:
+    id: auswahl
+    plugin: text
+    label: Auswählen
+    weight: -88
+    position: top
+    selector: '#edit-members'
+    body: <p>Wähle Mitglieder in der Liste. Alle Konten einer Seite wählst du mit dem Haken in der Kopfzeile.</p>
+  aktion:
+    id: aktion
+    plugin: text
+    label: Aktion
+    weight: -86
+    position: top
+    selector: '#edit-bulk'
+    body: <p>Dann das Abzeichen wählen und verleihen oder entziehen. Wer das Abzeichen „Mitglied“ verliert, kann keine Bilder mehr hochladen.</p>

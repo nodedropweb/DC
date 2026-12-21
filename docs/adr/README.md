@@ -85,3 +85,5 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0080](0080-medienbibliothek.md) | Medienbibliothek für lokale Bilder, Lightbox mit Colorbox | akzeptiert (Dev) |
 | [0081](0081-objektspeicher-fuer-forenbilder.md) | Objektspeicher für Bilder aus dem Forum (Test mit Garage und s3fs) | Test |
 | [0082](0082-rechte-fuer-bilder-im-forum.md) | Rechte für Bild-Uploads im Forum (Abzeichen „Mitglied“) | akzeptiert (Dev) |
+| [0083](0083-rundgaenge-mit-dem-tour-modul.md) | Geführte Rundgänge für Besucher und Administration (Modul Tour) | akzeptiert (Dev) |
+| [0084](0084-einheitliche-verwaltung.md) | Einheitlicher Einstieg in die Verwaltung unter „Drupal Center“ | akzeptiert (Dev) |

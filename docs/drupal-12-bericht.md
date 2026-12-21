@@ -71,6 +71,7 @@ Drupal-12-Instanz: Installation (Minimalprofil, SQLite), alle 12 Module aktivier
 | `drupal/ckeditor5_fullscreen` 1.0.0 | `^10 \|\| ^11` | | [#3576749](https://git.drupalcode.org/project/ckeditor5_fullscreen/-/work_items/3576749) |
 | `drupal/colorbox` 2.2.1 | `^10.2 \|\| ^11` | | [#3594894](https://git.drupalcode.org/project/colorbox/-/work_items/3594894) |
 | `drupal/s3fs` 3.13.0 | `>=11.4.3 < 11.6` (kein Drupal 12) | | noch kein Ticket gesucht (ADR-0081) |
+| `drupal/tour` 3.0.1 | `^11.3 \|\| ^12` (bereit für Drupal 12) | | ADR-0083 |
 | `drupal/honeypot` 2.2.2 | `^10.3 \|\| ^11` | | [#3598930](https://git.drupalcode.org/project/honeypot/-/work_items/3598930) |
 | `drupal/comment_mover` 2.0.x-dev | nur `^9 \|\| ^10` freigegeben | | [#3594950](https://git.drupalcode.org/project/comment_mover/-/work_items/3594950) |
 | `drupal/matrix_api` 2.0.6 | `^8` bis `^11` | `3.0.0-beta4` unterstützt `^11.1 \|\| ^12` | Wechsel auf 3.x prüfen (wird vom eigenen Code nicht benutzt) |

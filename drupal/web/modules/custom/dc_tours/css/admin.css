@@ -1,0 +1,55 @@
+/* Rundgänge in der Administration (mit "body" davor, damit die Regeln die Grundwerte des Moduls sicher überstimmen): Farben und Maße des Admin-Themes (default_admin), Hell und Dunkel folgen ihm. */
+body .shepherd-element.shepherd-element {
+  max-width: min(26rem, calc(100vw - 2rem));
+  color: var(--admin-color-text, #232429);
+  border: 1px solid var(--admin-color-border, #c1c2c7);
+  border-radius: var(--admin-border-radius-m, 8px);
+  background: var(--admin-color-bg, #fff);
+  box-shadow: 0 8px 28px rgb(0 0 0 / .3);
+  font-family: inherit;
+  font-size: 1rem;
+  line-height: 1.5;
+}
+body .shepherd-element .shepherd-content { border-radius: inherit; background: transparent; }
+body .shepherd-element .shepherd-header { background: transparent; }
+body .shepherd-element .shepherd-title { color: var(--admin-color-text, #232429); font-size: 1.25rem; font-weight: 600; }
+body .shepherd-element .shepherd-text,
+body .shepherd-element .tour-tip-body { color: var(--admin-color-text, #232429); background: transparent; }
+body .shepherd-element .shepherd-text a { color: var(--admin-color-accent-040, #003ecc); }
+body .shepherd-element .shepherd-cancel-icon { color: var(--admin-color-text-soft, #55565b); }
+body .shepherd-element .shepherd-cancel-icon:hover { color: var(--admin-color-text, #232429); }
+body .shepherd-element .shepherd-footer .shepherd-button {
+  border: 1px solid transparent;
+  border-radius: var(--admin-border-radius-s, 6px);
+  font-size: .875rem;
+  font-weight: 600;
+}
+body .shepherd-element .shepherd-button.button--primary,
+body .shepherd-element .shepherd-button.button--primary:not(:disabled):hover,
+body .shepherd-element .shepherd-button.button--primary:not(:disabled):active {
+  color: var(--admin-color-bg, #fff);
+  background: var(--admin-color-accent-040, #003ecc);
+}
+body .shepherd-element .shepherd-button.button--primary:not(:disabled):hover { filter: brightness(1.15); }
+body .shepherd-element .shepherd-button.button--secondary,
+body .shepherd-element .shepherd-footer .shepherd-button-secondary {
+  color: var(--admin-color-text, #232429);
+  border-color: var(--admin-color-border, #c1c2c7);
+  background: transparent;
+}
+body .shepherd-element .shepherd-button.button--secondary:not(:disabled):hover {
+  color: var(--admin-color-text, #232429);
+  background: var(--admin-color-border-soft, #e1e2e6);
+}
+body .shepherd-element .shepherd-header .shepherd-cancel-icon:focus,
+body .shepherd-element .shepherd-footer .shepherd-button:focus-visible {
+  outline: 2px solid var(--admin-color-focus, #26a769);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+body .shepherd-element .tour-progress { color: var(--admin-color-text-soft, #55565b); font-size: .875rem; }
+body .shepherd-element[data-popper-placement] > .shepherd-arrow:before {
+  border: 1px solid var(--admin-color-border, #c1c2c7);
+  background: var(--admin-color-bg, #fff);
+}
+body .shepherd-modal-overlay-container.shepherd-modal-is-visible path { fill: rgb(0 0 0 / .6); }

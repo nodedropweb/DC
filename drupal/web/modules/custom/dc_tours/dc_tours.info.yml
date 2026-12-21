@@ -1,0 +1,10 @@
+name: 'Drupal Center: Rundgänge'
+type: module
+description: 'Geführte Rundgänge für Besucher und Administration (Modul Tour, ADR-0083).'
+package: 'Drupal Center'
+core_version_requirement: ^11.3 || ^12
+dependencies:
+  - tour:tour
+  - dc_forum:dc_forum
+  - dc_community:dc_community
+configure: entity.tour.collection

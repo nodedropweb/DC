@@ -1,0 +1,10 @@
+name: 'Drupal Center: Verwaltung'
+type: module
+description: 'Ein Einstieg für alle Werkzeuge der Verwaltung: Community, Inhalte, Medien, Darstellung und System (ADR-0084).'
+package: 'Drupal Center'
+core_version_requirement: ^11.3 || ^12
+dependencies:
+  - dc_community:dc_community
+  - dc_media:dc_media
+  - tour:tour
+configure: dc_admin.overview

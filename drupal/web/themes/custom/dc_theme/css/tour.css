@@ -1,0 +1,83 @@
+/* Rundgänge (Modul Tour, ADR-0083) im Aussehen des Themes. Nur Tokens, daher gelten Palette und Hell/Dunkel automatisch. Die doppelte Klasse überstimmt ".shepherd-enabled.shepherd-element" des Moduls. */
+.shepherd-element.shepherd-element {
+  max-width: min(26rem, calc(100vw - 2rem));
+  color: var(--dc-ink);
+  border: 1px solid var(--dc-line);
+  border-radius: var(--dc-radius);
+  background: var(--dc-surface);
+  box-shadow: var(--dc-shadow, 0 10px 30px rgb(0 0 0 / .25));
+  font-family: var(--dc-font);
+  font-size: var(--dc-fs-md);
+  line-height: 1.5;
+}
+.shepherd-element .shepherd-content { border-radius: inherit; background: transparent; }
+.shepherd-element .shepherd-header { background: transparent; }
+.shepherd-element .shepherd-title {
+  color: var(--dc-ink);
+  font-family: var(--dc-display);
+  font-size: var(--dc-fs-xl);
+  font-weight: 700;
+}
+.shepherd-element .shepherd-text,
+.shepherd-element .tour-tip-body { color: var(--dc-ink); background: transparent; font-size: var(--dc-fs-md); }
+.shepherd-element .shepherd-text a { color: var(--dc-link); }
+.shepherd-element .shepherd-cancel-icon { color: var(--dc-ink-soft); }
+.shepherd-element .shepherd-cancel-icon:hover { color: var(--dc-ink); }
+.shepherd-element .shepherd-footer .shepherd-button {
+  border: 1px solid transparent;
+  border-radius: var(--dc-radius-s);
+  font-family: var(--dc-font);
+  font-size: var(--dc-fs-sm);
+  font-weight: 600;
+}
+.shepherd-element .shepherd-button.button--primary,
+.shepherd-element .shepherd-button.button--primary:not(:disabled):hover,
+.shepherd-element .shepherd-button.button--primary:not(:disabled):active {
+  color: var(--dc-brand-ink);
+  background: var(--dc-brand);
+}
+.shepherd-element .shepherd-button.button--primary:not(:disabled):hover { filter: brightness(1.12); }
+.shepherd-element .shepherd-button.button--secondary,
+.shepherd-element .shepherd-footer .shepherd-button-secondary {
+  color: var(--dc-ink);
+  border-color: var(--dc-line);
+  background: var(--dc-surface-2);
+}
+.shepherd-element .shepherd-button.button--secondary:not(:disabled):hover {
+  color: var(--dc-ink);
+  background: var(--dc-brand-tint);
+}
+.shepherd-element .shepherd-header .shepherd-cancel-icon:focus,
+.shepherd-element .shepherd-footer .shepherd-button:focus-visible,
+.block .tour-button:focus-visible {
+  outline: 2px solid var(--dc-focus);
+  outline-offset: 2px;
+  box-shadow: none;
+}
+.shepherd-element .tour-progress { color: var(--dc-ink-soft); font-size: var(--dc-fs-sm); }
+.shepherd-element[data-popper-placement] > .shepherd-arrow:before {
+  border: 1px solid var(--dc-line);
+  background: var(--dc-surface);
+}
+.shepherd-modal-overlay-container.shepherd-modal-is-visible path { fill: rgb(10 12 20 / .62); }
+.shepherd-target-click-disabled.shepherd-enabled.shepherd-target { box-shadow: 0 0 0 3px var(--dc-focus); border-radius: var(--dc-radius-s); }
+
+/* Der Knopf im Kopf der Seite */
+.block .tour-button {
+  align-items: center;
+  padding: .45rem 1rem;
+  color: var(--dc-brand-ink);
+  border: 1px solid transparent;
+  border-radius: var(--dc-radius-pill);
+  background: var(--dc-brand);
+  box-shadow: none;
+  font-family: var(--dc-font);
+  font-size: var(--dc-fs-sm);
+  font-weight: 600;
+}
+.block .tour-button::before { border-color: currentcolor; }
+.block .tour-button:hover { transform: none; background: var(--dc-brand); filter: brightness(1.12); box-shadow: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .block .tour-button, .shepherd-element { transition: none; }
+}

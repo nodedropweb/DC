@@ -1,0 +1,264 @@
+dc_admin.overview:
+  title: Drupal Center
+  description: Alle Werkzeuge der Verwaltung an einem Ort.
+  route_name: dc_admin.overview
+  parent: system.admin
+  weight: -20
+dc_admin.community:
+  title: Community
+  description: Mitglieder, Abzeichen, Rechte und Beiträge der Mitglieder.
+  route_name: dc_admin.community
+  parent: dc_admin.overview
+  weight: -19
+dc_admin.community.00:
+  title: Mitglieder
+  description: Konten ansehen, sperren und Rollen vergeben.
+  parent: dc_admin.community
+  weight: 0
+  route_name: entity.user.collection
+dc_admin.community.01:
+  title: Abzeichen
+  description: Abzeichen ansehen, bearbeiten und abschalten.
+  parent: dc_admin.community
+  weight: 1
+  route_name: dc_community.badges_admin
+dc_admin.community.02:
+  title: Abzeichen verleihen und entziehen
+  description: Mitglieder von Hand auszeichnen.
+  parent: dc_admin.community
+  weight: 2
+  route_name: dc_community.badge_grant
+dc_admin.community.03:
+  title: Projekte bestätigen
+  description: Von Mitgliedern gemeldete Drupal-Projekte prüfen.
+  parent: dc_admin.community
+  weight: 3
+  route_name: dc_community.projects_review
+dc_admin.community.04:
+  title: Antworten und Kommentare
+  description: Beiträge der Mitglieder prüfen und freigeben.
+  parent: dc_admin.community
+  weight: 4
+  route_name: comment.admin
+dc_admin.community.05:
+  title: Rollen und Rechte
+  description: Wer was darf, zum Beispiel Bilder hochladen.
+  parent: dc_admin.community
+  weight: 5
+  route_name: user.admin_permissions
+dc_admin.community.06:
+  title: Kontoeinstellungen
+  description: Registrierung, E-Mails und Abmeldung von Konten.
+  parent: dc_admin.community
+  weight: 6
+  route_name: entity.user.admin_form
+dc_admin.inhalte:
+  title: Inhalte
+  description: Fragen, Neuigkeiten, Handbuch, FAQ, Veranstaltungen und Seiten.
+  route_name: dc_admin.inhalte
+  parent: dc_admin.overview
+  weight: -18
+dc_admin.inhalte.00:
+  title: Alle Inhalte
+  description: Alle Beiträge suchen und bearbeiten.
+  parent: dc_admin.inhalte
+  weight: 0
+  route_name: system.admin_content
+dc_admin.inhalte.01:
+  title: Fragen
+  description: Fragen der Mitglieder.
+  parent: dc_admin.inhalte
+  weight: 1
+  url: internal:/admin/content?type=question
+dc_admin.inhalte.02:
+  title: Neuigkeiten
+  description: Artikel der Redaktion.
+  parent: dc_admin.inhalte
+  weight: 2
+  url: internal:/admin/content?type=news
+dc_admin.inhalte.03:
+  title: Handbuch
+  description: Handbuch-Beiträge.
+  parent: dc_admin.inhalte
+  weight: 3
+  url: internal:/admin/content?type=guide
+dc_admin.inhalte.04:
+  title: FAQ
+  description: Häufige Fragen.
+  parent: dc_admin.inhalte
+  weight: 4
+  url: internal:/admin/content?type=faq
+dc_admin.inhalte.05:
+  title: Veranstaltungen und Ausschreibungen
+  description: Termine und Ausschreibungen.
+  parent: dc_admin.inhalte
+  weight: 5
+  url: internal:/admin/content?type=event
+dc_admin.inhalte.06:
+  title: Infoseiten
+  description: Statische Seiten wie „Über Drupal Center“.
+  parent: dc_admin.inhalte
+  weight: 6
+  url: internal:/admin/content?type=static_page
+dc_admin.inhalte.07:
+  title: Kategorien und Themen
+  description: Schlagwörter und Kategorien der Beiträge.
+  parent: dc_admin.inhalte
+  weight: 7
+  route_name: entity.taxonomy_vocabulary.collection
+dc_admin.inhalte.08:
+  title: Menüs
+  description: Haupt- und Kontomenü.
+  parent: dc_admin.inhalte
+  weight: 8
+  route_name: entity.menu.collection
+dc_admin.medien:
+  title: Medien
+  description: Bilder, Bildstile, Lightbox und der Objektspeicher.
+  route_name: dc_admin.medien
+  parent: dc_admin.overview
+  weight: -17
+dc_admin.medien.00:
+  title: Medien
+  description: Bilder der Redaktion.
+  parent: dc_admin.medien
+  weight: 0
+  route_name: entity.media.collection
+dc_admin.medien.01:
+  title: Bildstile
+  description: Größen für Handys, Tablets und Bildschirme.
+  parent: dc_admin.medien
+  weight: 1
+  route_name: entity.image_style.collection
+dc_admin.medien.02:
+  title: Responsive Bildstile
+  description: Welche Größe wann geladen wird.
+  parent: dc_admin.medien
+  weight: 2
+  route_name: entity.responsive_image_style.collection
+dc_admin.medien.03:
+  title: Lightbox
+  description: 'Colorbox: Vergrößern beim Klick.'
+  parent: dc_admin.medien
+  weight: 3
+  route_name: colorbox.admin_settings
+dc_admin.medien.04:
+  title: Objektspeicher
+  description: Bilder aus dem Forum im S3-Speicher (ADR-0081).
+  parent: dc_admin.medien
+  weight: 4
+  route_name: s3fs.admin_settings
+dc_admin.medien.05:
+  title: Dateisystem
+  description: Speicherorte und Aufräumen.
+  parent: dc_admin.medien
+  weight: 5
+  route_name: system.file_system_settings
+dc_admin.darstellung:
+  title: Darstellung und Hilfe
+  description: Aussehen, Textformate und Rundgänge.
+  route_name: dc_admin.darstellung
+  parent: dc_admin.overview
+  weight: -16
+dc_admin.darstellung.00:
+  title: Theme und Farbschema
+  description: Aussehen der Seite.
+  parent: dc_admin.darstellung
+  weight: 0
+  route_name: system.themes_page
+dc_admin.darstellung.01:
+  title: Textformate
+  description: Editor, erlaubte Tags und Filter.
+  parent: dc_admin.darstellung
+  weight: 1
+  route_name: filter.admin_overview
+dc_admin.darstellung.02:
+  title: Rundgänge
+  description: Geführte Touren für Besucher und Verwaltung (ADR-0083).
+  parent: dc_admin.darstellung
+  weight: 2
+  route_name: entity.tour.collection
+dc_admin.darstellung.03:
+  title: Blöcke
+  description: Was in welchem Bereich der Seite steht.
+  parent: dc_admin.darstellung
+  weight: 3
+  route_name: block.admin_display
+dc_admin.darstellung.04:
+  title: Übersetzungen
+  description: Sprachen und Texte der Oberfläche.
+  parent: dc_admin.darstellung
+  weight: 4
+  route_name: entity.configurable_language.collection
+dc_admin.system:
+  title: System und Datenschutz
+  description: Einwilligung, Suche, E-Mail, Warteschlangen, Protokoll und Leistung.
+  route_name: dc_admin.system
+  parent: dc_admin.overview
+  weight: -15
+dc_admin.system.00:
+  title: Einwilligung (Klaro)
+  description: Dienste und Einwilligungsdialog.
+  parent: dc_admin.system
+  weight: 0
+  route_name: klaro.admin
+dc_admin.system.01:
+  title: Suche
+  description: Suchindex und Server.
+  parent: dc_admin.system
+  weight: 1
+  route_name: search_api.overview
+dc_admin.system.02:
+  title: E-Mail-Versand
+  description: SMTP-Server und Absender.
+  parent: dc_admin.system
+  weight: 2
+  route_name: smtp.config
+dc_admin.system.03:
+  title: Benachrichtigungen
+  description: Matrix und Glocke (Push Framework).
+  parent: dc_admin.system
+  weight: 3
+  route_name: push_framework.settings
+dc_admin.system.04:
+  title: Warteschlangen
+  description: Aufgaben im Hintergrund.
+  parent: dc_admin.system
+  weight: 4
+  route_name: entity.advancedqueue_queue.collection
+dc_admin.system.05:
+  title: Spamschutz
+  description: Honeypot gegen Spam-Konten.
+  parent: dc_admin.system
+  weight: 5
+  route_name: honeypot.config
+dc_admin.system.06:
+  title: Anmeldung und Schlüssel (OIDC)
+  description: Single Sign-on mit Matrix.
+  parent: dc_admin.system
+  weight: 6
+  route_name: entity.consumer.collection
+dc_admin.system.07:
+  title: Seite und Wartungsmodus
+  description: Name, Startseite und Wartung.
+  parent: dc_admin.system
+  weight: 7
+  route_name: system.site_information_settings
+dc_admin.system.08:
+  title: Leistung und Cache
+  description: Zwischenspeicher leeren und einstellen.
+  parent: dc_admin.system
+  weight: 8
+  route_name: system.performance_settings
+dc_admin.system.09:
+  title: Protokoll
+  description: Neueste Meldungen.
+  parent: dc_admin.system
+  weight: 9
+  route_name: dblog.overview
+dc_admin.system.10:
+  title: Status
+  description: Zustand der Installation.
+  parent: dc_admin.system
+  weight: 10
+  route_name: system.status

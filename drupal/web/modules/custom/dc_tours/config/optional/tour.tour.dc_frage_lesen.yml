@@ -1,0 +1,37 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_frage_lesen
+label: Antworten lesen und bewerten
+routes:
+- route_name: entity.node.canonical
+  route_params:
+    bundle: question
+tips:
+  frage:
+    id: frage
+    plugin: text
+    label: Die Frage
+    weight: -90
+    position: bottom
+    selector: h1.question__title
+    body: <p>Oben steht die Frage mit Thema und Drupal-Version.</p>
+  antworten:
+    id: antworten
+    plugin: text
+    label: Antworten
+    weight: -88
+    position: top
+    selector: .question__answers
+    body: <p>Darunter stehen die Antworten. Die Lösung ist mit „Lösung“ gekennzeichnet.</p>
+  bewerten:
+    id: bewerten
+    plugin: text
+    label: Bewerten
+    weight: -86
+    position: right
+    selector: .vote-buttons
+    body: <p>Mit den Pfeilen bewertest du, ob eine Antwort hilft. Die Fragestellerin oder der Fragesteller markiert die beste Antwort als Lösung.</p>

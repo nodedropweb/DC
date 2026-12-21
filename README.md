@@ -79,6 +79,8 @@ docker compose up -d --build             # Drupal, DB, Redis, Proxy
 ./scripts/setup-neuigkeiten.sh           # Neuigkeiten, Versionen, Sicherheitsmeldungen
 ./scripts/setup-medien.sh                # externe Videos und Bilder nach Klick
 ./scripts/setup-mediathek.sh             # Medienbibliothek, Lightbox (Colorbox), vorhandene Bilder einlesen
+./scripts/setup-rundgaenge.sh            # geführte Rundgänge für Besucher und Administration (Tour)
+./scripts/setup-admin-uebersicht.sh      # einheitlicher Einstieg in die Verwaltung unter /admin/dc
 ./scripts/setup-verwaltung.sh            # Verwaltungsseiten
 ./scripts/setup-messenger.sh             # Telegram und Discord (Token vorher in secrets/)
 ./scripts/setup-theme-eu.sh              # zweites Theme „Drupal EU“
@@ -190,6 +192,8 @@ flowchart LR
 - [x] 2026-12-19 · Dev-Umgebung: Ursache der wiederkehrenden 502-Fehler gefunden (zweiter Docker-Dienst in einer anderen WSL-Distro überschreibt die gemeinsamen Firewall-Regeln), im README unter „Fehlersuche“ beschrieben.
 - [x] 2026-12-20 · Installationsanleitung Schritt für Schritt für Ubuntu und WSL: [docs/installation.md](docs/installation.md)
 - [x] 2026-12-20 · Medienbibliothek mit Lightbox Colorbox (ADR-0080): `scripts/setup-mediathek.sh` liest vorhandene Bilder ein; Colorbox ist noch nicht für Drupal 12 freigegeben
+- [x] 2026-12-21 · Einheitliche Verwaltung `/admin/dc` (`dc_admin`, ADR-0084): fünf Bereiche (Community, Inhalte, Medien, Darstellung, System) mit allen Werkzeugen, auch in der Navigation; Rundgänge im Aussehen von `dc_theme` und des Admin-Themes; `scripts/setup-admin-uebersicht.sh`
+- [x] 2026-12-21 · Geführte Rundgänge mit dem Modul Tour (`dc_tours`, ADR-0083): 3 für Besucher, 3 für die Administration; Knopf „Rundgang“ im Theme, `?tour` an der Adresse; `scripts/setup-rundgaenge.sh`
 - [x] 2026-12-21 · Rechte für Bild-Uploads im Forum: nur mit Abzeichen „Mitglied“ (Reputation ab 50) oder Recht `upload forum images`, Sperre auf der Upload-Adresse, Knopf für andere ausgeblendet (ADR-0082)
 - [x] 2026-12-21 · Test: Bilder aus dem Forum in einem Objektspeicher (Garage, s3fs) mit Auslieferung über den Proxy, Entfernen der Ortsdaten und mobil optimierten Bildstilen (ADR-0081, `scripts/setup-objektspeicher.sh`); noch kein Anbieter gewählt, s3fs kann Drupal 12 nicht
 - [x] 2026-12-21 · Bilder aus der Medienbibliothek lassen sich im Editor der Neuigkeiten einbetten, mobil optimiert (vier Breiten als WebP, `srcset`/`sizes`) und mit Lightbox (ADR-0080, Modul `dc_mediathek`)

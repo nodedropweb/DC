@@ -1,0 +1,42 @@
+dc_admin.overview:
+  path: /admin/dc
+  defaults:
+    _controller: \Drupal\system\Controller\SystemController::systemAdminMenuBlockPage
+    _title: Drupal Center
+  requirements:
+    _permission: access administration pages
+dc_admin.community:
+  path: /admin/dc/community
+  defaults:
+    _controller: \Drupal\system\Controller\SystemController::systemAdminMenuBlockPage
+    _title: Community
+  requirements:
+    _permission: access administration pages
+dc_admin.inhalte:
+  path: /admin/dc/inhalte
+  defaults:
+    _controller: \Drupal\system\Controller\SystemController::systemAdminMenuBlockPage
+    _title: Inhalte
+  requirements:
+    _permission: access administration pages
+dc_admin.medien:
+  path: /admin/dc/medien
+  defaults:
+    _controller: \Drupal\system\Controller\SystemController::systemAdminMenuBlockPage
+    _title: Medien
+  requirements:
+    _permission: access administration pages
+dc_admin.darstellung:
+  path: /admin/dc/darstellung
+  defaults:
+    _controller: \Drupal\system\Controller\SystemController::systemAdminMenuBlockPage
+    _title: Darstellung und Hilfe
+  requirements:
+    _permission: access administration pages
+dc_admin.system:
+  path: /admin/dc/system
+  defaults:
+    _controller: \Drupal\system\Controller\SystemController::systemAdminMenuBlockPage
+    _title: System und Datenschutz
+  requirements:
+    _permission: access administration pages

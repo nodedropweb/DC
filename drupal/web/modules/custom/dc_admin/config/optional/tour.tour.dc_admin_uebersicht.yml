@@ -1,0 +1,35 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_admin
+id: dc_admin_uebersicht
+label: Drupal Center verwalten
+routes:
+- route_name: dc_admin.overview
+tips:
+  start:
+    id: start
+    plugin: text
+    label: Alles an einem Ort
+    weight: -90
+    position: auto
+    selector: null
+    body: '<p>Hier beginnt die Verwaltung des Drupal Center. Die Werkzeuge sind nach Aufgaben geordnet: Community, Inhalte, Medien, Darstellung und System.</p>'
+  gruppen:
+    id: gruppen
+    plugin: text
+    label: Bereiche
+    weight: -80
+    position: top
+    selector: main .admin-list, main .admin-list-wrapper, main
+    body: <p>Jeder Bereich öffnet eine Liste mit den zugehörigen Seiten. Auch die Navigation am Rand zeigt dieselbe Ordnung unter „Drupal Center“.</p>
+  rundgang:
+    id: rundgang
+    plugin: text
+    label: Rundgänge
+    weight: -70
+    position: auto
+    selector: null
+    body: <p>Viele Seiten haben einen eigenen Rundgang. Du startest ihn mit dem Knopf „Tour“ oben oder mit <code>?tour</code> an der Adresse.</p>

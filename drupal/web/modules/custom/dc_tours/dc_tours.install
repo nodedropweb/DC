@@ -1,0 +1,22 @@
+<?php
+
+/**
+ * @file
+ * Installation der Rundgänge (ADR-0083).
+ */
+
+declare(strict_types=1);
+
+use Drupal\user\Entity\Role;
+
+/**
+ * Implements hook_install().
+ */
+function dc_tours_install(): void {
+  // Besucher und Mitglieder dürfen Rundgänge ansehen; ändern dürfen sie nur Administratoren.
+  foreach (['anonymous', 'authenticated'] as $id) {
+    if ($role = Role::load($id)) {
+      $role->grantPermission('access tour')->save();
+    }
+  }
+}

@@ -1,0 +1,59 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_willkommen
+label: Willkommen im Drupal Center
+routes:
+- route_name: <front>
+tips:
+  start:
+    id: start
+    plugin: text
+    label: Willkommen
+    weight: -90
+    position: auto
+    selector: null
+    body: <p>Das Drupal Center ist das deutschsprachige Forum für Drupal. Hier stellst du Fragen, hilfst anderen und findest Neuigkeiten, Handbuch und Veranstaltungen.</p><p>Dieser kurze Rundgang zeigt dir die wichtigsten Stellen. Mit den Pfeiltasten kommst du vor und zurück.</p>
+  suche:
+    id: suche
+    plugin: text
+    label: Zuerst suchen
+    weight: -88
+    position: bottom
+    selector: .hero__search
+    body: <p>Suche zuerst nach deinem Thema. Oft ist die Frage schon beantwortet.</p>
+  kategorien:
+    id: kategorien
+    plugin: text
+    label: Kategorien
+    weight: -86
+    position: right
+    selector: .category-nav
+    body: <p>Hier wählst du ein Thema, zum Beispiel Anfängerfragen oder Views.</p>
+  filter:
+    id: filter
+    plugin: text
+    label: Filter
+    weight: -84
+    position: bottom
+    selector: .topic-tabs
+    body: <p>Mit diesen Reitern filterst du nach Thema und nach Drupal-Version.</p>
+  stellen:
+    id: stellen
+    plugin: text
+    label: Frage stellen
+    weight: -82
+    position: bottom
+    selector: a.dc-button[href$="/node/add/question"]
+    body: <p>Findest du nichts, stelle eine neue Frage. Dafür brauchst du ein Konto; auf der nächsten Seite hilft dir eine kurze Anleitung.</p>
+  konto:
+    id: konto
+    plugin: text
+    label: Dein Konto
+    weight: -80
+    position: bottom
+    selector: '#block-dc-theme-account-menu'
+    body: <p>Hier meldest du dich an oder legst ein Konto an. Mit Konto kannst du fragen, antworten, bewerten und Abzeichen sammeln.</p>

@@ -1,0 +1,27 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_admin_abzeichen
+label: Abzeichen verwalten
+routes:
+- route_name: dc_community.badges_admin
+tips:
+  uebersicht:
+    id: uebersicht
+    plugin: text
+    label: Abzeichen
+    weight: -90
+    position: auto
+    selector: null
+    body: <p>Hier siehst du alle Abzeichen mit Art, Gruppe, Vergabe und wie oft sie vergeben wurden.</p><p>Das Abzeichen „Mitglied“ (Reputation ab 50) schaltet das Hochladen von Bildern im Forum frei (ADR-0082).</p>
+  tabelle:
+    id: tabelle
+    plugin: text
+    label: Liste
+    weight: -88
+    position: top
+    selector: main table
+    body: <p>Aktive Abzeichen werden automatisch vergeben. Mit „Bearbeiten“ änderst du Name, Text und Bild; abschalten geht über „Aktiv“.</p>

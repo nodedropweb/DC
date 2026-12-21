@@ -1,0 +1,35 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_admin_medien
+label: Medien verwalten
+routes:
+- route_name: entity.media.collection
+tips:
+  liste:
+    id: liste
+    plugin: text
+    label: Medien
+    weight: -90
+    position: auto
+    selector: null
+    body: <p>Hier liegen die Bilder der Redaktion. Sie gelten für Neuigkeiten und Seiten (ADR-0080). Forenbilder liegen nicht hier, sondern im Objektspeicher (ADR-0081).</p>
+  filter:
+    id: filter
+    plugin: text
+    label: Suchen und filtern
+    weight: -88
+    position: bottom
+    selector: '#edit-name'
+    body: <p>Filtere nach Name, Art und Status.</p>
+  stile:
+    id: stile
+    plugin: text
+    label: Bildstile
+    weight: -86
+    position: auto
+    selector: null
+    body: <p>Aus jedem Bild entstehen automatisch kleine Fassungen für Handys, Tablets und Bildschirme. Du lädst nur das Original hoch.</p>
