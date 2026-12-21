@@ -50,7 +50,7 @@
 }
 .shepherd-element .shepherd-header .shepherd-cancel-icon:focus,
 .shepherd-element .shepherd-footer .shepherd-button:focus-visible,
-.block .tour-button:focus-visible {
+.tour-button.tour-button:focus-visible {
   outline: 2px solid var(--dc-focus);
   outline-offset: 2px;
   box-shadow: none;
@@ -63,22 +63,34 @@
 .shepherd-modal-overlay-container.shepherd-modal-is-visible path { fill: rgb(10 12 20 / .62); }
 .shepherd-target-click-disabled.shepherd-enabled.shepherd-target { box-shadow: 0 0 0 3px var(--dc-focus); border-radius: var(--dc-radius-s); }
 
-/* Der Knopf im Kopf der Seite */
-.block .tour-button {
+/* Der Knopf im Kopf der Seite: in einer Reihe mit Konto-Links, Glocke und Abzeichen, im Stil dieser Schaltflächen. */
+.site-header__secondary > div:has(.tour-button) {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-start;
+  justify-content: flex-end;
+  gap: .25rem .9rem;
+}
+.site-header__secondary .dc-block--tour-button-block { margin: 1.5rem 0 0; }
+.tour-button.tour-button {
+  display: inline-flex;
   align-items: center;
-  padding: .45rem 1rem;
-  color: var(--dc-brand-ink);
-  border: 1px solid transparent;
-  border-radius: var(--dc-radius-pill);
-  background: var(--dc-brand);
+  gap: .4rem;
+  min-height: 2.125rem;
+  padding: .25rem .75rem;
+  cursor: pointer;
+  color: var(--dc-ink);
+  border: 1px solid var(--dc-line);
+  border-radius: var(--dc-radius-s);
+  background: var(--dc-surface);
   box-shadow: none;
   font-family: var(--dc-font);
   font-size: var(--dc-fs-sm);
   font-weight: 600;
 }
-.block .tour-button::before { border-color: currentcolor; }
-.block .tour-button:hover { transform: none; background: var(--dc-brand); filter: brightness(1.12); box-shadow: none; }
+.tour-button.tour-button::before { border-color: currentcolor; }
+.tour-button.tour-button:hover { transform: none; color: var(--dc-ink); background: var(--dc-brand-tint); box-shadow: none; }
 
 @media (prefers-reduced-motion: reduce) {
-  .block .tour-button, .shepherd-element { transition: none; }
+  .tour-button.tour-button, .shepherd-element { transition: none; }
 }
