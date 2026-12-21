@@ -1,5 +1,6 @@
 /* Rundgänge in der Administration (mit "body" davor, damit die Regeln die Grundwerte des Moduls sicher überstimmen): Farben und Maße des Admin-Themes (default_admin), Hell und Dunkel folgen ihm. */
 body .shepherd-element.shepherd-element {
+  --tour-accent: var(--admin-color-accent-040, #003ecc);
   max-width: min(26rem, calc(100vw - 2rem));
   color: var(--admin-color-text, #232429);
   border: 1px solid var(--admin-color-border, #c1c2c7);

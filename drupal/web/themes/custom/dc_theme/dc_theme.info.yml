@@ -16,6 +16,7 @@ libraries-extend:
     - dc_theme/colorbox
   tour/tour-styling:
     - dc_theme/tour
+    - dc_tours/progress
   tour/tour-block-styling:
     - dc_theme/tour
 regions:

@@ -4,3 +4,13 @@ admin:
       css/admin.css: {}
   dependencies:
     - tour/tour
+    - dc_tours/progress
+
+progress:
+  js:
+    js/progress.js: {}
+  css:
+    theme:
+      css/progress.css: {}
+  dependencies:
+    - core/drupal

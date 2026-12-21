@@ -13,6 +13,7 @@ Neue Besucher finden sich im Forum nicht sofort zurecht (suchen, fragen, bewerte
 - **Administrations-Rundgänge:** `dc_admin_abzeichen`, `dc_admin_abzeichen_verleihen` (ADR-0051/0061/0082) und `dc_admin_medien` (ADR-0080/0081).
 - **Zuordnung:** nach Routenname und Parametern (`node.add` mit `node_type: question`, `entity.node.canonical` mit `bundle: question`). Die Stellen auf der Seite werden über CSS-Selektoren bestimmt.
 - **Aussehen:** Auf der öffentlichen Seite übernimmt `dc_theme/css/tour.css` das Aussehen über `libraries-extend` (`tour/tour-styling`, `tour/tour-block-styling`) mit den Tokens `--dc-*`; Palette und Hell/Dunkel gelten dadurch automatisch. In der Verwaltung hängt `dc_tours` das Stylesheet `css/admin.css` an (Variablen `--admin-color-*` des Admin-Themes), weil sich ein Core-Theme nicht erweitern lässt. Beide Stylesheets verdoppeln die Klasse `.shepherd-element`, um die Regel `.shepherd-enabled.shepherd-element` des Moduls zu überstimmen.
+- **Effekte:** Ein Fortschrittsbalken (`dc_tours/js/progress.js`, liest nur den Zählertext), weiches Einblenden und ein Pulsring um das Ziel (`dc_tours/css/progress.css`); bei „weniger Bewegung“ ohne Animation. Nichts wird gespeichert oder nachgeladen.
 - **Privacy:** Keine Anfragen an Dritte, keine Cookies, kein Tracking. Im Quelltext des Moduls und der gebündelten Bibliothek kommen weder Cookies noch Local Storage noch Session Storage vor; der Server erfährt nicht, wer welchen Rundgang gesehen hat.
 
 ## Folgen und offene Punkte

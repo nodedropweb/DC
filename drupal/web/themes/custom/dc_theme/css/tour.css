@@ -1,5 +1,6 @@
 /* Rundgänge (Modul Tour, ADR-0083) im Aussehen des Themes. Nur Tokens, daher gelten Palette und Hell/Dunkel automatisch. Die doppelte Klasse überstimmt ".shepherd-enabled.shepherd-element" des Moduls. */
 .shepherd-element.shepherd-element {
+  --tour-accent: var(--dc-brand);
   max-width: min(26rem, calc(100vw - 2rem));
   color: var(--dc-ink);
   border: 1px solid var(--dc-line);

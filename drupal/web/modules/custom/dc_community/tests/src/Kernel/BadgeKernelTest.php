@@ -171,11 +171,13 @@ final class BadgeKernelTest extends KernelTestBase {
     $this->config('system.theme')->set('default', 'dc_theme')->save();
     $this->container->get('theme.manager')->setActiveTheme($this->container->get('theme.initialization')->initTheme('dc_theme'));
     $controller = \Drupal\dc_community\Controller\BadgesController::create($this->container);
-    $html = (string) $this->container->get('renderer')->renderRoot($controller->overview());
+    $build = $controller->overview();
+    $html = (string) $this->container->get('renderer')->renderRoot($build);
     $this->assertStringContainsString('Autobiograf', $html);
     $this->assertStringContainsString('badge--type-1', $html);
     $this->assertStringContainsString('badge--type-3', $html);
-    $detail = (string) $this->container->get('renderer')->renderRoot($controller->detail('modulautor'));
+    $build = $controller->detail('modulautor');
+    $detail = (string) $this->container->get('renderer')->renderRoot($build);
     $this->assertStringContainsString('Moderation', $detail);
     $this->expectException(\Symfony\Component\HttpKernel\Exception\NotFoundHttpException::class);
     $controller->detail('nope');
