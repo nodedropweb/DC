@@ -190,6 +190,7 @@ flowchart LR
 - [x] 2026-12-19 · Dev-Umgebung: Ursache der wiederkehrenden 502-Fehler gefunden (zweiter Docker-Dienst in einer anderen WSL-Distro überschreibt die gemeinsamen Firewall-Regeln), im README unter „Fehlersuche“ beschrieben.
 - [x] 2026-12-20 · Installationsanleitung Schritt für Schritt für Ubuntu und WSL: [docs/installation.md](docs/installation.md)
 - [x] 2026-12-20 · Medienbibliothek mit Lightbox Colorbox (ADR-0080): `scripts/setup-mediathek.sh` liest vorhandene Bilder ein; Colorbox ist noch nicht für Drupal 12 freigegeben
+- [x] 2026-12-21 · Metadaten (Ortsdaten, Kamera) werden aus neuen JPEG- und PNG-Dateien entfernt, nur die Drehung bleibt (ADR-0080, `dc_media`); Release-Images (PHP und nginx) mit den neuen Dateien gebaut und geprüft; eigene Tests für `dc_profile`; ADR-0079 wartet auf Antwort des bisherigen Betreibers
 - [x] 2026-12-19 · Ausschreibungen (ADR-0042): Inhaltstyp mit Art, Version, Stack, Hoster, SSH, Panel, Budget und Kontakt, Seite `/ausschreibungen` und Liste in der rechten Spalte; Editor in Themefarben, Beitragsformulare im Frontend-Theme, Drupal-Tropfen im Logo.
 - [x] 2026-12-19 · Code-Hervorhebung ohne Fremdbibliothek, Kategorieübersicht `/kategorien`, auffälliger Kopfbereich, Tabellen und Antwort-Aktionen (ADR-0043).
 - [x] 2026-12-19 · Comment Mover (Antworten verschieben), eigene SVG-Grafiken für Kategorien und Kopfbereich (ADR-0044).

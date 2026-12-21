@@ -11,6 +11,7 @@ Status: vorgeschlagen · Datum: 2026-12-20
 3. Ohne Zugriff auf die Datenbank bleibt ADR-0027 der Rückfallweg.
 
 ## Vor der Annahme zu klären
+- **Stand 2026-12-21:** Die Anfrage bei Björn Voss ist gestellt, eine Antwort steht aus. Bis dahin bleibt ADR-0027 der Weg.
 - **Zugriff und Erlaubnis:** Zustimmung der bisherigen Betreiber und ein Abzug der Datenbank samt Dateien.
 - **Benutzerkonten:** Ob Konten übernommen werden und auf welcher Rechtsgrundlage (DSGVO: Information der Betroffenen, Widerspruch, Löschwünsche). Vorschlag bis dahin: keine Passwörter übernehmen, ruhende Konten nicht übernehmen.
 - **Datensparsamkeit:** IP-Adressen, Zugriffsprotokolle, private Nachrichten und Sitzungen werden nicht übernommen.

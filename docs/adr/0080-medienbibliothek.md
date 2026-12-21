@@ -18,7 +18,7 @@ Bilder der Redaktion (Neuigkeiten, Logos der Usergroups) lagen als lose Dateien 
 ## Folgen
 - Bilder haben nun einen Pflicht-Alternativtext und lassen sich an einer Stelle finden.
 - Die Rezept-Module `views` und `path` sind dafür nötig und werden mit eingeschaltet.
-- Hochgeladene Fotos können Ortsdaten (EXIF) enthalten; Drupal entfernt sie nicht. Die Redaktion muss sie vor dem Hochladen entfernen. Eine automatische Bereinigung steht aus.
+- Hochgeladene Fotos können Ortsdaten (EXIF) enthalten, und Drupal entfernt sie nicht. Deshalb entfernt `dc_media` (`MetadataCleaner`, Hook `file_presave`) bei jedem neuen JPEG und PNG die Metadaten: EXIF, XMP, Kommentare, Textblöcke. Nur die Drehung bleibt als kleiner EXIF-Block erhalten, die Bilddaten werden nicht neu berechnet. WebP und GIF bleiben unverändert (sie tragen selten Ortsdaten, sind aber nicht geprüft). Bereits vorhandene Dateien werden nicht rückwirkend bereinigt.
 - SVG ist nicht erlaubt.
 - **Drupal 12:** `drupal/colorbox` 2.2.1 erlaubt nur Drupal 10.2 bis 11 (`^10.2 || ^11`). Für Drupal 12 gibt es ein Ticket mit automatischen Korrekturen ([#3594894](https://git.drupalcode.org/project/colorbox/-/work_items/3594894)). Bis dahin ist das Modul ein weiteres Hindernis für die Umstellung (siehe [Bericht](../drupal-12-bericht.md)).
 - Die Bibliothek stammt aus einem GitHub-Archiv (Paketquelle im Composer-Paket des Moduls, in unsere `composer.json` übernommen). `composer install` holt sie beim Bau mit; `web/libraries/` selbst liegt nicht im Repository.
