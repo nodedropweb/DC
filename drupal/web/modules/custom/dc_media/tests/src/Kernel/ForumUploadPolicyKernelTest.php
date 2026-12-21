@@ -7,7 +7,9 @@ namespace Drupal\Tests\dc_media\Kernel;
 use Drupal\Core\Routing\RouteMatch;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\dc_community\Badge\BadgeEngine;
+use Drupal\Core\Session\AccountProxyInterface;
 use Drupal\dc_media\ForumUploadPolicy;
+use Drupal\dc_media\Hook\EditorHooks;
 use Drupal\user\Entity\Role;
 use Drupal\user\Entity\User;
 use PHPUnit\Framework\Attributes\Group;
@@ -80,6 +82,25 @@ final class ForumUploadPolicyKernelTest extends KernelTestBase {
 
   public function testAnonymousNeverUploads(): void {
     $this->assertFalse($this->container->get('dc_media.forum_upload_policy')->allowed(User::getAnonymousUser()));
+  }
+
+  public function testHintOnlyForThoseWhoMayNotUpload(): void {
+    $new = $this->member('hinweis');
+    $form = ['field_question_body' => ['widget' => [0 => []]]];
+    // Ohne Abzeichen und ohne Recht erscheint der Hinweis.
+    $proxy = $this->createMock(AccountProxyInterface::class);
+    $proxy->method('isAnonymous')->willReturn(FALSE);
+    $proxy->method('hasPermission')->willReturn(FALSE);
+    $proxy->method('id')->willReturn($new->id());
+    $hooks = new EditorHooks($this->container->get('dc_media.forum_upload_policy'), $proxy);
+    $hooks->questionForm($form);
+    $this->assertStringContainsString('Mitglied', (string) $form['field_question_body']['widget'][0]['#description']);
+    $this->assertStringContainsString('Bild per Link', (string) $form['field_question_body']['widget'][0]['#description']);
+    // Mit Abzeichen kein Hinweis.
+    $this->container->get('dc_community.badges')->award((int) $new->id(), ForumUploadPolicy::BADGE, FALSE);
+    $form = ['comment_body' => ['widget' => [0 => []]]];
+    $hooks->answerForm($form);
+    $this->assertArrayNotHasKey('#description', $form['comment_body']['widget'][0]);
   }
 
   public function testRouteCarriesTheCheck(): void {
