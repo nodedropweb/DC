@@ -1,0 +1,28 @@
+langcode: de
+status: true
+dependencies:
+  config:
+    - image.style.dc_w480
+    - image.style.dc_w750
+    - image.style.dc_w1080
+    - image.style.dc_w1240
+    - image.style.dc_w1536
+  theme:
+    - dc_theme
+id: dc_inhalt
+label: 'Inhalt (mobil optimiert)'
+image_style_mappings:
+  -
+    breakpoint_id: dc_theme.alle
+    multiplier: 1x
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(min-width: 52rem) 768px, calc(100vw - 2rem)'
+      sizes_image_styles:
+        - dc_w480
+        - dc_w750
+        - dc_w1080
+        - dc_w1240
+        - dc_w1536
+breakpoint_group: dc_theme
+fallback_image_style: dc_w750

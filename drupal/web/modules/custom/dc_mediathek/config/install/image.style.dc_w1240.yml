@@ -1,0 +1,20 @@
+langcode: de
+status: true
+dependencies: {  }
+name: dc_w1240
+label: 'Breite 1240 (WebP)'
+effects:
+  6672e9e3-647b-4463-9e17-f6d9d04527ef:
+    uuid: 6672e9e3-647b-4463-9e17-f6d9d04527ef
+    id: image_scale
+    weight: 1
+    data:
+      width: 1240
+      height: null
+      upscale: false
+  63d870bf-bdcd-4b62-adf1-45eef2b75555:
+    uuid: 63d870bf-bdcd-4b62-adf1-45eef2b75555
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

@@ -1,0 +1,11 @@
+{#
+/**
+ * @file
+ * Medium mit Klassen für Typ und Anzeigemodus (ADR-0080). Das CSS im Theme begrenzt damit die Breite von Bildern
+ * im Text: ganze Breite, mittel, klein.
+ */
+#}
+{%- set classes = ['media', 'media--type-' ~ media.bundle()|clean_class, 'media--view-mode-' ~ view_mode|clean_class] -%}
+<div{{ attributes.addClass(classes) }}>
+  {{ content }}
+</div>

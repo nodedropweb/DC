@@ -1,0 +1,8 @@
+# Für Bilder in mehreren Größen (srcset): ein Bereich für alle Breiten, den Rest regelt das Attribut "sizes" im
+# responsiven Bildstil (dc_mediathek, ADR-0080).
+dc_theme.alle:
+  label: 'Alle Breiten'
+  mediaQuery: ''
+  weight: 0
+  multipliers:
+    - 1x

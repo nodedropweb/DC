@@ -1,0 +1,20 @@
+langcode: de
+status: true
+dependencies: {  }
+name: dc_w1080
+label: 'Breite 1080 (WebP)'
+effects:
+  9c62769f-318a-4792-94a1-11a8aea8c0b9:
+    uuid: 9c62769f-318a-4792-94a1-11a8aea8c0b9
+    id: image_scale
+    weight: 1
+    data:
+      width: 1080
+      height: null
+      upscale: false
+  1b7d6dc9-2d8c-4f14-8b8a-399a94b5b495:
+    uuid: 1b7d6dc9-2d8c-4f14-8b8a-399a94b5b495
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

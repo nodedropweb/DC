@@ -1,0 +1,95 @@
+<?php
+
+/**
+ * @file
+ * Mediathek im Editor: Bilder einbetten, mobil optimiert, mit Lightbox (ADR-0080).
+ */
+
+declare(strict_types=1);
+
+use Drupal\Core\Entity\Entity\EntityViewDisplay;
+use Drupal\editor\Entity\Editor;
+use Drupal\filter\Entity\FilterFormat;
+
+/**
+ * Implements hook_install().
+ */
+function dc_mediathek_install(): void {
+  dc_mediathek_configure();
+}
+
+/**
+ * Richtet Anzeige und Editor ein. Mehrfach ausführbar.
+ *
+ * - Der Standard-Anzeigemodus von „Image“ benutzt das mobil optimierte Bild (mehrere Breiten, WebP) mit Lightbox.
+ * - Im Textformat der Neuigkeiten (news_html) bettet der Editor Bilder aus der Medienbibliothek ein (zusätzlich zum Bildknopf).
+ */
+function dc_mediathek_configure(): void {
+  $inhalt = EntityViewDisplay::load('media.image.inhalt');
+  $standard = EntityViewDisplay::load('media.image.default');
+  if ($inhalt && $standard && $inhalt->getComponent('field_media_image')) {
+    // Kein Feldname vor dem Bild.
+    $standard->setComponent('field_media_image', $inhalt->getComponent('field_media_image'))->save();
+  }
+
+  $format = FilterFormat::load('news_html');
+  $editor = Editor::load('news_html');
+  if (!$format || !$editor) {
+    return;
+  }
+  $allowed = (string) $format->filters('filter_html')->settings['allowed_html'];
+  $tag = '<drupal-media data-entity-type data-entity-uuid data-view-mode data-caption alt>';
+  if (!str_contains($allowed, '<drupal-media')) {
+    $format->setFilterConfig('filter_html', ['status' => TRUE, 'weight' => -10, 'settings' => [
+      'allowed_html' => $allowed . ' ' . $tag,
+      'filter_html_help' => TRUE,
+      'filter_html_nofollow' => TRUE,
+    ]]);
+  }
+  $modes = ['inhalt' => 'inhalt', 'inhalt_mittel' => 'inhalt_mittel', 'inhalt_klein' => 'inhalt_klein'];
+  $format->setFilterConfig('media_embed', ['status' => TRUE, 'weight' => 15, 'settings' => [
+    'default_view_mode' => 'inhalt',
+    'allowed_view_modes' => $modes,
+    'allowed_media_types' => ['image' => 'image'],
+  ]]);
+  $format->save();
+
+  $settings = $editor->getSettings();
+  $items = $settings['toolbar']['items'] ?? [];
+  // Der Bildknopf bleibt: Ohne das Bild-Plugin zeigt der Editor vorhandene <img> in Artikeln als "HTML-Objekt"
+  // und kann sie beim Speichern verändern. Der Medienknopf kommt dahinter.
+  if (!in_array('drupalInsertImage', $items, TRUE)) {
+    $items[] = 'drupalInsertImage';
+  }
+  if (!in_array('drupalMedia', $items, TRUE)) {
+    array_splice($items, array_search('drupalInsertImage', $items, TRUE) + 1, 0, ['drupalMedia']);
+  }
+  $settings['toolbar']['items'] = array_values($items);
+  // Die Anzeige (ganze Breite, mittel, klein) lässt sich am Bild im Editor wählen.
+  $settings['plugins']['media_media'] = ['allow_view_mode_override' => TRUE];
+  $editor->setSettings($settings)->save();
+}
+
+/**
+ * Anzeigemodi „mittel“ und „klein“ nachrüsten; Auswahl im Editor einschalten.
+ */
+function dc_mediathek_update_11001(): void {
+  $path = \Drupal::service('extension.list.module')->getPath('dc_mediathek') . '/config';
+  $manager = \Drupal::entityTypeManager();
+  foreach (['install', 'optional'] as $dir) {
+    $source = new \Drupal\Core\Config\FileStorage("$path/$dir");
+    foreach ($source->listAll() as $name) {
+      $data = $source->read($name);
+      $type = \Drupal::service('config.manager')->getEntityTypeIdByName($name);
+      if (!$type) {
+        continue;
+      }
+      $storage = $manager->getStorage($type);
+      $key = $storage->getEntityType()->getKey('id');
+      if (!$storage->load($data[$key])) {
+        $storage->create($data)->save();
+      }
+    }
+  }
+  dc_mediathek_configure();
+}

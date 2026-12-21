@@ -1,0 +1,15 @@
+name: 'Drupal Center: Mediathek'
+type: module
+description: 'Bilder aus der Medienbibliothek im Editor einbetten, mobil optimiert (mehrere Größen, WebP) und mit Lightbox. Siehe ADR-0080.'
+package: 'Drupal Center'
+core_version_requirement: ^11.5 || ^12
+dependencies:
+  - drupal:media
+  - drupal:media_library
+  - drupal:image
+  - drupal:breakpoint
+  - drupal:responsive_image
+  - drupal:filter
+  - drupal:editor
+  - drupal:ckeditor5
+  - colorbox:colorbox

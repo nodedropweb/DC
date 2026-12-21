@@ -1,0 +1,20 @@
+langcode: de
+status: true
+dependencies: {  }
+name: dc_w750
+label: 'Breite 750 (WebP)'
+effects:
+  d3ccbc47-c2af-4fa7-8dde-35552a139afe:
+    uuid: d3ccbc47-c2af-4fa7-8dde-35552a139afe
+    id: image_scale
+    weight: 1
+    data:
+      width: 750
+      height: null
+      upscale: false
+  64780bf0-6d75-43d4-83a7-389d6d0e8529:
+    uuid: 64780bf0-6d75-43d4-83a7-389d6d0e8529
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

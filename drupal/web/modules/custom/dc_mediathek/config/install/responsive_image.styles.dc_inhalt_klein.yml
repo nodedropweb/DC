@@ -1,0 +1,22 @@
+langcode: de
+status: true
+dependencies:
+  config:
+    - image.style.dc_w480
+    - image.style.dc_w750
+  theme:
+    - dc_theme
+id: dc_inhalt_klein
+label: 'Inhalt, klein (mobil optimiert)'
+image_style_mappings:
+  -
+    breakpoint_id: dc_theme.alle
+    multiplier: 1x
+    image_mapping_type: sizes
+    image_mapping:
+      sizes: '(min-width: 30rem) 192px, calc(100vw - 2rem)'
+      sizes_image_styles:
+        - dc_w480
+        - dc_w750
+breakpoint_group: dc_theme
+fallback_image_style: dc_w480

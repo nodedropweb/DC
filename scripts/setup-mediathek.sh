@@ -24,6 +24,9 @@ if ($anzeige) {
     "settings" => ["colorbox_node_style" => "large", "colorbox_node_style_first" => "", "colorbox_image_style" => "", "colorbox_gallery" => "post", "colorbox_gallery_custom" => "", "colorbox_caption" => "alt", "colorbox_caption_custom" => ""],
   ])->save();
 }'
+# Mobil optimierte Bilder und Einbetten im Editor (Modul dc_mediathek): vier Breiten als WebP, srcset/sizes, Lightbox
+# mit dem großen Bild, Knopf "Medien" statt direktem Upload im Editor der Neuigkeiten. Muss nach dem Anzeigemodus oben laufen.
+$D en dc_mediathek -y
 # Keine eigene Seite je Medium (/media/ID): nur die Datei wird eingebunden.
 $D config:set media.settings standalone_url 0 -y
 docker compose exec -T php sh -c 'cat > /tmp/mediathek-einlesen.php' < scripts/mediathek-einlesen.php

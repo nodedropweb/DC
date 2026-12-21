@@ -1,0 +1,20 @@
+langcode: de
+status: true
+dependencies: {  }
+name: dc_w480
+label: 'Breite 480 (WebP)'
+effects:
+  c75a0945-f902-467f-bd5c-3728ab605202:
+    uuid: c75a0945-f902-467f-bd5c-3728ab605202
+    id: image_scale
+    weight: 1
+    data:
+      width: 480
+      height: null
+      upscale: false
+  9632d697-8e25-4708-8132-012b5f342c56:
+    uuid: 9632d697-8e25-4708-8132-012b5f342c56
+    id: image_convert
+    weight: 2
+    data:
+      extension: webp

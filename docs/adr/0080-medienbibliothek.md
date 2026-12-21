@@ -22,4 +22,30 @@ Bilder der Redaktion (Neuigkeiten, Logos der Usergroups) lagen als lose Dateien 
 - SVG ist nicht erlaubt.
 - **Drupal 12:** `drupal/colorbox` 2.2.1 erlaubt nur Drupal 10.2 bis 11 (`^10.2 || ^11`). Für Drupal 12 gibt es ein Ticket mit automatischen Korrekturen ([#3594894](https://git.drupalcode.org/project/colorbox/-/work_items/3594894)). Bis dahin ist das Modul ein weiteres Hindernis für die Umstellung (siehe [Bericht](../drupal-12-bericht.md)).
 - Die Bibliothek stammt aus einem GitHub-Archiv (Paketquelle im Composer-Paket des Moduls, in unsere `composer.json` übernommen). `composer install` holt sie beim Bau mit; `web/libraries/` selbst liegt nicht im Repository.
-- Noch offen: das Einfügen aus der Medienbibliothek in die Texteditoren (CKEditor) der Formate.
+- Die Medienbibliothek steht im Editor der Neuigkeiten (`news_html`) bereit; die anderen Textformate haben noch keinen Medienknopf. Wer dort ein Bild will, bleibt beim Bild-Upload des Editors.
+
+## Mobil optimierte Bilder und Einbetten im Editor (Nachtrag 2026-12-21)
+- Neues Modul `dc_mediathek`. Es bringt sechs Bildstile mit (`dc_w480`, `dc_w750`, `dc_w1080`, `dc_w1240`, `dc_w1536`, `dc_w1920`): Verkleinern auf die Breite, nie vergrößern, dann Umwandlung nach WebP. Ein Foto mit 330 KB als PNG wiegt in 400 Pixel Breite rund 11 KB.
+- Der responsive Bildstil `dc_inhalt` liefert die ersten fünf Größen als `srcset` (die letzte, 1920, ist für die Lightbox) und sagt mit `sizes`, wie breit das Bild dargestellt wird: unter 52rem (832 Pixel) fast volle Breite (`100vw - 2rem`), darüber höchstens 768 Pixel. Das Theme begrenzt Bilder im Anzeigemodus „Im Text“ auf `48rem`, damit die Angabe stimmt. Der Browser wählt selbst, was er braucht. Kleine Bilder bekommen nur die Größen, die es wirklich gibt. Dafür hat `dc_theme` eine Breakpoint-Datei mit einem Bereich für alle Breiten.
+- Der Anzeigemodus „Im Text“ (`inhalt`) benutzt den Formatter „Colorbox Responsive“: im Text das passende Bild, in der Lightbox das große (`dc_w1920`), darunter der Alternativtext als Bildunterschrift. Der Standard-Anzeigemodus des Medientyps „Image“ wird auf dasselbe gestellt, damit überall dasselbe herauskommt.
+- Im Textformat `news_html` steht der Knopf „Medien“ neben dem Bildknopf. Der Bildknopf muss bleiben: Ohne das Bild-Plugin zeigt CKEditor 5 die `<img>`-Bilder in vorhandenen Artikeln als „HTML-Objekt“ und kann sie beim Speichern verändern. Der Filter „Medien einbetten“ ist an, erlaubt nur Bilder und nur den Anzeigemodus „Im Text“. Das Bild in der Mediathek bleibt die einzige Quelle: Alternativtext, Rechte und Bereinigung der Metadaten gelten damit überall gleich.
+- Warum WebP und nicht AVIF: WebP kann jeder aktuelle Browser, es ist schnell zu erzeugen und die GD-Bibliothek im Container kann es. AVIF spart noch etwas, braucht aber deutlich mehr Rechenzeit beim ersten Abruf. Ein späterer Wechsel ist eine Änderung an den vier Bildstilen.
+- Die Ableitungen entstehen beim ersten Abruf und liegen dann als Dateien vor (`sites/default/files/styles/`). Je Bild und Größe entsteht eine Datei, bei sechs Stilen also bis zu sechs. Sie lassen sich jederzeit neu erzeugen.
+- **Anzeige am Bild wählen:** Es gibt drei Anzeigemodi: „Im Text, ganze Breite“ (höchstens 48 rem), „mittel“ (24 rem) und „klein“ (12 rem). Jeder hat einen eigenen responsiven Bildstil (`dc_inhalt`, `dc_inhalt_mittel`, `dc_inhalt_klein`) mit passendem `sizes`, damit ein kleines Bild auf dem Handy keine große Datei lädt. Im Editor lässt sich die Anzeige über die Leiste am markierten Bild umschalten (`allow_view_mode_override`). Das Theme gibt jedem Medium die Klassen `media--type-…` und `media--view-mode-…` (`templates/media/media.html.twig`); das CSS begrenzt damit die Breite.
+- Alte Artikel mit eingefügten `<img>`-Bildern bleiben unverändert und funktionieren weiter (Filter `dc_news_lightbox`). Wer dort die neuen Stile will, ersetzt das Bild durch „Medien“ und wählt es aus der Mediathek.
+- Blazy haben wir nicht gebraucht: Das Nachladen beim Scrollen macht der Browser selbst (`loading="lazy"`, vom Kern gesetzt), und `srcset` mit `sizes` kommt vom Kern-Modul „Responsive Image“. Blazy wäre ein weiteres Modul mit eigenem JavaScript und eigener Drupal-12-Frage ohne Gewinn.
+
+### Warum diese Breiten
+Der Browser rechnet: dargestellte Breite in CSS-Pixeln mal Pixeldichte des Geräts, und nimmt die kleinste Datei, die dafür reicht. Die Breiten sind so gewählt, dass gängige Geräte jeweils eine passende Datei finden. Die Gerätewerte sind gerundet und aus dem Gedächtnis zusammengestellt, nicht an den Geräten gemessen; vor einer Änderung der Breiten lohnt ein Blick in die aktuellen Herstellerangaben. Neue Modelle haben meist ähnliche Werte.
+
+| Gerät (Beispiele) | Bildschirm in CSS-Pixeln | Pixeldichte | Bildbreite im Text | Gewählte Datei |
+|---|---|---|---|---|
+| iPhone SE, ältere Androids | 360 bis 375 | 2x | 720 bis 750 | `dc_w750` |
+| Galaxy S25, ähnliche Androids | 360 bis 412 | 3x | 1080 bis 1236 | `dc_w1080` oder `dc_w1240` |
+| iPhone 16 und 17, 16 Pro und 17 Pro | 393 bis 402 | 3x | 1179 bis 1206 | `dc_w1240` |
+| iPhone Pro Max, Galaxy S25 Ultra | 412 bis 440 | 3x bis 3,5x | 1320 bis 1440 | `dc_w1536` |
+| iPad und iPad Air, Galaxy Tab (hochkant) | 768 bis 834 | 2x | höchstens 1536 | `dc_w1536` |
+| MacBook Air und Pro, Laptops mit Retina | 1280 bis 1728 | 2x | höchstens 1536 | `dc_w1536` |
+| Kleine Fenster, alte Geräte | bis 480 | 1x | bis 480 | `dc_w480` |
+
+Das Bild im Text ist höchstens 768 CSS-Pixel breit, deshalb braucht es auch auf großen Bildschirmen nie mehr als 1536 Pixel. Die Lightbox zeigt das Bild bildschirmfüllend und nimmt `dc_w1920`. Für Retina-Laptops und iPad Pro (bis rund 2100 Pixel Breite) reicht das; ein Original mit mehr Pixeln wird so nicht in voller Größe ausgeliefert, das spart Daten auf dem Handy.

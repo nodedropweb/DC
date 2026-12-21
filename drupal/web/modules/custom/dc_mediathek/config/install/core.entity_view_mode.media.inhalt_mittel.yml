@@ -1,0 +1,9 @@
+langcode: de
+status: true
+dependencies:
+  module:
+    - media
+id: media.inhalt_mittel
+label: 'Im Text, mittel'
+targetEntityType: media
+cache: true

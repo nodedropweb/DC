@@ -1,0 +1,9 @@
+langcode: de
+status: true
+dependencies:
+  module:
+    - media
+id: media.inhalt
+label: 'Im Text, ganze Breite'
+targetEntityType: media
+cache: true

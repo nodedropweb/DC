@@ -1,0 +1,9 @@
+langcode: de
+status: true
+dependencies:
+  module:
+    - media
+id: media.inhalt_klein
+label: 'Im Text, klein'
+targetEntityType: media
+cache: true

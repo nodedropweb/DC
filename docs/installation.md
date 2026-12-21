@@ -236,7 +236,7 @@ Das schaltet Forum, FAQ, Profil und das Theme ein. Danach, je nachdem, was du au
 ./scripts/setup-mail.sh          # Mailversand und Registrierung (Mails landen in Mailpit)
 ./scripts/setup-neuigkeiten.sh   # Neuigkeiten, Versionen, Sicherheitsmeldungen
 ./scripts/setup-medien.sh        # externe Videos und Bilder nach Klick
-./scripts/setup-mediathek.sh     # Medienbibliothek und Lightbox, liest vorhandene Bilder ein
+./scripts/setup-mediathek.sh     # Medienbibliothek, Lightbox, mobil optimierte Bilder; liest vorhandene Bilder ein
 ./scripts/setup-usergroups.sh    # Liste der Usergroups
 ./scripts/setup-verwaltung.sh    # Verwaltungsseiten
 ./scripts/setup-theme-eu.sh      # zweites Theme „Drupal EU“

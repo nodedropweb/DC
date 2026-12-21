@@ -96,6 +96,13 @@ textarea { font-family: var(--dc-font); }
 
 /* Bilder im Text bleiben in ihrer Spalte. */
 .question__body img { max-width: 100%; height: auto; border-radius: 8px; }
+/* Bilder aus der Mediathek: höchstens 48rem breit; das passt zum Wert "sizes" im responsiven Bildstil dc_inhalt (ADR-0080). */
+.media--view-mode-inhalt .colorbox img,
+.media--view-mode-inhalt-mittel .colorbox img,
+.media--view-mode-inhalt-klein .colorbox img { display: block; height: auto; border-radius: 8px; }
+.media--view-mode-inhalt .colorbox img { max-width: min(100%, 48rem); }
+.media--view-mode-inhalt-mittel .colorbox img { max-width: min(100%, 24rem); }
+.media--view-mode-inhalt-klein .colorbox img { max-width: min(100%, 12rem); }
 .question__body figure { margin: 1rem 0 1.5rem; }
 .question__body figcaption { font-size: var(--dc-fs-sm); color: var(--dc-ink-soft); }
 
