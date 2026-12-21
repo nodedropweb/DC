@@ -78,3 +78,8 @@ table th { box-shadow: inset 0 -2px 0 #0678be; }
 .eu-credit { margin: .6rem 0 0; font-size: .8rem; text-align: end; color: #54585b; }
 .eu-credit a { color: inherit; }
 @media (forced-colors: active) { .eu-hex__frame::after { display: none; } }
+
+/* Tour-Knopf im Kopf (Rundgänge, ADR-0083): Höhe wie die Glocke, ohne den Versatz von dc_theme. */
+.site-header__secondary > div:has(.tour-button) { align-items: flex-start; }
+.site-header__secondary > div:has(.tour-button) .dc-block--tour-button-block { margin: 1.24rem 0 0; }
+.site-header__secondary:has(> .dc-block--tour-button-block) .dc-block--tour-button-block { margin: 0; }

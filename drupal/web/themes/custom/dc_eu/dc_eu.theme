@@ -36,4 +36,6 @@ function dc_eu_preprocess_page(array &$variables): void {
   // Das Foto im Startkasten kommt aus dem Stylesheet, der Nachweis steht darunter.
   $variables['eu_front_credit'] = \Drupal::service('path.matcher')->isFrontPage()
     ? ['author' => 'Andrea Piacquadio', 'url' => 'https://www.pexels.com/photo/3772621/'] : NULL;
+  // Besucher ohne Konto sehen die Konto-Region nicht; der Tour-Knopf (ADR-0083) soll trotzdem da sein.
+  $variables['eu_tour'] = $variables['page']['secondary_menu']['dc_eu_tour_button'] ?? NULL;
 }

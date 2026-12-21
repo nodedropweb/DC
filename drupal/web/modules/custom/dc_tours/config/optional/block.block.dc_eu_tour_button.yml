@@ -1,0 +1,23 @@
+langcode: de
+status: true
+dependencies:
+  module:
+    - tour
+  theme:
+    - dc_eu
+id: dc_eu_tour_button
+theme: dc_eu
+region: secondary_menu
+weight: 10
+provider: null
+plugin: tour_button_block
+settings:
+  id: tour_button_block
+  label: Rundgang
+  label_display: '0'
+  provider: tour
+visibility:
+  request_path:
+    id: request_path
+    negate: true
+    pages: "/admin/*\n/node/*/edit\n/user/login\n/user/register\n/user/password"

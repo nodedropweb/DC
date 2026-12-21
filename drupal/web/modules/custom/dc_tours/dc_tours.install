@@ -20,3 +20,10 @@ function dc_tours_install(): void {
     }
   }
 }
+
+/**
+ * Tour-Knopf auch im Theme dc_eu (optionale Konfiguration nachholen).
+ */
+function dc_tours_update_10001(): void {
+  \Drupal::service('config.installer')->installOptionalConfig();
+}
