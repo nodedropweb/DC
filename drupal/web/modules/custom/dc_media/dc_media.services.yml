@@ -1,0 +1,14 @@
+services:
+  dc_media.forum_upload_policy:
+    class: Drupal\dc_media\ForumUploadPolicy
+    arguments: ['@?dc_community.badges']
+  Drupal\dc_media\ForumUploadPolicy: "@dc_media.forum_upload_policy"
+  dc_media.forum_upload_access:
+    class: Drupal\dc_media\Access\ForumUploadAccessCheck
+    arguments: ['@dc_media.forum_upload_policy']
+    tags:
+      - { name: access_check, applies_to: _dc_media_forum_upload }
+  dc_media.route_subscriber:
+    class: Drupal\dc_media\Routing\RouteSubscriber
+    tags:
+      - { name: event_subscriber }

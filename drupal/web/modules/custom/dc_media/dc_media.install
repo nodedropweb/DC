@@ -9,11 +9,13 @@ declare(strict_types=1);
 
 use Drupal\editor\Entity\Editor;
 use Drupal\filter\Entity\FilterFormat;
+use Drupal\user\Entity\Role;
 
 /**
  * Implements hook_install().
  */
 function dc_media_install(): void {
+  dc_media_grant_upload_permission();
   if ($format = FilterFormat::load('forum_html')) {
     $format->setFilterConfig('dc_media_click_to_load', ['status' => TRUE, 'weight' => 30])->save();
   }
@@ -42,5 +44,21 @@ function dc_media_uninstall(): void {
     $settings = $editor->getSettings();
     $settings['toolbar']['items'] = array_values(array_diff($settings['toolbar']['items'] ?? [], ['dcVideo', 'dcImage']));
     $editor->setSettings($settings)->save();
+  }
+}
+
+/**
+ * Die Moderation darf im Forum ohne Abzeichen Bilder hochladen (ADR-0082).
+ */
+function dc_media_update_11001(): void {
+  dc_media_grant_upload_permission();
+}
+
+/**
+ * Gibt der Moderation das Recht „upload forum images“, sofern es die Rolle gibt.
+ */
+function dc_media_grant_upload_permission(): void {
+  if ($role = Role::load('moderator')) {
+    $role->grantPermission('upload forum images')->save();
   }
 }

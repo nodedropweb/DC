@@ -25,7 +25,7 @@ Im Forum (Fragen und Antworten) gibt es bisher nur Bilder per Link von fremden A
 ## Folgen und offene Punkte
 - **Drupal 12:** `drupal/s3fs` 3.13 erlaubt Drupal 11.4.3 bis unter 11.6, nicht Drupal 12. Eintrag im Drupal-12-Bericht.
 - **Echter Anbieter:** Noch nicht gewählt. Er müsste in der EU liegen, es braucht einen Vertrag zur Auftragsverarbeitung und einen Eintrag in der Datenschutzerklärung. Ohne Anbieter bliebe Garage auf dem eigenen Server und spart dort keinen Platz.
-- **Rechte und Missbrauch:** Wer das Textformat `forum_html` benutzen darf (heute jedes angemeldete Mitglied), darf Bilder hochladen. Offen sind eine Beschränkung (zum Beispiel erst nach einem Abzeichen), eine Meldefunktion und der Umgang mit Rechtsverletzungen. Grenzen im Test: 5 MB je Datei, 20 GiB je Bucket.
+- **Rechte und Missbrauch:** Hochladen dürfen nur Mitglieder mit dem Abzeichen „Mitglied“ und die Moderation (ADR-0082). Offen sind eine Meldefunktion und der Umgang mit Rechtsverletzungen. Grenzen im Test: 5 MB je Datei, 20 GiB je Bucket.
 - **Alternativtext:** Hochgeladene Bilder im Forum haben nur den Alternativtext, den das Mitglied eingibt; ein Pflichtfeld wie bei der Mediathek gibt es dort nicht.
 - **Lauf:** Jeder Abruf eines Bildstils geht zuerst über Drupal (Weiterleitung auf die Datei); `redirect_styles_ttl` steht auf 86400, damit der Browser das einen Tag merkt.
 - **Nicht getestet:** Einrichtung über das Release-Image und `scripts/deploy.sh`, ARM, Sicherung des Speichers (`scripts/backup.sh` sichert Garage nicht), Lastverhalten.

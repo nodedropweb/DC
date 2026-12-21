@@ -1,0 +1,3 @@
+upload forum images:
+  title: 'Bilder im Forum ohne Abzeichen hochladen'
+  description: 'Für die Moderation und Redaktionen. Alle anderen Mitglieder dürfen erst Bilder hochladen, wenn sie das Abzeichen „Mitglied“ haben (ADR-0082).'

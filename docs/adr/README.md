@@ -84,3 +84,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0079](0079-alte-datenbank-uebernehmen.md) | Alte Datenbank von drupalcenter.de übernehmen | vorgeschlagen |
 | [0080](0080-medienbibliothek.md) | Medienbibliothek für lokale Bilder, Lightbox mit Colorbox | akzeptiert (Dev) |
 | [0081](0081-objektspeicher-fuer-forenbilder.md) | Objektspeicher für Bilder aus dem Forum (Test mit Garage und s3fs) | Test |
+| [0082](0082-rechte-fuer-bilder-im-forum.md) | Rechte für Bild-Uploads im Forum (Abzeichen „Mitglied“) | akzeptiert (Dev) |
