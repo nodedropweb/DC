@@ -1,0 +1,45 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_antwort_schreiben
+label: Antwort schreiben
+routes:
+- route_name: entity.node.canonical
+  route_params:
+    bundle: question
+tips:
+  loesung:
+    id: loesung
+    plugin: text
+    label: Lösung markieren
+    weight: -84
+    position: left
+    selector: .vote-buttons__accept
+    body: <p>Wer die Frage gestellt hat, markiert die hilfreichste Antwort als Lösung. Das hilft allen, die später dieselbe Frage haben.</p>
+  schreiben:
+    id: schreiben
+    plugin: text
+    label: Antwort schreiben
+    weight: -82
+    position: top
+    selector: '#edit-comment-body-wrapper'
+    body: '<p>Schreibe hier deine Antwort. Erkläre den Weg, nicht nur das Ergebnis: Was hast du ausprobiert, welche Version von Drupal gilt?</p>'
+  formatieren:
+    id: formatieren
+    plugin: text
+    label: Formatieren
+    weight: -80
+    position: bottom
+    selector: '#comment-form .ck-toolbar'
+    body: <p>Mit der Leiste setzt du Code, Listen, Zitate und Links. Code gehört in einen Codeblock, damit er lesbar bleibt.</p>
+  senden:
+    id: senden
+    plugin: text
+    label: Antwort senden
+    weight: -78
+    position: top
+    selector: '#comment-form #edit-submit'
+    body: <p>Mit „Speichern“ erscheint deine Antwort unter der Frage. Gute Antworten bekommen Bewertungen und bringen dir Reputation.</p>
