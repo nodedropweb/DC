@@ -1,0 +1,38 @@
+<?php
+
+/**
+ * @file
+ * Installation der Verwaltungsübersicht (ADR-0084).
+ */
+
+declare(strict_types=1);
+
+use Drupal\user\Entity\Role;
+
+/**
+ * Gibt den Rollen der Redaktion und Moderation den Zugang zur Übersicht und zur Navigationsleiste.
+ *
+ * Die Übersicht zeigt jedem nur, was er mit seinen eigenen Rechten darf. Die Navigationsleiste
+ * bringt auch den Tour-Knopf in die Verwaltung.
+ */
+function _dc_admin_grant_roles(): void {
+  foreach (['moderator', 'news_editor', 'faq_editor'] as $id) {
+    if ($role = Role::load($id)) {
+      $role->grantPermission('access dc admin')->grantPermission('access navigation')->save();
+    }
+  }
+}
+
+/**
+ * Implements hook_install().
+ */
+function dc_admin_install(): void {
+  _dc_admin_grant_roles();
+}
+
+/**
+ * Rechte für Moderation und Redaktion nachträglich vergeben.
+ */
+function dc_admin_update_10001(): void {
+  _dc_admin_grant_roles();
+}

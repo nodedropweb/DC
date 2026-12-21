@@ -1,0 +1,3 @@
+access dc admin:
+  title: 'Verwaltungsübersicht „Drupal Center“ aufrufen'
+  description: 'Zeigt die Übersicht unter /admin/dc. Jeder sieht darin nur die Seiten, für die er ein eigenes Recht hat.'

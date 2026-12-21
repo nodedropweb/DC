@@ -49,6 +49,21 @@ final class MenuStructureTest extends TestCase {
     }
   }
 
+  public function testRoutesAreProtected(): void {
+    $routes = Yaml::parseFile(dirname(__DIR__, 3) . '/dc_admin.routing.yml');
+    $permissions = Yaml::parseFile(dirname(__DIR__, 3) . '/dc_admin.permissions.yml');
+    $this->assertArrayHasKey('access dc admin', $permissions);
+    foreach ($routes as $id => $route) {
+      if ($id === 'dc_admin.overview') {
+        $this->assertSame('access dc admin', $route['requirements']['_permission']);
+        continue;
+      }
+      // Bereiche prüfen das Recht und, ob mindestens eine ihrer Seiten erreichbar ist.
+      $this->assertSame('\\Drupal\\dc_admin\\Access\\SectionAccess::check', $route['requirements']['_custom_access'], "$id ohne Zugriffsprüfung");
+      $this->assertSame($id, $route['defaults']['_dc_section'], "$id kennt seinen Bereich nicht");
+    }
+  }
+
   public function testNoDuplicateTitlesInOneSection(): void {
     $seen = [];
     foreach ($this->links() as $id => $link) {

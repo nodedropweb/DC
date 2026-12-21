@@ -4,39 +4,44 @@ dc_admin.overview:
     _controller: \Drupal\system\Controller\SystemController::systemAdminMenuBlockPage
     _title: Drupal Center
   requirements:
-    _permission: access administration pages
+    _permission: access dc admin
 dc_admin.community:
   path: /admin/dc/community
   defaults:
     _controller: \Drupal\system\Controller\SystemController::systemAdminMenuBlockPage
     _title: Community
+    _dc_section: dc_admin.community
   requirements:
-    _permission: access administration pages
+    _custom_access: \Drupal\dc_admin\Access\SectionAccess::check
 dc_admin.inhalte:
   path: /admin/dc/inhalte
   defaults:
     _controller: \Drupal\system\Controller\SystemController::systemAdminMenuBlockPage
     _title: Inhalte
+    _dc_section: dc_admin.inhalte
   requirements:
-    _permission: access administration pages
+    _custom_access: \Drupal\dc_admin\Access\SectionAccess::check
 dc_admin.medien:
   path: /admin/dc/medien
   defaults:
     _controller: \Drupal\system\Controller\SystemController::systemAdminMenuBlockPage
     _title: Medien
+    _dc_section: dc_admin.medien
   requirements:
-    _permission: access administration pages
+    _custom_access: \Drupal\dc_admin\Access\SectionAccess::check
 dc_admin.darstellung:
   path: /admin/dc/darstellung
   defaults:
     _controller: \Drupal\system\Controller\SystemController::systemAdminMenuBlockPage
     _title: Darstellung und Hilfe
+    _dc_section: dc_admin.darstellung
   requirements:
-    _permission: access administration pages
+    _custom_access: \Drupal\dc_admin\Access\SectionAccess::check
 dc_admin.system:
   path: /admin/dc/system
   defaults:
     _controller: \Drupal\system\Controller\SystemController::systemAdminMenuBlockPage
     _title: System und Datenschutz
+    _dc_section: dc_admin.system
   requirements:
-    _permission: access administration pages
+    _custom_access: \Drupal\dc_admin\Access\SectionAccess::check
