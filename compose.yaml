@@ -13,6 +13,8 @@ include:
     project_directory: .
   - path: compose/matrix.yaml
     project_directory: .
+  - path: compose/objects.yaml
+    project_directory: .
 
 # Netzwerksegmentierung (ADR-0003). `internal: true` = kein Internetzugang.
 networks:
@@ -25,9 +27,19 @@ networks:
     internal: true
   bridge-matrix:   # php <-> synapse (nur Benachrichtigungs-API)
     internal: true
+  objects:         # php + proxy <-> garage (Objektspeicher, ADR-0081)
+    internal: true
   egress:          # nur für Dienste mit nötigem Ausgang (Synapse-Push, Drupal-Updates/Mail)
 
 secrets:
+  garage_rpc_secret:
+    file: ./secrets/garage_rpc_secret
+  garage_admin_token:
+    file: ./secrets/garage_admin_token
+  s3_access_key:
+    file: ./secrets/s3_access_key
+  s3_secret_key:
+    file: ./secrets/s3_secret_key
   drupal_db_password:
     file: ./secrets/drupal_db_password
   drupal_hash_salt:

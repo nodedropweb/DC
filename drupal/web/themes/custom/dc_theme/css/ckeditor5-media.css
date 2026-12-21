@@ -1,0 +1,8 @@
+/* Vorschau im Editor: Bilder aus der Mediathek in derselben Breite wie auf der Seite (ADR-0080).
+   Gleiche Regeln wie in base.css; der Editor lädt nur Dateien aus "ckeditor5-stylesheets". */
+.ck-content .media.media--view-mode-inhalt img,
+.ck-content .media.media--view-mode-inhalt-mittel img,
+.ck-content .media.media--view-mode-inhalt-klein img { display: block; height: auto; min-width: 0; border-radius: 8px; }
+.ck-content .media.media--view-mode-inhalt img { max-width: min(100%, 48rem); }
+.ck-content .media.media--view-mode-inhalt-mittel img { max-width: min(100%, 24rem); }
+.ck-content .media.media--view-mode-inhalt-klein img { max-width: min(100%, 12rem); }

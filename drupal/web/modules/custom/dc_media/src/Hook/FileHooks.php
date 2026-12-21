@@ -11,6 +11,8 @@ use Drupal\file\FileInterface;
 
 /**
  * Entfernt Metadaten aus jedem neu gespeicherten JPEG und PNG (ADR-0080, Privacy by Design).
+ *
+ * Gilt für lokale Dateien (public://, private://) und für Dateien im Objektspeicher (s3://, ADR-0081).
  */
 final class FileHooks {
 
@@ -21,13 +23,13 @@ final class FileHooks {
     if (!$file->isNew() || !in_array($file->getMimeType(), ['image/jpeg', 'image/png'], TRUE)) {
       return;
     }
-    $path = $this->fileSystem->realpath($file->getFileUri());
-    if ($path === FALSE) {
-      return;
-    }
-    if ((new MetadataCleaner())->clean($path, $file->getMimeType())) {
+    $uri = $file->getFileUri();
+    // Lokale Dateien über den echten Pfad, alles andere (Objektspeicher) über die Adresse des Stream-Wrappers.
+    $path = $this->fileSystem->realpath($uri) ?: $uri;
+    $size = (new MetadataCleaner())->clean($path, $file->getMimeType());
+    if ($size !== NULL) {
       clearstatcache(TRUE, $path);
-      $file->setSize((int) filesize($path));
+      $file->setSize($size);
     }
   }
 

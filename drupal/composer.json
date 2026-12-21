@@ -45,6 +45,7 @@
         "drupal/project_store": "^1.0",
         "drupal/push_framework": "^2.3",
         "drupal/redis": "^1.11",
+        "drupal/s3fs": "^3.13",
         "drupal/search_api": "^1.44",
         "drupal/simple_oauth": "^6.1",
         "drupal/smtp": "^1.6",

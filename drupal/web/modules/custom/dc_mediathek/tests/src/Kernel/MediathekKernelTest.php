@@ -9,6 +9,7 @@ use Drupal\filter\Entity\FilterFormat;
 use Drupal\image\Entity\ImageStyle;
 use Drupal\KernelTests\KernelTestBase;
 use Drupal\responsive_image\Entity\ResponsiveImageStyle;
+use Drupal\file\Entity\File;
 use PHPUnit\Framework\Attributes\Group;
 use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
@@ -63,6 +64,30 @@ final class MediathekKernelTest extends KernelTestBase {
       $this->assertStringContainsString($width, $style->getImageStyleMappings()[0]['image_mapping']['sizes']);
       $this->assertNotNull(\Drupal::entityTypeManager()->getStorage('entity_view_mode')->load("media.$mode"));
     }
+  }
+
+  public function testUploadedImagesGetSrcset(): void {
+    $this->installSchema('file', ['file_usage']);
+    $image = imagecreatetruecolor(1000, 600);
+    ob_start();
+    imagepng($image);
+    file_put_contents('public://hoch.png', (string) ob_get_clean());
+    $file = File::create(['uri' => 'public://hoch.png', 'filename' => 'hoch.png', 'status' => 1]);
+    $file->save();
+    $filter = $this->container->get('plugin.manager.filter')->createInstance('dc_mediathek_responsive_image');
+    $html = '<p>Text</p><img src="/x.png" alt="Bild" width="1000" height="600" data-entity-type="file" data-entity-uuid="' . $file->uuid() . '">';
+    $out = (string) $filter->process($html, 'de');
+    $this->assertStringContainsString('srcset="', $out);
+    foreach (['dc_w480', 'dc_w750', 'dc_w1080'] as $style) {
+      $this->assertStringContainsString("/styles/$style/", $out);
+    }
+    $this->assertStringContainsString('1000w', $out, 'Das letzte Bild ist so breit wie das Original, nicht größer.');
+    $this->assertStringNotContainsString('dc_w1240', $out, 'Größere Stile als das Original werden nicht angeboten.');
+    $this->assertStringContainsString('loading="lazy"', $out);
+    $this->assertStringContainsString('sizes="(min-width: 52rem)', $out);
+    $this->assertStringContainsString('alt="Bild"', $out);
+    // Ein Bild ohne Dateiverweis bleibt unverändert.
+    $this->assertStringNotContainsString('srcset', (string) $filter->process('<img src="/a.png" alt="a">', 'de'));
   }
 
   public function testNewsEditorEmbedsMedia(): void {

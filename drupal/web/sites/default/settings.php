@@ -50,6 +50,11 @@ $settings['dc_matrix_server_name'] = getenv('MATRIX_SERVER_NAME') ?: '';
 $settings['dc_matrix_as_token'] = $dc_secret('synapse_as_token');
 
 // Telegram und Discord (ADR-0069); leere Datei = ausgeschaltet.
+// Zugang zum Objektspeicher für Forenbilder (s3fs, ADR-0081). Leer = nicht eingerichtet.
+$settings['s3fs.access_key'] = $dc_secret('s3_access_key');
+$settings['s3fs.secret_key'] = $dc_secret('s3_secret_key');
+// Bildstile dürfen auch für Dateien im Objektspeicher (Schema s3) erzeugt werden.
+$settings['file_sa_core_2023_005_schemes'] = ['s3'];
 $settings['dc_telegram_bot_token'] = $dc_secret('telegram_bot_token');
 $settings['dc_discord_webhook'] = $dc_secret('discord_webhook_url');
 

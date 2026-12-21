@@ -7,7 +7,7 @@ Stand: 2026-12-19 · geprüft gegen Drupal 12.0.1 (PHP 8.5, PHPUnit 12) und Drup
 - **Unser eigener Code ist für Drupal 12 bereit.** Alle 13 Module und das Theme sind von Upgrade Status ohne Fehler und ohne Warnung zu Drupal 12 durchgelaufen (ein Hinweis zum Drush-Befehl bleibt, siehe unten). Drupal Rector findet für Drupal 12 nichts mehr zu ändern.
 - **Alle Tests laufen unter Drupal 12.0.1 und Drupal 11.5.1**, außer den OIDC-Tests unter Drupal 12 (blockiert durch ein fremdes Modul, siehe „Was noch fehlt“).
 - **Eine frische Drupal-12-Instanz mit allen eigenen Modulen und dem Theme startet.** Alle geprüften Seiten antworten mit 200, das Fehlerprotokoll bleibt leer.
-- **Nicht bereit sind fremde Module:** `simple_oauth` (samt `consumers`), `votingapi`, `ckeditor5_fullscreen`, `colorbox`, `honeypot`, `comment_mover`, `matrix_api` (aktuelle Version) und `redis` (stabile Version) haben noch keine Drupal-12-Version. Dazu kommt Drush 13: Für Drupal 12 gibt es nur `14.x-dev`. Das ist die Hauptlücke, und sie liegt außerhalb unseres Codes.
+- **Nicht bereit sind fremde Module:** `simple_oauth` (samt `consumers`), `votingapi`, `ckeditor5_fullscreen`, `colorbox`, `s3fs` (nur im Test, ADR-0081), `honeypot`, `comment_mover`, `matrix_api` (aktuelle Version) und `redis` (stabile Version) haben noch keine Drupal-12-Version. Dazu kommt Drush 13: Für Drupal 12 gibt es nur `14.x-dev`. Das ist die Hauptlücke, und sie liegt außerhalb unseres Codes.
 - Drupal 12 braucht **PHP 8.5**. Unser Dev-Stack und die Docker-Images laufen seit dem 2026-12-19 darauf.
 
 ## Werkzeuge und Vorgehen
@@ -70,6 +70,7 @@ Drupal-12-Instanz: Installation (Minimalprofil, SQLite), alle 12 Module aktivier
 | `drupal/votingapi` 4.0.0-alpha | `^10.3 \|\| ^11` | | [#3604908](https://git.drupalcode.org/project/votingapi/-/work_items/3604908) |
 | `drupal/ckeditor5_fullscreen` 1.0.0 | `^10 \|\| ^11` | | [#3576749](https://git.drupalcode.org/project/ckeditor5_fullscreen/-/work_items/3576749) |
 | `drupal/colorbox` 2.2.1 | `^10.2 \|\| ^11` | | [#3594894](https://git.drupalcode.org/project/colorbox/-/work_items/3594894) |
+| `drupal/s3fs` 3.13.0 | `>=11.4.3 < 11.6` (kein Drupal 12) | | noch kein Ticket gesucht (ADR-0081) |
 | `drupal/honeypot` 2.2.2 | `^10.3 \|\| ^11` | | [#3598930](https://git.drupalcode.org/project/honeypot/-/work_items/3598930) |
 | `drupal/comment_mover` 2.0.x-dev | nur `^9 \|\| ^10` freigegeben | | [#3594950](https://git.drupalcode.org/project/comment_mover/-/work_items/3594950) |
 | `drupal/matrix_api` 2.0.6 | `^8` bis `^11` | `3.0.0-beta4` unterstützt `^11.1 \|\| ^12` | Wechsel auf 3.x prüfen (wird vom eigenen Code nicht benutzt) |

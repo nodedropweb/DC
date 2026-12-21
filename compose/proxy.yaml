@@ -17,6 +17,7 @@ services:
       edge:
         # Synapse erreicht Drupal intern über den öffentlichen Hostnamen per HTTPS (OIDC, ADR-0010)
         aliases: ["${DRUPAL_HOST}"]
+      objects: {}  # liefert Bilder aus dem Objektspeicher unter /<Bucket>/ aus (ADR-0081)
       egress: {}   # nur für ACME
     cap_drop: [ALL]
     cap_add: [NET_BIND_SERVICE]

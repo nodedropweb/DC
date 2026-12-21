@@ -54,13 +54,13 @@ services:
       PHP_PM_START_SERVERS: ${PHP_PM_START_SERVERS:-2}
       PHP_PM_MIN_SPARE_SERVERS: ${PHP_PM_MIN_SPARE_SERVERS:-1}
       PHP_PM_MAX_SPARE_SERVERS: ${PHP_PM_MAX_SPARE_SERVERS:-3}
-    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_oidc_client_secret, synapse_as_token, telegram_bot_token, discord_webhook_url]
+    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_oidc_client_secret, synapse_as_token, telegram_bot_token, discord_webhook_url, s3_access_key, s3_secret_key]
     volumes:
       - ./drupal:/opt/drupal
       - drupal_files:/opt/drupal/web/sites/default/files
       - drupal_private:/opt/drupal/private
     # app: nginx; data-drupal: DB+Redis; bridge-matrix: Synapse-API; egress: Mail/Updates
-    networks: [app, data-drupal, bridge-matrix, egress]
+    networks: [app, data-drupal, bridge-matrix, objects, egress]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]
     deploy:
@@ -89,11 +89,11 @@ services:
       MATRIX_SERVER_NAME: ${MATRIX_SERVER_NAME}
       MATRIX_HOST: ${MATRIX_HOST}
       CHAT_HOST: ${CHAT_HOST:-chat.localhost}
-    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_as_token, telegram_bot_token, discord_webhook_url]
+    secrets: [drupal_db_password, drupal_hash_salt, redis_password, synapse_as_token, telegram_bot_token, discord_webhook_url, s3_access_key, s3_secret_key]
     volumes:
       - ./drupal:/opt/drupal
       - drupal_files:/opt/drupal/web/sites/default/files
       - drupal_private:/opt/drupal/private
-    networks: [data-drupal, bridge-matrix, egress]
+    networks: [data-drupal, bridge-matrix, objects, egress]
     cap_drop: [ALL]
     security_opt: ["no-new-privileges:true"]

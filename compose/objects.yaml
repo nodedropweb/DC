@@ -1,0 +1,31 @@
+# Objektspeicher für Forenbilder (ADR-0081): Garage, S3-kompatibel. Nur mit Profil "objects" gestartet.
+#   docker compose --profile objects up -d garage     (scripts/setup-objektspeicher.sh macht das samt Einrichtung)
+# Statt Garage geht auch jeder S3-Anbieter: Adresse und Schlüssel in der Konfiguration von s3fs ändern.
+services:
+  garage:
+    image: ${GARAGE_IMAGE:-dxflrs/garage:v2.0.0}
+    profiles: [objects]
+    restart: unless-stopped
+    environment:
+      GARAGE_RPC_SECRET_FILE: /run/secrets/garage_rpc_secret
+      GARAGE_ADMIN_TOKEN_FILE: /run/secrets/garage_admin_token
+      # Alle Secrets liegen mit Modus 644 in einem Ordner nur für den Besitzer (ADR-0005); Garage prüft den Modus der Datei.
+      GARAGE_ALLOW_WORLD_READABLE_SECRETS: "true"
+    secrets: [garage_rpc_secret, garage_admin_token]
+    volumes:
+      - ./docker/garage/garage.toml:/etc/garage.toml:ro
+      - garage_meta:/var/lib/garage/meta
+      - garage_data:/var/lib/garage/data
+    # php schreibt über die S3-Schnittstelle (3900); der Proxy liefert die Bilder aus (3902). Kein Internet nötig.
+    networks: [objects]
+    cap_drop: [ALL]
+    security_opt: ["no-new-privileges:true"]
+    healthcheck:
+      test: ["CMD", "/garage", "status"]
+      interval: 15s
+      timeout: 5s
+      retries: 5
+
+volumes:
+  garage_meta:
+  garage_data:

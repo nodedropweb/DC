@@ -17,15 +17,18 @@ final class MetadataCleaner {
   private const PNG_DROP = ['eXIf', 'tEXt', 'zTXt', 'iTXt', 'tIME'];
 
   /**
-   * Bereinigt die Datei an Ort und Stelle. Gibt TRUE zurück, wenn sich etwas geändert hat.
+   * Bereinigt die Datei an Ort und Stelle (lokaler Pfad oder Adresse eines Stream-Wrappers wie s3://).
+   *
+   * Gibt die neue Größe in Byte zurück, wenn sich etwas geändert hat, sonst NULL.
    */
-  public function clean(string $path, string $mime): bool {
-    if (!is_file($path) || !is_writable($path)) {
-      return FALSE;
+  public function clean(string $path, string $mime): ?int {
+    $stream = str_contains($path, '://');
+    if (!$stream && (!is_file($path) || !is_writable($path))) {
+      return NULL;
     }
-    $in = file_get_contents($path);
+    $in = @file_get_contents($path);
     if ($in === FALSE) {
-      return FALSE;
+      return NULL;
     }
     $out = match ($mime) {
       'image/jpeg' => $this->cleanJpeg($in),
@@ -33,15 +36,19 @@ final class MetadataCleaner {
       default => NULL,
     };
     if ($out === NULL || $out === $in) {
-      return FALSE;
+      return NULL;
+    }
+    if ($stream) {
+      // Objektspeicher: kein Umbenennen und keine Dateirechte, die Datei wird einfach neu geschrieben.
+      return file_put_contents($path, $out) === FALSE ? NULL : strlen($out);
     }
     $tmp = $path . '.tmp';
     if (file_put_contents($tmp, $out) === FALSE) {
       @unlink($tmp);
-      return FALSE;
+      return NULL;
     }
     @chmod($tmp, fileperms($path) & 0777);
-    return rename($tmp, $path);
+    return rename($tmp, $path) ? strlen($out) : NULL;
   }
 
   public function cleanJpeg(string $data): ?string {

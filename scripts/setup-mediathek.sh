@@ -31,4 +31,7 @@ $D en dc_mediathek -y
 $D config:set media.settings standalone_url 0 -y
 docker compose exec -T php sh -c 'cat > /tmp/mediathek-einlesen.php' < scripts/mediathek-einlesen.php
 $D php:script /tmp/mediathek-einlesen.php
+# Eingefügte Bilder in Neuigkeiten auf Medien umstellen (dann gelten Bildstile und Anzeigewahl).
+docker compose exec -T php sh -c 'cat > /tmp/mediathek-umstellen.php' < scripts/mediathek-umstellen.php
+$D php:script /tmp/mediathek-umstellen.php
 $D cr

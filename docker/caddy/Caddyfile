@@ -6,8 +6,20 @@
     Referrer-Policy strict-origin-when-cross-origin
     -Server
   }
+  # Bilder aus dem Objektspeicher (ADR-0081): öffentlich lesbar, nur Lesezugriff über die Website-Schnittstelle von Garage.
+  # Der Pfad trägt den Namen des Buckets, so baut s3fs die Adressen. Ohne Objektspeicher gibt es 502 für diesen Pfad,
+  # alles andere bleibt unberührt.
+  handle_path /{$UPLOADS_BUCKET:forum-bilder}/* {
+    @schreiben not method GET HEAD
+    respond @schreiben 405
+    reverse_proxy garage:3902 {
+      header_up Host {$UPLOADS_BUCKET:forum-bilder}.web.garage
+    }
+  }
   # Ziel (web oder der aktive Slot) steht in einer Datei, die scripts/deploy.sh beim Umschalten ersetzt (ADR-0038)
-  import /etc/caddy/upstream/active.caddy
+  handle {
+    import /etc/caddy/upstream/active.caddy
+  }
 }
 
 {$MATRIX_HOST} {

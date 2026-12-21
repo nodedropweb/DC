@@ -83,3 +83,4 @@ Neue ADR: nächste Nummer vergeben, Datei `NNNN-titel.md`, hier eintragen.
 | [0076](0076-profilbild.md) | Freiwilliges Profilbild mit user_menu_avatar | akzeptiert (Dev) |
 | [0079](0079-alte-datenbank-uebernehmen.md) | Alte Datenbank von drupalcenter.de übernehmen | vorgeschlagen |
 | [0080](0080-medienbibliothek.md) | Medienbibliothek für lokale Bilder, Lightbox mit Colorbox | akzeptiert (Dev) |
+| [0081](0081-objektspeicher-fuer-forenbilder.md) | Objektspeicher für Bilder aus dem Forum (Test mit Garage und s3fs) | Test |

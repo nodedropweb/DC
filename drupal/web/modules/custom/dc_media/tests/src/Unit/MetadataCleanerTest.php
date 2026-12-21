@@ -69,6 +69,22 @@ final class MetadataCleanerTest extends TestCase {
     $this->assertSame($png, $clean, 'Nach dem Entfernen ist das PNG wieder bitgleich mit dem Original.');
   }
 
+  public function testCleansFilesBehindStreamWrappers(): void {
+    // Adressen mit "://" gehen über den Stream-Wrapper, wie s3:// im Objektspeicher (ADR-0081): kein Umbenennen, kein chmod.
+    $dir = sys_get_temp_dir() . '/dc-cleaner-' . bin2hex(random_bytes(4));
+    mkdir($dir);
+    $path = $dir . '/foto.jpg';
+    file_put_contents($path, $this->withExif($this->jpeg(), 6));
+    $size = (new MetadataCleaner())->clean('file://' . $path, 'image/jpeg');
+    $this->assertNotNull($size);
+    $this->assertSame($size, filesize($path));
+    $this->assertStringNotContainsString('GPS-GEHEIM', (string) file_get_contents($path));
+    $this->assertNull((new MetadataCleaner())->clean('file://' . $path, 'image/jpeg'), 'Ein zweiter Lauf ändert nichts mehr.');
+    $this->assertSame([], glob($dir . '/*.tmp'), 'Keine Reste.');
+    unlink($path);
+    rmdir($dir);
+  }
+
   public function testOtherDataIsLeftAlone(): void {
     $cleaner = new MetadataCleaner();
     $this->assertNull($cleaner->cleanJpeg('kein JPEG'));
