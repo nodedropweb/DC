@@ -1,0 +1,51 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_admin_projekte
+label: Projekte bestätigen
+routes:
+- route_name: dc_community.projects_review
+tips:
+  filter:
+    id: filter
+    plugin: text
+    label: Filtern
+    weight: -90
+    position: bottom
+    selector: '#dc-community-project-filter'
+    body: <p>Hier stehen alle gemeldeten Projekte, offene zuerst. Filtere nach Stand, Art und Rolle oder suche nach Mitglied oder Projekt.</p>
+  liste:
+    id: liste
+    plugin: text
+    label: Die Liste
+    weight: -88
+    position: top
+    selector: '#edit-items'
+    body: <p>Pro Zeile ein Projekt mit Mitglied, Art und Rolle. Mit „Bearbeiten“ änderst du Art, Rolle und Bestätigung oder entfernst ein Projekt.</p>
+  pruefen:
+    id: pruefen
+    plugin: text
+    label: Prüfen
+    weight: -86
+    position: top
+    selector: '#edit-items'
+    body: <p>Öffne die Projektseite auf drupal.org und schau unter „Maintainers“, ob das Mitglied dort steht. Erst dann bestätigst du.</p>
+  bestaetigen:
+    id: bestaetigen
+    plugin: text
+    label: Bestätigen
+    weight: -84
+    position: top
+    selector: '#edit-verify'
+    body: <p>Wähle die Zeilen und bestätige sie. Ein Maintainer eines Moduls oder Themes bekommt dafür automatisch das passende Abzeichen.</p>
+  ablehnen:
+    id: ablehnen
+    plugin: text
+    label: Ablehnen und entfernen
+    weight: -82
+    position: top
+    selector: '#edit-reject'
+    body: <p>Stimmt die Angabe nicht, lehnst du das Projekt ab. Es wird dann entfernt.</p>

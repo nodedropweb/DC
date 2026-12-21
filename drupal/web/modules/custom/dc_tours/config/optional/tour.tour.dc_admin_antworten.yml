@@ -1,0 +1,35 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_admin_antworten
+label: Antworten und Kommentare prüfen
+routes:
+- route_name: comment.admin
+tips:
+  filter:
+    id: filter
+    plugin: text
+    label: Filtern
+    weight: -90
+    position: bottom
+    selector: '#views-exposed-form-comment-page-published'
+    body: <p>Suche Antworten nach Betreff, Autor oder Sprache.</p>
+  liste:
+    id: liste
+    plugin: text
+    label: Die Liste
+    weight: -88
+    position: top
+    selector: '#views-form-comment-page-published table:not(.sticky-table-header)'
+    body: <p>Pro Zeile eine Antwort mit Autor und zugehöriger Frage. Mit „Ansehen“ liest du sie im Zusammenhang, mit „Bearbeiten“ oder „Löschen“ greifst du ein.</p>
+  sammel:
+    id: sammel
+    plugin: text
+    label: Mehrere auf einmal
+    weight: -86
+    position: bottom
+    selector: '#edit-bulk-actions-container'
+    body: <p>Wähle mehrere Antworten und wende eine Aktion an, zum Beispiel unveröffentlichen oder löschen.</p>

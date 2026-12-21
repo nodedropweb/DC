@@ -1,0 +1,36 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_admin_inhalte
+label: Inhalte verwalten
+routes:
+- route_name: system.admin_content
+- route_name: view.content.page_1
+tips:
+  filter:
+    id: filter
+    plugin: text
+    label: Filtern
+    weight: -90
+    position: bottom
+    selector: '#views-exposed-form-content-page-1'
+    body: <p>Suche Inhalte nach Titel, Inhaltstyp, Status oder Autor. So findest du schnell Fragen, Neuigkeiten oder Handbuch-Beiträge.</p>
+  liste:
+    id: liste
+    plugin: text
+    label: Die Liste
+    weight: -88
+    position: top
+    selector: '#views-form-content-page-1 table:not(.sticky-table-header)'
+    body: <p>Pro Zeile ein Beitrag mit Typ, Autor, Status und letzter Änderung. Mit den Aktionen rechts bearbeitest oder löschst du ihn.</p>
+  sammel:
+    id: sammel
+    plugin: text
+    label: Mehrere auf einmal
+    weight: -86
+    position: bottom
+    selector: '#edit-bulk-actions-container'
+    body: <p>Setze Haken bei mehreren Beiträgen und wähle dann eine Aktion, zum Beispiel veröffentlichen oder zurücknehmen.</p>

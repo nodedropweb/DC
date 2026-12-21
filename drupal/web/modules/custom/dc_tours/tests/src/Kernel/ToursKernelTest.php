@@ -19,7 +19,7 @@ final class ToursKernelTest extends KernelTestBase {
 
   protected static $modules = ['system', 'user', 'tour'];
 
-  private const TOURS = ['dc_willkommen', 'dc_frage_stellen', 'dc_frage_lesen', 'dc_admin_abzeichen', 'dc_admin_abzeichen_verleihen', 'dc_admin_medien', 'dc_drupalorg', 'dc_antwort_schreiben', 'dc_profil', 'dc_abzeichen'];
+  private const TOURS = ['dc_willkommen', 'dc_frage_stellen', 'dc_frage_lesen', 'dc_admin_abzeichen', 'dc_admin_abzeichen_verleihen', 'dc_admin_medien', 'dc_drupalorg', 'dc_antwort_schreiben', 'dc_profil', 'dc_abzeichen', 'dc_admin_projekte', 'dc_admin_inhalte', 'dc_admin_antworten'];
 
   protected function setUp(): void {
     parent::setUp();
