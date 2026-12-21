@@ -27,3 +27,10 @@ function dc_tours_install(): void {
 function dc_tours_update_10001(): void {
   \Drupal::service('config.installer')->installOptionalConfig();
 }
+
+/**
+ * Rundgang für die Seite „Drupal.org und Abzeichen“ (optionale Konfiguration nachholen).
+ */
+function dc_tours_update_10002(): void {
+  \Drupal::service('config.installer')->installOptionalConfig();
+}

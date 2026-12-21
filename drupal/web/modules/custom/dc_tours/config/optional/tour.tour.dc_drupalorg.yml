@@ -1,0 +1,67 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_drupalorg
+label: Drupal.org und Abzeichen
+routes:
+- route_name: dc_community.drupalorg
+tips:
+  start:
+    id: start
+    plugin: text
+    label: Drupal.org und Abzeichen
+    weight: -90
+    position: bottom
+    selector: form.dc-community-drupalorg
+    body: <p>Hier verbindest du dein Konto mit drupal.org. Alle Angaben sind freiwillig und öffentlich sichtbar.</p>
+  name:
+    id: name
+    plugin: text
+    label: Dein Name auf drupal.org
+    weight: -88
+    position: bottom
+    selector: '#edit-username'
+    body: <p>Trage nur den Namen ein, ohne Adresse. Daraus wird dein Profil als https://www.drupal.org/u/… verlinkt.</p>
+  projekte:
+    id: projekte
+    plugin: text
+    label: Meine Projekte
+    weight: -86
+    position: top
+    selector: '#edit-projects'
+    body: <p>Hier stehen deine gemeldeten Projekte. Ändere Art oder Rolle oder setze den Haken „Entfernen“. Nach einer Änderung muss die Moderation das Projekt erneut bestätigen.</p>
+  hinzufuegen:
+    id: hinzufuegen
+    plugin: text
+    label: Projekt hinzufügen
+    weight: -84
+    position: top
+    selector: '#edit-add'
+    body: <p>Gib die Adresse deines Projekts auf drupal.org an, zum Beispiel https://www.drupal.org/project/views. Wähle Art und Rolle. Projekte zählen für Abzeichen erst, wenn die Moderation sie bestätigt hat.</p>
+  uebersetzer:
+    id: uebersetzer
+    plugin: text
+    label: Übersetzer-Profil
+    weight: -82
+    position: top
+    selector: '#edit-l10n'
+    body: <p>Übersetzt du auf localize.drupal.org, trage hier die Adresse deines Profils ein. Die Moderation prüft, dass es dir gehört, und trägt die Zahl deiner freigegebenen Übersetzungen ein.</p>
+  ausblenden:
+    id: ausblenden
+    plugin: text
+    label: Abzeichen ausblenden
+    weight: -80
+    position: top
+    selector: '#edit-hidden'
+    body: <p>Abzeichen, die du nicht zeigen möchtest, blendest du hier aus. Du behältst sie, andere sehen sie nicht.</p>
+  speichern:
+    id: speichern
+    plugin: text
+    label: Speichern
+    weight: -78
+    position: top
+    selector: '#edit-submit'
+    body: <p>Mit „Speichern“ übernimmst du deine Angaben.</p>
