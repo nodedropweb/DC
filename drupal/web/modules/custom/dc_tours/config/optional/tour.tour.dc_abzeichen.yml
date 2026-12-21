@@ -1,0 +1,51 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_abzeichen
+label: Abzeichen
+routes:
+- route_name: dc_community.badges
+tips:
+  einstieg:
+    id: einstieg
+    plugin: text
+    label: Abzeichen
+    weight: -90
+    position: bottom
+    selector: .badges__intro
+    body: <p>Abzeichen zeigen, wie du der Drupal-Community hilfst. Die meisten bekommst du automatisch, einige verleiht die Moderation.</p>
+  gruppen:
+    id: gruppen
+    plugin: text
+    label: Gruppen
+    weight: -88
+    position: bottom
+    selector: .badges__group
+    body: <p>Die Abzeichen sind nach Themen sortiert, zum Beispiel „Erste Schritte“, „Schreiben“ und „Stufen“. So findest du schnell, was zu dir passt.</p>
+  stufe:
+    id: stufe
+    plugin: text
+    label: Bronze, Silber, Gold
+    weight: -86
+    position: top
+    selector: .badge-card__type
+    body: '<p>Die Stufe zeigt den Einsatz: Bronze für den Anfang, Silber und Gold für wachsende Erfahrung.</p>'
+  privat:
+    id: privat
+    plugin: text
+    label: Privatsphäre
+    weight: -84
+    position: top
+    selector: .badge-card__meta
+    body: <p>Öffentlich siehst du nur, wie oft ein Abzeichen vergeben wurde, nie, wer dich bewertet hat.</p>
+  moderation:
+    id: moderation
+    plugin: text
+    label: Von der Moderation verliehen
+    weight: -82
+    position: top
+    selector: .badges__group:last-child
+    body: <p>Diese Abzeichen für Beiträge zu Drupal prüft und verleiht die Moderation, zum Beispiel für Module und Übersetzungen auf drupal.org.</p>

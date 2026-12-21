@@ -1,0 +1,43 @@
+langcode: de
+status: true
+dependencies:
+  enforced:
+    module:
+    - dc_tours
+id: dc_profil
+label: Dein Profil
+routes:
+- route_name: entity.user.canonical
+tips:
+  reputation:
+    id: reputation
+    plugin: text
+    label: Reputation
+    weight: -90
+    position: bottom
+    selector: .reputation-card__score
+    body: <p>Hier siehst du deine Reputation. Du bekommst Punkte für gute Fragen, hilfreiche Antworten und Bewertungen. Mit 50 Punkten schaltest du das Abzeichen „Mitglied“ frei, damit kannst du Bilder hochladen.</p>
+  abzeichen:
+    id: abzeichen
+    plugin: text
+    label: Deine Abzeichen
+    weight: -88
+    position: top
+    selector: .reputation-card__badges
+    body: <p>Das sind deine Abzeichen. Bronze, Silber und Gold stehen für wachsenden Einsatz. Fahre mit der Maus darüber, dann siehst du, wofür du sie bekommen hast.</p>
+  alle:
+    id: alle
+    plugin: text
+    label: Alle Abzeichen
+    weight: -86
+    position: top
+    selector: .reputation-card__more
+    body: <p>Hier findest du alle Abzeichen und siehst, was dir noch fehlt.</p>
+  drupalorg:
+    id: drupalorg
+    plugin: text
+    label: Auf drupal.org
+    weight: -84
+    position: top
+    selector: .drupalorg-card__profile
+    body: <p>Verknüpfe dein Konto mit drupal.org und melde deine Projekte. Bestätigt die Moderation sie, bekommst du dafür Abzeichen. Alle Angaben sind freiwillig.</p>

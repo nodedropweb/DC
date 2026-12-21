@@ -41,3 +41,10 @@ function dc_tours_update_10002(): void {
 function dc_tours_update_10003(): void {
   \Drupal::service('config.installer')->installOptionalConfig();
 }
+
+/**
+ * Rundgänge „Dein Profil“ und „Abzeichen“ (optionale Konfiguration nachholen).
+ */
+function dc_tours_update_10004(): void {
+  \Drupal::service('config.installer')->installOptionalConfig();
+}
